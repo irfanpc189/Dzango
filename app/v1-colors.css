@@ -9,4 +9,15 @@ body{background:var(--white);color:var(--ink)}
 .circle-link{border-color:rgba(255,255,255,.7)}
 .manifesto{background:var(--white)}
 .treasures.dark{background:linear-gradient(135deg,#202525,#2f6b4f)}
+.manifesto{background:linear-gradient(120deg,#fff 0%,#fff 62%,#f3e7d0 100%)}
+.explore{background:#fff}
+.cards{perspective:900px}
+.place-card{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.place-card:nth-child(1){transform:rotate(-1deg)}.place-card:nth-child(2){transform:rotate(1.2deg)}.place-card:nth-child(3){transform:rotate(-.7deg)}
+.place-card:hover{transform:translateY(-12px) rotate(0deg)}
+.place-image{clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.22,1,.36,1),filter .5s,transform .8s cubic-bezier(.22,1,.36,1)}
+@supports(animation-timeline:view()){.place-card{animation:dzonga-card-in linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}
+@keyframes dzonga-card-in{from{opacity:0;transform:translateY(60px) rotate(1deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.hero-image{transform:scale(1.03);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.hero:hover .hero-image{transform:scale(1.06)}
 @media (prefers-reduced-motion:reduce){.intro{animation:none!important}}
