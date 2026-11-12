@@ -1,0 +1,12 @@
+:root{--white:#ffffff;--ink:#202525;--green:#2f6b4f;--line:rgba(32,37,37,.16);--sky:#a9d6e5;--saffron:#e9a23b;--terracotta:#c96b4b;--sand:#f3e7d0}
+body{background:var(--white);color:var(--ink)}
+.hero-image{filter:saturate(1.08) contrast(1.02)}
+.place-image{filter:saturate(1.05);background-color:var(--sky)}
+.place-card:hover .place-image{filter:saturate(1.2)}
+.intro{background:linear-gradient(135deg,#202525 0%,#285d50 55%,#a9d6e5 150%)}
+.intro-copy em{color:var(--saffron)}
+.peaks i:nth-child(1){color:var(--sky)}.peaks i:nth-child(2){color:var(--saffron)}.peaks i:nth-child(3){color:#f5c6a5}.peaks i:nth-child(4){color:#b7d98c}.peaks i:nth-child(5){color:#f5e2a8}
+.circle-link{border-color:rgba(255,255,255,.7)}
+.manifesto{background:var(--white)}
+.treasures.dark{background:linear-gradient(135deg,#202525,#2f6b4f)}
+@media (prefers-reduced-motion:reduce){.intro{animation:none!important}}

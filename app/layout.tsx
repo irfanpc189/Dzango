@@ -8,6 +8,7 @@ import './image-fallback.css';
 import { MotionProvider } from '../components/motion/MotionProvider';
 import './states.css';
 import './explore.css';
+import './v1-colors.css';
 
 export const metadata: Metadata = {
   title: 'DZÖNGA — Five treasures. Infinite India.',
