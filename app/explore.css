@@ -1,1 +1,203 @@
-.explore-page{padding:12vw 10vw}.explore-page h1{font:clamp(70px,12vw,160px) 'Instrument Serif';font-weight:400;line-height:.85;margin:40px 0 9vw}.explore-layout{display:grid;grid-template-columns:220px 1fr;gap:70px}.explore-layout aside{position:sticky;top:30px;align-self:start}.explore-layout fieldset{border:0;border-top:1px solid var(--line);padding:18px 0;margin:0 0 26px}.explore-layout legend{font:11px 'DM Mono';text-transform:uppercase;margin-bottom:15px}.explore-layout label{display:flex;gap:9px;align-items:center;margin:10px 0;text-transform:capitalize}.month-label{display:block!important}.month-label select{display:block;width:100%;margin-top:9px;padding:10px;background:transparent;color:inherit;border:1px solid var(--line)}.explore-layout button,.explore-empty button{padding:10px 14px;background:var(--green);border:0;color:#fff;cursor:pointer}.explore-count{font:11px 'DM Mono';text-transform:uppercase}.explore-note{font-size:13px;color:#657073}.explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.explore-card{color:inherit;text-decoration:none}.explore-image{position:relative;aspect-ratio:4/5;background:#343b3c;overflow:hidden}.explore-image img{object-fit:cover}.explore-card h2{font:32px 'Instrument Serif';font-weight:400;margin:15px 0 3px}.explore-card p{margin:0 0 10px;color:#657073;text-transform:capitalize}.explore-card span{font:10px 'DM Mono';text-transform:uppercase;margin-right:8px;color:var(--green)}.explore-empty{padding:40px 0}.explore-empty button{margin-top:15px}@media(max-width:800px){.explore-page{padding:22vw 7vw}.explore-layout{display:block}.explore-layout aside{position:static;margin-bottom:40px}.explore-grid{grid-template-columns:1fr 1fr}}@media(max-width:480px){.explore-grid{grid-template-columns:1fr}}
+.explore-page {
+  padding: 12vw 10vw;
+  background: linear-gradient(180deg, rgba(169, 214, 229, 0.25) 0%, var(--white) 50vw);
+  color: var(--charcoal);
+  min-height: 100vh;
+}
+.explore-page h1 {
+  font: clamp(70px, 12vw, 160px) 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  line-height: .85;
+  margin: 40px 0 9vw;
+  color: var(--charcoal);
+}
+.explore-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 70px;
+}
+.explore-layout aside {
+  position: sticky;
+  top: 30px;
+  align-self: start;
+}
+.explore-layout fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  margin: 0 0 26px;
+}
+.explore-layout legend {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .12em;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  color: var(--charcoal);
+}
+.explore-layout label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 10px 0;
+  text-transform: capitalize;
+  font-size: 14px;
+  color: var(--charcoal);
+}
+.month-label {
+  display: block;
+}
+.month-label select {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  padding: 10px;
+  background: var(--white);
+  color: var(--charcoal);
+  border: 1px solid var(--line);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  border-radius: 4px;
+}
+.explore-layout button, .explore-empty button {
+  padding: 12px 18px;
+  background: var(--green);
+  border: 0;
+  color: var(--white);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  min-height: 44px;
+  transition: background .2s;
+}
+.explore-layout button:hover, .explore-empty button:hover {
+  background: var(--charcoal);
+}
+.explore-layout button:focus-visible, .explore-empty button:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 4px;
+}
+.explore-count {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .12em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+.explore-note {
+  font-size: 14px;
+  color: rgba(32, 37, 37, 0.72);
+}
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.explore-card {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  transition: transform .3s ease;
+}
+.explore-card:hover {
+  transform: translateY(-4px);
+}
+.explore-card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
+}
+.explore-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: var(--sand);
+  overflow: hidden;
+}
+.explore-image img {
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.explore-card:hover .explore-image img {
+  transform: scale(1.04);
+}
+.explore-card h2 {
+  font: 32px 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  margin: 15px 0 3px;
+  color: var(--charcoal);
+}
+.explore-card p {
+  margin: 0 0 10px;
+  color: rgba(32, 37, 37, 0.72);
+  text-transform: capitalize;
+  font-size: 14px;
+}
+.explore-card span {
+  display: inline-flex;
+  align-items: center;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-right: 8px;
+  margin-bottom: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: var(--charcoal);
+  background: var(--white);
+}
+.explore-card span[data-treasure="places"] {
+  border-color: var(--treasure-places);
+  background: rgba(169, 214, 229, 0.25);
+}
+.explore-card span[data-treasure="culture"] {
+  border-color: var(--treasure-culture);
+  background: rgba(184, 85, 58, 0.15);
+}
+.explore-card span[data-treasure="food"] {
+  border-color: var(--treasure-food);
+  background: rgba(233, 162, 59, 0.2);
+}
+.explore-card span[data-treasure="nature"] {
+  border-color: var(--treasure-nature);
+  background: rgba(47, 107, 79, 0.16);
+}
+.explore-card span[data-treasure="stories"] {
+  border-color: var(--treasure-stories);
+  background: rgba(32, 37, 37, 0.12);
+}
+.explore-empty {
+  padding: 40px 0;
+  color: var(--charcoal);
+}
+.explore-empty button {
+  margin-top: 15px;
+}
+
+@media (max-width: 800px) {
+  .explore-page {
+    padding: 22vw 7vw;
+  }
+  .explore-layout {
+    display: block;
+  }
+  .explore-layout aside {
+    position: static;
+    margin-bottom: 40px;
+  }
+  .explore-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}

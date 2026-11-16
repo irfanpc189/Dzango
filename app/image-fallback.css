@@ -1,1 +1,17 @@
-.image-pending{position:absolute;inset:0;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#1d1e1e,#526064);color:#f3f7f8;font:10px 'DM Mono';text-transform:uppercase;letter-spacing:.1em}.destination-hero-image{isolation:isolate}
+.image-pending {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  background: var(--charcoal);
+  color: var(--white);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.destination-hero-image {
+  isolation: isolate;
+}

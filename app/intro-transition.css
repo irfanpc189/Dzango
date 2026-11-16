@@ -4,7 +4,9 @@
   pointer-events: none;
 }
 
-.intro .skip { pointer-events: auto; }
+.intro .skip {
+  pointer-events: auto;
+}
 
 @keyframes dzonga-intro-wipe {
   0% { clip-path: inset(0 0 0 0); opacity: 1; }
@@ -13,5 +15,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro { animation: none; }
+  .intro {
+    animation: none;
+  }
 }
