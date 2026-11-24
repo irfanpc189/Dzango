@@ -1,5 +1,6 @@
 image-sources.csv
 _quarantine/
+_originals/
 .cache/
 node_modules/
 .next/

@@ -6,6 +6,8 @@
     "dev": "next dev",
     "audit:images": "tsx scripts/audit-images.ts",
     "audit:facts": "tsx scripts/audit-facts.ts",
+    "audit:publish": "tsx scripts/audit-publish.ts",
+    "seed:destinations": "tsx scripts/seed-destinations.ts",
     "test:audit-facts": "tsx scripts/test-audit-facts.ts",
     "credits:export": "tsx scripts/export-image-credits.ts",
     "credits:import": "tsx scripts/import-image-credits.ts",
@@ -13,7 +15,7 @@
     "credits:sync": "tsx scripts/sync-image-registry.ts",
     "credits:report": "tsx scripts/report-image-credits.ts",
     "images:fetch": "tsx scripts/fetch-commons-images.ts",
-    "build": "npm run audit:images && npm run audit:facts && next build",
+    "build": "npm run audit:images && npm run audit:facts && npm run audit:publish && next build",
     "start": "next start",
     "lint": "next lint"
   },
