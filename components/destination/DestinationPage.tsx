@@ -395,11 +395,11 @@ export function PracticalGuide({ d }: { d: Destination }) {
             <div className="altitude-metrics">
               <div>
                 <strong>{altitude.value.leh}</strong>
-                <span>Leh base elevation</span>
+                <span>{d.id === 'ladakh' ? 'Leh base elevation' : 'Base elevation'}</span>
               </div>
               <div>
                 <strong>{altitude.value.khardungLa}</strong>
-                <span>Khardung La</span>
+                <span>{d.id === 'ladakh' ? 'Khardung La' : 'High pass'}</span>
               </div>
             </div>
             <p className="altitude-advice">
@@ -444,7 +444,7 @@ export function PracticalGuide({ d }: { d: Destination }) {
         {(airport || rail || roads || guide?.houseboatAccess || guide?.ferryRoutes) && (
           <article className="practical-card access-card">
             <small>How to reach</small>
-            <h3>Air, rail, road & water</h3>
+            <h3>{d.id === 'alleppey' ? 'Air, rail, road & water' : 'Air, rail & road access'}</h3>
             {airport && (
               <div className="practical-subitem">
                 <strong>By air:</strong>
@@ -474,13 +474,13 @@ export function PracticalGuide({ d }: { d: Destination }) {
             )}
             {guide?.houseboatAccess && (
               <div className="practical-subitem">
-                <strong>Houseboat access:</strong>
+                <strong>{d.id === 'alleppey' ? 'Houseboat access:' : 'Local transit:'}</strong>
                 <p>{guide.houseboatAccess}</p>
               </div>
             )}
             {guide?.ferryRoutes && (
               <div className="practical-subitem">
-                <strong>Ferry routes:</strong>
+                <strong>{d.id === 'alleppey' ? 'Ferry routes:' : 'Regional connectivity:'}</strong>
                 <p>{guide.ferryRoutes}</p>
               </div>
             )}
