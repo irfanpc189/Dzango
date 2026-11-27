@@ -575,8 +575,179 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Tawang',
+    name: 'Tawang',
     state: 'arunachal-pradesh',
+    region: 'Northeast',
+    treasures: ['places', 'culture', 'nature'],
     treasureTags: ['places', 'culture', 'nature'],
+    moods: ['Mountains', 'Offbeat'],
+    tagline: 'High Himalayan monasteries and glacial lakes on the edge of the clouds.',
+    lastVerified: '2026-11-27',
+    quickFacts: {
+      idealDuration: '5 to 7 days',
+      bestSeason: 'March to May & September to November',
+      nearestAirport: 'Guwahati (GAU) / Tezpur (TEZ)',
+      nearestRailway: 'Guwahati (GHY) / Rangapara North',
+      languages: ['Monpa', 'Hindi', 'English'],
+      budget: { budget: '1500', mid: '3500', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'March to May (spring) and September to November (autumn) are the ideal travel seasons. Spring brings mild daytime temperatures (10°C to 18°C), melting mountain snows, and blooming rhododendron forests. Autumn offers crisp mountain air, deep blue Himalayan skies, and the clearest views of snow peaks and glacial valleys. December to February brings freezing sub-zero temperatures (dropping below -10°C), heavy snowfall, and frozen lakes, while July and August bring heavy monsoon rains and frequent landslides along mountain roads.',
+          months: [3, 4, 5, 9, 10, 11],
+        },
+        sources: [
+          { label: 'Tawang District Administration - Tourism', url: 'https://tawang.nic.in/' },
+          { label: 'Arunachal Pradesh Tourism - Tawang', url: 'https://arunachaltourism.com/destination/tawang/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Lokpriya Gopinath Bordoloi International Airport',
+          iata: 'GAU',
+          city: 'Guwahati',
+          summary: 'Located approximately 480 km southeast in Guwahati, Assam, serving as the primary commercial flight hub with direct connections across India. Tezpur Airport (Salonibari, TEZ, ~330 km) operates limited regional flights. Weather-permitting helicopter passenger flights operate on select weekdays connecting Guwahati and Naharlagun to the Tawang helipad.',
+        },
+        sources: [
+          { label: 'Tawang District Administration - How to Reach', url: 'https://tawang.nic.in/how-to-reach/' },
+          { label: 'Arunachal Pradesh Tourism - Accessibility', url: 'https://arunachaltourism.com/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Guwahati Railway Station (GHY) / Rangapara North Junction (RPAN)',
+          summary: 'Rangapara North Junction near Tezpur (~310 km) and Bhalukpong (~285 km) are the closest regional stations. Guwahati Junction (GHY, ~450 km) is the principal broad-gauge railhead offering regular express trains to all major Indian metropolitan cities.',
+        },
+        sources: [
+          { label: 'Tawang District Administration - How to Reach', url: 'https://tawang.nic.in/how-to-reach/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      roads: {
+        value: {
+          summary: 'Accessible via the classic Bhalukpong–Bomdila–Dirang–Jang route along NH 13 / Trans-Arunachal Highway from Guwahati or Tezpur (about 14 to 16 hours of driving time). The strategic Sela Tunnel provides all-weather vehicular transit beneath the 4,170 m (13,700 ft) Sela Pass. An overnight acclimatisation halt at Dirang or Bomdila is strongly recommended.',
+        },
+        sources: [
+          { label: 'Tawang District Administration - How to Reach', url: 'https://tawang.nic.in/how-to-reach/' },
+          { label: 'Arunachal Pradesh Tourism - Circuits', url: 'https://arunachaltourism.com/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      permits: {
+        value: {
+          summary: 'An Inner Line Permit (ILP) is mandatory for all Indian citizens visiting Arunachal Pradesh, obtainable online via the official portal or at state facilitation centres. Foreign nationals require a Protected Area Permit (PAP) or Restricted Area Permit (RAP), issued through the Ministry of Home Affairs or accredited tour operators for groups. Visiting Bum La Pass and Sangetsar (Madhuri) Lake requires additional local civilian and military clearances obtained in Tawang.',
+        },
+        sources: [
+          { label: 'Tawang District Administration - Permits', url: 'https://tawang.nic.in/' },
+          { label: 'Arunachal Pradesh Tourism - Permits', url: 'https://arunachaltourism.com/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      altitude: {
+        value: {
+          leh: '3,048 m',
+          khardungLa: '4,170 m',
+          advice: 'Tawang town sits at roughly 3,048 metres (10,000 ft), while Sela Pass rises to 4,170 metres and Bum La Pass reaches 4,633 metres. Break your road journey with an overnight halt at Dirang (1,560 m) or Bomdila (2,200 m) to prevent acute mountain sickness (AMS), stay well hydrated, and avoid heavy physical exertion on arrival.',
+        },
+        sources: [
+          { label: 'Tawang District Administration - Tourism', url: 'https://tawang.nic.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+    },
+    whyVisit: [
+      'Perched at 3,048 metres in the eastern Himalayas, Tawang is a dramatic mountain redoubt where Tibetan Buddhist spirituality blends into untamed alpine grandeur. Crowned by the massive 17th-century Tawang Monastery—the largest in India—the valley reveals whitewashed chortens fluttering with prayer flags, glacial lakes reflecting rugged granite crests, and gentle Monpa hamlets terraced with barley. Reaching Tawang through the high-altitude Sela Pass is an unforgettable journey across mist, snow, and rhododendron-covered valleys.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Explore the monumental Tawang Monastery',
+          body: 'Wander through Galden Namgyal Lhatse, founded in 1680–81, exploring its three-storey assembly hall, priceless ancient Buddhist manuscripts, and the imposing 28-foot gilded Buddha statue.',
+        },
+        {
+          title: 'Cross Sela Pass and the Sela Tunnel',
+          body: 'Marvel at high-altitude mountain vistas at 4,170 metres, viewing the twin Sela glacial lakes framed by snow-covered ridges.',
+        },
+        {
+          title: 'Visit Sangetsar Lake (Madhuri Lake)',
+          body: 'Drive up to the pristine high-altitude glacial lake at 3,708 metres, ringed by snow peaks and eerie submerged tree trunks standing in crystal waters.',
+        },
+        {
+          title: 'Pay respects at the Tawang War Memorial',
+          body: 'Reflect at the poignant chorten-style war memorial nestled in the hills, commemorating soldiers who fell during the 1962 Sino-Indian conflict.',
+        },
+        {
+          title: 'Witness the cascading Nuranang Falls (Jang Falls)',
+          body: 'Stop at the roaring 100-metre waterfall on the road between Dirang and Tawang, plunging into mist amidst dense mountain jungle.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'bum-la-pass',
+          blurb: 'A historic mountain pass at 4,633 metres on the Indo-China border, accessible by permitted 4x4 vehicles from Tawang.',
+        },
+        {
+          id: 'sangetsar-lake',
+          blurb: 'A sacred high-altitude lake surrounded by pine forests and glacial crags, famed for its surreal submerged tree stumps.',
+        },
+        {
+          id: 'dirang',
+          blurb: 'A picturesque valley town at 1,560 metres known for apple orchards, hot springs, and an ancient Monpa dzong.',
+        },
+      ],
+      stayAndEat: {
+        stay: [
+          {
+            title: 'Monpa Homestays',
+            body: 'Traditional family homestays in Tawang and surrounding villages like Thembang and Kitpi, offering heated bukhari stoves, butter tea, and intimate Monpa hospitality.',
+          },
+          {
+            title: 'Town Guesthouses & Hotels',
+            body: 'Comfortable mid-range hotels and lodges in Old Market and Nehru Market offering wood-paneled rooms, geysers, and panoramic views of the monastery.',
+          },
+          {
+            title: 'Monastery & Eco Lodges',
+            body: 'Quiet pilgrim guesthouses near the monastic quarters and eco-cottages in the lower valleys of Dirang and Sangti.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Thukpa & Gyathuk',
+            body: 'Hearty Tibetan-style hand-pulled noodle soups served in warm meat or vegetable broth, seasoned with mountain herbs and fiery local chilies.',
+          },
+          {
+            title: 'Zan (Millet Porridge)',
+            body: 'A traditional Monpa staple prepared from finger millet or buckwheat flour, paired with fermented vegetables, smoked meat, or fermented soybeans.',
+          },
+          {
+            title: 'Chhurpi Stew & Cheese',
+            body: 'Local yak-milk cottage cheese (chhurpi) cooked into a rich, spicy broth with local greens and dried red chilies, or dried into chewy snacks.',
+          },
+          {
+            title: 'Momos & Suja (Butter Tea)',
+            body: 'Steamed parcels filled with spiced minced meat or vegetables, paired with hot salted tea churned with yak butter and milk.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Permit verification & checkpoint protocols',
+          body: 'Keep at least 6 to 8 hard copies of your Inner Line Permit (ILP) or Protected Area Permit (PAP) and government ID. Physical permits are inspected at Bhalukpong check-gate, military transit points, and while applying for Bum La passes in Tawang town.',
+        },
+        {
+          title: 'Monastery etiquette & local customs',
+          body: 'Dress respectfully covering arms and legs. Walk clockwise around all monasteries, stupas, and mani stones. Remove shoes before entering sanctums and never point your feet towards religious idols or monks.',
+        },
+        {
+          title: 'High-altitude cold weather packing',
+          body: 'Weather can shift rapidly from sunshine to freezing snow. Carry heavy thermal innerwear, down jackets, windproof rain gear, woolen caps, thermal socks, UV sunglasses, and lip balm.',
+        },
+      ],
+    },
+    nearby: ['bum-la-pass', 'sangetsar-lake', 'dirang'],
   },
   {
     id: 'kaziranga',
