@@ -105,8 +105,10 @@
   display: block;
   transition: transform .3s ease;
 }
-.explore-card:hover {
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .explore-card:hover {
+    transform: translateY(-4px);
+  }
 }
 .explore-card:focus-visible {
   outline: 2px solid var(--green);
@@ -122,8 +124,24 @@
   object-fit: cover;
   transition: transform .6s ease;
 }
-.explore-card:hover .explore-image img {
-  transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+  .explore-card:hover .explore-image img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-card,
+  .explore-image img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+[data-motion='off'] .explore-card,
+[data-motion='off'] .explore-image img {
+  transition: none !important;
+  transform: none !important;
 }
 .explore-card h2 {
   font: 32px 'Instrument Serif', Georgia, serif;

@@ -40,8 +40,15 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
+    let motionOff = false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('motion') === 'off' || sessionStorage.getItem('motion') === 'off' || window.__motionOff) {
+        motionOff = true;
+      }
+    } catch {}
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (sessionStorage.getItem('dzonga-intro-seen') || reduced) {
+    if (sessionStorage.getItem('dzonga-intro-seen') || reduced || motionOff) {
       setIntro(false);
       return;
     }

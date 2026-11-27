@@ -465,7 +465,9 @@ button { font: inherit; background: none; border: 0; color: inherit; cursor: poi
 .place-card:nth-child(1) { transform: rotate(-1deg); }
 .place-card:nth-child(2) { margin-top: 120px; transform: rotate(1.2deg); }
 .place-card:nth-child(3) { transform: rotate(-.7deg); }
-.place-card:hover { transform: translateY(-12px) rotate(0deg); }
+@media (hover: hover) and (pointer: fine) {
+  .place-card:hover { transform: translateY(-12px) rotate(0deg); }
+}
 .place-card a:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
 
 .place-image {
@@ -479,9 +481,11 @@ button { font: inherit; background: none; border: 0; color: inherit; cursor: poi
   object-fit: cover;
   transition: transform .8s cubic-bezier(.22,1,.36,1), filter .5s ease;
 }
-.place-card:hover .place-image img {
-  filter: saturate(1.08) brightness(1.02);
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .place-card:hover .place-image img {
+    filter: saturate(1.08) brightness(1.02);
+    transform: scale(1.03);
+  }
 }
 .card-1 .place-image { height: 360px; }
 .card-2 .place-image { height: 430px; }
@@ -559,10 +563,15 @@ button { font: inherit; background: none; border: 0; color: inherit; cursor: poi
   padding: 25px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--white);
-  transition: padding-left .3s ease, color .25s ease;
+  transition: transform .3s ease, color .25s ease;
 }
-.treasure-list a:hover, .treasure-list a:focus-visible {
-  padding-left: 14px;
+@media (hover: hover) and (pointer: fine) {
+  .treasure-list a:hover {
+    transform: translateX(14px);
+  }
+}
+.treasure-list a:focus-visible {
+  transform: translateX(14px);
   outline: none;
 }
 .treasure-list span {
@@ -869,5 +878,25 @@ button { font: inherit; background: none; border: 0; color: inherit; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   .intro { animation: none; }
   .intro-copy, .peaks i { animation: none; }
-  .hero-image, .hero-image img, .place-card, .place-image, .place-image img, .treasure-list a { transition: none; transform: none; }
+  .hero-image, .hero-image img, .place-card, .place-image, .place-image img, .treasure-list a, .explore-card, .explore-image img, .state-grid article, .destination-cover { transition: none !important; transform: none !important; }
+}
+
+[data-motion='off'] .intro,
+[data-motion='off'] .intro-copy,
+[data-motion='off'] .peaks i {
+  animation: none !important;
+}
+
+[data-motion='off'] .hero-image,
+[data-motion='off'] .hero-image img,
+[data-motion='off'] .place-card,
+[data-motion='off'] .place-image,
+[data-motion='off'] .place-image img,
+[data-motion='off'] .treasure-list a,
+[data-motion='off'] .explore-card,
+[data-motion='off'] .explore-image img,
+[data-motion='off'] .state-grid article,
+[data-motion='off'] .destination-cover {
+  transition: none !important;
+  transform: none !important;
 }
