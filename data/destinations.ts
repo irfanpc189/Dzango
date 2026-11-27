@@ -409,8 +409,166 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Araku Valley',
+    name: 'Araku Valley',
     state: 'andhra-pradesh',
+    region: 'South',
+    treasures: ['places', 'nature'],
     treasureTags: ['places', 'nature'],
+    moods: ['Hills', 'Nature'],
+    tagline: 'Mist-shrouded coffee hills and quiet tribal rhythms in the Eastern Ghats.',
+    lastVerified: '2026-11-27',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Visakhapatnam (VTZ)',
+      nearestRailway: 'Araku (ARK)',
+      languages: ['Telugu', 'Hindi', 'English'],
+      budget: { budget: '1200', mid: '2800', comfort: '6000' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is the prime season, offering cool mornings, comfortable daytime temperatures (15°C to 25°C), and lush post-monsoon greenery across the coffee estates. December and January bring crisp winter chills (dropping to 10°C or lower) with morning valley fog. April to June is warmer (28°C to 35°C), while July to September brings heavy monsoon rains across the Eastern Ghats.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Alluri Sitharama Raju District Administration - Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+          { label: 'Incredible India - Araku Valley', url: 'https://www.incredibleindia.gov.in/en/andhra-pradesh/araku-valley' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Visakhapatnam International Airport',
+          iata: 'VTZ',
+          city: 'Visakhapatnam',
+          summary: 'Located approximately 115 km southeast of Araku Valley via the SH 39 / NH 516E ghat road (about 3.5 to 4 hours drive). The airport connects with direct domestic flights to New Delhi, Hyderabad, Bengaluru, Chennai, Mumbai, and Kolkata.',
+        },
+        sources: [
+          { label: 'Alluri Sitharama Raju District - Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
+          { label: 'Incredible India - Araku Valley', url: 'https://www.incredibleindia.gov.in/en/andhra-pradesh/araku-valley' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Araku Railway Station (ARK)',
+          summary: 'Araku has its own railhead on the scenic Kothavalasa–Kirandul (KK) line of East Coast Railway. Daily passenger and express trains, including the glass-domed Vistadome tourist train from Visakhapatnam Junction (VSKP), pass through 58 tunnels and over 80 bridges along the Ananthagiri hills.',
+        },
+        sources: [
+          { label: 'Alluri Sitharama Raju District Administration - Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      roads: {
+        value: {
+          summary: 'Well-connected by the Visakhapatnam–Araku ghat road (via Simhachalam, Srungavarapukota, and Ananthagiri) covering roughly 115 km. The mountain route features scenic hairpin bends and mist-covered forest stretches. Regular state transport (APSRTC) buses and private taxis ply daily from Visakhapatnam.',
+        },
+        sources: [
+          { label: 'Alluri Sitharama Raju District - Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      permits: {
+        value: {
+          summary: 'Indian and international travellers do not require special permits to visit Araku Valley or its scenic viewpoints. Standard ticketed entry applies at Borra Caves, the Coffee Museum, and the Tribal Museum via official counters.',
+        },
+        sources: [
+          { label: 'Alluri Sitharama Raju District Administration - Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+    },
+    whyVisit: [
+      'Araku Valley is a serene highland sanctuary in the Eastern Ghats where rolling hills, silver-oak shade trees, and organic coffee plantations meet ancient tribal traditions. Far from congested hill resorts, the valley invites travellers to slow down—winding through forested ghats, exploring cavernous limestone chambers at Borra, and tasting single-origin Arabica coffee brewed from beans cultivated by indigenous farmers. Come for the misty morning rail journey through mountain tunnels, and stay for the warm rhythm of tribal villages.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Ride the Vistadome train through the Eastern Ghats',
+          body: 'Board the morning train from Visakhapatnam Junction to Araku in a glass-domed Vistadome coach, taking in panoramic views of waterfalls, Ananthagiri peaks, and dozens of mountain tunnels.',
+        },
+        {
+          title: 'Explore the prehistoric Borra Caves',
+          body: 'Descend into deep limestone karstic caverns illuminated by colorful lighting, admiring natural stalactite and stalagmite formations sculpted over millions of years by the Gosthani River.',
+        },
+        {
+          title: 'Sample tribal-cultivated Araku Arabica coffee',
+          body: 'Visit the Coffee Museum and local plantation estates to learn how indigenous communities cultivate shade-grown, organic coffee, accompanied by fresh brews and coffee chocolates.',
+        },
+        {
+          title: 'Experience Dhimsa dance at the Tribal Museum',
+          body: 'Explore authentic tribal huts, traditional hunting implements, and handicrafts at the Araku Tribal Museum, often complemented by weekend Dhimsa circular dance performances.',
+        },
+        {
+          title: 'Relax by the cascading waters of Chaparai',
+          body: 'Spend a tranquil afternoon at Dumbriguda (Chaparai) water cascade, where natural streams glide over broad, polished rock beds framed by lush forest canopy.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'borra-caves',
+          blurb: 'Massive limestone caves nestled in the Ananthagiri hills, about 30 km before Araku, featuring dramatic natural stalactite formations.',
+        },
+        {
+          id: 'katiki-waterfalls',
+          blurb: 'A 50-foot natural waterfall near Borra Caves reached by a short forest trek and 4x4 jeep ride.',
+        },
+        {
+          id: 'ananthagiri-hills',
+          blurb: 'A quiet coffee-growing hill tract with mist-clad viewpoints, waterfalls, and eco-resort trails.',
+        },
+      ],
+      stayAndEat: {
+        stay: [
+          {
+            title: 'Haritha Resorts (APTDC)',
+            body: 'State-run tourism properties including Haritha Valley Resort, Haritha Hill Resort, and Mayuri Resort offer comfortable cottages, landscaped gardens, and central valley locations.',
+          },
+          {
+            title: 'Eco-resorts & Jungle Camps',
+            body: 'Nature camps and eco-cottages situated in Ananthagiri and Tyda (Jungle Bells) provide rustic log huts, night campfires, and guided birdwatching walks.',
+          },
+          {
+            title: 'Coffee Estate Stays & Guesthouses',
+            body: 'Private homestays and boutique cottages nestled alongside coffee estates offering home-cooked Andhra meals and quiet plantation mornings.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Bongu Chicken (Bamboo Chicken)',
+            body: 'The valleys signature tribal specialty: country chicken marinated in native spices and green chilies, stuffed inside fresh bamboo stalks, and slow-roasted over wood coals without oil.',
+          },
+          {
+            title: 'Araku Arabica Coffee',
+            body: 'Locally grown, GI-tagged, shade-grown Arabica coffee known for its mild acidity, sweet aroma, and citrus notes, served hot at plantation cafés and roadside kiosks.',
+          },
+          {
+            title: 'Madugula Halwa',
+            body: 'A traditional confection from nearby Madugula crafted from boiled wheat milk, jaggery, pure ghee, and roasted cashews, famous throughout the region.',
+          },
+          {
+            title: 'Local Andhra & Ragi Cuisine',
+            body: 'Steaming plates of ragi sangati (finger millet balls) served with tangy spicy country-chicken curry (natu kodi kura), hot rice, and spicy podi with ghee.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Tribal culture & market etiquette',
+          body: 'Araku is home to diverse indigenous tribal communities. Always ask for permission before photographing individuals, especially elderly villagers and artisans. Weekly tribal haats (shandies) offer organic forest produce and local crafts; bargain respectfully and avoid loud intrusive behaviour.',
+        },
+        {
+          title: 'Ghat road navigation & train bookings',
+          body: 'The 115 km journey from Visakhapatnam involves steep hairpin curves and dense morning mist between November and February. Drive carefully or hire experienced local drivers. The Vistadome coach on the Visakhapatnam–Kirandul passenger train books out weeks in advance; reserve early via IRCTC.',
+        },
+        {
+          title: 'What to pack for the Eastern Ghats',
+          body: 'Winter temperatures can drop significantly during early mornings and nights (below 12°C). Carry light sweaters or a fleece jacket, sturdy walking shoes for rocky cave trails at Borra and waterfalls, and insect repellent for outdoor forest walks.',
+        },
+      ],
+    },
+    nearby: ['borra-caves', 'katiki-waterfalls', 'ananthagiri-hills'],
   },
   {
     id: 'tawang',
