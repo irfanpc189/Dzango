@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import RegistryImage from '../images/RegistryImage';
@@ -312,9 +312,206 @@ function Gallery({ d }: { d: Destination }) {
 }
 
 function Reels() { return null; }
-function StayAndEat() { return null; }
-function PracticalGuide() { return null; }
-function TravellerNotes() { return null; }
+
+export function StayAndEat({ d }: { d: Destination }) {
+  const stayAndEat = d.editorial?.stayAndEat ?? d.stayAndEat;
+  if (!stayAndEat) return null;
+  const stay = stayAndEat.stay ?? [];
+  const eat = stayAndEat.eat ?? [];
+  if (!stay.length && !eat.length) return null;
+
+  return (
+    <Reveal className="stay-eat">
+      <p className="eyebrow">Stay and eat</p>
+      <h2>Rest and<br /><em>replenish.</em></h2>
+
+      {stay.length > 0 && (
+        <div className="stay-eat-group">
+          <h3 className="stay-eat-heading">Where to stay</h3>
+          <div className="stay-eat-grid">
+            {stay.map((item) => (
+              <article key={item.title} className="stay-eat-card">
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {eat.length > 0 && (
+        <div className="stay-eat-group">
+          <h3 className="stay-eat-heading">Food specialties</h3>
+          <div className="stay-eat-grid">
+            {eat.map((item) => (
+              <article key={item.title} className="stay-eat-card">
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+    </Reveal>
+  );
+}
+
+export function PracticalGuide({ d }: { d: Destination }) {
+  const permits = d.facts?.permits;
+  const altitude = d.facts?.altitude;
+  const season = d.facts?.bestSeason;
+  const airport = d.facts?.nearestAirport;
+  const rail = d.facts?.nearestRailway;
+  const roads = d.facts?.roads;
+  const guide = d.editorial?.practicalGuide ?? d.practicalGuide;
+
+  if (!permits && !altitude && !season && !airport && !rail && !roads && !guide) return null;
+
+  return (
+    <Reveal className="practical-guide">
+      <p className="eyebrow">Practical guide</p>
+      <h2>Plan<br /><em>with certainty.</em></h2>
+      <div className="practical-grid">
+        {permits && (
+          <article className="practical-card">
+            <small>Permits</small>
+            <h3>Protected & Inner Areas</h3>
+            <p>{permits.value.summary}</p>
+            {permits.note && <p className="practical-note">{permits.note}</p>}
+            <div className="practical-sources">
+              {permits.sources.map((source) => (
+                <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        )}
+
+        {altitude && (
+          <article className="practical-card altitude-card">
+            <small>Altitude warning</small>
+            <h3>High Altitude & Acclimatisation</h3>
+            <div className="altitude-metrics">
+              <div>
+                <strong>{altitude.value.leh}</strong>
+                <span>Leh base elevation</span>
+              </div>
+              <div>
+                <strong>{altitude.value.khardungLa}</strong>
+                <span>Khardung La</span>
+              </div>
+            </div>
+            <p className="altitude-advice">
+              <strong>Acclimatisation rule:</strong> {altitude.value.advice}
+            </p>
+            <div className="practical-sources">
+              {altitude.sources.map((source) => (
+                <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        )}
+
+        {guide?.acclimatisation && (
+          <article className="practical-card altitude-card">
+            <small>Stay duration & pace</small>
+            <h3>Pacing & Acclimatisation</h3>
+            <p className="altitude-advice">
+              <strong>Recommended pace:</strong> {guide.acclimatisation}
+            </p>
+          </article>
+        )}
+
+        {season && (
+          <article className="practical-card">
+            <small>Best season</small>
+            <h3>When to visit</h3>
+            <p>{season.value.summary}</p>
+            {season.note && <p className="practical-note">{season.note}</p>}
+            <div className="practical-sources">
+              {season.sources.map((source) => (
+                <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        )}
+
+        {(airport || rail || roads || guide?.houseboatAccess || guide?.ferryRoutes) && (
+          <article className="practical-card access-card">
+            <small>How to reach</small>
+            <h3>Air, rail, road & water</h3>
+            {airport && (
+              <div className="practical-subitem">
+                <strong>By air:</strong>
+                <p>
+                  {airport.value.name} ({airport.value.iata}){airport.value.city ? `, ${airport.value.city}` : ''}.
+                  {airport.value.summary ? ` ${airport.value.summary}` : ''}
+                  {airport.note ? ` (${airport.note})` : ''}
+                </p>
+              </div>
+            )}
+            {rail && (
+              <div className="practical-subitem">
+                <strong>By rail:</strong>
+                <p>
+                  {rail.value.station}.
+                  {rail.value.summary ? ` ${rail.value.summary}` : ''}
+                  {rail.note ? ` (${rail.note})` : ''}
+                </p>
+              </div>
+            )}
+            {roads && (
+              <div className="practical-subitem">
+                <strong>By road:</strong>
+                <p>{roads.value.summary}</p>
+                {roads.note && <p className="practical-note">{roads.note}</p>}
+              </div>
+            )}
+            {guide?.houseboatAccess && (
+              <div className="practical-subitem">
+                <strong>Houseboat access:</strong>
+                <p>{guide.houseboatAccess}</p>
+              </div>
+            )}
+            {guide?.ferryRoutes && (
+              <div className="practical-subitem">
+                <strong>Ferry routes:</strong>
+                <p>{guide.ferryRoutes}</p>
+              </div>
+            )}
+          </article>
+        )}
+      </div>
+    </Reveal>
+  );
+}
+
+export function TravellerNotes({ d }: { d: Destination }) {
+  const notes = d.editorial?.travellerNotes ?? d.travellerNotes;
+  if (!notes || !notes.length) return null;
+
+  return (
+    <Reveal className="traveller-notes">
+      <p className="eyebrow">Traveller notes</p>
+      <h2>Travel<br /><em>with care.</em></h2>
+      <div className="traveller-notes-grid">
+        {notes.map((note, i) => (
+          <article key={note.title} className="traveller-note-card">
+            <span>0{i + 1}</span>
+            <strong>{note.title}</strong>
+            <p>{note.body}</p>
+          </article>
+        ))}
+      </div>
+    </Reveal>
+  );
+}
+
 function Videos() { return null; }
 
 function NearbyPlaces({ d }: { d: Destination }) {
@@ -361,9 +558,9 @@ export default function DestinationPage({ destination }: { destination: Destinat
       <ThingsToDo d={destination} />
       <Gallery d={destination} />
       <Reels />
-      <StayAndEat />
-      <PracticalGuide />
-      <TravellerNotes />
+      <StayAndEat d={destination} />
+      <PracticalGuide d={destination} />
+      <TravellerNotes d={destination} />
       <Videos />
       <NearbyPlaces d={destination} />
       <footer className="footer dark">

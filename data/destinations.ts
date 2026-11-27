@@ -3,6 +3,19 @@ import type { ImageId } from './images';
 export type FactSource = { label: string; url: `https://${string}` };
 export type VerifiedFact<T> = { value: T; sources: FactSource[]; lastVerified: string; note?: string };
 export type NearbyEditorial = { id: string; blurb: string }[];
+export type StayAndEat = {
+  stay?: { title: string; body: string }[];
+  eat?: { title: string; body: string }[];
+};
+export type TravellerNote = {
+  title: string;
+  body: string;
+};
+export type PracticalGuideData = {
+  houseboatAccess?: string;
+  ferryRoutes?: string;
+  acclimatisation?: string;
+};
 export type Treasure = 'places'|'culture'|'food'|'nature'|'stories';
 export type Destination = {
   id: string;
@@ -36,7 +49,16 @@ export type Destination = {
   images?: ImageId[];
   gallery?: ImageId[];
   whyVisit?: string[];
-  editorial?: { thingsToDo?: { title: string; body: string }[]; nearby?: NearbyEditorial };
+  editorial?: {
+    thingsToDo?: { title: string; body: string }[];
+    nearby?: NearbyEditorial;
+    stayAndEat?: StayAndEat;
+    travellerNotes?: TravellerNote[];
+    practicalGuide?: PracticalGuideData;
+  };
+  stayAndEat?: StayAndEat;
+  travellerNotes?: TravellerNote[];
+  practicalGuide?: PracticalGuideData;
   nearby?: string[];
 };
 export const destinations: Destination[] = [{ id:'ladakh', status:'published', tier:'flagship', title:'Ladakh', state:'ladakh', region:'North', treasures:['places','nature','stories'], moods:['Mountains','Offbeat'], tagline:'Where the high desert opens into sky.', lastVerified:'2026-11-03', quickFacts:{idealDuration:'',bestSeason:'',nearestAirport:'',nearestRailway:'',languages:['Ladakhi','Hindi','English'],budget:{budget:'',mid:'',comfort:''}}, facts:{
@@ -45,9 +67,9 @@ export const destinations: Destination[] = [{ id:'ladakh', status:'published', t
   bestSeason:{value:{summary:'June to September is the most comfortable window; May and October are possible depending on road conditions. Roads close in winter, when flying is the main way in.',months:[6,7,8,9]},sources:[{label:'Discover with Dheeraj - Alchi guide',url:'https://discoverwithdheeraj.com/alchi-monastery-travel-guide-leh-ladakh'},{label:'Travel Coffee - How to reach Leh Ladakh',url:'https://travelcoffee.in/blog/how-to-reach-leh-ladakh'}],lastVerified:'2026-11-09'},
   roads:{value:{summary:'Manali-Leh usually opens around mid to late May and stays open until September or October. Srinagar-Leh is roughly open from May or June to October. Both close in winter; avalanches near Zoji La blocked the Srinagar-Leh highway on 27 March 2026.'},note:'Check live road status close to your travel dates.',sources:[{label:'Travel Coffee - How to reach Leh Ladakh',url:'https://travelcoffee.in/blog/how-to-reach-leh-ladakh'},{label:'Aertrip - Ladakh by road',url:'https://blog.aertrip.com/?p=2695'}],lastVerified:'2026-11-09'},
   permits:{value:{summary:'Inner areas such as Nubra Valley, Pangong Tso and Tso Moriri need a tourist fee receipt from the Leh administration (foreign nationals need a Protected Area Permit). Fees and rules change, so confirm on the official portal before you travel.'},note:'Do not show specific fee amounts or say whether an Inner Line Permit is required for Indian citizens; sources disagree.',sources:[{label:'Leh District Tourists Management System (official portal)',url:'https://www.lahdclehpermit.in/'},{label:'Leh district administration - green fee notice',url:'https://leh.nic.in/green-fee-shall-continue-to-remain-in-effect-for-domestic-tourists-visiting-leh/'}],lastVerified:'2026-11-09'},
-  altitude:{value:{leh:'about 3,500 m',khardungLa:'5,359 m',advice:'Plan at least two days of rest in Leh before going higher. For symptoms and medical guidance, follow official health advice.'},sources:[{label:'Wikipedia - Khardung La',url:'https://en.wikipedia.org/wiki/Khardung_La'}],lastVerified:'2026-11-09'}}, images:['ladakh-pangong-tso-ladakh'], treasureTags:['places','culture','nature'], whyVisit:['Ladakh is a high-altitude desert where the sky does most of the talking. Mountains rise bare and colour-shifting from river valleys, white stupas stand against rock, and monasteries cling to ridgelines above villages of barley and apricot trees. The air is thin and the horizon is huge, so the pace here slows down on its own. Come for the landscapes, stay for the Buddhist culture that still runs daily life, and leave with the kind of quiet you do not find in many places.'], editorial:{thingsToDo:[{title:"Wander Leh's old town.",body:'Follow the lanes below the palace, stopping for tea and bread, and let the first days be slow while your body adjusts to the height.'},{title:'Visit a monastery at dawn.',body:'Thiksey, Hemis and Alchi each feel different, from hilltop grandeur to quiet painted rooms.'},{title:'Cross a high pass into Nubra.',body:'The road over Khardung La is an event in itself, and the valley beyond feels like another country.'},{title:"Spend an evening in Nubra's dunes.",body:'Cold desert, river and snow peaks sit within sight of each other.'},{title:'Sit by Pangong Tso.',body:'Watch the lake change colour as the light moves, and do very little else.'},{title:'Look up.',body:"The sky is dark and clear here, and Hanle is known for its stargazing."}],nearby:[{id:'leh',blurb:'The capital is where most journeys begin. Prayer flags, a hilltop palace and cafés in the old bazaar make it an easy place to arrive in. Treat it as your base for acclimatising, then for day trips to monasteries in the Indus Valley.'},{id:'nubra-valley',blurb:'Reached over Khardung La, Nubra is greener and gentler than the rocky country around Leh. Villages, monasteries such as Diskit, and a strip of sand dunes lie along the rivers, with snow peaks standing behind. It is a landscape of contrasts packed into a small valley.'},{id:'pangong-lake',blurb:'A long, narrow high-altitude lake whose colour moves between blues and greens through the day. Go for the light, the silence and the sense of how far you have come.'}]}, nearby:['leh','nubra-valley','pangong-lake']}];
+  altitude:{value:{leh:'about 3,500 m',khardungLa:'5,359 m',advice:'Plan at least two days of rest in Leh before going higher. For symptoms and medical guidance, follow official health advice.'},sources:[{label:'Wikipedia - Khardung La',url:'https://en.wikipedia.org/wiki/Khardung_La'}],lastVerified:'2026-11-09'}}, images:['ladakh-pangong-tso-ladakh'], treasureTags:['places','culture','nature'], whyVisit:['Ladakh is a high-altitude desert where the sky does most of the talking. Mountains rise bare and colour-shifting from river valleys, white stupas stand against rock, and monasteries cling to ridgelines above villages of barley and apricot trees. The air is thin and the horizon is huge, so the pace here slows down on its own. Come for the landscapes, stay for the Buddhist culture that still runs daily life, and leave with the kind of quiet you do not find in many places.'], editorial:{thingsToDo:[{title:"Wander Leh's old town.",body:'Follow the lanes below the palace, stopping for tea and bread, and let the first days be slow while your body adjusts to the height.'},{title:'Visit a monastery at dawn.',body:'Thiksey, Hemis and Alchi each feel different, from hilltop grandeur to quiet painted rooms.'},{title:'Cross a high pass into Nubra.',body:'The road over Khardung La is an event in itself, and the valley beyond feels like another country.'},{title:"Spend an evening in Nubra's dunes.",body:'Cold desert, river and snow peaks sit within sight of each other.'},{title:'Sit by Pangong Tso.',body:'Watch the lake change colour as the light moves, and do very little else.'},{title:'Look up.',body:"The sky is dark and clear here, and Hanle is known for its stargazing."}],nearby:[{id:'leh',blurb:'The capital is where most journeys begin. Prayer flags, a hilltop palace and cafés in the old bazaar make it an easy place to arrive in. Treat it as your base for acclimatising, then for day trips to monasteries in the Indus Valley.'},{id:'nubra-valley',blurb:'Reached over Khardung La, Nubra is greener and gentler than the rocky country around Leh. Villages, monasteries such as Diskit, and a strip of sand dunes lie along the rivers, with snow peaks standing behind. It is a landscape of contrasts packed into a small valley.'},{id:'pangong-lake',blurb:'A long, narrow high-altitude lake whose colour moves between blues and greens through the day. Go for the light, the silence and the sense of how far you have come.'}],stayAndEat:{stay:[{title:'Homestays',body:'Village homestays in places like Nubra Valley, the Sham region, or along trekking routes offer warm Ladakhi hospitality, home-cooked food, and a genuine view of daily life.'},{title:'Guesthouses',body:'Family-run guesthouses in Leh and surrounding towns provide quiet courtyard gardens, local warmth, and a comfortable base during acclimatisation and between journeys.'}],eat:[{title:'Momos',body:'Steamed dumplings filled with local vegetables, cheese, or seasoned meat, served fresh with a piquant chili dipping sauce.'},{title:'Thukpa',body:'A comforting Tibetan-style noodle soup with vegetables or meat in a warm, spiced broth, suited to chilly mountain evenings.'},{title:'Butter tea',body:'Traditional salted tea (gur gur chai) churned with butter and milk, served warm to sustain hydration and energy in the dry high-altitude air.'}]},travellerNotes:[{title:'Plastic ban',body:'Leh district strictly discourages single-use plastic water bottles. Carry a reusable bottle and refill at purified water stations across town and homestays.'},{title:'Monastery etiquette',body:'Dress respectfully covering shoulders and knees. Walk clockwise around stupas and prayer wheels, remove shoes before entering prayer halls, and always ask before photographing resident monks or prayer rituals.'},{title:'Layering clothing',body:'Temperatures fluctuate drastically between direct sun and shade, and drop sharply at night or on mountain passes. Pack thermal base layers, a warm mid-layer, and a windproof, waterproof outer jacket.'}]}, nearby:['leh','nubra-valley','pangong-lake']}];
 destinations.push(
-  { id: 'alleppey', status: 'published', tier: 'standard', title: 'Alleppey', state: 'kerala', region: '', treasures: [], moods: [], tagline: '', lastVerified: '', quickFacts: { idealDuration: '', bestSeason: '', nearestAirport: '', nearestRailway: '', languages: [], budget: { budget: '', mid: '', comfort: '' } }, facts: { bestSeason: { value: { summary: 'October to March is the best time, when the weather is cool and pleasant. The monsoon (June to September) brings heavy rain that may limit some activities.', months: [10,11,12,1,2,3] }, sources: [{ label: 'Kerala Tourism - Alappuzha', url: 'https://www.keralatourism.org/destination/alappuzha-beach/60' }], lastVerified: '2026-11-11' }, nearestAirport: { value: { name: 'Cochin International Airport', iata: 'COK', city: 'Alappuzha' }, sources: [{ label: 'Kerala Tourism - Alappuzha aqua tourism', url: 'https://keralatourism.org/destination/alappuzha-aquatourism/292' }], lastVerified: '2026-11-11', note: 'Roughly 85 km from Alappuzha.' }, nearestRailway: { value: { station: 'Alappuzha' }, sources: [{ label: 'Kerala Tourism - Alappuzha aqua tourism', url: 'https://keralatourism.org/destination/alappuzha-aquatourism/292' }], lastVerified: '2026-11-11' } }, images:['kerala-alleppey-backwaters'], treasureTags:['places','nature','food'], whyVisit: ['Alleppey is a place that moves at the speed of water. Canals thread through paddy fields and coconut groves, and life happens along the banks: washing on the steps, children heading to school by boat, fishermen out before the light. You come for the backwaters, but what stays with you is the quiet between the sounds of paddles, birds and temple bells. It is easy to arrive with a list and end up with none, content to watch the green slide past.'], editorial: { thingsToDo: [{ title: 'Drift through the backwaters', body: "Take a houseboat, or choose a smaller canoe to reach the narrower channels where the big boats don't go." }, { title: 'Walk a village lane', body: 'Follow a path between the water and the fields and see how the canal works as the main road.' }, { title: 'Eat by the water', body: "Try freshly cooked fish and rice in a small local kitchen, and let the day's catch decide the menu." }, { title: 'Spend an evening on the beach', body: "Watch the light fade and the town's old pier and lighthouse slowly turn to silhouettes." }, { title: 'Look up at dusk', body: "Birds head home over the water, and it's a good moment to put the camera down." }], nearby: [{ id: 'kumarakom', blurb: 'Birdlife and quiet lake edges, a softer extension of the same backwater world.' }, { id: 'marari-beach', blurb: 'A calmer stretch of coast, for when you want sand after the water.' }, { id: 'kochi', blurb: 'Where many journeys begin or end, with old streets, galleries and harbour views.' }] }, nearby: [] },
+  { id: 'alleppey', status: 'published', tier: 'standard', title: 'Alleppey', state: 'kerala', region: '', treasures: [], moods: [], tagline: '', lastVerified: '', quickFacts: { idealDuration: '', bestSeason: '', nearestAirport: '', nearestRailway: '', languages: [], budget: { budget: '', mid: '', comfort: '' } }, facts: { bestSeason: { value: { summary: 'October to March is the best time, when the weather is cool and pleasant. The monsoon (June to September) brings heavy rain that may limit some activities.', months: [10,11,12,1,2,3] }, sources: [{ label: 'Kerala Tourism - Alappuzha', url: 'https://www.keralatourism.org/destination/alappuzha-beach/60' }], lastVerified: '2026-11-11' }, nearestAirport: { value: { name: 'Cochin International Airport', iata: 'COK', city: 'Alappuzha', summary: 'Roughly 85 km north of Alappuzha; pre-paid taxis and highway coaches connect the airport directly to the backwaters.' }, sources: [{ label: 'Kerala Tourism - Alappuzha aqua tourism', url: 'https://keralatourism.org/destination/alappuzha-aquatourism/292' }], lastVerified: '2026-11-11', note: 'Roughly 85 km from Alappuzha.' }, nearestRailway: { value: { station: 'Alappuzha (APL / ALLP)', summary: 'Direct rail connections connect Alappuzha station directly to Kochi, Trivandrum, and major South Indian junctions.' }, sources: [{ label: 'Kerala Tourism - Alappuzha aqua tourism', url: 'https://keralatourism.org/destination/alappuzha-aquatourism/292' }], lastVerified: '2026-11-11' } }, images:['kerala-alleppey-backwaters'], treasureTags:['places','nature','food'], whyVisit: ['Alleppey is a place that moves at the speed of water. Canals thread through paddy fields and coconut groves, and life happens along the banks: washing on the steps, children heading to school by boat, fishermen out before the light. You come for the backwaters, but what stays with you is the quiet between the sounds of paddles, birds and temple bells. It is easy to arrive with a list and end up with none, content to watch the green slide past.'], editorial: { thingsToDo: [{ title: 'Drift through the backwaters', body: "Take a houseboat, or choose a smaller canoe to reach the narrower channels where the big boats don't go." }, { title: 'Walk a village lane', body: 'Follow a path between the water and the fields and see how the canal works as the main road.' }, { title: 'Eat by the water', body: "Try freshly cooked fish and rice in a small local kitchen, and let the day's catch decide the menu." }, { title: 'Spend an evening on the beach', body: "Watch the light fade and the town's old pier and lighthouse slowly turn to silhouettes." }, { title: 'Look up at dusk', body: "Birds head home over the water, and it's a good moment to put the camera down." }], nearby: [{ id: 'kumarakom', blurb: 'Birdlife and quiet lake edges, a softer extension of the same backwater world.' }, { id: 'marari-beach', blurb: 'A calmer stretch of coast, for when you want sand after the water.' }, { id: 'kochi', blurb: 'Where many journeys begin or end, with old streets, galleries and harbour views.' }], practicalGuide: { houseboatAccess: 'Board houseboats across the Kerala Backwaters from major jetties including Punnamada and Finishing Point, cruising along Vembanad Lake and quiet rural tributaries.', ferryRoutes: 'State Water Transport Department (SWTD) water buses and ferries operate regular, affordable passenger routes connecting Kochi, Kottayam, and Changanassery into Alleppey boat jetty.', acclimatisation: 'Plan 3–4 days for houseboat stays and backwater journeys to gently adjust to the unhurried rhythm of life on the water.' }, stayAndEat: { stay: [{ title: 'Houseboats', body: 'Traditional converted kettuvallam rice barges available across deluxe, luxury, and budget tiers, outfitted with private bedrooms, viewing lounges, and dedicated on-board crew and cooks.' }, { title: 'Homestays', body: 'Quiet waterside and village homestays situated along canal banks and paddy borders, hosted by local families offering genuine Keralan hospitality and tranquil porch views.' }], eat: [{ title: 'Karimeen fish curry', body: 'Fresh backwater pearl spot fish simmered in a spiced coconut and kokum gravy, or marinated in fiery chili paste and pan-roasted inside a banana leaf (karimeen pollichathu).' }, { title: 'Appam with stew', body: 'Lacy, bowl-shaped fermented rice hoppers served steaming with a fragrant, mildly spiced coconut milk vegetable or chicken stew.' }, { title: 'Toddy', body: 'Fresh, mildly fermented coconut palm sap (kallu) enjoyed at waterside toddy parlours alongside spicy backwater duck roast, tapioca, and fiery crab.' }] }, travellerNotes: [{ title: 'Kerala tourism rules', body: 'Kerala Backwaters strictly enforces a ban on single-use plastics and prohibits discharging waste into canals. Houseboats and visitors must retain all solid refuse for shore disposal.' }, { title: 'Backwater etiquette', body: 'The waterways are active community spaces where villagers bathe, wash, and commute. Maintain quiet, respect local privacy when passing village houses on canoes, and refrain from littering.' }, { title: 'What to pack', body: 'Pack lightweight and breathable cotton clothing for tropical humidity, dependable rain gear or an umbrella for sudden coastal showers, sunscreen, mosquito repellent, and easy slip-on sandals.' }] }, practicalGuide: { houseboatAccess: 'Board houseboats across the Kerala Backwaters from major jetties including Punnamada and Finishing Point, cruising along Vembanad Lake and quiet rural tributaries.', ferryRoutes: 'State Water Transport Department (SWTD) water buses and ferries operate regular, affordable passenger routes connecting Kochi, Kottayam, and Changanassery into Alleppey boat jetty.', acclimatisation: 'Plan 3–4 days for houseboat stays and backwater journeys to gently adjust to the unhurried rhythm of life on the water.' }, stayAndEat: { stay: [{ title: 'Houseboats', body: 'Traditional converted kettuvallam rice barges available across deluxe, luxury, and budget tiers, outfitted with private bedrooms, viewing lounges, and dedicated on-board crew and cooks.' }, { title: 'Homestays', body: 'Quiet waterside and village homestays situated along canal banks and paddy borders, hosted by local families offering genuine Keralan hospitality and tranquil porch views.' }], eat: [{ title: 'Karimeen fish curry', body: 'Fresh backwater pearl spot fish simmered in a spiced coconut and kokum gravy, or marinated in fiery chili paste and pan-roasted inside a banana leaf (karimeen pollichathu).' }, { title: 'Appam with stew', body: 'Lacy, bowl-shaped fermented rice hoppers served steaming with a fragrant, mildly spiced coconut milk vegetable or chicken stew.' }, { title: 'Toddy', body: 'Fresh, mildly fermented coconut palm sap (kallu) enjoyed at waterside toddy parlours alongside spicy backwater duck roast, tapioca, and fiery crab.' }] }, travellerNotes: [{ title: 'Kerala tourism rules', body: 'Kerala Backwaters strictly enforces a ban on single-use plastics and prohibits discharging waste into canals. Houseboats and visitors must retain all solid refuse for shore disposal.' }, { title: 'Backwater etiquette', body: 'The waterways are active community spaces where villagers bathe, wash, and commute. Maintain quiet, respect local privacy when passing village houses on canoes, and refrain from littering.' }, { title: 'What to pack', body: 'Pack lightweight and breathable cotton clothing for tropical humidity, dependable rain gear or an umbrella for sudden coastal showers, sunscreen, mosquito repellent, and easy slip-on sandals.' }], nearby: [] },
   { id: 'cherrapunji', status: 'published', tier: 'standard', title: 'Cherrapunji (Sohra)', state: 'meghalaya', region: '', treasures: [], moods: [], tagline: '', lastVerified: '', quickFacts: { idealDuration: '', bestSeason: '', nearestAirport: '', nearestRailway: '', languages: [], budget: { budget: '', mid: '', comfort: '' } }, facts: { bestSeason: { value: { summary: 'November to February is the driest and clearest season, good for views, treks and caves. June to September brings the waterfalls to full flow, with heavy rain, possible delays and cloud-hidden views.', months: [11,12,1,2,6,7,8,9] }, sources: [{ label: 'Incredible India - Cherrapunjee', url: 'https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee' }, { label: 'WanderOn - Best time to visit Cherrapunji', url: 'https://wanderon.in/india-trips/meghalaya/best-time-to-visit-cherrapunji' }], lastVerified: '2026-11-11', note: 'The best season depends on whether you want clear views or full waterfalls.' }, nearestAirport: { value: { name: 'Shillong Airport', iata: 'SHL', alternative: { name: 'Lokpriya Gopinath Bordoloi International Airport, Guwahati', iata: 'GAU' }, city: 'Shillong' }, sources: [{ label: 'Incredible India - Cherrapunjee', url: 'https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/meghalaya/cherrapunjee.html' }, { label: 'India Guide - Cherrapunji', url: 'https://notify.india-guide.in/plan-a-trip/cherrapunji' }], lastVerified: '2026-11-11', note: "Shillong's airport is small with limited flights; many travellers fly into Guwahati. Cherrapunji is about 55 km from Shillong by road. Confirm flight availability before booking." }, nearestRailway: { value: { station: 'Guwahati (GHY)', summary: 'There is no railway station in Meghalaya; Guwahati is the nearest major railhead, followed by a road journey via Shillong.' }, sources: [{ label: 'Incredible India - Cherrapunjee', url: 'https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/meghalaya/cherrapunjee.html' }], lastVerified: '2026-11-11' }, permits: { value: { summary: 'Meghalaya visitor registration rules are changing. Check Meghalaya Tourism for current requirements before travel.' }, sources: [{ label: 'The Shillong Times - virtual ILP (11 Jul 2026)', url: 'https://theshillongtimes.com/2026/07/11/meghalaya-all-set-to-introduce-virtual-ilp-for-tourists-visitors/' }, { label: 'Discover with Dheeraj - Meghalaya travel guide 2026', url: 'https://discoverwithdheeraj.com/meghalaya-travel-guide-2026/' }], lastVerified: '2026-11-11', note: 'Rules are in flux; this does not state whether a permit is required.' } }, images:['meghalaya-cherrapunji-waterfall'], treasureTags:['places','nature','culture'], whyVisit: ['Cherrapunji sits on a plateau edge where clouds roll in below you and the land drops away into green. Water is the story here: it pours off cliffs, gathers in pools, and shapes how people have lived and built for generations. Khasi villages, living root bridges and caves sit within reach of each other, so a few days can feel like a long journey. Come ready to walk, to get a little damp, and to let the weather be part of the plan.'], editorial: { thingsToDo: [{ title: 'Stand at a waterfall viewpoint', body: 'Watch how a fall changes as clouds open and close around it.' }, { title: 'Cross a living root bridge', body: 'These bridges are grown from the roots of living trees, which people have guided over time, and you walk on something that has been patiently shaped.' }, { title: 'Go underground', body: "Cave passages in the area are open to explore, so wear shoes you don't mind getting wet." }, { title: 'Walk into the villages', body: 'Move slowly through markets and lanes, and try the local snacks and fresh oranges where they are in season.' }, { title: 'Look out over the plains', body: 'On a clear day the viewpoints open onto a broad, distant landscape, and it is worth waiting for the clouds to move.' }], nearby: [{ id: 'shillong', blurb: 'The state capital, with cafés, markets and a lively music scene, and often a base for exploring the region.' }, { id: 'nongriat', blurb: 'A village reached on foot, known for its double-decker living root bridge.' }, { id: 'mawsmai', blurb: 'A village area with caves and waterfalls, easy to combine with a Cherrapunji day.' }] }, nearby: [] },
   {
     id: 'varanasi',
@@ -443,8 +465,231 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Spiti Valley',
+    name: 'Spiti Valley',
     state: 'himachal-pradesh',
+    region: 'North',
+    treasures: ['places', 'nature', 'culture'],
     treasureTags: ['places', 'nature', 'culture'],
+    moods: ['Mountains', 'Offbeat'],
+    tagline: 'A middle land of high desert, prayer, and silence.',
+    lastVerified: '2026-11-24',
+    quickFacts: {
+      idealDuration: '7 to 10 days',
+      bestSeason: 'May to October',
+      nearestAirport: 'Bhuntar Airport (KUU)',
+      nearestRailway: 'Shimla / Chandigarh',
+      languages: ['Spiti Bhoti', 'Hindi', 'English'],
+      budget: { budget: '1500', mid: '3500', comfort: '7000' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'May to October is the main travel window when high mountain passes are open, with daytime temperatures between 15°C and 25°C. November to April brings extreme cold (-15°C to -30°C) and heavy snow; the Manali route closes completely, leaving only the Shimla-Kinnaur road occasionally passable.',
+          months: [5, 6, 7, 8, 9, 10],
+        },
+        sources: [
+          { label: 'Himachal Tourism - Lahaul and Spiti', url: 'https://himachaltourism.gov.in/destination/lahaul-spiti/' },
+          { label: 'District Lahaul and Spiti Administration', url: 'https://lahaulspiti.nic.in/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Bhuntar Airport (Kullu-Manali Airport)',
+          iata: 'KUU',
+          city: 'Kullu',
+          summary: 'Located approximately 245 km from Kaza via the Rohtang/Atal Tunnel and Kunzum Pass route. Flights are limited and weather-dependent; Chandigarh International Airport (IXC, ~450 km) is the primary major gateway.',
+        },
+        sources: [
+          { label: 'Himachal Tourism - How to Reach Lahaul & Spiti', url: 'https://himachaltourism.gov.in/' },
+          { label: 'District Lahaul and Spiti - Transport', url: 'https://lahaulspiti.nic.in/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Shimla Railway Station / Chandigarh Junction (CDG)',
+          summary: 'Shimla (~412 km) has a narrow-gauge toy train station from Kalka. Chandigarh Junction (~440 km) is the nearest major broad-gauge railhead connecting to all major Indian cities.',
+        },
+        sources: [
+          { label: 'Himachal Tourism - Accessibility', url: 'https://himachaltourism.gov.in/' },
+          { label: 'District Lahaul and Spiti Administration', url: 'https://lahaulspiti.nic.in/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      roads: {
+        value: {
+          summary: 'Two principal overland routes: the Shimla-Kinnaur route via Reckong Peo, Nako, and Tabo (~412 km, open almost year-round with a gradual ascent), and the Manali route via Atal Tunnel, Gramphu, and Kunzum Pass (~200 km, strictly seasonal from June to October).',
+        },
+        sources: [
+          { label: 'District Lahaul and Spiti - Road Routes', url: 'https://lahaulspiti.nic.in/' },
+          { label: 'Himachal Pradesh Tourism Department', url: 'https://himachaltourism.gov.in/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      permits: {
+        value: {
+          summary: 'Indian domestic travellers do not require an Inner Line Permit for the standard Spiti Valley circuit, though government photo ID must be logged at security checkpoints (such as Sumdo). Foreign nationals must obtain an Inner Line / Protected Area Permit (PAP) to transit through border-adjacent areas like Khab and Sumdo.',
+        },
+        sources: [
+          { label: 'District Lahaul and Spiti - Foreigner Permits', url: 'https://lahaulspiti.nic.in/' },
+          { label: 'Himachal Pradesh Tourism Official Portal', url: 'https://himachaltourism.gov.in/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      altitude: {
+        value: {
+          leh: 'Kaza: ~3,800 m',
+          khardungLa: 'Kunzum Pass: 4,551 m',
+          advice: 'Because Spiti sits between 3,600 m and 4,500 m, plan at least two days of acclimatisation. Taking the gradual Shimla-Kinnaur route helps avoid acute mountain sickness (AMS); stay hydrated and avoid strenuous trekking on arrival.',
+        },
+        sources: [
+          { label: 'District Lahaul and Spiti - Topography', url: 'https://lahaulspiti.nic.in/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+    },
+    images: [],
+    whyVisit: [
+      'Spiti Valley is a high-altitude desert world carved by the Spiti River between dramatic scree slopes and snowy ridges. Ancient Tibetan Buddhist gompas such as Key, Tabo, and Dhankar cling like swallows\' nests to sheer cliffs above barren riverbeds, preserving thousand-year-old murals and peaceful prayer halls. The silence here is vast and untamed, punctuated only by wind in prayer flags and the ring of village streams. Come for the raw Himalayan scale, stay for the warmth of mud-brick village homestays, and leave touched by a pace of life governed purely by seasons and sunlight.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Visit Key Monastery at morning prayers',
+          body: 'Climb up to the iconic hilltop fortress-monastery overlooking the Spiti River, join the monks during early morning butter-tea chants, and explore ancient assembly halls.',
+        },
+        {
+          title: 'Explore the 1000-year-old murals at Tabo',
+          body: 'Step into the dim mud-brick shrine rooms of Tabo Monastery, a UNESCO-recognized sanctuary preserving exquisite 10th-century Indo-Tibetan frescoes and stucco statues.',
+        },
+        {
+          title: 'Cross high passes to Chandratal Lake',
+          body: 'Journey over the 4,551-metre Kunzum Pass to reach the crescent-shaped blue waters of Chandratal, surrounded by bare scree peaks and alpine silence.',
+        },
+        {
+          title: 'Send a postcard from Hikkim',
+          body: 'Walk through the high-altitude village of Hikkim (~4,400 m) and mail a handwritten letter from one of the world\'s highest post offices.',
+        },
+        {
+          title: 'Search for marine fossils in Langza',
+          body: 'Stroll across the limestone terraces beneath Chau Chau Kang Nilda peak in Langza, where prehistoric Tethys Sea ammonite fossils lie embedded in the shale.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'kaza',
+          blurb: 'The administrative heart of Spiti Valley, home to a bustling market, local bakeries, fuel pumps, and the starting point for high village loops.',
+        },
+        {
+          id: 'tabo',
+          blurb: 'A quiet valley village centered on the ancient mud monastery founded in 996 CE, famous for its historic meditation caves.',
+        },
+        {
+          id: 'chandratal',
+          blurb: 'A spectacular crescent-shaped glacial lake at 4,300 metres along the Kunzum-Manali route, known for striking color changes throughout the day.',
+        },
+      ],
+      practicalGuide: {
+        houseboatAccess: 'Overland access is strictly mountain-road based. Enter via Shimla and Kinnaur for gradual altitude adjustment, or take the shorter, seasonal Manali-Kunzum highway during summer months.',
+        ferryRoutes: 'HRTC (Himachal Road Transport Corporation) runs regular mountain buses connecting Shimla, Reckong Peo, Kaza, and Manali during the summer window.',
+        acclimatisation: 'Pacing advisory: Spend at least 2 nights ascending through Kinnaur (Kalpa/Nako) before reaching Kaza (3,800 m) to ensure safe physiological acclimatisation to thin mountain air.',
+      },
+      stayAndEat: {
+        stay: [
+          {
+            title: 'Village homestays',
+            body: 'Traditional rammed-earth homes in villages like Kibber, Langza, and Demul, offering family hospitality, warm hearths, dry eco-toilets, and home-cooked meals.',
+          },
+          {
+            title: 'Guesthouses & small hotels',
+            body: 'Locally run guesthouses centered around Kaza and Tabo providing private rooms, hot water on solar setups, and easy access to local markets.',
+          },
+          {
+            title: 'Seasonal camps',
+            body: 'Eco-camps and tented sites operating around Chandratal and valley meadows from June to September, providing comfortable bedding amidst raw wilderness.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Tsampa & Barley dishes',
+            body: 'Nutrient-rich roasted barley flour mixed with butter tea or warm milk into a dense porridge, forming the fundamental high-altitude mountain staple.',
+          },
+          {
+            title: 'Thukpa & Thenthuk',
+            body: 'Steaming Tibetan noodle broths with seasonal vegetables or meat, spiced with garlic and ginger to warm travellers against cold Himalayan evenings.',
+          },
+          {
+            title: 'Butter tea & Seabuckthorn',
+            body: 'Savory salted butter tea (po cha) for hydration, alongside tangy hot herbal tea brewed from wild seabuckthorn berries (chharma) rich in Vitamin C.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Responsible travel & waste rules',
+          body: 'Spiti is an ecologically fragile cold desert. Single-use plastic bottles should be strictly avoided; carry refillable flasks and pack out all non-biodegradable waste to major road junctions.',
+        },
+        {
+          title: 'Monastery & village etiquette',
+          body: 'Dress modestly, remove footwear before entering prayer halls, circumambulate stupas and mani walls clockwise, and always request permission before taking photos of monks or inside shrines.',
+        },
+        {
+          title: 'What to pack & seasonal care',
+          body: 'Bring thermal layers, windproof and fleece jackets, high-SPF sunscreen, UV-rated sunglasses, lip balm, broad-spectrum cold medication, and sturdy hiking shoes.',
+        },
+      ],
+    },
+    practicalGuide: {
+      houseboatAccess: 'Overland access is strictly mountain-road based. Enter via Shimla and Kinnaur for gradual altitude adjustment, or take the shorter, seasonal Manali-Kunzum highway during summer months.',
+      ferryRoutes: 'HRTC (Himachal Road Transport Corporation) runs regular mountain buses connecting Shimla, Reckong Peo, Kaza, and Manali during the summer window.',
+      acclimatisation: 'Pacing advisory: Spend at least 2 nights ascending through Kinnaur (Kalpa/Nako) before reaching Kaza (3,800 m) to ensure safe physiological acclimatisation to thin mountain air.',
+    },
+    stayAndEat: {
+      stay: [
+        {
+          title: 'Village homestays',
+          body: 'Traditional rammed-earth homes in villages like Kibber, Langza, and Demul, offering family hospitality, warm hearths, dry eco-toilets, and home-cooked meals.',
+        },
+        {
+          title: 'Guesthouses & small hotels',
+          body: 'Locally run guesthouses centered around Kaza and Tabo providing private rooms, hot water on solar setups, and easy access to local markets.',
+        },
+        {
+          title: 'Seasonal camps',
+          body: 'Eco-camps and tented sites operating around Chandratal and valley meadows from June to September, providing comfortable bedding amidst raw wilderness.',
+        },
+      ],
+      eat: [
+        {
+          title: 'Tsampa & Barley dishes',
+          body: 'Nutrient-rich roasted barley flour mixed with butter tea or warm milk into a dense porridge, forming the fundamental high-altitude mountain staple.',
+        },
+        {
+          title: 'Thukpa & Thenthuk',
+          body: 'Steaming Tibetan noodle broths with seasonal vegetables or meat, spiced with garlic and ginger to warm travellers against cold Himalayan evenings.',
+        },
+        {
+          title: 'Butter tea & Seabuckthorn',
+          body: 'Savory salted butter tea (po cha) for hydration, alongside tangy hot herbal tea brewed from wild seabuckthorn berries (chharma) rich in Vitamin C.',
+        },
+      ],
+    },
+    travellerNotes: [
+      {
+        title: 'Responsible travel & waste rules',
+        body: 'Spiti is an ecologically fragile cold desert. Single-use plastic bottles should be strictly avoided; carry refillable flasks and pack out all non-biodegradable waste to major road junctions.',
+      },
+      {
+        title: 'Monastery & village etiquette',
+        body: 'Dress modestly, remove footwear before entering prayer halls, circumambulate stupas and mani walls clockwise, and always request permission before taking photos of monks or inside shrines.',
+      },
+      {
+        title: 'What to pack & seasonal care',
+        body: 'Bring thermal layers, windproof and fleece jackets, high-SPF sunscreen, UV-rated sunglasses, lip balm, broad-spectrum cold medication, and sturdy hiking shoes.',
+      },
+    ],
+    nearby: ['kaza', 'tabo', 'chandratal'],
   },
   {
     id: 'netarhat',
@@ -459,8 +704,217 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Khajuraho',
+    name: 'Khajuraho',
     state: 'madhya-pradesh',
-    treasureTags: ['culture', 'stories', 'places'],
+    region: 'Central',
+    treasures: ['places', 'culture', 'stories'],
+    treasureTags: ['places', 'culture', 'stories'],
+    moods: ['Heritage', 'Architecture'],
+    tagline: 'Stone carved into celestial celebration and stillness.',
+    lastVerified: '2026-11-24',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Khajuraho Airport (HJR)',
+      nearestRailway: 'Khajuraho Railway Station (KURJ)',
+      languages: ['Hindi', 'Bundeli', 'English'],
+      budget: { budget: '1200', mid: '3000', comfort: '6500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is the ideal season, characterized by mild sunny days (15°C to 28°C) and cool evenings, perfect for exploring the open-air stone temples on foot. February features the renowned Khajuraho Dance Festival with illuminated monuments as backdrops. April to June brings intense summer heat with temperatures exceeding 42°C, while July to September sees monsoons and high humidity.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Madhya Pradesh Tourism - Khajuraho Destination Guide', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+          { label: 'UNESCO World Heritage Centre - Khajuraho Group of Monuments', url: 'https://whc.unesco.org/en/list/240/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Khajuraho Airport',
+          iata: 'HJR',
+          city: 'Khajuraho',
+          summary: 'Located just 5 km from Khajuraho town and the Western Group of Temples, offering domestic flight connectivity to Delhi and Varanasi. Taxis and auto-rickshaws connect the terminal to nearby hotels within 10 to 15 minutes.',
+        },
+        sources: [
+          { label: 'Madhya Pradesh Tourism - Khajuraho Guide', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Khajuraho Railway Station (KURJ)',
+          summary: 'Situated roughly 5 to 7 km from the temple precinct, with direct daily trains from New Delhi (UP Sampark Kranti Express), Jhansi, and Kanpur. Major alternate junction railheads include Mahoba Junction (~65 km), Satna Junction (~117 km), and VGL Jhansi Junction (~175 km) for broad-gauge express routes across India.',
+        },
+        sources: [
+          { label: 'Madhya Pradesh Tourism - Transport & Access', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      roads: {
+        value: {
+          summary: 'National Highway 39 connects Khajuraho to Jhansi (175 km, approx. 4 hours), Orchha (170 km), Satna (117 km), and Panna (45 km). Regular Madhya Pradesh state transport and private buses operate daily connecting to Jhansi, Gwalior, and Bhopal, alongside private chauffeur-driven taxis.',
+        },
+        sources: [
+          { label: 'Madhya Pradesh Tourism - Khajuraho Road Connectivity', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      permits: {
+        value: {
+          summary: 'The Archaeological Survey of India (ASI) manages the ticketed Western Group of Temples, open daily from sunrise to sunset (approx. 6:00 AM to 6:00 PM). Entry is ₹40 for Indian citizens and SAARC/BIMSTEC visitors, and ₹600 for foreign tourists (free for children under 15), which includes same-day admission to the ASI Archaeological Museum. The Eastern and Southern temple groups are free to visit and require no tickets. Online e-tickets can be booked via the official ASI portal.',
+        },
+        sources: [
+          { label: 'Archaeological Survey of India (ASI) - Bhopal Circle', url: 'https://asi.nic.in/' },
+          { label: 'Madhya Pradesh Tourism - Khajuraho Monuments', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+    },
+    images: [],
+    whyVisit: [
+      'Khajuraho is an open-air celebration of life in sandstone, rising from the tranquil scrub and agricultural plains of Bundelkhand. Between 950 and 1050 CE, Chandela rulers and master artisans raised upwards of eighty-five soaring Nagara-style temples, of which twenty-two survive today. What draws travellers across oceans is the sheer expressive vitality carved into their facades: celestial sura-sundaris applying kohl or plucking thorns, intricate bands of musicians, ascetics, mythic beasts, and frankly celebratory erotic friezes that balance spirituality and human desire with breathtaking sculptural poise. Come at dawn when the buff sandstone warms to amber under the first light, linger through the quiet unpaved lanes of the old village, and discover a world where stone breathes with human grace.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Wander the Western Group at dawn',
+          body: 'Enter the main ticketed precinct as the gates open at sunrise to experience Kandariya Mahadeva, Lakshmana, and Devi Jagdambi in cool morning quiet when low sunlight brings out the deep relief of thousands of friezes.',
+        },
+        {
+          title: 'Marvel at Kandariya Mahadeva\'s shikhara',
+          body: 'Gaze up at the 31-metre spire replicating Mount Meru, adorned with eighty-four miniature replicas cascading like mountain peaks, representing the pinnacle of Nagara temple architecture.',
+        },
+        {
+          title: 'Explore the quiet Eastern and Southern Jain temples',
+          body: 'Take a bicycle or e-rickshaw to the uncrowded Eastern Group to admire the exquisite Parsvanatha and Adinatha temples, and head south to Duladeo and Chaturbhuj temples in rural fields.',
+        },
+        {
+          title: 'Attend the Khajuraho Dance Festival in February',
+          body: 'If travelling in late winter, experience world-class classical dancers performing Kathak, Bharatanatyam, and Odissi against the dramatic illuminated temple terraces under star-filled skies.',
+        },
+        {
+          title: 'Excursion to Raneh Falls and Ken River Canyon',
+          body: 'Take an afternoon drive 20 km east to witness the Ken River carve a 30-metre deep canyon through striking pink, green, and red volcanic granite rock.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'panna-national-park',
+          blurb: 'A dry deciduous tiger reserve and vulture sanctuary along the Ken River, located roughly 45 km from Khajuraho.',
+        },
+        {
+          id: 'raneh-falls',
+          blurb: 'A spectacular canyon of crystalline pink and grey granite rock formations carved by the Ken River, 20 km away.',
+        },
+        {
+          id: 'orchha',
+          blurb: 'A poetic medieval palace and cenotaph town along the Betwa River, roughly 170 km west and easily combined on a heritage circuit.',
+        },
+      ],
+      practicalGuide: {
+        houseboatAccess: 'Bicycle rentals, battery-operated e-rickshaws, and auto-rickshaws provide easy, low-carbon transportation between the Western, Eastern, and Southern temple groups.',
+        ferryRoutes: 'Daily government and private highway coaches connect Khajuraho with Jhansi, Orchha, Satna, and Chhatarpur; local taxis are readily hired from the town square.',
+        acclimatisation: 'Allow 2 to 3 days to explore all three temple groups leisurely, visit the ASI Archaeological Museum, and take a half-day excursion to Raneh Falls or Panna.',
+      },
+      stayAndEat: {
+        stay: [
+          {
+            title: 'MP Tourism heritage properties',
+            body: 'Well-maintained state-run retreats like MPT Payal and MPT Jhankar located walking distance from the Western Group, featuring serene gardens and clean amenities.',
+          },
+          {
+            title: 'Heritage hotels & boutique resorts',
+            body: 'Refined properties inspired by Bundelkhand architecture offering courtyards, swimming pools, and peaceful village views on the edge of town.',
+          },
+          {
+            title: 'Local guesthouses & homestays',
+            body: 'Family-operated guesthouses and rooftop homestays in Khajuraho village offering authentic local hospitality, bike rentals, and warm home cooking.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Bundelkhandi Daal Bafla',
+            body: 'Crisp, roasted whole-wheat dumplings simmered then baked, broken open and bathed in pure desi ghee, served with spicy tuvar dal, garlic chutney, and potato chokha.',
+          },
+          {
+            title: 'Bara & Maheri',
+            body: 'Traditional Bundelkhand specialties including urad dal dumplings soaked in spiced buttermilk (bara) and comforting slow-cooked broken wheat porridge simmered with curd.',
+          },
+          {
+            title: 'Jalebi with Rabri & local sweets',
+            body: 'Fresh morning spirals of crisp saffron jalebi paired with rich thickened rabri, along with traditional milk-fudge mawa sweets from bazaar confectioners.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Temple photography & monument care',
+          body: 'The temples are fragile sandstone treasures. Never touch, lean on, or climb upon carved plinths or statues. Professional tripod photography and drone usage require prior written ASI permits.',
+        },
+        {
+          title: 'Active worship & footwear etiquette',
+          body: 'The 10th-century Matangeshwar Temple remains an active place of daily Shiva worship. Remove shoes, dress respectfully covering knees and shoulders, and maintain silence during prayer rituals.',
+        },
+        {
+          title: 'Seasonal packing & sun protection',
+          body: 'Winter mornings and evenings are crisp, needing light sweaters or shawls. Days are bright; pack wide-brim hats, UV sunglasses, sunscreen, slip-on shoes for frequent temple entry, and refillable water bottles.',
+        },
+      ],
+    },
+    practicalGuide: {
+      houseboatAccess: 'Bicycle rentals, battery-operated e-rickshaws, and auto-rickshaws provide easy, low-carbon transportation between the Western, Eastern, and Southern temple groups.',
+      ferryRoutes: 'Daily government and private highway coaches connect Khajuraho with Jhansi, Orchha, Satna, and Chhatarpur; local taxis are readily hired from the town square.',
+      acclimatisation: 'Allow 2 to 3 days to explore all three temple groups leisurely, visit the ASI Archaeological Museum, and take a half-day excursion to Raneh Falls or Panna.',
+    },
+    stayAndEat: {
+      stay: [
+        {
+          title: 'MP Tourism heritage properties',
+          body: 'Well-maintained state-run retreats like MPT Payal and MPT Jhankar located walking distance from the Western Group, featuring serene gardens and clean amenities.',
+        },
+        {
+          title: 'Heritage hotels & boutique resorts',
+          body: 'Refined properties inspired by Bundelkhand architecture offering courtyards, swimming pools, and peaceful village views on the edge of town.',
+        },
+        {
+          title: 'Local guesthouses & homestays',
+          body: 'Family-operated guesthouses and rooftop homestays in Khajuraho village offering authentic local hospitality, bike rentals, and warm home cooking.',
+        },
+      ],
+      eat: [
+        {
+          title: 'Bundelkhandi Daal Bafla',
+          body: 'Crisp, roasted whole-wheat dumplings simmered then baked, broken open and bathed in pure desi ghee, served with spicy tuvar dal, garlic chutney, and potato chokha.',
+        },
+        {
+          title: 'Bara & Maheri',
+          body: 'Traditional Bundelkhand specialties including urad dal dumplings soaked in spiced buttermilk (bara) and comforting slow-cooked broken wheat porridge simmered with curd.',
+        },
+        {
+          title: 'Jalebi with Rabri & local sweets',
+          body: 'Fresh morning spirals of crisp saffron jalebi paired with rich thickened rabri, along with traditional milk-fudge mawa sweets from bazaar confectioners.',
+        },
+      ],
+    },
+    travellerNotes: [
+      {
+        title: 'Temple photography & monument care',
+        body: 'The temples are fragile sandstone treasures. Never touch, lean on, or climb upon carved plinths or statues. Professional tripod photography and drone usage require prior written ASI permits.',
+      },
+      {
+        title: 'Active worship & footwear etiquette',
+        body: 'The 10th-century Matangeshwar Temple remains an active place of daily Shiva worship. Remove shoes, dress respectfully covering knees and shoulders, and maintain silence during prayer rituals.',
+      },
+      {
+        title: 'Seasonal packing & sun protection',
+        body: 'Winter mornings and evenings are crisp, needing light sweaters or shawls. Days are bright; pack wide-brim hats, UV sunglasses, sunscreen, slip-on shoes for frequent temple entry, and refillable water bottles.',
+      },
+    ],
+    nearby: ['panna-national-park', 'raneh-falls', 'orchha'],
   },
   {
     id: 'ajanta-ellora',
@@ -515,8 +969,220 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Madurai',
+    name: 'Madurai',
     state: 'tamil-nadu',
+    region: 'South',
+    treasures: ['culture', 'food', 'stories'],
     treasureTags: ['culture', 'food', 'stories'],
+    moods: ['Heritage', 'Spiritual', 'Culinary'],
+    tagline: 'The temple city that never sleeps, carved in living devotion.',
+    lastVerified: '2026-11-24',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Madurai Airport (IXM)',
+      nearestRailway: 'Madurai Junction (MDU)',
+      languages: ['Tamil', 'English'],
+      budget: { budget: '1200', mid: '2800', comfort: '6000' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is the most pleasant travel season with temperatures ranging between 20°C and 29°C, suitable for visiting temples and exploring heritage street markets. April to June brings intense summer heat exceeding 38°C with high humidity, while July to September receives moderate monsoon rains.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Tamil Nadu Tourism - Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
+          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Madurai Airport',
+          iata: 'IXM',
+          city: 'Madurai',
+          summary: 'Situated at Avaniyapuram, approximately 10 to 12 km south of the city centre and Meenakshi Temple. Operates domestic flights to Chennai, Bengaluru, Mumbai, Delhi, and Hyderabad, as well as select international routes to Colombo, Dubai, and Singapore. Pre-paid taxis and app cabs are available outside the arrival gate.',
+        },
+        sources: [
+          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+          { label: 'Incredible India - Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Madurai Junction (MDU)',
+          summary: 'Located in the city centre roughly 1 to 2 km west of the Meenakshi Amman Temple complex. Serves as a major divisional headquarters on Southern Railway with extensive daily express and superfast train connections across India, including Chennai (Tejas Express, Pandian Express), Bengaluru, Mumbai, and New Delhi.',
+        },
+        sources: [
+          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+          { label: 'Tamil Nadu Tourism - Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      roads: {
+        value: {
+          summary: 'Centrally connected across South India via National Highways including NH 44 (linking to Kanyakumari, Bengaluru, and Kashmir), NH 85 (towards Kochi), and NH 38. Frequent state transport buses (TNSTC, SETC) and private coaches run 24/7 out of Mattuthavani Integrated Bus Terminus (MGR Bus Stand) and Arappalayam Bus Stand.',
+        },
+        sources: [
+          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+          { label: 'Tamil Nadu Tourism - Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+      permits: {
+        value: {
+          summary: 'No special regional entry permits are required for Indian or international travellers. At Sri Meenakshi Sundareswarar Temple, entry to the outer temple complex is unticketed, while the Thousand Pillar Hall (Art Museum) requires ticketed entry; check the official temple or district site for current guidelines. Mobile phones, digital cameras, and recording devices are strictly prohibited within temple premises and must be deposited at cloakrooms outside the gopurams. Strict traditional dress codes apply.',
+        },
+        sources: [
+          { label: 'District Administration Madurai - Tourist Places', url: 'https://madurai.nic.in/tourist-places/' },
+          { label: 'Incredible India - Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
+        ],
+        lastVerified: '2026-11-24',
+      },
+    },
+    images: [],
+    whyVisit: [
+      'Madurai is one of the world\'s great living temple cities, where life has turned in concentric squares around the Meenakshi Sundareswarar Temple for more than two millennia. The town wakes before dawn to the scent of freshly strung Madurai Malli jasmine, the chime of bells, and the rhythmic beat of parotta makers on street corners. Four soaring gopurams, swarming with thousands of polychrome stone sculptures of gods, demons, and celestial guardians, command the skyline from every angle. Yet Madurai is never merely a monument; it is a throbbing, nocturnal southern capital celebrated as Thoonga Nagaram—the city that never sleeps. Come for the staggering Dravidian stonework of the Thousand Pillar Hall, linger in midnight food messes over bun parotta and chilled Jigarthanda, and feel the sacred pulse of Tamil civilisation in full voice.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Wander the Meenakshi Amman Temple complex',
+          body: 'Enter through the soaring South Gopuram (52 metres high) into 15 acres of pillared halls, sacred tanks, and shrines swarming with painted mythological figures and active morning worship.',
+        },
+        {
+          title: 'Explore the Thousand Pillar Hall',
+          body: 'Walk through the 16th-century Aayiram Kaal Mandapam to study 985 exquisitely sculpted stone columns, musical granite pillars, and ancient bronze icons in the temple art museum.',
+        },
+        {
+          title: 'Marvel at Thirumalai Nayakkar Mahal',
+          body: 'Visit the 1636 CE royal palace to gaze at colossal stucco-work pillars, grand arches blending Dravidian and Islamic design, and attend the evening light and sound show.',
+        },
+        {
+          title: 'Savor Jigarthanda and night street food',
+          body: 'Join locals at heritage stalls around East Marret Street for a tall glass of icy, almond-gum Jigarthanda, followed by flaky hot bun parotta and fiery curries.',
+        },
+        {
+          title: 'Experience the morning flower market',
+          body: 'Head to the vibrant wholesale jasmine market near Mattuthavani before sunrise to see mounds of GI-tagged Madurai Malligai traded amid intense, fragrant hustle.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'alagar-kovil',
+          blurb: 'A scenic Vishnu temple nestled at the foot of Alagar Hills, 21 km northeast, known for delicate stone carvings and forested surroundings.',
+        },
+        {
+          id: 'thirupparankundram',
+          blurb: 'One of the six holy abodes of Lord Murugan, carved into a solid rock hill 8 km southwest of the city.',
+        },
+        {
+          id: 'rameswaram',
+          blurb: 'A sacred island pilgrimage destination with vast sculpted temple corridors and ocean vistas, 170 km southeast by road or rail.',
+        },
+      ],
+      practicalGuide: {
+        houseboatAccess: 'Auto-rickshaws, cycle rickshaws, and local city buses connect all major sights around the central Masi and Veli concentric streets surrounding the temple.',
+        ferryRoutes: 'Round-the-clock express bus routes link Madurai with Chennai, Trichy, Thanjavur, Rameswaram, and Kanyakumari from Mattuthavani and Arappalayam bus terminals.',
+        acclimatisation: 'Pacing advisory: Spend at least 2 full days to experience Meenakshi Temple across both morning and night rituals, explore royal palaces, and sample the rich nocturnal street food culture.',
+      },
+      stayAndEat: {
+        stay: [
+          {
+            title: 'TTDC Hotel Tamil Nadu & city retreats',
+            body: 'Government-operated Tamil Nadu Tourism properties on West Veli Street and Alagar Kovil Road offering dependable comfort, parking, and helpful travel desks.',
+          },
+          {
+            title: 'Temple precinct hotels & lodges',
+            body: 'Convenient guesthouses and mid-range hotels clustered around the central West Perumal Maistry and Veli streets, steps away from the temple gopurams.',
+          },
+          {
+            title: 'Heritage resorts & hilltop escapes',
+            body: 'Atmospheric properties set on Pasumalai Hill offering expansive garden courtyards, colonial heritage charm, and bird\'s-eye panoramas of the city temple towers.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Madurai Jigarthanda',
+            body: 'The iconic cooling royal beverage made of condensed milk, almond gum (badam pisin), nannari sarsaparilla syrup, and rich local ice cream, perfected by generational street vendors.',
+          },
+          {
+            title: 'Bun Parotta & Kari Dosa',
+            body: 'Flaky, buttery, round pan-tossed parottas kneaded light and crisp, paired with layered kari dosa topped with egg and richly seasoned minced meat or spicy salna.',
+          },
+          {
+            title: 'Steaming Idlis & Pongal',
+            body: 'Pillowy-soft fermented rice idlis and ghee-laced ven pongal served on banana leaves with four varieties of fresh coconut and coriander chutneys and piping hot sambar.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Strict temple dress code',
+          body: 'Traditional conservative attire is mandatory at Meenakshi Amman Temple. Men must wear dhotis (veshti) with shirt or formal trousers; women must wear sarees, half-sarees, or churidars with dupatta. Shorts, lungis, and sleeveless attire are not permitted.',
+        },
+        {
+          title: 'Mobile phone & electronics ban',
+          body: 'Mobile phones, cameras, and recording devices are strictly prohibited inside Meenakshi Temple premises. Secure cloakrooms are provided at the temple entrance gates to deposit electronics and footwear before queueing.',
+        },
+        {
+          title: 'Sanctum entry & temple etiquette',
+          body: 'While the outer courtyards and Thousand Pillar Hall are open to all visitors, the innermost sanctums (garbhagrihas) of Meenakshi and Sundareswarar are reserved for practicing Hindus. Walk clockwise around shrines and respect worship quietude.',
+        },
+      ],
+    },
+    practicalGuide: {
+      houseboatAccess: 'Auto-rickshaws, cycle rickshaws, and local city buses connect all major sights around the central Masi and Veli concentric streets surrounding the temple.',
+      ferryRoutes: 'Round-the-clock express bus routes link Madurai with Chennai, Trichy, Thanjavur, Rameswaram, and Kanyakumari from Mattuthavani and Arappalayam bus terminals.',
+      acclimatisation: 'Pacing advisory: Spend at least 2 full days to experience Meenakshi Temple across both morning and night rituals, explore royal palaces, and sample the rich nocturnal street food culture.',
+    },
+    stayAndEat: {
+      stay: [
+        {
+          title: 'TTDC Hotel Tamil Nadu & city retreats',
+          body: 'Government-operated Tamil Nadu Tourism properties on West Veli Street and Alagar Kovil Road offering dependable comfort, parking, and helpful travel desks.',
+        },
+        {
+          title: 'Temple precinct hotels & lodges',
+          body: 'Convenient guesthouses and mid-range hotels clustered around the central West Perumal Maistry and Veli streets, steps away from the temple gopurams.',
+        },
+        {
+          title: 'Heritage resorts & hilltop escapes',
+          body: 'Atmospheric properties set on Pasumalai Hill offering expansive garden courtyards, colonial heritage charm, and bird\'s-eye panoramas of the city temple towers.',
+        },
+      ],
+      eat: [
+        {
+          title: 'Madurai Jigarthanda',
+          body: 'The iconic cooling royal beverage made of condensed milk, almond gum (badam pisin), nannari sarsaparilla syrup, and rich local ice cream, perfected by generational street vendors.',
+        },
+        {
+          title: 'Bun Parotta & Kari Dosa',
+          body: 'Flaky, buttery, round pan-tossed parottas kneaded light and crisp, paired with layered kari dosa topped with egg and richly seasoned minced meat or spicy salna.',
+        },
+        {
+          title: 'Steaming Idlis & Pongal',
+          body: 'Pillowy-soft fermented rice idlis and ghee-laced ven pongal served on banana leaves with four varieties of fresh coconut and coriander chutneys and piping hot sambar.',
+        },
+      ],
+    },
+    travellerNotes: [
+      {
+        title: 'Strict temple dress code',
+        body: 'Traditional conservative attire is mandatory at Meenakshi Amman Temple. Men must wear dhotis (veshti) with shirt or formal trousers; women must wear sarees, half-sarees, or churidars with dupatta. Shorts, lungis, and sleeveless attire are not permitted.',
+      },
+      {
+        title: 'Mobile phone & electronics ban',
+        body: 'Mobile phones, cameras, and recording devices are strictly prohibited inside Meenakshi Temple premises. Secure cloakrooms are provided at the temple entrance gates to deposit electronics and footwear before queueing.',
+      },
+      {
+        title: 'Sanctum entry & temple etiquette',
+        body: 'While the outer courtyards and Thousand Pillar Hall are open to all visitors, the innermost sanctums (garbhagrihas) of Meenakshi and Sundareswarar are reserved for practicing Hindus. Walk clockwise around shrines and respect worship quietude.',
+      },
+    ],
+    nearby: ['alagar-kovil', 'thirupparankundram', 'rameswaram'],
   },
   {
     id: 'hyderabad',
@@ -539,16 +1205,456 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Rishikesh',
+    name: 'Rishikesh',
     state: 'uttarakhand',
+    region: 'North',
+    treasures: ['places', 'nature', 'culture'],
     treasureTags: ['places', 'nature', 'culture'],
+    moods: ['Spiritual', 'Mountains', 'Adventure'],
+    tagline: 'Where the Ganges leaves the mountains in prayer and emerald rapids.',
+    lastVerified: '2026-11-27',
+    quickFacts: {
+      idealDuration: '3 to 4 days',
+      bestSeason: 'September to November & February to May',
+      nearestAirport: 'Jolly Grant Airport (DED)',
+      nearestRailway: 'Haridwar Junction / Yog Nagari Rishikesh',
+      languages: ['Hindi', 'Garhwali', 'English'],
+      budget: { budget: '1200', mid: '2800', comfort: '6500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'September to November and February to May offer the most balanced weather, with crisp mountain air, mild daytime temperatures (18°C to 30°C), and optimal river conditions for white-water rafting. December and January bring cold Himalayan winters (sub-8°C nights). July and August bring heavy monsoon rains; river rafting is suspended by government safety orders due to high water levels and swift currents.',
+          months: [9, 10, 11, 2, 3, 4, 5],
+        },
+        sources: [
+          { label: 'Incredible India - Rishikesh', url: 'https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh' },
+          { label: 'District Administration Dehradun - Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Dehradun Jolly Grant Airport',
+          iata: 'DED',
+          city: 'Dehradun',
+          summary: 'Located at Jolly Grant, approximately 20 to 22 km northwest of Rishikesh (about 30 to 45 minutes by taxi or bus). Offers regular domestic flights connecting to New Delhi, Mumbai, Bengaluru, Ahmedabad, and Lucknow. Taxis and airport shuttle services are available at the terminal.',
+        },
+        sources: [
+          { label: 'District Administration Dehradun - How to Reach', url: 'https://dehradun.nic.in/how-to-reach/' },
+          { label: 'District Administration Dehradun - Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Haridwar Junction (HW) / Yog Nagari Rishikesh (YNRK)',
+          summary: 'Yog Nagari Rishikesh (YNRK) and legacy Rishikesh station (RKSH) serve the town, while Haridwar Junction (HW, ~25 km away) is the primary broad-gauge railhead connecting express and superfast trains (including Shatabdi, Jan Shatabdi, and Vande Bharat) from Delhi, Mumbai, Kolkata, and Varanasi. Frequent buses and taxis connect Haridwar to Rishikesh in 40 minutes.',
+        },
+        sources: [
+          { label: 'District Administration Dehradun - Tourist Place Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
+          { label: 'Incredible India - Rishikesh', url: 'https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      roads: {
+        value: {
+          summary: 'National Highway 58 (NH 58) and NH 7 connect Rishikesh directly to Haridwar (25 km), Dehradun (45 km), and New Delhi (~240 km, roughly 5 to 6 hours drive via the Meerut Expressway). State transport buses (UTC) and private coaches run round-the-clock from Delhi ISBT Kashmiri Gate into the Rishikesh bus depot.',
+        },
+        sources: [
+          { label: 'District Administration Dehradun - How to Reach', url: 'https://dehradun.nic.in/how-to-reach/' },
+          { label: 'District Administration Dehradun - Tourist Place Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      permits: {
+        value: {
+          summary: 'No general entry permits are required for Indian or foreign nationals visiting Rishikesh. Certain heritage sites like the Beatles Ashram (Chaurasi Kutia within Rajaji Tiger Reserve boundary) require ticketed entry at the gate; check the official forest or tourism site for current rules. River rafting operations require registration with certified operators adhering to Uttarakhand Tourism safety guidelines. In the municipal temple zones around the Ganges, alcohol and non-vegetarian food are strictly prohibited by law.',
+        },
+        sources: [
+          { label: 'District Administration Dehradun - Tourist Place Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
+          { label: 'Incredible India - Rishikesh', url: 'https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+    },
+    images: [],
+    whyVisit: [
+      'Rishikesh is where the jade-green waters of the Ganges spill out from the steep Himalayan gorges into the gentle plains of northern India. The town carries a dual pulse: serene contemplation in century-old riverside ashrams where temple bells and chanting drift over the water at dusk, alongside the adrenaline of white-water rafts carving through foam rapids in upstream gorges. Across the iconic suspension bridges of Ram Jhula and Lakshman Jhula, the foothills rise sheer and green, dotted with temples, meditation caves, and cafes alive with travellers from across the globe. Come for the transcendent quiet of dawn meditation by the riverbanks, linger for the golden warmth of evening Ganga Aarti at Triveni Ghat, and discover a sanctuary where the physical mountain wilderness and spiritual devotion meet in effortless harmony.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Attend the evening Ganga Aarti at Triveni Ghat',
+          body: 'Join hundreds of pilgrims and sadhus as dusk falls on the wide stone steps, listening to Vedic chants, rhythmic drums, and watching hundreds of leaf-boat oil lamps float into the dark river.',
+        },
+        {
+          title: 'Experience yoga and meditation at an ashram',
+          body: 'Participate in early morning Hatha or Ashtanga yoga classes and pranayama sessions guided by seasoned teachers in historic ashrams like Parmarth Niketan or Sivananda.',
+        },
+        {
+          title: 'Explore the historic Beatles Ashram (Chaurasi Kutia)',
+          body: 'Walk through the overgrown stone meditation domes, murals, and forest trails of Maharishi Mahesh Yogi\'s 1968 sanctuary inside the forested boundary of Rajaji Tiger Reserve.',
+        },
+        {
+          title: 'White-water rafting through the Ganges gorges',
+          body: 'Embark on an exhilarating river run from Shivpuri or Marine Drive down to Rishikesh, navigating classic Class III rapids like Roller Coaster and Golf Course.',
+        },
+        {
+          title: 'Sunrise hike to Kunjapuri Devi Temple',
+          body: 'Drive early to this hilltop temple at 1,645 metres above sea level to watch the morning sun illuminate the snow-capped Himalayan peaks of Banderpooch, Chaukhamba, and Swargarohini.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'haridwar',
+          blurb: 'Ancient pilgrimage city where the Ganges enters the plains, 25 km south, famous for Har Ki Pauri and majestic evening rituals.',
+        },
+        {
+          id: 'rajaji-national-park',
+          blurb: 'Sprawling Shivalik tiger and elephant reserve along the river foothills, bordering the southern reaches of Rishikesh.',
+        },
+        {
+          id: 'shivpuri',
+          blurb: 'A scenic riverside village 16 km upstream, renowned as the primary launch pad for white-water rafting expeditions and beach camps.',
+        },
+      ],
+      practicalGuide: {
+        houseboatAccess: 'Shared auto-rickshaws (Vikrams), e-rickshaws, and walking bridges connect the town centre with Tapovan, Ram Jhula, and Swarg Ashram across the river.',
+        ferryRoutes: 'State transport buses and regular taxis link Rishikesh to Haridwar, Dehradun, and Char Dham routes; local motorboats ferry passengers across the Ganga near Ram Jhula.',
+        acclimatisation: 'Pacing advisory: Plan at least 3 to 4 days to balance ashram yoga sessions, river activities, temple visits, and a day trip into the lower Himalayan foothills.',
+      },
+      stayAndEat: {
+        stay: [
+          {
+            title: 'Ashrams & spiritual retreats',
+            body: 'Traditional monastic and residential ashrams such as Parmarth Niketan, Sivananda Ashram, and Geeta Bhawan offering peaceful rooms, daily yoga, guided meditation, and simple vegetarian meals along the riverbanks.',
+          },
+          {
+            title: 'Boutique yoga resorts & eco-lodges',
+            body: 'Wellness resorts and ayurvedic spas located in Tapovan and upper hills of Shivpuri, offering panoramic views of forested ridges, wellness therapies, and quiet reading terraces.',
+          },
+          {
+            title: 'Backpacker hostels & riverside camps',
+            body: 'Lively riverside camps along the upper Ganges stretch (Shivpuri and Marine Drive) and modern traveler hostels in Tapovan with rooftop cafes overlooking the river valley.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Satvik thalis & ashram bhojan',
+            body: 'Pure vegetarian meals cooked without onion or garlic, centering on seasonal vegetables, yellow dal, kheer, and fresh whole-wheat rotis prepared in traditional ashram kitchens.',
+          },
+          {
+            title: 'Ayurvedic herbal teas & health cafes',
+            body: 'Organic cafes in Tapovan and Lakshman Jhula serving cold-pressed juices, kombucha, turmeric-ginger lattes, wholesome smoothie bowls, and gluten-free millet flatbreads.',
+          },
+          {
+            title: 'Garhwali mountain specialties',
+            body: 'Local Himalayan cuisine including Kafuli (creamy spiced spinach and fenugreek greens), Chainsu (roasted black gram dal curry), and hot Garhwali jhangora (barnyard millet) kheer.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Ganges current & river safety',
+          body: 'The Ganga in Rishikesh flows with powerful, deceptive Himalayan undercurrents and glacial temperatures. Never attempt to swim across or bathe unattended outside designated ghats with safety chains. For river rafting, only book through licensed operators providing certified lifejackets and helmets.',
+        },
+        {
+          title: 'Holy town regulations & etiquette',
+          body: 'Rishikesh is a designated sacred spiritual center; the sale and consumption of alcohol, meat, and fish are strictly prohibited within town limits. Remove footwear before stepping onto bathing ghats or entering temples, dress modestly covering shoulders and knees, and avoid using soap or shampoo in the river.',
+        },
+        {
+          title: 'Evening Ganga Aarti at Triveni Ghat & Parmarth',
+          body: 'Arrive at least 45 minutes before dusk to secure a place on the river steps for the evening prayers. Maintain silent reverence during the conch shell blowing and camphor lamp rituals.',
+        },
+        {
+          title: 'What to pack & seasonal layers',
+          body: 'Slip-on sandals for frequent temple visits, modest cotton clothing for yoga and ashram visits, warm layers for winter evenings (temperatures drop sharply after sunset), and refillable water bottles (single-use plastic is banned).',
+        },
+      ],
+    },
+    practicalGuide: {
+      houseboatAccess: 'Shared auto-rickshaws (Vikrams), e-rickshaws, and walking bridges connect the town centre with Tapovan, Ram Jhula, and Swarg Ashram across the river.',
+      ferryRoutes: 'State transport buses and regular taxis link Rishikesh to Haridwar, Dehradun, and Char Dham routes; local motorboats ferry passengers across the Ganga near Ram Jhula.',
+      acclimatisation: 'Pacing advisory: Plan at least 3 to 4 days to balance ashram yoga sessions, river activities, temple visits, and a day trip into the lower Himalayan foothills.',
+    },
+    stayAndEat: {
+      stay: [
+        {
+          title: 'Ashrams & spiritual retreats',
+          body: 'Traditional monastic and residential ashrams such as Parmarth Niketan, Sivananda Ashram, and Geeta Bhawan offering peaceful rooms, daily yoga, guided meditation, and simple vegetarian meals along the riverbanks.',
+        },
+        {
+          title: 'Boutique yoga resorts & eco-lodges',
+          body: 'Wellness resorts and ayurvedic spas located in Tapovan and upper hills of Shivpuri, offering panoramic views of forested ridges, wellness therapies, and quiet reading terraces.',
+        },
+        {
+          title: 'Backpacker hostels & riverside camps',
+          body: 'Lively riverside camps along the upper Ganges stretch (Shivpuri and Marine Drive) and modern traveler hostels in Tapovan with rooftop cafes overlooking the river valley.',
+        },
+      ],
+      eat: [
+        {
+          title: 'Satvik thalis & ashram bhojan',
+          body: 'Pure vegetarian meals cooked without onion or garlic, centering on seasonal vegetables, yellow dal, kheer, and fresh whole-wheat rotis prepared in traditional ashram kitchens.',
+        },
+        {
+          title: 'Ayurvedic herbal teas & health cafes',
+          body: 'Organic cafes in Tapovan and Lakshman Jhula serving cold-pressed juices, kombucha, turmeric-ginger lattes, wholesome smoothie bowls, and gluten-free millet flatbreads.',
+        },
+        {
+          title: 'Garhwali mountain specialties',
+          body: 'Local Himalayan cuisine including Kafuli (creamy spiced spinach and fenugreek greens), Chainsu (roasted black gram dal curry), and hot Garhwali jhangora (barnyard millet) kheer.',
+        },
+      ],
+    },
+    travellerNotes: [
+      {
+        title: 'Ganges current & river safety',
+        body: 'The Ganga in Rishikesh flows with powerful, deceptive Himalayan undercurrents and glacial temperatures. Never attempt to swim across or bathe unattended outside designated ghats with safety chains. For river rafting, only book through licensed operators providing certified lifejackets and helmets.',
+      },
+      {
+        title: 'Holy town regulations & etiquette',
+        body: 'Rishikesh is a designated sacred spiritual center; the sale and consumption of alcohol, meat, and fish are strictly prohibited within town limits. Remove footwear before stepping onto bathing ghats or entering temples, dress modestly covering shoulders and knees, and avoid using soap or shampoo in the river.',
+      },
+      {
+        title: 'Evening Ganga Aarti at Triveni Ghat & Parmarth',
+        body: 'Arrive at least 45 minutes before dusk to secure a place on the river steps for the evening prayers. Maintain silent reverence during the conch shell blowing and camphor lamp rituals.',
+      },
+      {
+        title: 'What to pack & seasonal layers',
+        body: 'Slip-on sandals for frequent temple visits, modest cotton clothing for yoga and ashram visits, warm layers for winter evenings (temperatures drop sharply after sunset), and refillable water bottles (single-use plastic is banned).',
+      },
+    ],
+    nearby: ['haridwar', 'rajaji-national-park', 'shivpuri'],
   },
   {
     id: 'darjeeling',
     status: 'draft',
     tier: 'standard',
     title: 'Darjeeling',
+    name: 'Darjeeling',
     state: 'west-bengal',
+    region: 'East',
+    treasures: ['places', 'nature', 'food'],
     treasureTags: ['places', 'nature', 'food'],
+    moods: ['Mountains', 'Heritage', 'Culinary'],
+    tagline: 'The Queen of the Hills, steeped in emerald tea and Himalayan vistas.',
+    lastVerified: '2026-11-27',
+    quickFacts: {
+      idealDuration: '3 to 4 days',
+      bestSeason: 'March to May & October to December',
+      nearestAirport: 'Bagdogra Airport (IXB)',
+      nearestRailway: 'New Jalpaiguri (NJP) / Darjeeling (DHR)',
+      languages: ['Nepali', 'Bengali', 'Hindi', 'English'],
+      budget: { budget: '1500', mid: '3500', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'March to May and October to December are the prime travel seasons. Spring (March to May) brings mild daytime temperatures (11°C to 19°C), blooming rhododendrons, and fresh tea garden flushes. Autumn into early winter (October to December) offers crisp mountain air, deep blue skies, and the clearest panoramic views of Mount Kangchenjunga. January and February are cold (2°C to 10°C) with occasional frost, while June to September brings heavy monsoon rains, thick mountain mist, and potential road delays.',
+          months: [3, 4, 5, 10, 11, 12],
+        },
+        sources: [
+          { label: 'Incredible India - Darjeeling', url: 'https://www.incredibleindia.gov.in/en/west-bengal/darjeeling' },
+          { label: 'District Administration Darjeeling - Tourism', url: 'https://darjeeling.gov.in/tourist-places/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Bagdogra Airport',
+          iata: 'IXB',
+          city: 'Siliguri',
+          summary: 'Located in the plains near Siliguri, approximately 90 km south of Darjeeling via National Highway 110 (roughly 3 to 3.5 hours drive by hill taxi or shared vehicle). Operates regular domestic flights to Kolkata, New Delhi, Bengaluru, Mumbai, and Guwahati, with international connections to Paro and Bangkok. Pre-paid taxi counters and shared jeeps operate outside the arrival terminal.',
+        },
+        sources: [
+          { label: 'District Administration Darjeeling - How to Reach', url: 'https://darjeeling.gov.in/how-to-reach/' },
+          { label: 'Incredible India - Darjeeling', url: 'https://www.incredibleindia.gov.in/en/west-bengal/darjeeling' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestRailway: {
+        value: {
+          station: 'New Jalpaiguri Junction (NJP) / Darjeeling Himalayan Railway (DHR)',
+          summary: 'New Jalpaiguri Junction (NJP, ~88 km away) in Siliguri is the primary broad-gauge railhead connecting express, Rajdhani, and Vande Bharat trains across India. From NJP, travelers reach Darjeeling in 3 to 3.5 hours by road. In addition, the historic narrow-gauge Darjeeling Himalayan Railway (Toy Train) connects NJP to Darjeeling along an 88 km mountain track, and operates popular steam joyrides between Darjeeling and Ghum.',
+        },
+        sources: [
+          { label: 'District Administration Darjeeling - How to Reach', url: 'https://darjeeling.gov.in/how-to-reach/' },
+          { label: 'UNESCO World Heritage Centre - Mountain Railways of India', url: 'https://whc.unesco.org/en/list/944/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      roads: {
+        value: {
+          summary: 'Connected from Siliguri (~77 to 88 km) via multiple scenic hill highways including NH 110 (via Kurseong), the Rohini road, and the Pankhabari route. Regular state transport buses (NBSTC) and private shared jeeps depart continuously from Tenzing Norgay Bus Terminus in Siliguri, alongside private tourist cabs.',
+        },
+        sources: [
+          { label: 'District Administration Darjeeling - How to Reach', url: 'https://darjeeling.gov.in/how-to-reach/' },
+          { label: 'District Administration Darjeeling - Tourist Places', url: 'https://darjeeling.gov.in/tourist-places/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      permits: {
+        value: {
+          summary: 'Neither Indian citizens nor foreign nationals require any permit to visit Darjeeling town, Kurseong, or Mirik (foreign visitors require only a valid Indian visa and passport). However, trekking into protected high-altitude border wilderness such as Singalila National Park (Sandakphu–Phalut trek) requires entry permits from the Forest Department obtained at Manebhanjan, where foreign trekkers must also register with local police authorities.',
+        },
+        sources: [
+          { label: 'District Administration Darjeeling - Tourist Places', url: 'https://darjeeling.gov.in/tourist-places/' },
+          { label: 'Incredible India - Darjeeling', url: 'https://www.incredibleindia.gov.in/en/west-bengal/darjeeling' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+    },
+    images: [],
+    whyVisit: [
+      'Darjeeling clings to a high mountain ridge in the Eastern Himalayas at over 2,000 metres, where emerald tea gardens tumble down mist-laden valleys beneath the towering white ramparts of Mount Kangchenjunga. The town preserves a singular hill-station rhythm: the whistle of century-old steam locomotives climbing through street markets on the Darjeeling Himalayan Railway, early morning crowds watching the sunrise turn the world\'s third-highest peak to rose gold from Tiger Hill, and the warm aroma of fresh-baked pastries and first-flush tea at heritage cafes on Chowrasta Mall. Here, Victorian colonial stone churches stand beside Tibetan Buddhist gompas fluttering with prayer flags, while Nepali, Bhutia, and Lepcha traditions shape vibrant street bazaars. Come for the majesty of the high mountain views, linger for the timeless heritage of its tea estates, and leave with the cool mountain quiet of the Himalayan foothills.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Watch dawn light strike Kangchenjunga from Tiger Hill',
+          body: 'Drive before sunrise to 2,590 metres at Tiger Hill to witness the morning sun illuminate the towering snowy summits of Kangchenjunga and the Himalayan range in brilliant shades of pink and gold.',
+        },
+        {
+          title: 'Ride the historic DHR Toy Train across Batasia Loop',
+          body: 'Board a vintage British-built steam engine for a UNESCO World Heritage joyride from Darjeeling to Ghum, looping around the panoramic memorial gardens of Batasia Loop with mountain views.',
+        },
+        {
+          title: 'Tour the Happy Valley Tea Estate',
+          body: 'Walk through terraced emerald slopes at one of Darjeeling\'s oldest organic tea plantations (established in 1854), watching tea pluckers at work and learning the artisanal processing of muscatel teas.',
+        },
+        {
+          title: 'Visit Padmaja Naidu Himalayan Zoological Park & HMI',
+          body: 'Explore dedicated high-altitude conservation enclosures home to red pandas and snow leopards, followed by the historic Everest exhibits at the Himalayan Mountaineering Institute.',
+        },
+        {
+          title: 'Stroll Chowrasta and enjoy high tea at Glenary\'s',
+          body: 'Amble along the pedestrian-only promenade of The Mall at Chowrasta, browse local woolen stalls, and settle into a heritage veranda for Darjeeling black tea and warm apple strudel.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'kurseong',
+          blurb: 'A quieter hill town 30 km south, famous for misty pine forests, historic schools, and sprawling tea estates like Makaibari.',
+        },
+        {
+          id: 'mirik',
+          blurb: 'A scenic valley town built around the peaceful waters of Sumendu Lake, surrounded by cardamom groves and orange orchards, 45 km away.',
+        },
+        {
+          id: 'kalimpong',
+          blurb: 'A historic Himalayan trade post 50 km east, renowned for horticulture nurseries, Tibetan monasteries, and views over the Teesta River.',
+        },
+      ],
+      practicalGuide: {
+        houseboatAccess: 'Shared taxis, walking paths, and local jeeps connect Chowrasta Mall, the DHR railway station, and valley tea estates; the central town promenade is pedestrian-only.',
+        ferryRoutes: 'Frequent shared jeeps and private cabs connect Darjeeling to Siliguri (Tenzing Norgay Bus Stand), NJP station, Gangtok, and Kalimpong from the central Lebong and Club Side taxi stands.',
+        acclimatisation: 'Pacing advisory: Plan 3 to 4 days to comfortably experience the early-morning Tiger Hill sunrise, take a DHR joyride, tour historic tea gardens, and explore Himalayan wildlife sanctuaries.',
+      },
+      stayAndEat: {
+        stay: [
+          {
+            title: 'Colonial heritage hotels',
+            body: 'Atmospheric Raj-era retreats on Observatory Hill and Gandhi Road featuring vintage wood paneling, open fireplaces, afternoon high tea, and landscaped gardens overlooking the mountains.',
+          },
+          {
+            title: 'Tea estate planter bungalows',
+            body: 'Restored colonial heritage bungalows set amidst working tea gardens in surrounding valleys, offering immersive tea tastings, estate walks, and tranquil hillside seclusion.',
+          },
+          {
+            title: 'Town guesthouses & homestays',
+            body: 'Welcoming family-run stays and modern boutique lodges clustered within easy walking distance of Chowrasta Mall, providing warm mountain hospitality and valley views.',
+          },
+        ],
+        eat: [
+          {
+            title: 'First-Flush Darjeeling Tea',
+            body: 'Delicate, floral, and amber-hued artisanal teas from century-old Himalayan estates, brewed unadorned to appreciate nuanced muscatel flavors.',
+          },
+          {
+            title: 'Steaming Momos & Thukpa',
+            body: 'Hand-crimped dumplings stuffed with seasonal vegetables or minced chicken, paired with fiery dalle khursani chili paste and rich hot noodle broth (thukpa).',
+          },
+          {
+            title: 'Sel Roti & Churpee',
+            body: 'Traditional ring-shaped crisp fermented rice bread paired with spicy mountain potato curry (alu dum), alongside traditional local Himalayan cheese (churpee).',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Toy Train reservation & safety',
+          body: 'DHR steam joyrides between Darjeeling and Ghum book out weeks in advance during peak spring and autumn seasons; reserve early via IRCTC. Never lean out of open doorways or attempt to board while the train is in motion along hill roads.',
+        },
+        {
+          title: 'Protected area rules & trekking permits',
+          body: 'While Darjeeling town has open entry, high-altitude treks into Singalila National Park (Sandakphu route) require official entry permits at Manebhanjan, mandatory local guides, and foreigner passport registration at border checkpoints.',
+        },
+        {
+          title: 'Strict plastic ban in the hills',
+          body: 'Single-use plastic carry bags and non-biodegradable disposable plastics are strictly prohibited across Darjeeling municipality and hill areas. Carry reusable cloth bags and refillable water bottles to protect the fragile hill ecology.',
+        },
+        {
+          title: 'Mountain packing & altitude essentials',
+          body: 'Situated at 2,042 metres, mountain weather changes rapidly. Pack fleece jackets, warm thermal layers for cold mornings and nights (especially at Tiger Hill), a windproof rain jacket, sturdy walking shoes for steep cobblestone streets, and high-SPF sunscreen.',
+        },
+      ],
+    },
+    practicalGuide: {
+      houseboatAccess: 'Shared taxis, walking paths, and local jeeps connect Chowrasta Mall, the DHR railway station, and valley tea estates; the central town promenade is pedestrian-only.',
+      ferryRoutes: 'Frequent shared jeeps and private cabs connect Darjeeling to Siliguri (Tenzing Norgay Bus Stand), NJP station, Gangtok, and Kalimpong from the central Lebong and Club Side taxi stands.',
+      acclimatisation: 'Pacing advisory: Plan 3 to 4 days to comfortably experience the early-morning Tiger Hill sunrise, take a DHR joyride, tour historic tea gardens, and explore Himalayan wildlife sanctuaries.',
+    },
+    stayAndEat: {
+      stay: [
+        {
+          title: 'Colonial heritage hotels',
+          body: 'Atmospheric Raj-era retreats on Observatory Hill and Gandhi Road featuring vintage wood paneling, open fireplaces, afternoon high tea, and landscaped gardens overlooking the mountains.',
+        },
+        {
+          title: 'Tea estate planter bungalows',
+          body: 'Restored colonial heritage bungalows set amidst working tea gardens in surrounding valleys, offering immersive tea tastings, estate walks, and tranquil hillside seclusion.',
+        },
+        {
+          title: 'Town guesthouses & homestays',
+          body: 'Welcoming family-run stays and modern boutique lodges clustered within easy walking distance of Chowrasta Mall, providing warm mountain hospitality and valley views.',
+        },
+      ],
+      eat: [
+        {
+          title: 'First-Flush Darjeeling Tea',
+          body: 'Delicate, floral, and amber-hued artisanal teas from century-old Himalayan estates, brewed unadorned to appreciate nuanced muscatel flavors.',
+        },
+        {
+          title: 'Steaming Momos & Thukpa',
+          body: 'Hand-crimped dumplings stuffed with seasonal vegetables or minced chicken, paired with fiery dalle khursani chili paste and rich hot noodle broth (thukpa).',
+        },
+        {
+          title: 'Sel Roti & Churpee',
+          body: 'Traditional ring-shaped crisp fermented rice bread paired with spicy mountain potato curry (alu dum), alongside traditional local Himalayan cheese (churpee).',
+        },
+      ],
+    },
+    travellerNotes: [
+      {
+        title: 'Toy Train reservation & safety',
+        body: 'DHR steam joyrides between Darjeeling and Ghum book out weeks in advance during peak spring and autumn seasons; reserve early via IRCTC. Never lean out of open doorways or attempt to board while the train is in motion along hill roads.',
+      },
+      {
+        title: 'Protected area rules & trekking permits',
+        body: 'While Darjeeling town has open entry, high-altitude treks into Singalila National Park (Sandakphu route) require official entry permits at Manebhanjan, mandatory local guides, and foreigner passport registration at border checkpoints.',
+      },
+      {
+        title: 'Strict plastic ban in the hills',
+        body: 'Single-use plastic carry bags and non-biodegradable disposable plastics are strictly prohibited across Darjeeling municipality and hill areas. Carry reusable cloth bags and refillable water bottles to protect the fragile hill ecology.',
+      },
+      {
+        title: 'Mountain packing & altitude essentials',
+        body: 'Situated at 2,042 metres, mountain weather changes rapidly. Pack fleece jackets, warm thermal layers for cold mornings and nights (especially at Tiger Hill), a windproof rain jacket, sturdy walking shoes for steep cobblestone streets, and high-SPF sunscreen.',
+      },
+    ],
+    nearby: ['kurseong', 'mirik', 'kalimpong'],
   },
   {
     id: 'havelock-island',
