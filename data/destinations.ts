@@ -1086,8 +1086,166 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Chitrakote Falls',
+    name: 'Chitrakote Falls',
     state: 'chhattisgarh',
+    region: 'Central',
+    treasures: ['nature', 'places'],
     treasureTags: ['nature', 'places'],
+    moods: ['Waterfalls', 'Nature'],
+    tagline: 'The roaring crescent cataract of the Indravati across the ancient forests of Bastar.',
+    lastVerified: '2026-11-27',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'July to March',
+      nearestAirport: 'Jagdalpur (JGB) / Raipur (RPR)',
+      nearestRailway: 'Jagdalpur (JDB)',
+      languages: ['Hindi', 'Chhattisgarhi', 'Halbi', 'Gondi'],
+      budget: { budget: '1200', mid: '2800', comfort: '6000' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'July to March provides the full spectrum of experiences. July to October (monsoon and post-monsoon) is the most awe-inspiring time to witness the waterfall in its roaring, muddy-red, 300-metre-wide horseshoe grandeur with vibrant rainbows arching across the spray. November to March brings pleasant winter weather (12°C to 28°C), crystal-clear cascades streaming over sandstone ledges, illuminated evening views, and boat rides at the plunge pool. April to June is hot and dry (exceeding 38°C to 42°C), with significantly reduced water flow.',
+          months: [7, 8, 9, 10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Bastar District Administration - Chitrakote Waterfall', url: 'https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/' },
+          { label: 'Chhattisgarh Tourism Board - Destinations', url: 'https://tourism.cg.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Maa Danteshwari Airport (Jagdalpur) / Swami Vivekananda Airport (Raipur)',
+          iata: 'JGB',
+          city: 'Jagdalpur / Raipur',
+          summary: 'Maa Danteshwari Airport in Jagdalpur (JGB, ~42 km east) operates regional commercial flights connecting to Raipur and Hyderabad. Swami Vivekananda International Airport in Raipur (RPR, ~300 km north) is the primary major gateway with regular non-stop flights to New Delhi, Mumbai, Bengaluru, Kolkata, and Hyderabad.',
+        },
+        sources: [
+          { label: 'Bastar District Administration - Transport Guide', url: 'https://bastar.gov.in/' },
+          { label: 'Chhattisgarh Tourism Board - How to Reach', url: 'https://tourism.cg.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Jagdalpur Railway Station (JDB)',
+          summary: 'Jagdalpur Railway Station (~38 km east) is located on the historic Kothavalasa–Kirandul (KK) line of East Coast Railway, offering scenic train journeys through the Eastern Ghats from Visakhapatnam (VSKP), alongside regular express trains connecting to Raipur, Durg, and Rourkela.',
+        },
+        sources: [
+          { label: 'Bastar District Administration - How to Reach', url: 'https://bastar.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      roads: {
+        value: {
+          summary: 'Connected via the smooth Jagdalpur–Chitrakote road (~38 km, about 45 to 50 minutes drive from Jagdalpur). Jagdalpur is well-linked to Raipur via National Highway 30 (~290 km, about 5 to 6 hours drive via Kanker and Kondagaon) and to Visakhapatnam via NH 63 / NH 26 (~300 km). Regular state transport buses and private taxis ply daily from Jagdalpur bus stand.',
+        },
+        sources: [
+          { label: 'Bastar District Administration - Accessibility', url: 'https://bastar.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      permits: {
+        value: {
+          summary: 'Indian and international travellers do not require permits to visit Chitrakote Falls or Bastar district. Access to the waterfall viewpoints and riverside promenade is open, while boat rides at the plunge pool basin are ticketed locally via boatman cooperatives.',
+        },
+        sources: [
+          { label: 'Bastar District Administration - Chitrakote Waterfall', url: 'https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+    },
+    whyVisit: [
+      'Plunging nearly 30 metres over a sweeping horseshoe cliff on the Indravati River, Chitrakote Falls is Indias widest and most dramatic natural cataract. In the monsoon, the river swells to a thunderous expanse nearly 300 metres across, tossing up dense clouds of spray crowned by permanent rainbows. As the rains recede, the roar gentles into crystalline cascades streaming over tiered sandstone ledges against the ancient Sal forests of Bastar. Far from commercial tourist circuits, it is a landscape of untamed river power and rich tribal heritage.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Witness the horseshoe cataract from the cliff-edge promenade',
+          body: 'Walk along the paved viewpoint decks bordering the gorge rim to take in panoramic views of the 300-metre-wide horseshoe drop and cascading spray.',
+        },
+        {
+          title: 'Take a traditional wooden boat ride to the base of the falls',
+          body: 'Board a country boat operated by local fishermen at the river basin for an exhilarating close-up view of the roaring spray and foaming plunge pool.',
+        },
+        {
+          title: 'Experience the evening illumination of the waterfall',
+          body: 'Watch the falls transform after dusk as dynamic multi-coloured floodlights illuminate the cascading water sheets against the dark river canyon.',
+        },
+        {
+          title: 'Explore the prehistoric stalactite caves of Kanger Valley',
+          body: 'Take a day excursion into nearby Kanger Valley National Park to explore the deep subterranean limestone caverns of Kutumsar and Dandak.',
+        },
+        {
+          title: 'Discover Bastar Dhokra and wrought-iron craft',
+          body: 'Visit indigenous artisan hamlets in nearby Kondagaon and Kumharpara to witness traditional 4,000-year-old lost-wax bell metal casting (Dhokra) and iron smithing.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'tirathgarh-falls',
+          blurb: 'A stunning multi-tiered white cataract dropping over 100 metres inside Kanger Valley National Park, roughly 35 km south of Jagdalpur.',
+        },
+        {
+          id: 'kanger-valley-national-park',
+          blurb: 'A dense biosphere reserve of sal forests, deep gorges, and subterranean limestone caves sheltering the Bastar Hill Myna.',
+        },
+        {
+          id: 'danteshwari-temple-dantewada',
+          blurb: 'An ancient 14th-century Shakti Peeth shrine situated at the confluence of the Shankini and Dhankini rivers, ~85 km from Jagdalpur.',
+        },
+      ],
+      stayAndEat: {
+        stay: [
+          {
+            title: 'Dandami Luxury Resort (Chhattisgarh Tourism)',
+            body: 'State-run luxury cottages and deluxe swiss tents perched directly along the cliff edge overlooking the waterfall, featuring private balconies, gardens, and dining.',
+          },
+          {
+            title: 'Hotels in Jagdalpur City',
+            body: 'A wide range of budget and mid-range business hotels, lodges, and guest houses situated 38 km away in Jagdalpur near the palace and bus stand.',
+          },
+          {
+            title: 'Eco-Cottages & Forest Rest Houses',
+            body: 'Rustic forest department rest houses and eco-camps nestled inside Kanger Valley National Park and Tirathgarh.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Aamat (Bastar Mixed Vegetable Soup)',
+            body: 'A traditional tribal soup prepared from tender bamboo shoots (karil), seasonal wild vegetables, and lentils, slow-cooked in earthenware pots.',
+          },
+          {
+            title: 'Bafauri & Chana Dal Delicacies',
+            body: 'Steamed spiced Bengal gram (chana dal) dumplings tossed with mustard seeds, curry leaves, and green chilies, served as an oil-free, healthy snack.',
+          },
+          {
+            title: 'Chaprah (Red Ant Chutney)',
+            body: 'A unique tribal culinary specialty prepared from wild red weaver ants and their eggs collected from forest canopies, crushed with ginger, garlic, and fiery chilies.',
+          },
+          {
+            title: 'Kodo Millet & Dubki Kadhi',
+            body: 'Nutritious local kodo millet porridge or steamed rice served with dubki kadhi—soft spiced lentil dumplings simmered in tangy buttermilk gravy.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Water safety & gorge ledge precautions',
+          body: 'The Indravati gorge has treacherous currents, submerged rocks, and sudden water level surges. Strictly stay behind safety railings at viewpoints and never attempt swimming near the plunge pool or wading into upper river currents during the monsoon.',
+        },
+        {
+          title: 'Ethical tribal interaction & craft buying',
+          body: 'Bastar is home to indigenous Gond, Maria, and Muria tribal communities. Treat weekly haats (tribal village markets) with cultural sensitivity; always ask before photographing people. Support local craft by purchasing certified Dhokra bell-metal and wrought-iron artifacts directly from artisan cooperatives.',
+        },
+        {
+          title: 'Seasonal packing & insect protection',
+          body: 'During monsoon months (July–October), carry dependable raincoats, waterproof bags for electronic equipment, and sturdy anti-slip footwear for wet stone steps. Winter visits require light woolens for cool river evenings (12°C).',
+        },
+      ],
+    },
+    nearby: ['tirathgarh-falls', 'kanger-valley-national-park', 'danteshwari-temple-dantewada'],
   },
   {
     id: 'old-goa',
