@@ -920,8 +920,166 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Bodh Gaya',
+    name: 'Bodh Gaya',
     state: 'bihar',
+    region: 'East',
+    treasures: ['culture', 'stories'],
     treasureTags: ['culture', 'stories'],
+    moods: ['Spiritual', 'Heritage'],
+    tagline: 'The sacred Bodhi tree, prayer bells, and the cradle of enlightenment.',
+    lastVerified: '2026-11-27',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Gaya (GAY) / Patna (PAT)',
+      nearestRailway: 'Gaya Junction (GAYA)',
+      languages: ['Hindi', 'Magahi', 'English'],
+      budget: { budget: '1200', mid: '2800', comfort: '6500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is the prime pilgrimage and travel window. Winter days are cool, dry, and mild (12°C to 24°C), with chilly mornings and evenings (dropping to 7°C to 10°C in December and January) suited to quiet meditation and visiting international monasteries. This period coincides with major Buddhist prayer assemblies and monastic discourses. April to June is scorching with dry heat frequently exceeding 42°C, while July to September brings heavy monsoon rains and high humidity.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Gaya District Administration - Tourism', url: 'https://gaya.nic.in/' },
+          { label: 'Bihar Tourism - Bodh Gaya Guide', url: 'https://tourism.bihar.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Gaya International Airport / Jayprakash Narayan International Airport (Patna)',
+          iata: 'GAY',
+          city: 'Gaya / Patna',
+          summary: 'Gaya International Airport (GAY) is located roughly 10 to 12 km north of Bodh Gaya, operating domestic flights and seasonal international charters from Buddhist capitals including Bangkok, Colombo, and Paro. Jayprakash Narayan International Airport in Patna (PAT, ~115 km north) operates round-the-year high-frequency flights connecting all major Indian metropolitan cities.',
+        },
+        sources: [
+          { label: 'Gaya District Administration - How to Reach', url: 'https://gaya.nic.in/' },
+          { label: 'Bihar Tourism - Transportation', url: 'https://tourism.bihar.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Gaya Junction (GAYA)',
+          summary: 'Gaya Junction is situated roughly 16 km north of Bodh Gaya on the Grand Chord route of East Central Railway. It is one of the premier railheads in Bihar, with frequent Rajdhani, Vande Bharat, and express train services connecting to New Delhi, Kolkata, Varanasi, and Mumbai.',
+        },
+        sources: [
+          { label: 'Gaya District Administration - How to Reach', url: 'https://gaya.nic.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      roads: {
+        value: {
+          summary: 'Well-connected by a smooth four-lane highway corridor along NH 22 and the Grand Trunk Road (NH 19). The drive from Patna takes roughly 3 to 3.5 hours (~115 km). Frequent air-conditioned tourist coaches, Bihar State Road Transport buses, and pre-paid taxis connect Gaya Junction and Patna to Bodh Gaya.',
+        },
+        sources: [
+          { label: 'Gaya District Administration - Accessibility', url: 'https://gaya.nic.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      permits: {
+        value: {
+          summary: 'Indian and international travellers do not require special travel permits to visit Bodh Gaya or the Mahabodhi Temple complex. Entry into the UNESCO World Heritage temple precinct is free; however, mobile phones and electronic devices are strictly prohibited inside the inner complex and must be checked at the entrance cloakroom. Camera permits apply for permitted photography equipment in the outer courtyard.',
+        },
+        sources: [
+          { label: 'Gaya District Administration - Mahabodhi Temple', url: 'https://gaya.nic.in/tourist-place/mahabodhi-temple/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+    },
+    whyVisit: [
+      'Bodh Gaya is the spiritual heart of the Buddhist world—the sacred ground where Prince Siddhartha Gautama meditated beneath the Bodhi tree and attained supreme enlightenment over 2,500 years ago. Today, the majestic pyramidal spire of the Mahabodhi Temple rises above serene meditation gardens, ancient stone votive stupas, and the living descendant of the sacred peepal tree. Pilgrims in maroon, saffron, and grey robes from across Asia mingle in quiet circumambulation, chanting sutras amidst the scent of incense, butter lamps, and profound stillness.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Meditate beneath the sacred Bodhi Tree',
+          body: 'Sit in the peaceful stone courtyard beneath the spreading branches of the sacred peepal tree where Buddha attained enlightenment, listening to the gentle rustle of leaves and low monastic chanting.',
+        },
+        {
+          title: 'Explore the architectural marvel of Mahabodhi Temple',
+          body: 'Marvel at the 50-metre-high 5th-century brick temple tower, the Vajrasana (diamond throne) marking the enlightenment seat, and the gilded Buddha statue in the earth-touching posture.',
+        },
+        {
+          title: 'Tour the multicultural international monasteries',
+          body: 'Walk through diverse national Buddhist monasteries flanking the temple town, including the multi-tiered Thai Monastery, the Bhutanese temple with clay reliefs, the Japanese Indosan Nipponji, and the Tibetan Gompas.',
+        },
+        {
+          title: 'Stand before the colossal 80-Foot Great Buddha Statue',
+          body: 'Visit the striking 80-foot stone statue of Buddha seated in dhyana mudra upon a lotus pedestal, surrounded by sculpted statues of his primary disciples.',
+        },
+        {
+          title: 'Cross the Niranjana River to Sujata Stupa',
+          body: 'Travel across the sandy Niranjana (Phalgu) River to the ancient brick stupa commemorating Sujata, the village maiden who offered milk-rice to Buddha, ending his harsh ascetic trials.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'sujata-stupa',
+          blurb: 'An ancient earthen-and-brick mound across the Niranjana River marking the home and offering of maiden Sujata.',
+        },
+        {
+          id: 'rajgir',
+          blurb: 'An ancient Magadha capital ~70 km away, famed for Gridhakuta (Vultures Peak), the Japanese Peace Pagoda, and natural hot springs.',
+        },
+        {
+          id: 'nalanda',
+          blurb: 'The UNESCO-inscribed ruins of the ancient 5th-century monastic university, located roughly 85 km northeast of Bodh Gaya.',
+        },
+      ],
+      stayAndEat: {
+        stay: [
+          {
+            title: 'International Monastic Guesthouses',
+            body: 'Several monasteries including the Mahabodhi Society of Sri Lanka, Bhutanese Temple, and Tibetan guest houses offer serene, simple pilgrim lodging with disciplined quiet environments.',
+          },
+          {
+            title: 'State Tourism Hotels (BSTDC)',
+            body: 'Bihar State Tourism Development Corporation operates Hotel Siddharth, Hotel Sujata, and Hotel Buddha Vihar, offering comfortable rooms, gardens, and dining.',
+          },
+          {
+            title: 'Boutique Hotels & Heritage Retreats',
+            body: 'A growing selection of modern 3-star and 4-star hotels situated along the Bodh Gaya–Gaya road, featuring air conditioning, multi-cuisine restaurants, and meditation halls.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Bihari Litti Chokha',
+            body: 'The quintessential regional staple: roasted whole-wheat balls stuffed with spiced roasted gram flour (sattu), dipped in pure desi ghee, and served with spicy mashed roasted brinjal, tomatoes, and garlic chokha.',
+          },
+          {
+            title: 'Silao Khaja',
+            body: 'A GI-tagged traditional confection from nearby Silao, composed of multi-layered, delicate, crispy wheat sheets fried in pure ghee and lightly coated in warm sugar syrup.',
+          },
+          {
+            title: 'Dal Pitha & Sattu Delicacies',
+            body: 'Steamed rice-flour dumplings stuffed with seasoned spiced lentils (dal pitha) and refreshing roasted gram flour drinks (sattu sharbat) seasoned with roasted cumin and mint.',
+          },
+          {
+            title: 'Monastic Pan-Asian Vegetarian Fare',
+            body: 'Local Tibetan and pilgrim cafés serving wholesome vegetarian fare including steamed vegetable momos, vegetable thukpa, fried wontons, and mild Asian noodle bowls.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Mahabodhi security & mobile phone ban',
+          body: 'Mobile phones, digital smartwatches, and all wireless communication devices are strictly banned inside the Mahabodhi Temple complex following security protocols. Free, secure cloakrooms operate outside the security gate; deposit all electronics before queueing for frisking.',
+        },
+        {
+          title: 'Temple dress code & sacred conduct',
+          body: 'Wear clothing that covers shoulders and knees. Shoes and leather sandals must be removed at the footwear counters outside the entrance. Maintain a quiet, reverent demeanor; do not disturb meditating monks or attempt to pluck sacred leaves directly from the Bodhi tree.',
+        },
+        {
+          title: 'Winter chill & summer heat management',
+          body: 'Between December and February, early morning and evening temperatures can fall below 8°C; carry warm shawls or fleece jackets for pre-dawn meditations. Conversely, summer (April–June) is harsh with temperatures exceeding 42°C; carry umbrellas and sun hats.',
+        },
+      ],
+    },
+    nearby: ['sujata-stupa', 'rajgir', 'nalanda'],
   },
   {
     id: 'chitrakote-falls',
