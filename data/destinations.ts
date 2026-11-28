@@ -754,8 +754,166 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Kaziranga',
+    name: 'Kaziranga',
     state: 'assam',
+    region: 'Northeast',
+    treasures: ['nature', 'places'],
     treasureTags: ['nature', 'places'],
+    moods: ['Wildlife', 'Nature'],
+    tagline: 'Alluvial grasslands, morning mist, and the realm of the great one-horned rhino.',
+    lastVerified: '2026-11-27',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'November to April',
+      nearestAirport: 'Jorhat (JRH) / Guwahati (GAU)',
+      nearestRailway: 'Furkating (FKG) / Guwahati (GHY)',
+      languages: ['Assamese', 'Hindi', 'English'],
+      budget: { budget: '1500', mid: '3500', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'November to April is the official open safari season. Mild daytime temperatures (15°C to 25°C) and cool mornings and evenings (dropping to 8°C to 12°C in December and January) make game drives comfortable. Wildlife viewing peaks from February to April as the towering elephant grasses dry and wither, exposing rhinos and buffalos near wetlands. The park is completely closed from May to October during the monsoon when the Brahmaputra River floods the low-lying grasslands.',
+          months: [11, 12, 1, 2, 3, 4],
+        },
+        sources: [
+          { label: 'Assam Tourism - Kaziranga National Park', url: 'https://tourism.assam.gov.in/' },
+          { label: 'Incredible India - Kaziranga National Park', url: 'https://www.incredibleindia.gov.in/en/assam/kaziranga-national-park' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Rowriah Airport (Jorhat) / Lokpriya Gopinath Bordoloi International Airport',
+          iata: 'JRH',
+          city: 'Jorhat / Guwahati',
+          summary: 'Rowriah Airport in Jorhat (JRH, ~97 km east) is the closest commercial airport, offering regional flights to Kolkata and northeastern hubs. Lokpriya Gopinath Bordoloi International Airport in Guwahati (GAU, ~217 km west) is the primary major gateway with frequent non-stop flights to all major Indian metropolitan cities.',
+        },
+        sources: [
+          { label: 'Assam Tourism - Accessibility', url: 'https://tourism.assam.gov.in/' },
+          { label: 'Incredible India - Kaziranga', url: 'https://www.incredibleindia.gov.in/en/assam/kaziranga-national-park' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Furkating Junction (FKG) / Guwahati Railway Station (GHY)',
+          summary: 'Furkating Junction (~75 km southeast) and Jakhalabandha (~45 km west) are the nearest regional railheads. Guwahati Railway Station (GHY, ~215 km west) is the major broad-gauge terminal connecting Assam to Delhi, Kolkata, Mumbai, and Bengaluru.',
+        },
+        sources: [
+          { label: 'Assam Tourism - Transport Guide', url: 'https://tourism.assam.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      roads: {
+        value: {
+          summary: 'Kaziranga is situated directly along National Highway 715 (old NH 37), which runs along the southern boundary of the park. Kohora is the central tourist hub (~4 to 5 hours drive from Guwahati, ~2 hours from Jorhat). Regular state transport (ASTC) buses, private coaches, and taxis ply frequently along the highway.',
+        },
+        sources: [
+          { label: 'Assam Tourism - Kaziranga Guide', url: 'https://tourism.assam.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+      permits: {
+        value: {
+          summary: 'Indian and international travellers do not require general entry permits to visit Assam. However, safari permits, forest department vehicle entry passes, and armed guard escort fees are mandatory for entering park ranges (Kohora, Bagori, Agaratoli, Burapahar), issued at official range forest offices.',
+        },
+        sources: [
+          { label: 'Assam Forest Department - Kaziranga Safaris', url: 'https://tourism.assam.gov.in/' },
+        ],
+        lastVerified: '2026-11-27',
+      },
+    },
+    whyVisit: [
+      'Sprawling across the fertile alluvial floodplains of the Brahmaputra River, Kaziranga National Park is one of the worlds greatest conservation triumphs. Home to over two-thirds of the planets Great Indian One-Horned Rhinoceroses, this UNESCO World Heritage Site unfolds across vast expanses of elephant grass, marshy water bodies (beels), and dense semi-evergreen forests. In the early morning mist, herds of wild water buffalo graze alongside swamp deer and wild elephants, while river birds and raptors circle the sky, evoking an untamed, primeval wilderness.',
+    ],
+    editorial: {
+      thingsToDo: [
+        {
+          title: 'Embark on a jeep safari across the Western and Central Ranges',
+          body: 'Explore the Bagori (Western) and Kohora (Central) ranges in an open 4x4 safari jeep, spotting rhinos grazing in the open grasslands, wild water buffaloes, and herds of swamp deer.',
+        },
+        {
+          title: 'Spot migratory waterfowl in the Eastern Range (Agaratoli)',
+          body: 'Traverse the wetland-rich Agaratoli range where hundreds of migratory birds gather at Sohola Beel, including pelicans, storks, bar-headed geese, and river terns.',
+        },
+        {
+          title: 'Take an early-morning elephant safari',
+          body: 'Mount a guided forest department elephant at dawn in Bagori or Kohora to drift silently through towering elephant grass, getting remarkably close to resting rhinos without disturbing them.',
+        },
+        {
+          title: 'Visit the Kaziranga National Orchid and Biodiversity Park',
+          body: 'Tour the extensive cultural and botanical garden near Kohora, displaying over 500 indigenous orchid species, traditional rice varieties, a bamboo garden, and folk dance performances.',
+        },
+        {
+          title: 'Explore historic Hathikuli Tea Estate',
+          body: 'Stroll through certified organic tea gardens flanking the park border, learning about traditional Assam orthodox tea production and tasting fresh golden-tipped brews.',
+        },
+      ],
+      nearby: [
+        {
+          id: 'kakochang-waterfalls',
+          blurb: 'A scenic natural waterfall cascading down coffee and rubber plantations near Bokakhat, roughly 13 km from Kohora.',
+        },
+        {
+          id: 'majuli-island',
+          blurb: 'The worlds largest inhabited river island on the Brahmaputra, famed for ancient Neo-Vaishnavite Satras and mask-making heritage, reached via Jorhat.',
+        },
+        {
+          id: 'panbari-reserve-forest',
+          blurb: 'A lush evergreen forest corridor adjacent to Kaziranga, ideal for trekking and spotting rare woodland birds and Hoolock Gibbons.',
+        },
+      ],
+      stayAndEat: {
+        stay: [
+          {
+            title: 'Government Lodges (Assam Tourism)',
+            body: 'State-run Prashanti Tourist Lodge, Bonani, and Bonhabhi near Kohora offer comfortable, clean rooms, lush lawn surroundings, and close proximity to safari booking counters.',
+          },
+          {
+            title: 'Eco-Resorts & Wildlife Lodges',
+            body: 'Boutique jungle resorts and safari retreats along NH 715 featuring thatched stilt cottages, swimming pools, multi-cuisine dining, and naturalists.',
+          },
+          {
+            title: 'Tea Estate Heritage Bungalows',
+            body: 'Colonial-era tea planters bungalows nestled inside nearby tea gardens, offering antique furnishings, sprawling verandas, and high tea.',
+          },
+        ],
+        eat: [
+          {
+            title: 'Traditional Assamese Thali',
+            body: 'A complete multi-course meal served on bell-metal (kanh) plates: Joha fragrant rice, Khar (alkaline raw papaya dish), Daal, pitika (seasoned potato or roasted brinjal mash), and fresh seasonal greens (xaak).',
+          },
+          {
+            title: 'Masor Tenga (Tangy Fish Curry)',
+            body: 'Assams signature sour river-fish curry, prepared with fresh rohu or carp, tomatoes, elephant apple (ou tenga), and lemon, creating a light, refreshing broth.',
+          },
+          {
+            title: 'Duck Curry with Ash Gourd (Kumura Hah)',
+            body: 'A winter celebration specialty of tender local duck simmered with ash gourd, black pepper, ginger, and garlic, best enjoyed with steaming hot rice.',
+          },
+          {
+            title: 'Pitha, Laru & Assam Tea',
+            body: 'Traditional rice flour confections rolled with jaggery or roasted sesame seeds, accompanied by brisk, malty Assam CTC or orthodox black tea.',
+          },
+        ],
+      },
+      travellerNotes: [
+        {
+          title: 'Wildlife safari code & clothing guidelines',
+          body: 'Wear neutral, earthy tones such as khaki, olive green, brown, or beige; avoid bright reds, yellows, and strong perfumes that alarm wildlife. Maintain strict silence during animal encounters, never lean out of safari vehicles, and carry telephoto camera lenses for ethical distance photography.',
+        },
+        {
+          title: 'Highway animal corridor speed limits',
+          body: 'The 60 km stretch of NH 715 along Kaziranga features designated animal corridors where wild animals cross between the park and the Karbi Anglong hills. Automated speed interceptor cameras enforce a strict 40 km/h speed limit with heavy fines for violations.',
+        },
+        {
+          title: 'Seasonal park schedule & morning bookings',
+          body: 'Kaziranga is open only from November to April. Elephant safaris book out days in advance due to strict quota limits; book your slots immediately upon arrival or via authorized lodge operators. Morning winter safaris require warm woolen layers and windbreakers against thick Brahmaputra fog.',
+        },
+      ],
+    },
+    nearby: ['kakochang-waterfalls', 'majuli-island', 'panbari-reserve-forest'],
   },
   {
     id: 'bodh-gaya',
