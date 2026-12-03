@@ -1,0 +1,489 @@
+# DZÖNGA — Project Context & Engineering Handoff
+
+**Generated:** `2026-12-02` *(Updated: `2026-12-03` for Phase 2 finalization & local checkpoint)*  
+**Authoritative Repository Root:** `C:\dev\DZONGA` (Git branch: `main`, upstream `origin/main`)  
+**Previous Base Commit:** `489a1c5` (`wave 3: research and draft Chitrakote Falls practical guide, stay & eat, and notes`, `2026-11-28 10:22:29 +0530`)
+
+> **Important Directory Warning:** A stale, non-Git snapshot of the project exists at `%USERPROFILE%\OneDrive\Desktop\DZONGA` (files last modified `2026-11-11`, lacking `.git/`, `lib/`, `MOTION.md`, and Wave 1–3 work). **Do NOT work in the Desktop copy.** All active development, Git history, audits, and builds live strictly in `C:\dev\DZONGA`.
+
+---
+
+## 1. Project Overview
+
+### What DZÖNGA Is
+**DZÖNGA** ("Five treasures. Infinite India.") is an editorial destination atlas and cultural travel platform for India built with Next.js 14 (App Router) and TypeScript. It organizes places across all 28 Indian states and 8 union territories (36 regions total) into one curated showcase per state/UT.
+
+### Purpose
+To help travellers understand a place deeply before visiting—pairing atmospheric, unhurried editorial writing with rigorously sourced, date-verified practical logistics (seasons, airports, railheads, road access, permits, altitude/acclimatisation, lodging/food types, and local etiquette).
+
+### Target Audience
+Curious, unhurried travellers seeking cultural context, regional depth, and trustworthy planning information across India—rather than generic listicles, crowd-sourced reviews, or ad-heavy itinerary aggregators.
+
+### Core Concept & Identity
+- **Tagline:** *"Five treasures. Infinite India."* / *"Not a checklist. A deeper way in."*
+- **The Five Treasures:** Every destination is tagged across five thematic lenses:
+  1. `places` (Places)
+  2. `culture` (Culture)
+  3. `food` (Food)
+  4. `nature` (Nature)
+  5. `stories` (Stories)
+- **Complete Geographic Scaffolding:** `data/states.ts` defines all 36 Indian states and union territories, each mapped 1:1 to a seeded destination ID in `data/destinations.ts` (3 published + 33 draft at `HEAD`).
+
+### What Makes the Project Different
+1. **Hard Fact-Verification Gates:** Every logistics fact in `data/destinations.ts` must carry explicit `https://` `sources` (`label` + `url`) and a `lastVerified` (`YYYY-MM-DD`) date. Automated audit scripts fail the build if sources are missing, non-HTTPS, invalidly dated, or if `bestSeason.months` contains invalid values.
+2. **Hard Image-Provenance Gates:** No remote image URLs (`http://`/`https://` or Pinterest scrapes) are permitted in app/component/data code or CSS. Every displayed photo must exist locally under `public/destination/` and be explicitly cleared with creator, license type, `licenseUrl`, `sourceUrl`, and descriptive `alt` text in `data/images.ts`.
+3. **Zero Fabricated Data Policy:** Unverified details (such as fluctuating entry fees, ticket prices, or contested permit rules) are deliberately omitted or flagged with explicit uncertainty notes directing readers to official portals.
+4. **Restrained Editorial Motion:** Calm reading zones are protected from scroll-scrubbing and distracting continuous motion, with a first-class `?motion=off` + `prefers-reduced-motion: reduce` static fallback.
+
+---
+
+## 2. Product Vision
+
+### Long-Term Vision
+Build a complete, high-craft digital treasury covering all 36 Indian states and union territories with verified travel data, cleared photography, regional cultural context, and editorial guides rolled out systematically in development waves.
+
+### User Experience Goals
+- **Editorial Dignity:** Magazine/print-like pacing with generous whitespace, calm typography, and clear visual hierarchy.
+- **Honesty & Provenance:** Every photo displays creator and license credits; every travel fact displays its last-verified month/year and expandable source links (`<details><summary>Sources</summary>`).
+- **Predictable Discovery:** Fast, URL-synced filtering on `/explore` by State/UT, Treasure tag, and travel Month, ensuring destinations without sourced `months` data are transparently excluded when filtering by month.
+- **Universal Accessibility:** Full keyboard navigation, focus trapping in modals, 44px minimum interactive touch targets, touch-safe hover states, and complete static legibility when motion is reduced or disabled.
+
+### Editorial Philosophy
+- Literary but restrained prose ("written to help you understand a place before you go").
+- No invented coordinates, prices, statistics, or superlative fluff.
+- Explicit source transparency: prefer official government tourism portals (state tourism boards, district NIC portals, Incredible India, ASI) over unverified travel blogs.
+- Where sources conflict or rules fluctuate (e.g., Ladakh ILP/green fees, Meghalaya virtual ILP, Kutch Rann Utsav dates/fees), state the uncertainty explicitly rather than guessing.
+
+---
+
+## 3. Design System & UI Direction
+
+### Visual Style
+Editorial print minimalism paired with subtle regional warmth: crisp white reading canvases alternating with warm sand bands and deep charcoal dark sections, thin hairline rules (`1px solid var(--line)`), italicized serif emphasis, and uppercase tracked micro-labels.
+
+### Colors (`app/globals.css`)
+Defined as CSS custom properties on `:root` and overridden inside `.dark`:
+
+| Token | Light Mode (`:root`) | Dark Mode (`.dark`) | Usage |
+|---|---|---|---|
+| `--white` | `#FFFFFF` | `#FFFFFF` | Primary light background & dark-mode foreground text |
+| `--charcoal` (`--ink`) | `#202525` | `#202525` | Primary ink & dark-section background |
+| `--green` | `#2F6B4F` | `#4EAA7C` | Links, section rules, focus outlines, accents |
+| `--blue` | `#A9D6E5` | `#A9D6E5` | Soft gradient washes & `places` treasure token |
+| `--saffron` | `#E9A23B` | `#E9A23B` | Highlights, arrows, `food` treasure token |
+| `--terracotta` | `#B8553A` | `#E07A5F` | Draft badges, card tags, `culture` treasure token |
+| `--sand` | `#F2E8D5` | `#F2E8D5` | Alternating section backgrounds (`why`, `stay-eat`, `practical-card`) |
+| `--line` | `rgba(32, 37, 37, 0.16)` | `rgba(255, 255, 255, 0.16)` | Hairline borders and dividers |
+
+Treasure indicator tokens:
+- `--treasure-places: var(--blue)`
+- `--treasure-culture: var(--terracotta)`
+- `--treasure-food: var(--saffron)`
+- `--treasure-nature: var(--green)`
+- `--treasure-stories: var(--charcoal)` (light) / `var(--white)` (dark)
+
+### Typography (`app/layout.tsx` via `next/font/google`)
+Only three font families are used across the entire site:
+1. **`Instrument Serif`** (`weight: 400`, styles `normal` & `italic`, `--font-instrument-serif` / `--font-serif`): Hero titles (`clamp(64px, 10vw, 150px)` / `clamp(72px, 12vw, 180px)`), section `h2` (`clamp(52px, 7vw, 106px)` / `clamp(58px, 8vw, 120px)`), card headings, menu links.
+2. **`Inter`** (`weights: 400, 500, 600`, `--font-inter` / `--font-sans`): Body prose (`15px–16px`, `line-height: 1.5–1.6`), uppercase eyebrow/micro-labels (`11px–12px`, `letter-spacing: 0.12em`), navigation links, metadata, source citations.
+3. **`Unbounded`** (`weights: 500, 600`, `--font-unbounded` / `--font-display`): Reserved strictly for the `.wordmark` (`DZÖNGA`, `18px`, weight `600`, `letter-spacing: -0.08em`, underlined with `1px` line + terracotta dot).
+
+### Layout Principles
+- **Generous viewport-scaled section padding:** `10vw`–`13vw` desktop padding; `22vw 7vw` / `14vw–24vw 7vw` mobile padding.
+- **12-Column Editorial Grid (`.idea-grid`):** Section eyebrow + counter aligned on baseline (`.idea-topline`), headline spanning 8 columns, copy spanning 5 columns below, portrait image (`aspect-ratio: 3/4`) spanning columns 9–12 across 2 rows with visible creator/license `<figcaption>`.
+- **Destination Section Grids:**
+  - `.facts-grid`: 4 columns (`.quick-facts`) or 2 columns (`.verified-facts`, `.guide`).
+  - `.practical-grid`: 2-column grid of `.practical-card` panels.
+  - `.stay-eat-grid`: Responsive auto-fit grid (`minmax(280px, 1fr)`).
+  - `.traveller-notes-grid`: Numbered 3-column rows (`60px 180px 1fr`, collapsing cleanly on mobile).
+  - `.explore-layout`: Sticky `220px` filter `<aside>` + 3-column `.explore-grid`.
+
+### Animation & Motion (`MOTION.md`, `MOTION_AUDIT.md`, `lib/motion.ts`)
+- **Centralized Tokens (`lib/motion.ts`):**
+  - `durations`: `micro: 0.25`, `card: 0.6`, `hero: 1.1`
+  - `easings`: `brand: [0.22, 1, 0.36, 1]`, `power2Out: 'power2.out'`, `easeOut: 'ease-out'`
+  - `rise`: `distance: 24`, `distancePx: '24px'`
+  - `stagger`: `micro: 0.3`, `peak: 0.3`
+- **Single Smooth-Scroll Engine:** One `Lenis({ autoRaf: false })` instance in `MotionProvider.tsx` driven by `gsap.ticker` (`lagSmoothing(0)`), synced with `ScrollTrigger.update`, and exposed on `window.__lenis`.
+- **Compositor-Only Rule:** Only `transform`, `opacity`, and `clip-path` may animate. Layout properties (`width`, `height`, `margin`, `padding`, `top/left`) are banned from transitions/animations.
+- **Touch Guards:** Card hover lifts (`.place-card`, `.place-image img`, `.treasure-list a`, `.explore-card`, `.explore-image img`, `.state-grid article`) are wrapped in `@media (hover: hover) and (pointer: fine)`.
+- **Calm Reading Zones:** Fact panels, `.why.dark`, `.idea-copy`, `.traveller-notes`, `.stay-eat`, `.practical-guide` receive at most a single `<Reveal>` entrance (`opacity: 0, y: 24` -> `1, 0` at `top 85%`)—no scroll-scrubbing, no parallax, no text splitting.
+- **`?motion=off` & Reduced-Motion Contract:** Visiting `?motion=off` sets `sessionStorage.setItem('motion', 'off')` and `window.__motionOff = true` (cleared with `?motion=on`). Together with `(prefers-reduced-motion: reduce)`, this sets `data-motion="off"` on `<html>`, disables Lenis/GSAP, skips the 6.5s intro wipe immediately, and disables CSS animations/transitions (`!important`).
+
+### Responsive Design
+- Mobile breakpoint `@media (max-width: 767px)` (plus `800px` and `480px` in `app/explore.css`).
+- Tested for `390px` viewport width with zero horizontal overflow: `.idea-grid` stacks as flex column, `.practical-grid` / `.gallery-grid` / `.nearby-grid` / `.state-grid` / `.credits-grid` / `.explore-grid` collapse to single column, `.cards` becomes a horizontal scroll strip on mobile, `.traveller-note-card` shifts to 2-column numbered rows, and `.nav-right > a` hides leaving the menu trigger.
+
+### Accessibility Requirements
+- Minimum `44px` interactive height on `.idea-cta`, `.idea-pill`, `.explore-layout button`, `.explore-empty button`.
+- Explicit `:focus-visible` outlines (`2px solid var(--green)` or `var(--charcoal)`, `outline-offset: 4px–6px`).
+- Accessible Lightbox modal in `DestinationPage.tsx`: `role="dialog"`, `aria-modal="true"`, `main` marked `inert`, `Escape` / `ArrowLeft` / `ArrowRight` keyboard handlers, `Tab`/`Shift+Tab` focus trap, restores focus to opener button on close, locks/unlocks `window.__lenis`.
+- `aria-live="polite"` region on Explore filter result count.
+- `.intro` overlay uses `pointer-events: none` (with `pointer-events: auto` on `.skip`) and transfers focus to `#top` on completion or skip.
+
+### Design Decisions Already Made
+- Replaced early experimental gradient overrides (`app/v1-colors.css`, deleted in `c2724a8`) with flat token variables in `app/globals.css`.
+- Removed rotating circular badge, 3-dot timeline, and vertical bar from "The Idea" section (`components/home/IdeaSection.tsx`).
+- Kept `SplitHeading` (`components/destination/Primitives.tsx`) as a static fragment wrapper `<>{children}</>` to protect editorial calm.
+- Styled draft destinations visibly in development via `.draft-badge` (terracotta badge) while excluding drafts entirely from production static builds.
+
+### Things That Must NOT Be Changed Without Approval
+- Palette tokens, font stack (`Instrument Serif`, `Inter`, `Unbounded` wordmark), and light/dark `.dark` contracts.
+- `components/destination/Primitives.tsx` (`Reveal` / `SplitHeading`) behavior and `MotionProvider.tsx` `?motion=off` contract.
+- Calm reading zones policy (no scroll-scrubbing, no continuous motion).
+- Fact provenance schema (`sources`, `lastVerified`) and image audit rules (`audit-images.ts`, `audit-publish.ts`).
+- Production filtering (`status === 'published'` gate in `generateStaticParams`, `DestinationRoute`, `ExplorePage`, `StatePage`, and homepage `featuredDestinations`).
+
+---
+
+## 4. Technology Stack
+
+| Layer | Technology / Package | Exact Version (`package.json`) | Notes |
+|---|---|---|---|
+| **Framework** | `next` (App Router) | `^14.2.5` (`14.2.35` installed per build logs) | Static Site Generation (`SSG`) for `/destinations/[id]` & `/states/[slug]`; client interactivity for `/` & `/explore` |
+| **UI Library** | `react`, `react-dom` | `^18.3.1` | React 18; `createPortal` used for Gallery lightbox |
+| **Language** | `typescript` | `^5.5.4` | `strict: true`, `noEmit: true`, `moduleResolution: "bundler"` |
+| **Styling** | Vanilla CSS (`app/*.css`) | Native | 9 modular CSS files imported via `app/layout.tsx` (no Tailwind / CSS-in-JS) |
+| **Fonts** | `next/font/google` | Built into Next 14 | `Instrument_Serif`, `Inter`, `Unbounded` |
+| **Animation** | `gsap` (`ScrollTrigger`), `lenis` | `gsap ^3.13.0`, `lenis ^1.3.4` | Single Lenis + GSAP ticker setup |
+| **Data & Content** | TypeScript modules (`data/*.ts`), CSV, JSON | Native | `data/destinations.ts`, `data/states.ts`, `data/images.ts`, `data/seed/destinations.csv`, `image-credits.csv` |
+| **Image Handling** | `next/image` via `RegistryImage` | Built into Next 14 | Local assets in `public/destination/` only; dev missing-image placeholder |
+| **Script Runner** | `tsx` | `^4.23.15` | Executes all audit, seed, and credit CLI scripts in `scripts/` |
+| **Linting** | `eslint`, `eslint-config-next` | `^8.57.1`, `^14.2.5` | Configured via `.eslintrc.json` (`extends: next/core-web-vitals`) |
+| **Type Defs** | `@types/node`, `@types/react`, `@types/react-dom` | `^20.14.12`, `^18.3.3`, `^18.3.0` | — |
+
+*(Note: No `next.config.js`/`mjs`/`ts`, Tailwind config, testing framework like Jest/Playwright, or backend database exists in the repository.)*
+
+---
+
+## 5. Project Architecture
+
+### Directory & File Structure (`C:\dev\DZONGA`)
+```text
+DZONGA/
+├── app/
+│   ├── layout.tsx                  # Root layout: Google Fonts, CSS imports, MotionProvider
+│   ├── page.tsx                    # Homepage: Intro overlay, Nav, Menu overlay, Hero, IdeaSection, Featured Cards, Treasures, Footer
+│   ├── credits/page.tsx            # /credits route rendering all registered images + creator/license links
+│   ├── explore/page.tsx            # /explore route (Suspense boundary -> ExploreClient with getVisibleDestinations())
+│   ├── states/page.tsx             # /states index listing 28 States & 8 Union Territories
+│   ├── states/[slug]/page.tsx      # /states/[slug] SSG route -> StatePage
+│   ├── destinations/[id]/page.tsx  # /destinations/[id] SSG route -> DestinationPage (notFound in prod for drafts)
+│   ├── globals.css                 # Core palette, nav, hero, IdeaSection, cards, treasures, footer, intro, menu, credits, reduced-motion & [data-motion='off']
+│   ├── destination.css             # Core destination hero, quick-facts, why-visit, mobile rules
+│   ├── destination-template.css    # Destination hero image cover, things-to-do, gallery/lightbox, nearby, PracticalGuide, StayAndEat, TravellerNotes
+│   ├── verified-facts.css          # Verified travel facts & <details> source accordion styles
+│   ├── explore.css                 # Explore sidebar, cards, treasure pill colors, responsive & motion guards
+│   ├── states.css                  # State index & state detail page styles, responsive & motion guards
+│   ├── intro-transition.css        # Intro wipe keyframe backup & reduced-motion rule
+│   └── image-fallback.css          # .image-pending fallback container styles
+├── components/
+│   ├── destination/
+│   │   ├── DestinationPage.tsx     # Full destination template (13 sub-components + footer)
+│   │   └── Primitives.tsx          # Reveal (useGsapSection wrapper) and SplitHeading (passthrough)
+│   ├── explore/
+│   │   └── ExploreClient.tsx       # Client-side URL-param filtering (state, treasure, month)
+│   ├── home/
+│   │   └── IdeaSection.tsx         # 12-column "The idea" homepage chapter with Ladakh hero & 5 treasure pills
+│   ├── images/
+│   │   └── RegistryImage.tsx       # Wrapper around next/image with dev-only "Image pending" error fallback
+│   ├── motion/
+│   │   └── MotionProvider.tsx      # Lenis + GSAP ticker setup, ?motion=off / prefers-reduced-motion handling, useGsapSection hook
+│   └── state/
+│       └── StatePage.tsx           # Renders state hero, intro, destination cards (filtered in prod), and optional facts
+├── data/
+│   ├── destinations.ts             # Destination TypeScript schema + all 36 destination records + lookup helpers
+│   ├── states.ts                   # 36 States/UTs + destination ID mappings + getState()
+│   ├── images.ts                   # ImageRecord types, localFiles array, imageOverrides, generated images map, formatLicense()
+│   ├── image-requests.json         # Search queries for Commons fetcher (currently Ladakh-only)
+│   └── seed/destinations.csv       # Seed CSV mapping 28 new destinations to states & treasure tags
+├── lib/
+│   └── motion.ts                   # Immutable motion token definitions (durations, easings, rise, stagger)
+├── public/destination/             # 36 state/UT folders (.gitkeep) + 3 cleared .jpg assets (kerala, ladakh, meghalaya)
+├── scripts/                        # tsx CLI tools for audits, seeding, Commons fetching, credit CSV sync
+├── _originals/                     # Uncommitted/gitignored high-res originals of the 3 cleared images
+├── _quarantine/                    # Gitignored quarantined/unverified legacy image assets (56 files)
+├── image-credits.csv               # Tracking CSV synced with data/images.ts (currently 3 cleared rows)
+├── image-sources.csv               # Gitignored source provenance sheet used by prefill/report scripts
+├── MOTION.md                       # Motion rules, tokens, calm zones, ?motion=off contract
+├── MOTION_AUDIT.md                 # Phase 0 baseline animation audit
+├── package.json / tsconfig.json / .eslintrc.json / .gitignore
+```
+
+### Routing & Visibility Model
+- **`/` (`app/page.tsx`)**: Client component. Renders `featuredDestinations` (`ladakh`, `alleppey`, `cherrapunji`) filtered by `NODE_ENV !== 'production' || dest?.status === 'published'`.
+- **`/explore` (`app/explore/page.tsx`)**: Calls `getVisibleDestinations()` server-side (`destinations.filter(d => d.status === 'published')` in production; all `destinations` in dev) inside `<Suspense>`, passing them to `ExploreClient`.
+- **`/states` (`app/states/page.tsx`)**: Lists all 28 States and 8 UTs statically.
+- **`/states/[slug]` (`app/states/[slug]/page.tsx`)**: `generateStaticParams()` emits all 36 state slugs. `StatePage` filters linked destinations to `published` only in production.
+- **`/destinations/[id]` (`app/destinations/[id]/page.tsx`)**: `generateStaticParams()` calls `getVisibleDestinations()` (thus generating **3** static destination pages in production build—alongside static `/`, `/_not-found`, `/credits`, `/explore`, `/states`, and 36 `/states/[slug]` = **46 pages total**). In production, requesting a `draft` ID invokes `notFound()`.
+- **`/credits` (`app/credits/page.tsx`)**: Lists all entries in `images` (`data/images.ts`) with clickable `sourceUrl` and `licenseUrl`.
+
+### Component Interaction & Data Rendering Patterns
+- **Root Wrapping:** `RootLayout` applies Google Font CSS variables on `<html>` and wraps `{children}` in `<MotionProvider>`.
+- **Section Reveal:** Editorial sections wrap content in `<Reveal className="...">` (`components/destination/Primitives.tsx`), which attaches `useGsapSection(ref)` for entrance animation when motion is enabled.
+- **Dual Property Support in `DestinationPage.tsx`:** Older Wave 1 / Alleppey entries placed fields at top-level or inside `editorial`. `DestinationPage` supports both via `d.editorial?.stayAndEat ?? d.stayAndEat`, `d.editorial?.practicalGuide ?? d.practicalGuide`, and `d.editorial?.travellerNotes ?? d.travellerNotes`.
+- **Adaptive Destination Labels:** In both `VerifiedFacts` and `PracticalGuide`, `DestinationPage` derives elevation metrics via `getAltitudeMetrics()` and `formatAltitudeSummary()`, reading structured `{ label, elevation }` entries (`base`, `highPoint`) so each high-altitude destination (`ladakh`, `spiti-valley`, `tawang`, or future entries) renders its own place labels (`Leh base elevation`/`Khardung La`, `Kaza base elevation`/`Kunzum Pass`, `Tawang base elevation`/`Sela Pass`). Transit headings similarly adapt (`'Air, rail, road & water'`, `'Houseboat access:'`, `'Ferry routes:'` for `alleppey`, else `'Air, rail & road access'`, `'Local transit:'`, `'Regional connectivity:'`).
+
+---
+
+## 6. Features Already Implemented
+
+### Pages (Completed)
+- **Homepage (`/`)**:
+  - One-time session intro sequence (`.intro`) with `.peaks` stagger animation, `"Skip intro"` button, `?motion=off` & `prefers-reduced-motion` instant bypass.
+  - Top bar navigation + full-screen `.menu-overlay` with keyboard/click close.
+  - Dark hero section featuring Ladakh Pangong Tso cover image via `RegistryImage`, `/credits` link, and circle anchor link.
+  - Redesigned `"The idea"` chapter (`IdeaSection.tsx`): 12-column grid, Ladakh hero photo with attribution `<figcaption>`, `"Explore the treasures"` CTA -> `/explore`, 5 treasure filter pills -> `/explore?treasure=<slug>`.
+  - `"Where will you go next?"` featured 3-card staggered perspective showcase (`Ladakh`, `Alleppey`, `Cherrapunji`) with dev draft-badge support.
+  - `"The five treasures"` dark list (`Places`, `Culture`, `Food`, `Nature`, `Stories`) + footer.
+- **Explore Page (`/explore`)**:
+  - Multi-filter sidebar with URL query-parameter state (`?state=...&treasure=...&month=...`): multi-select State/UT checkboxes (only states with visible destinations shown), multi-select Treasure checkboxes, Month selector (`1–12`), `"Clear all"` and empty-state `"Reset filters"` actions, `"Image pending"` placeholder card for draft destinations without images, `"Draft"` badges in dev.
+- **States Index (`/states`) & State Detail Pages (`/states/[slug]`)**:
+  - Complete index of 28 states and 8 union territories; individual state pages showing state hero, intro (or `"Content coming soon."` fallback when omitted), destination cards, and draft badges in dev.
+- **Destination Pages (`/destinations/[id]`)**:
+  - `Hero` (full-bleed `RegistryImage`, gradient shade, region/tier eyebrow, title + italic tagline, state & tags, dev draft badge, creator/license credit).
+  - `QuickFacts` (ideal duration, languages).
+  - `VerifiedFacts` (airport, railhead, best season, roads, permits, altitude with `"Last verified <Month Year>"` & expandable `<details>Sources</details>`).
+  - `WhyVisit` (numbered editorial narrative).
+  - `HowToReach` (airport & railhead fact cards).
+  - `ThingsToDo` (editorial `thingsToDo` list, falling back to `treasures` if omitted).
+  - `Gallery` (2-column figure grid + accessible portal Lightbox modal with `inert` background, `Escape`/Arrow/Tab trap, Lenis scroll lock).
+  - `StayAndEat` (grouped `"Where to stay"` and `"Food specialties"` cards).
+  - `PracticalGuide` (permits card, altitude warning metrics + acclimatisation rule, stay pacing card, best season card, air/rail/road/local-transit card with source links).
+  - `TravellerNotes` (numbered 3-column guidance cards for rules, etiquette, packing).
+  - `NearbyPlaces` (linked destination cards in dev or when target destination is published; unlinked informational cards when target stub does not exist).
+- **Credits Page (`/credits`)**: Renders every entry in `images` with background image preview, alt text, creator link, and formatted license link.
+
+### Partially Implemented / Stubbed / Incomplete Features
+- **`Reels()` and `Videos()`** (`components/destination/DestinationPage.tsx:314, 515`): Both are placeholders returning `null`.
+- **`SplitHeading`** (`components/destination/Primitives.tsx:5`): Passthrough `<>{children}</>` with no split-text animation.
+- **Homepage Menu & Treasures Links (`app/page.tsx:112, 215`)**: Menu overlay links and `.treasures` links still point to `#explore` on the homepage rather than `/explore?treasure=<slug>` (unlike `IdeaSection.tsx`, which links directly to `/explore?treasure=<slug>`).
+- **State `intro` / `heroImage` / `facts`**: `StateRecord` fields `intro`, `heroImage`, and `facts` are optional and currently unpopulated in `data/states.ts`, so state pages display `"Content coming soon."`.
+- **Budget & QuickFacts Population**: `ladakh`, `alleppey`, and `cherrapunji` still have empty strings for several `quickFacts` fields (`idealDuration`, `bestSeason`, `budget`), whereas Waves 2–3 populate `quickFacts`. Note also that `QuickFacts` component only renders `idealDuration` and `languages` (budget is not rendered anywhere in UI).
+
+### SEO Implemented
+- Static `metadata` export in `app/layout.tsx` (`title`, `description`).
+- Dynamic `generateMetadata` in `app/destinations/[id]/page.tsx` and `app/states/[slug]/page.tsx` (omitting metadata `{}` for hidden draft destinations in production).
+- **Missing SEO:** No `robots.txt`, `sitemap.xml`, OpenGraph (`og:image`), or JSON-LD structured data exists yet.
+
+---
+
+## 7. Destination Content System
+
+### Schema (`data/destinations.ts`)
+- `Treasure`: `'places' | 'culture' | 'food' | 'nature' | 'stories'`
+- `FactSource`: `{ label: string; url: \`https://${string}\` }`
+- `VerifiedFact<T>`: `{ value: T; sources: FactSource[]; lastVerified: string; note?: string }`
+- `Destination`:
+  - Identity & gating: `id`, `status: 'draft' | 'published'`, `tier: 'flagship' | 'standard' | 'light'`, `title`, `name?`, `state` (must match a `slug` in `data/states.ts`), `region?`, `treasureTags?`, `treasures?`, `moods?`, `tagline?`, `lastVerified?`.
+  - `quickFacts?`: `idealDuration`, `bestSeason`, `nearestAirport`, `nearestRailway`, `languages`, `budget`.
+  - `facts?`:
+    - `bestSeason`: `VerifiedFact<{ summary: string; months?: number[] }>`
+    - `nearestAirport`: `VerifiedFact<{ name: string; city?: string; iata: string; alternative?: { name: string; iata: string }; summary?: string }>`
+    - `nearestRailway`: `VerifiedFact<{ station: string; summary?: string }>`
+    - `roads`: `VerifiedFact<{ summary: string }>`
+    - `permits`: `VerifiedFact<{ summary: string }>`
+    - `altitude`: `VerifiedFact<{ base?: AltitudeMetric; highPoint?: AltitudeMetric; leh?: string; khardungLa?: string; advice: string }>` where `AltitudeMetric = { label: string; elevation: string }` (`base`/`highPoint` used across `ladakh`, `spiti-valley`, `tawang`; optional `leh`/`khardungLa` fields kept for backward compatibility).
+  - Media: `images?: ImageId[]`, `gallery?: ImageId[]`
+  - Editorial: `whyVisit?: string[]`, `editorial?: { thingsToDo, nearby, stayAndEat, travellerNotes, practicalGuide }` (plus legacy top-level mirrors `stayAndEat`, `travellerNotes`, `practicalGuide`, `nearby`).
+
+### Destination IDs & 100% State/UT Coverage (36 Destinations)
+Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** unique destinations (one per state/UT):
+- **Published (3):** `ladakh`, `alleppey` (`kerala`), `cherrapunji` (`meghalaya`).
+- **Non-Empty Researched Drafts (15):**
+  - **Wave 1 Drafts (5):** `varanasi`, `jaipur`, `hampi`, `amritsar`, `kutch`. *(Have `facts`, `whyVisit`, `thingsToDo`, `nearby`; lack `stayAndEat`/`travellerNotes`/`roads`/`quickFacts` and cleared `images`).*
+  - **Wave 2 Drafts (5):** `spiti-valley`, `khajuraho`, `madurai`, `rishikesh`, `darjeeling`. *(Full `facts`, `whyVisit`, `thingsToDo`, `stayAndEat`, `travellerNotes`, `nearby`, `quickFacts`; lack cleared `images`).*
+  - **Wave 3 Drafts (5 — recovered from `489a1c5`):** `araku-valley`, `tawang`, `kaziranga`, `bodh-gaya`, `chitrakote-falls`. *(Full `facts`, `whyVisit`, `thingsToDo`, `stayAndEat`, `travellerNotes`, `nearby`, `quickFacts`; lack cleared `images`).*
+- **Empty Seeded Draft Stubs (18):** `old-goa`, `kurukshetra`, `netarhat`, `ajanta-ellora`, `loktak-lake`, `aizawl`, `kohima`, `konark`, `gangtok`, `hyderabad`, `agartala`, `havelock-island`, `rock-garden`, `diu`, `old-delhi`, `srinagar`, `agatti-island`, `puducherry`.
+
+### Validation & Publishing Rules
+1. **`scripts/audit-facts.ts`**:
+   - Verifies every `destination.state` matches `states` in `data/states.ts`.
+   - Verifies every fact has `>= 1` source, every source URL begins with `https://`, `lastVerified` matches `YYYY-MM-DD` and is not in the future (`age >= 0`).
+   - Marks facts older than 365 days as `stale`, and `permits` / `roads` older than 90 days as `fast-changing-stale` (warning statuses in table; does not fail exit code unless errors exist).
+   - Verifies `bestSeason.value.months` (when present) only contains integers `1..12`.
+2. **`scripts/audit-images.ts`**:
+   - Scans `data`, `app`, `components`, `content`, `public` for banned `pinterest` / `pinimg.com` references.
+   - Validates every record in `images` (`data/images.ts`): `status === 'cleared'`, valid `imageLicenses`, `alt` doesn't start with `'Unverified'`, required `creator`/`alt`/`licenseUrl`/`sourceUrl` (or AI fields if `ai-generated`), local file exists in `public/`.
+   - Validates destination `state` slugs and `destination.images` IDs.
+   - Bans external `http(s)` image URLs and CSS `url(http...)` across `app/`, `components/`, `data/` (except `data/images.ts` provenance fields).
+   - Warns on unreferenced images in `images`.
+3. **`scripts/audit-publish.ts`**:
+   - Skips `status === 'draft'` destinations.
+   - Fails if any `status === 'published'` destination lacks: (a) `images[0]` present in `data/images.ts`, (b) non-empty `whyVisit`, or (c) non-empty `facts`.
+4. **Image Workflow Helpers (`scripts/`)**:
+   - `seed-destinations.ts`: Reads `data/seed/destinations.csv`, idempotently appends missing stubs to `data/destinations.ts`, updates `stateDestinations` in `data/states.ts`, creates `public/destination/<state>/.gitkeep`.
+   - `fetch-commons-images.ts`: Rate-limited Wikimedia Commons API fetcher (requires `COMMONS_CONTACT_EMAIL` env var, enforces `>= 1600px` width, CC0/Public Domain/CC-BY/CC-BY-SA excluding NC/ND, caches in `.cache/commons`, registers as `placeholder`).
+   - `export-image-credits.ts` -> `prefill-image-credits.ts` -> manual verification (`verified = "yes"`) -> `import-image-credits.ts` -> `sync-image-registry.ts` -> `report-image-credits.ts` (quarantines unproven files to `_quarantine/`).
+
+---
+
+## 8. Completed Development Waves (Verified via Git History)
+
+| Commit(s) | Date | Wave / Milestone | Key Summary & Files Changed | Verification Noted |
+|---|---|---|---|---|
+| `3bd0bf5` | `2026-11-11` | **Initial Foundation** | Created Next.js 14 site, 3 published destinations (`ladakh`, `alleppey`, `cherrapunji`), `data/images.ts` (3 local photos), `data/states.ts`, `MotionProvider`, audit & image credit scripts (`42 files`). | Initial audits passing |
+| `0959cc6`..`f3bccf1` | `2026-11-11`–`16` | **V1 Visual & Idea Experiments** | Added experimental `app/v1-colors.css`, interactive idea experiments, removed orbit decoration (`b1de2f6`), redesigned Idea section (`f3bccf1`). | — |
+| `c2724a8` | `2026-11-16` | **Colour & CSS Consolidation Pass** | Replaced `app/v1-colors.css` with unified CSS variables in `app/globals.css`, consolidated CSS across routes, added `.eslintrc.json` + ESLint packages (`14 files`). | `eslint` / build pass |
+| `2035a4f` | `2026-11-24` | **Wave 1 + Seeding + Alleppey + IdeaSection** | Created `components/home/IdeaSection.tsx` (12-col layout + 5 treasure pills); created `data/seed/destinations.csv` & `scripts/seed-destinations.ts` seeding 28 states/UTs; created `scripts/audit-publish.ts`; added Wave 1 researched drafts (`varanasi`, `jaipur`, `hampi`, `amritsar`, `kutch` — kept `draft`, commit msg said "publish"); added `StayAndEat`, `PracticalGuide`, `TravellerNotes` for Alleppey in `DestinationPage.tsx`; upgraded `audit-images.ts` & `import-image-credits.ts`; optimized hero JPEGs (Originals backed up in `_originals/`) (`61 files`). | 29 facts, 3 images, 3 published, build 46 pages |
+| `22a5e08` | `2026-11-27` | **Motion Phase 0 & Phase 1** | Added `MOTION_AUDIT.md`, `MOTION.md`, `lib/motion.ts`; fixed `.treasure-list a` `padding-left` layout trigger to `transform: translateX(14px)`; wrapped card hover transitions in `@media (hover: hover) and (pointer: fine)`; added reduced-motion rules across `explore.css`, `states.css`, `destination-template.css`, `globals.css`; added `?motion=off`, `window.__motionOff`, `sessionStorage`, `data-motion="off"` in `MotionProvider.tsx` and `app/page.tsx` (`9 files`). | Full verification & `?motion=off` checks |
+| `c0225d1` | `2026-11-27` | **Wave 2 Data Research** | Researched & drafted `spiti-valley`, `khajuraho`, `madurai`, `rishikesh`, `darjeeling` (`facts`, `whyVisit`, `thingsToDo`, `stayAndEat`, `travellerNotes`, `nearby`, `quickFacts`) + added `PracticalGuide` / `StayAndEat` / `TravellerNotes` wiring in `DestinationPage.tsx` (`2 files`). | Audits, `tsc`, `lint`, `build` |
+| `3ef82d5` | `2026-11-27` | **Wave 2 Destination Pages Polish** | Refined `components/destination/DestinationPage.tsx` so `PracticalGuide` elevation labels (`Base elevation` / `High pass`) and transit labels (`Air, rail & road access`, `Local transit:`, `Regional connectivity:`) adapt cleanly for non-Ladakh and non-Alleppey destinations (`1 file`). | 55 facts, 3 images, 3 published, `tsc`, `lint`, 46/46 build |
+| `0727266`, `945c189`, `011a6a3`, `57047e9`, `489a1c5` | `2026-11-27`–`28` | **Wave 3 Research & Drafting** | Researched & committed 5 Wave 3 drafts individually in `data/destinations.ts`: `araku-valley`, `tawang`, `kaziranga`, `bodh-gaya`, `chitrakote-falls` (`5 commits`, `data/destinations.ts` only). | 81 facts, 3 images, 3 published, `tsc`, `lint`, 46/46 build |
+
+---
+
+## 9. Current Project Status (Phase 2 Finalized `2026-12-03`)
+
+### Completed & Stabilized State (Phase 2 Checkpoint `2026-12-03`)
+- Design system, typography, CSS tokens, and accessible responsive layouts across `/`, `/explore`, `/states`, `/states/[slug]`, `/destinations/[id]`, and `/credits`.
+- Motion Phase 0 audit + Phase 1 implementation (`lib/motion.ts`, `MOTION.md`, `?motion=off`, touch guards, reduced motion).
+- 100% India state/UT seeding (`36` unique destinations in `data/destinations.ts` mapped 1:1 to all `36` states/UTs in `data/states.ts`, `0` duplicates, `0` missing refs).
+- **3 published destinations** with cleared imagery (`ladakh`, `alleppey`, `cherrapunji`).
+- **15 non-empty draft destinations** across Waves 1, 2, and 3 (`araku-valley`, `tawang`, `kaziranga`, `bodh-gaya`, `chitrakote-falls` verified intact against `489a1c5`).
+- **18 empty seeded draft stubs** ready for future research waves.
+- **All TypeScript, `npm test` (`test:audit-facts` + `test:altitude`), ESLint, fact/image/publish audits, and `next build` (`46/46` pages) are GREEN.**
+
+### Recovery & Phase 2 Finalization History (`2026-12-01` -> `2026-12-03`)
+- On `2026-12-01`, an uncommitted edit in `data/destinations.ts` accidentally reverted the 5 Wave 3 records to empty stubs and left a stray period syntax error on `rishikesh.facts.bestSeason.value.months` (`[9, 10, 11, 12, 1, 2, 3, 4, 5].`), breaking `tsc`, audits, and builds.
+- During stabilization (`2026-12-02`–`2026-12-03`), the stray `.` was fixed to `,` and all 5 Wave 3 records were restored and verified intact against `489a1c5`.
+- During **Phase 2 Baseline Stabilization & Finalization (`2026-12-03`)**:
+  - **Rishikesh seasonal info audited & source-verified (`data/destinations.ts`):** Confirmed `months: [9, 10, 11, 12, 1, 2, 3, 4, 5]` with source-grounded prose separating `September–November` & `February–April` comfortable exploration, cold-night `December–January` (`5.3°C–27.2°C` Dec, `5.4°C–24.4°C` Jan per Incredible India), steep Apr–May daytime highs (`17.4°C–42.8°C` Apr, `20.7°C–45.7°C` May), UTDB's `September–June` Ganga rafting season, and heavy monsoon rains (`July–August` peak rainfall per Dehradun NIC climate data, when UTDB advises avoiding rafting). Replaced the generic UTDB homepage URL and misrouted NIC URL on `bestSeason` with direct authoritative URLs (`incredibleindia.gov.in/en/uttarakhand/rishikesh`, `uttarakhandtourism.gov.in/destination/rishikesh`, `uttarakhandtourism.gov.in/feel-thrill/river-rafting`, `dehradun.nic.in/climate/`, `dehradun.nic.in/tourist-place/dehradun/`) and stripped unsupported estimates.
+  - **Altitude rendering made data-driven (`data/destinations.ts` + `components/destination/DestinationPage.tsx`):** Added `AltitudeMetric` (`base`, `highPoint`) populated from existing sourced data for `ladakh`, `spiti-valley`, and `tawang`, plus `getAltitudeMetrics()` and `formatAltitudeSummary()`, eliminating hardcoded `Leh` / `Khardung La` labels across `VerifiedFacts` and `PracticalGuide`.
+  - **Permanent regression test integrated (`scripts/test-altitude-render.ts`, `package.json`):** Moved the SSR altitude regression suite into `scripts/test-altitude-render.ts` and exposed `npm run test:altitude` and `npm test`.
+
+### Incomplete Features, Known Limitations & Technical Debt
+1. **Image Pipeline Stabilization & Licensing Clearance (Primary Next Blocker):** Only `3` images exist in `public/destination/` and `data/images.ts` (`ladakh`, `alleppey`, `cherrapunji`). All `15` researched drafts (Waves 1–3) remain `status: 'draft'` and hidden from production until Wikimedia Commons / Unsplash photography is sourced, downloaded, verified in `image-credits.csv`, and cleared in `data/images.ts` (`_quarantine/` holds `56` unverified legacy assets).
+2. **Intentional Dual Section Presentation in `DestinationPage.tsx`:** `DestinationPage.tsx` renders concise facts in `<VerifiedFacts />` + `<HowToReach />` and richer cards in `<PracticalGuide />`. Pre-existing design, not a defect, though worth keeping consistent when editing destination views.
+3. **Wave 1 & Early-Published Feature Parity Gap:** Wave 1 drafts (`varanasi`, `jaipur`, `hampi`, `amritsar`, `kutch`) lack `stayAndEat`, `travellerNotes`, `roads`, `region`, `tagline`, and `quickFacts` (unlike Waves 2 & 3). Similarly, `cherrapunji` lacks `stayAndEat`/`travellerNotes` and `roads`, and `alleppey` lacks top-level `tagline`/`region`/`quickFacts` strings.
+4. **Homepage Navigation Links:** `menu-overlay` links (`app/page.tsx:112`) and `.treasures` links (`app/page.tsx:215`) still link to `#explore` rather than `/explore?treasure=<slug>`.
+5. **Minor Code Hygiene / Debt:**
+   - Unused `.manifesto` / `.manifesto-copy` CSS classes remain in `app/globals.css:251, 845–847` (replaced by `IdeaSection`).
+   - `MotionProvider.tsx` checks `prefers-reduced-motion` on mount only (no `matchMedia.addEventListener('change', ...)` listener) and passes literal `duration: .8` in `useGsapSection` rather than a token from `lib/motion.ts`.
+   - `data/destinations.ts` mirrors `nearby` inside `editorial.nearby` and top-level `nearby: string[]`, though `DestinationPage.tsx` only reads `d.editorial?.nearby`.
+   - No E2E browser test runner (e.g., Playwright) exists beyond the `tsx` verification scripts (`scripts/test-audit-facts.ts` and `scripts/test-altitude-render.ts`).
+   - Referenced `nearby` slugs without destination entries (e.g., `leh`, `sarnath`, `borra-caves`, `kaza`) render as non-linked `<div>` cards in `NearbyPlaces`.
+   - Stale non-Git snapshot still exists at `%USERPROFILE%\OneDrive\Desktop\DZONGA`.
+
+---
+
+## 10. Current Task Status
+
+- **Latest Completed Task (`2026-12-03`):** Phase 2 Finalization & Git Checkpoint (`fix: stabilize destination season data and altitude rendering`):
+  1. Verified `rishikesh` seasonal numbers, rafting windows, and temperature bounds directly against `incredibleindia.gov.in`, `uttarakhandtourism.gov.in` (`/destination/rishikesh` & `/feel-thrill/river-rafting`), and `dehradun.nic.in` (`/climate/` & `/tourist-place/dehradun/`), replacing generic homepage/misrouted citations and removing unverified estimates.
+  2. Confirmed all five recovered Wave 3 records (`araku-valley`, `tawang`, `kaziranga`, `bodh-gaya`, `chitrakote-falls`) remain intact relative to `489a1c5` (with only `tawang.facts.altitude.value` upgraded to `AltitudeMetric`).
+  3. Moved the altitude SSR regression suite into [`scripts/test-altitude-render.ts`](scripts/test-altitude-render.ts) and wired `"test"` and `"test:altitude"` in `package.json`.
+  4. Verified full `tsc`, `npm test`, all three `audit:*` gates, `next lint`, and `next build` (`46/46` routes).
+- **Recommended Next Task:**
+  1. Begin **Image Pipeline Stabilization & Clearance** (`scripts/fetch-commons-images.ts` / `image-credits.csv` / `data/images.ts`) for existing drafted destinations before publishing any Wave 1–3 records.
+
+---
+
+## 11. Verification & Quality Assurance
+
+### Available Verification Commands (`C:\dev\DZONGA`)
+
+| Command | Validates | Latest Run Result (`2026-12-03`) |
+|---|---|---|
+| `npx tsc --noEmit` | Full TypeScript strict typecheck across workspace | **PASS** — Exit `0` (`0` errors) |
+| `npm test` | Sequential test suite (`test:audit-facts` && `test:altitude`) | **PASS** — `Fact-date tests passed` & `Altitude rendering tests passed: ladakh, spiti-valley, tawang, custom-generic, alleppey, rishikesh.` |
+| `npm run test:audit-facts` | Unit assertions on `factAge()` in `scripts/test-audit-facts.ts` (today, future, stale) | **PASS** — `Fact-date tests passed: today, future date, and stale date.` |
+| `npm run test:altitude` | Helper + SSR component assertions in `scripts/test-altitude-render.ts` across `ladakh`, `spiti-valley`, `tawang`, synthetic metrics, `alleppey`, `rishikesh` | **PASS** — `Altitude rendering tests passed: ladakh, spiti-valley, tawang, custom-generic, alleppey, rishikesh.` |
+| `npm run audit:facts` | State slug validity, HTTPS source URLs, `YYYY-MM-DD` date validity, staleness (>365d / >90d for `permits`/`roads`), `bestSeason.months` (`1..12`) | **PASS** — `Fact audit: 81 facts, 0 errors` (all `'ok'`, `rishikesh.bestSeason` age `0`, others `6–24` days) |
+| `npm run audit:images` | No Pinterest refs, cleared image status & licenses, required credits/files in `public/`, no external image URLs in `app/components/data/CSS`, unreferenced warnings | **PASS** — `Image audit: 3 total, 3 cleared, 0 errors, 0 warnings` (`cc-by=1`, `cc-by-sa=2`) |
+| `npm run audit:publish` | Every `status: 'published'` destination has cleared hero image, non-empty `whyVisit`, non-empty `facts` | **PASS** — `Publish audit: 3 published destinations, 0 errors` |
+| `npm run lint` | `next lint` (`eslint-config-next` Core Web Vitals) | **PASS** — `✔ No ESLint warnings or errors` |
+| `npm run build` | Sequential gate: `audit:images && audit:facts && audit:publish && next build` | **PASS** — Compiled & generated `46/46` static pages (`/`, `/_not-found`, `/credits`, `/destinations/[id]` × 3, `/explore`, `/states`, `/states/[slug]` × 36) |
+| `git diff --check` | Trailing whitespace / conflict markers in tracked changes | **PASS** — Exit `0`, no whitespace/marker errors |
+
+### Utility Scripts (`package.json`)
+- `npm run seed:destinations` — Idempotently seeds `data/seed/destinations.csv` into `data/destinations.ts` and `data/states.ts`.
+- `npm run images:fetch` — Runs `scripts/fetch-commons-images.ts` (requires `COMMONS_CONTACT_EMAIL`).
+- `npm run credits:export` / `credits:prefill` / `credits:import` / `credits:sync` / `credits:report` — Image credit CSV pipeline.
+
+---
+
+## 12. Git & Development Workflow
+
+- **Current Branch:** `main` (tracking `origin/main`)
+- **Recent History Summary (`489a1c5` -> Phase 2 checkpoint):**
+  - Phase 2 local checkpoint (`2026-12-03`) — `fix: stabilize destination season data and altitude rendering` (`components/destination/DestinationPage.tsx`, `data/destinations.ts`, `package.json`, `scripts/test-altitude-render.ts`, `DZONGA_PROJECT_CONTEXT.md`)
+  - `489a1c5` — `wave 3: research and draft Chitrakote Falls practical guide, stay & eat, and notes`
+  - `57047e9` — `wave 3: research and draft Bodh Gaya practical guide, stay & eat, and notes`
+  - `011a6a3` — `wave 3: research and draft Kaziranga practical guide, stay & eat, and notes`
+  - `945c189` — `wave 3: research and draft Tawang practical guide, stay & eat, and notes`
+  - `0727266` — `wave 3: research and draft Araku Valley practical guide, stay & eat, and notes`
+  - `3ef82d5` — `wave 2: add destination pages for Spiti Valley, Khajuraho, Madurai, Rishikesh, Darjeeling`
+  - `c0225d1` — `wave 2: draft Spiti, Khajuraho, Madurai, Rishikesh, Darjeeling`
+  - `22a5e08` — `motion: phase 0 audit + phase 1 system (tokens, touch guards, motion=off)`
+- **Checkpoint Contents:**
+  - `components/destination/DestinationPage.tsx` — data-driven altitude rendering via `getAltitudeMetrics()` and `formatAltitudeSummary()` across `VerifiedFacts` and `PracticalGuide`.
+  - `data/destinations.ts` — syntax fix + Wave 3 verification + source-checked `rishikesh` seasonal reconciliation (`months: [9, 10, 11, 12, 1, 2, 3, 4, 5]`, direct authoritative citations, `lastVerified: '2026-12-03'`) + `AltitudeMetric` data for `ladakh`, `tawang`, `spiti-valley`.
+  - `package.json` & `scripts/test-altitude-render.ts` — permanent altitude SSR/helper regression test integrated via `npm test` and `npm run test:altitude`.
+  - `DZONGA_PROJECT_CONTEXT.md` — tracked engineering handoff document.
+- **Commit Conventions:** Lowercase scoped prefixes observed in history:
+  - `wave <N>: <summary>` (one destination or wave milestone per commit)
+  - `motion: <phase and scope>`
+  - **Rule:** Do **not** run `git checkout`, `git restore`, `git reset`, or `git commit` unless explicitly instructed by the user.
+- **Development Commands:**
+  - Run `npm run dev` inside `C:\dev\DZONGA` for local preview (shows drafts with terracotta `Draft` badges and `Image pending` boxes).
+  - Test production visibility with `npm run build && npm run start`.
+  - On Windows PowerShell, `&&` is unsupported in older shells; chain commands with `;` or wrap in `cmd /c "cd /d C:\dev\DZONGA && ..."`, or pass `git -C C:\dev\DZONGA ...`.
+
+---
+
+## 13. Roadmap
+
+### Confirmed / Recorded Plans
+1. **Complete Remaining 18 Seeded Destinations (Wave 4+):** Research from official/verified sources, populate `facts`, `whyVisit`, `thingsToDo`, `stayAndEat`, `travellerNotes`, `nearby`, and `quickFacts` for:
+   - `old-goa` (Goa), `kurukshetra` (Haryana), `netarhat` (Jharkhand), `ajanta-ellora` (Maharashtra), `loktak-lake` (Manipur), `aizawl` (Mizoram), `kohima` (Nagaland), `konark` (Odisha), `gangtok` (Sikkim), `hyderabad` (Telangana), `agartala` (Tripura), `havelock-island` (Andaman & Nicobar Islands), `rock-garden` (Chandigarh), `diu` (Dadra & Nagar Haveli and Daman & Diu), `old-delhi` (Delhi), `srinagar` (Jammu & Kashmir), `agatti-island` (Lakshadweep), `puducherry` (Puducherry).
+   - *(Typical cadence observed in Waves 2–3: 5 destinations per wave).*
+2. **Image Sourcing & Registry Clearance:** Populate `data/image-requests.json` for drafted destinations, run Wikimedia Commons / Unsplash sourcing with verified license URLs and creators, store optimized assets in `public/destination/<state-slug>/`, clear records in `data/images.ts`, and verify with `npm run audit:images`.
+3. **Progressive Publication:** Once a drafted destination has a cleared hero image, `whyVisit`, and verified `facts` (passing `audit:publish`), promote `status` from `'draft'` to `'published'`.
+4. **State Page Content (`data/states.ts`):** Populate `intro`, `heroImage`, and state-level `facts` where needed so `/states/[slug]` moves beyond `"Content coming soon."`.
+
+### Recommendations (AI Observations — Not Yet Approved Scope)
+1. **Prioritize Image Pipeline Stabilization & Clearance (Next Milestone):** Stabilize `scripts/fetch-commons-images.ts` / `image-credits.csv` / `data/images.ts` workflows and source cleared photography for existing Wave 1–3 drafts before researching additional waves or publishing new destinations.
+2. **Backfill Wave 1 & Published Records:** Bring Wave 1 (`varanasi`, `jaipur`, `hampi`, `amritsar`, `kutch`) and `cherrapunji` / `alleppey` to parity with Waves 2–3 (`stayAndEat`, `travellerNotes`, `roads`, `tagline`, `region`, `quickFacts`).
+3. **Link Homepage Menu & Treasures to `/explore`:** Update `app/page.tsx:112, 215` to route users to `/explore?treasure=<slug>` instead of `#explore` (matching `IdeaSection.tsx`).
+4. **Freshness Monitoring:** `ladakh` facts (`2026-11-09`) are `24` days old and `alleppey`/`cherrapunji` (`2026-11-11`) are `22` days old as of `2026-12-03`; `permits` and `roads` carry a 90-day `fast-changing-stale` threshold in `audit-facts.ts` (due around Feb 2027).
+5. **SEO & Testing Automation:** Add `app/sitemap.ts` and `app/robots.ts` for published routes and add Playwright visual/accessibility tests (`390px` viewport, `?motion=off`, Explore filter URL params, lightbox focus trap) alongside `npm test`.
+6. **Archive/Remove Stale Desktop Copy:** Delete or archive `%USERPROFILE%\OneDrive\Desktop\DZONGA` once confirmed unused to prevent future agent confusion.
+
+---
+
+## 14. Important Instructions for Future AI Agents
+
+1. **Verify You Are in `C:\dev\DZONGA`:** Always check `git -C C:\dev\DZONGA status --short` first. Ignore `%USERPROFILE%\OneDrive\Desktop\DZONGA`.
+2. **Always Inspect Before Modifying:** Read target files, schemas, and related CSS before making edits.
+3. **Do Not Unnecessarily Rewrite Working Components:** Preserve `Primitives.tsx`, `MotionProvider.tsx`, `RegistryImage.tsx`, `ExploreClient.tsx`, and working sections unless explicitly asked.
+4. **Preserve the Existing Design Language:** Use only existing CSS variables, `Instrument Serif` / `Inter` / `Unbounded` (wordmark only), calm reading zones, and compositor-only animations defined in `MOTION.md`.
+5. **Never Fabricate Destination Facts:** Every fact in `data/destinations.ts` must come from verified external/official sources read during the session, cite `https://` `sources` (specific sub-pages when possible), carry accurate `lastVerified`, and align `months` integers strictly with prose. Omit entry fee numbers unless explicitly verified from an official fee schedule; prefer `"ticketed, check official portal"`.
+6. **Respect Fact & Image Audit Rules:** Never add remote image URLs (`http`/`https`) in TSX/TS/CSS or reference Pinterest. Use `RegistryImage` backed by `data/images.ts` and `public/destination/`.
+7. **Keep Drafts Unflagged for Production Until Ready:** Do not change `status: 'draft'` to `'published'` unless a cleared hero image exists in `data/images.ts` and `audit:publish` passes.
+8. **Run Verification After Every Change:** Run `npm run audit:facts`, `npm run audit:images`, `npm run audit:publish`, `npx tsc --noEmit`, `npm run lint`, and `npm run build` (plus manual checks at desktop, `390px`, and `?motion=off` for UI changes).
+9. **Explain Significant Decisions & Report Exactly:** Report all modified files, exact verification command outputs/results, and any remaining gaps—never claim a check passed unless run after the final edit.
+10. **Avoid Scope Creep & Respect Architecture:** Do not introduce Tailwind, Framer Motion, external icon/UI libraries, or alter `lib/motion.ts` / `Primitives.tsx` without approval.
+11. **Work in Small, Controlled Tasks:** Tackle one milestone or destination (or wave) cleanly, verify, and stop for review.
+12. **Do Not Commit or Discard Changes Unless Explicitly Requested:** Never run `git checkout`, `git restore`, `git reset`, or `git commit` unless the user explicitly asks you to.
+
+---
+
+## 15. Handoff Instructions (Recommended Onboarding Workflow)
+
+When starting a new session on DZÖNGA, follow this sequence before making any edits:
+
+1. **Orient in the Correct Workspace:**
+   - Run `git -C C:\dev\DZONGA status --short` and `git -C C:\dev\DZONGA log -10 --oneline`.
+   - Confirm working tree state before making changes (Phase 2 baseline stabilization and tests were checkpointed on `2026-12-03`).
+2. **Read Core Contracts:**
+   - `MOTION.md` (motion rules, tokens, `?motion=off`, calm zones)
+   - `data/destinations.ts` lines 1–75 (exact TypeScript schema including `AltitudeMetric`)
+   - `data/states.ts` & `data/images.ts` (slug and image registry contracts)
+   - `scripts/audit-facts.ts`, `scripts/audit-images.ts`, `scripts/audit-publish.ts`, `scripts/test-altitude-render.ts`
+3. **Establish Baseline Health:**
+   - Run `cmd /c "cd /d C:\dev\DZONGA && npx tsc --noEmit && npm test && npm run lint && npm run audit:images && npm run audit:facts && npm run audit:publish"` (or inspect why a check fails).
+4. **Confirm Current Milestone with the User:**
+   - Check whether the next objective is **image pipeline stabilization** (`fetch-commons-images.ts` + `image-credits.csv` + `data/images.ts`) to clear photography for Wave 1–3 drafts, or starting **Wave 4** destination research across the remaining `18` empty stubs (`old-goa`, `kurukshetra`, `netarhat`, `ajanta-ellora`, `loktak-lake`, etc.).
+5. **Execute & Verify:**
+   - Make minimal, targeted edits strictly inside `C:\dev\DZONGA`, run the full verification suite after the final edit, test UI changes at desktop + `390px` + `?motion=off`, and report exact file links and command results to the user.

@@ -4,10 +4,40 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import RegistryImage from '../images/RegistryImage';
-import { type Destination, getDestination, type VerifiedFact } from '../../data/destinations';
+import { type AltitudeMetric, type Destination, getDestination, type VerifiedFact } from '../../data/destinations';
 import { formatLicense, getImage } from '../../data/images';
 import { getState } from '../../data/states';
 import { Reveal, SplitHeading } from './Primitives';
+
+type AltitudeFactValue = {
+  base?: AltitudeMetric;
+  highPoint?: AltitudeMetric;
+  leh?: string;
+  khardungLa?: string;
+  advice: string;
+};
+
+export function getAltitudeMetrics(value: AltitudeFactValue): AltitudeMetric[] {
+  const metrics: AltitudeMetric[] = [];
+  if (value.base?.elevation) {
+    metrics.push({ label: value.base.label, elevation: value.base.elevation });
+  } else if (value.leh) {
+    metrics.push({ label: 'Base elevation', elevation: value.leh });
+  }
+  if (value.highPoint?.elevation) {
+    metrics.push({ label: value.highPoint.label, elevation: value.highPoint.elevation });
+  } else if (value.khardungLa) {
+    metrics.push({ label: 'High pass', elevation: value.khardungLa });
+  }
+  return metrics;
+}
+
+export function formatAltitudeSummary(value: AltitudeFactValue): string {
+  const summary = getAltitudeMetrics(value)
+    .map((m) => `${m.label}: ${m.elevation}`)
+    .join(' · ');
+  return summary ? `${summary}. ${value.advice}` : value.advice;
+}
 
 function Hero({ d }: { d: Destination }) {
   const image = d.images?.[0] ? getImage(d.images[0]) : null;
@@ -121,7 +151,7 @@ function VerifiedFacts({ d }: { d: Destination }) {
         <FactCard label="Nearest railhead" fact={facts.nearestRailway} text={facts.nearestRailway?.value.summary || facts.nearestRailway?.value.station || ''} />
         <FactCard label="Roads" fact={facts.roads} text={facts.roads?.value.summary ?? ''} />
         <FactCard label="Permits" fact={facts.permits} text={facts.permits?.value.summary ?? ''} />
-        <FactCard label="Altitude" fact={facts.altitude} text={facts.altitude ? `Leh ${facts.altitude.value.leh} · Khardung La ${facts.altitude.value.khardungLa}. ${facts.altitude.value.advice}` : ''} />
+        <FactCard label="Altitude" fact={facts.altitude} text={facts.altitude ? formatAltitudeSummary(facts.altitude.value) : ''} />
       </div>
     </Reveal>
   );
@@ -393,14 +423,12 @@ export function PracticalGuide({ d }: { d: Destination }) {
             <small>Altitude warning</small>
             <h3>High Altitude & Acclimatisation</h3>
             <div className="altitude-metrics">
-              <div>
-                <strong>{altitude.value.leh}</strong>
-                <span>{d.id === 'ladakh' ? 'Leh base elevation' : 'Base elevation'}</span>
-              </div>
-              <div>
-                <strong>{altitude.value.khardungLa}</strong>
-                <span>{d.id === 'ladakh' ? 'Khardung La' : 'High pass'}</span>
-              </div>
+              {getAltitudeMetrics(altitude.value).map((metric) => (
+                <div key={metric.label}>
+                  <strong>{metric.elevation}</strong>
+                  <span>{metric.label}</span>
+                </div>
+              ))}
             </div>
             <p className="altitude-advice">
               <strong>Acclimatisation rule:</strong> {altitude.value.advice}
