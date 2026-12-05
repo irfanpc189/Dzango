@@ -7,5 +7,14 @@
   ,{ "destinationId": "ladakh", "query": "Nubra Valley Diskit", "count": 4 }
   ,{ "destinationId": "ladakh", "query": "Hemis Monastery", "count": 4 }
   ,{ "destinationId": "ladakh", "query": "Khardung La", "count": 4 }
-  ,{ "destinationId": "ladakh", "query": "Tso Moriri", "count": 4 }
+  ,{ "destinationId": "ladakh", "query": "Tso Moriri", "count": 4 },
+  { "destinationId": "hampi", "query": "Hampi - Hemakuta Hill, Virupaksha Temple.jpg", "count": 1 },
+  { "destinationId": "hampi", "query": "Vittala Temple - Garuda Stone Chariot - Rupesh Sarkar - 24.jpg", "count": 1 },
+  { "destinationId": "hampi", "query": "Hampi, India, Lotus Mahal.jpg", "count": 1 },
+  { "destinationId": "spiti-valley", "query": "NH505 Spiti Kaza Losar Jun18 D72 7800.jpg", "count": 1 },
+  { "destinationId": "spiti-valley", "query": "Key Monastery, Spiti Valley May 2016.jpg", "count": 1 },
+  { "destinationId": "spiti-valley", "query": "Dhankar Gompa-14-gje.jpg", "count": 1 },
+  { "destinationId": "kaziranga", "query": "Indian one-horned rhinoceros in Kaziranga National Park.jpg", "count": 1 },
+  { "destinationId": "kaziranga", "query": "Kaziranga National Park Swamp Deer.jpg", "count": 1 },
+  { "destinationId": "kaziranga", "query": "Wild water buffalo in Kaziranga National Park March 2025 by Tisha Mukherjee 07.jpg", "count": 1 }
 ]

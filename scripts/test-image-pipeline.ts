@@ -483,6 +483,15 @@ async function main() {
       resolveCommonsLicense('CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/deed.en'),
       ['cc-by', 'https://creativecommons.org/licenses/by/3.0/deed.en']
     );
+    // Normalizes trailing slashes omitted by live Wikimedia Commons extmetadata URLs
+    assert.deepEqual(
+      resolveCommonsLicense('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'),
+      ['cc-by-sa', 'https://creativecommons.org/licenses/by-sa/4.0/']
+    );
+    assert.deepEqual(
+      resolveCommonsLicense('CC BY 4.0', 'http://creativecommons.org/licenses/by/4.0'),
+      ['cc-by', 'https://creativecommons.org/licenses/by/4.0/']
+    );
     assert.equal(resolveCommonsLicense('CC BY-NC-SA 4.0'), null);
     assert.equal(resolveCommonsLicense('CC BY-ND 4.0'), null);
 
@@ -675,6 +684,74 @@ async function main() {
         uniqueKeyColumn: 'id',
       });
       assert.equal(csvAfterFetch.rows.find((r) => r.id === fetchedId)?.destinationId, 'spiti-valley');
+
+      // Search relevance ordering: higher numeric pageid with index: 1 beats lower pageid with index: 2
+      const rankedResult = await fetchCommonsImages({
+        rootDir: dir,
+        contactEmail: 'qa@example.com',
+        contactUrl: 'https://example.com',
+        dryRun: true,
+        skipRateLimitDelay: true,
+        requestsOverride: [{ destinationId: 'hampi', query: 'Hampi Test Rank', count: 1 }],
+        getDestinationFn: (id) =>
+          id === 'hampi' ? ({ id: 'hampi', status: 'draft', tier: 'standard', title: 'Hampi', state: 'karnataka' } as Destination) : undefined,
+        fetchFn: (async (input: string | URL) => {
+          const url = String(input);
+          if (url.includes('commons.wikimedia.org/w/api.php')) {
+            return new Response(
+              JSON.stringify({
+                query: {
+                  pages: {
+                    100: {
+                      pageid: 100,
+                      index: 2,
+                      title: 'File:Secondary_Hampi_View.png',
+                      imageinfo: [
+                        {
+                          mime: 'image/png',
+                          width: 2000,
+                          url: 'https://mock.invalid/rank2.png',
+                          extmetadata: {
+                            LicenseShortName: { value: 'CC BY 4.0' },
+                            LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0' },
+                            Artist: { value: 'Second Author' },
+                            ImageDescription: { value: 'Lower-ranked search result' },
+                          },
+                        },
+                      ],
+                    },
+                    200: {
+                      pageid: 200,
+                      index: 1,
+                      title: 'File:Top_Hampi_View.png',
+                      imageinfo: [
+                        {
+                          mime: 'image/png',
+                          width: 2000,
+                          url: 'https://mock.invalid/rank1.png',
+                          extmetadata: {
+                            LicenseShortName: { value: 'CC BY-SA 4.0' },
+                            LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0' },
+                            Artist: { value: 'First Author' },
+                            ImageDescription: { value: 'Top-ranked search result' },
+                          },
+                        },
+                      ],
+                    },
+                  },
+                },
+              }),
+              { status: 200, headers: { 'content-encoding': 'gzip', 'content-length': '120' } }
+            );
+          }
+          return new Response(new Uint8Array(validPng), {
+            status: 200,
+            headers: { 'content-length': String(validPng.length) },
+          });
+        }) as typeof fetch,
+      });
+      assert.equal(rankedResult.fetched.length, 1);
+      assert.ok(rankedResult.fetched[0].includes('karnataka-hampi-top-hampi-view-200'));
 
       // Rollback consistency: interrupted download mid-run (--max-requests abort after 1st item fetched)
       const baselineRegistry = fs.readFileSync(registryPath, 'utf8');

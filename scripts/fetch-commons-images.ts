@@ -21,7 +21,7 @@ import {
 import { formatToExtension, validateImageBuffer } from './lib/image-validation';
 
 export type FetchRequest = { destinationId: string; query: string; count: number };
-type Page = { title: string; pageid: number; imageinfo?: Array<Record<string, unknown>> };
+type Page = { title: string; pageid: number; index?: number; imageinfo?: Array<Record<string, unknown>> };
 export type RejectedFetch = { query: string; title: string; rule: string };
 
 export type FetchCommonsOptions = {
@@ -72,7 +72,11 @@ export function resolveCommonsLicense(
   if (metaLicenseUrl !== undefined && metaLicenseUrl.trim() !== '') {
     const trimmed = metaLicenseUrl
       .trim()
-      .replace(/^http:\/\/creativecommons\.org\//i, 'https://creativecommons.org/');
+      .replace(/^http:\/\/creativecommons\.org\//i, 'https://creativecommons.org/')
+      .replace(
+        /^(https:\/\/creativecommons\.org\/(?:licenses\/by(?:-sa)?|publicdomain\/zero)\/\d+\.\d+)$/i,
+        '$1/'
+      );
     if (!isValidHttpsUrl(trimmed)) {
       return null;
     }
@@ -247,9 +251,15 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
         const response = await fetchImpl(url, { headers });
         if (response.ok) {
           const buf = Buffer.from(await response.arrayBuffer());
+          const contentEncoding = (response.headers.get('content-encoding') ?? '').trim().toLowerCase();
           const rawLength = response.headers.get('content-length');
+          // Content-Length on compressed HTTP responses reflects compressed wire size, whereas arrayBuffer() is decoded.
           const contentLength =
-            rawLength !== null && /^\d+$/.test(rawLength.trim()) ? Number(rawLength.trim()) : undefined;
+            (!contentEncoding || contentEncoding === 'identity') &&
+            rawLength !== null &&
+            /^\d+$/.test(rawLength.trim())
+              ? Number(rawLength.trim())
+              : undefined;
           if (contentLength !== undefined && buf.length !== contentLength) {
             lastError = `Incomplete response: expected ${contentLength} bytes, got ${buf.length}`;
           } else {
@@ -306,7 +316,10 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
       };
       let accepted = 0;
 
-      for (const page of Object.values(data.query?.pages ?? {})) {
+      const orderedPages = Object.values(data.query?.pages ?? {}).sort(
+        (a, b) => (a.index ?? Number.MAX_SAFE_INTEGER) - (b.index ?? Number.MAX_SAFE_INTEGER)
+      );
+      for (const page of orderedPages) {
         if (accepted >= request.count) break;
         const info = page.imageinfo?.[0];
         if (!info) {

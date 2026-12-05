@@ -1,8 +1,8 @@
 # DZÖNGA — Project Context & Engineering Handoff
 
-- **Generated:** `2026-12-02` *(Updated: `2026-12-05` for Phase 3B Image Pipeline Repair)*
+- **Generated:** `2026-12-02` *(Updated: `2026-12-05` for Phase 3C Automated Image Sourcing Pilot)*
 - **Authoritative Repository Root:** `C:\dev\DZONGA` (Git branch: `main`, upstream `origin/main`)
-- **Base Commit (`HEAD`):** `6174d42` (`fix: stabilize destination season data and altitude rendering`, `2026-12-03 17:57:26 +0530`)
+- **Base Commit (`HEAD`):** `177d099` (`feat: harden image sourcing pipeline and provenance audits`, `2026-12-05`; builds on `6174d42`)
 
 > **Important Directory Warning:** A stale, non-Git snapshot of the project exists at `%USERPROFILE%\OneDrive\Desktop\DZONGA` (files last modified `2026-11-11`, lacking `.git/`, `lib/`, `MOTION.md`, and Wave 1–3 work). **Do NOT work in the Desktop copy.** All active development, Git history, audits, and builds live strictly in `C:\dev\DZONGA`.
 
@@ -339,9 +339,9 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ---
 
-## 9. Current Project Status (Phase 3B Image Pipeline Repair `2026-12-05`)
+## 9. Current Project Status (Phase 3C Automated Image Sourcing Pilot `2026-12-05`)
 
-### Completed & Stabilized State (Phase 3B `2026-12-05`)
+### Completed & Stabilized State (Phase 3B + Phase 3C Pilot `2026-12-05`)
 - Design system, typography, CSS tokens, and accessible responsive layouts across `/`, `/explore`, `/states`, `/states/[slug]`, `/destinations/[id]`, and `/credits`.
 - Motion Phase 0 audit + Phase 1 implementation (`lib/motion.ts`, `MOTION.md`, `?motion=off`, touch guards, reduced motion).
 - 100% India state/UT seeding (`36` unique destinations in `data/destinations.ts` mapped 1:1 to all `36` states/UTs in `data/states.ts`, `0` duplicates, `0` missing refs).
@@ -352,7 +352,15 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - Explicit `destinationId` association on `ImageRecord` and `image-credits.csv`, strict license URL/version matching, non-bypassable `image-credits.csv` ledger verification, AST coverage of homepage/hardcoded image references, and anti-AI destination photography enforcement across `audit:images` and `audit:publish`.
   - Attribution UI safety guards in `DestinationPage.tsx`, `IdeaSection.tsx`, and `app/credits/page.tsx` when `sourceUrl`/`licenseUrl` is empty.
 - **3 published destinations** with cleared imagery (`ladakh`, `alleppey`, `cherrapunji`).
-- **15 non-empty draft destinations** across Waves 1, 2, and 3 (`araku-valley`, `tawang`, `kaziranga`, `bodh-gaya`, `chitrakote-falls` verified intact against `489a1c5`).
+- **3 draft pilot destinations** with cleared photography (`1` hero + `2` gallery each, `9` new photos total; all kept `status: 'draft'` pending human visual approval): `hampi` (Karnataka), `spiti-valley` (Himachal Pradesh), `kaziranga` (Assam).
+- **12 non-empty draft destinations remaining without photography** across Waves 1–3 (`15` non-empty drafts total including the 3 pilot drafts).
+- **Live Wikimedia Integration Fixes Found & Fixed During Phase 3C (`scripts/fetch-commons-images.ts` + `scripts/test-image-pipeline.ts`):**
+  - Normalized bare Wikimedia `extmetadata.LicenseUrl` values lacking a trailing slash (e.g., `https://creativecommons.org/licenses/by-sa/4.0` -> `.../4.0/`).
+  - Sorted `data.query.pages` by search relevance `page.index` instead of `Object.values()` ascending numeric `pageid` order.
+  - Applied byte-length `content-length` verification strictly to uncompressed/`identity` HTTP responses so `gzip`-compressed Wikimedia JSON API responses (`arrayBuffer()` decoded bytes != compressed wire `Content-Length`) do not false-fail.
+- **Asset Optimization & Archival Workflow (`Phase 3C`):**
+  - Preserved untouched full-resolution Commons JPEGs (`4.91 MB – 46.30 MB`, `3189px – 9504px` wide) under gitignored `_originals/destination/{assam,himachal-pradesh,karnataka}/`.
+  - Generated proportional `2400px`-wide web JPEGs (`597.8 KB – 936.3 KB`; total `7.2 MB`) under `public/destination/` using Windows `.NET` `System.Drawing` HighQualityBicubic resampling without adding external npm/native dependencies, verified `orient=1`, validated via `validateImageBuffer`, and visually inspected.
 - **18 empty seeded draft stubs** ready for future research waves.
 - **All TypeScript, `npm test` (`test:audit-facts` + `test:altitude` + `test:image-pipeline`), ESLint, fact/image/publish audits, and `next build` (`46/46` pages) are GREEN.**
 
@@ -365,11 +373,15 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - **Permanent regression test integrated (`scripts/test-altitude-render.ts`, `package.json`):** Moved the SSR altitude regression suite into `scripts/test-altitude-render.ts` and exposed `npm run test:altitude` and `npm test`.
 
 ### Incomplete Features, Known Limitations & Technical Debt
-1. **Cleared Photography Coverage (Primary Content Blocker):** Only `3` cleared photographs exist in `public/destination/`, `data/images.ts`, and `image-credits.csv` (`ladakh`, `alleppey`, `cherrapunji`). All `15` researched drafts (Waves 1–3) remain `status: 'draft'` and hidden from production until real cleared photography is sourced (`data/image-requests.json` currently contains only Ladakh queries, and live Wikimedia Commons fetching was not run during Phase 3B). `_quarantine/` holds `56` unverified legacy assets (`53` matching the `55` bad-host rows in `image-sources.csv` plus `3` legacy Ladakh JPEGs; `2` legacy OneDrive `image-sources.csv` paths were never in `C:\dev\DZONGA`).
-2. **Intentional Dual Section Presentation in `DestinationPage.tsx`:** `DestinationPage.tsx` renders concise facts in `<VerifiedFacts />` + `<HowToReach />` and richer cards in `<PracticalGuide />`. Pre-existing design, not a defect, though worth keeping consistent when editing destination views.
-3. **Wave 1 & Early-Published Feature Parity Gap:** Wave 1 drafts (`varanasi`, `jaipur`, `hampi`, `amritsar`, `kutch`) lack `stayAndEat`, `travellerNotes`, `roads`, `region`, `tagline`, and `quickFacts` (unlike Waves 2 & 3). Similarly, `cherrapunji` lacks `stayAndEat`/`travellerNotes` and `roads`, and `alleppey` lacks top-level `tagline`/`region`/`quickFacts` strings.
-4. **Homepage Navigation Links:** `menu-overlay` links (`app/page.tsx:112`) and `.treasures` links (`app/page.tsx:215`) still link to `#explore` rather than `/explore?treasure=<slug>`.
-5. **Minor Code Hygiene / Debt:**
+1. **Cleared Photography Coverage (Remaining Blocker for 12 Drafts):** `12` cleared photographs now exist across `public/destination/`, `data/images.ts`, and `image-credits.csv` (`3` previously published: `ladakh`, `alleppey`, `cherrapunji`; plus `9` Phase 3C pilot assets across draft destinations `hampi`, `spiti-valley`, `kaziranga`). All `15` researched drafts (Waves 1–3) remain `status: 'draft'` and hidden from production until approved/published (`12` researched drafts still lack imagery). `data/image-requests.json` holds `9` Ladakh requests plus the `9` curated Phase 3C pilot queries. `_quarantine/` holds `56` unverified legacy assets (`53` matching the `55` bad-host rows in `image-sources.csv` plus `3` legacy Ladakh JPEGs; `2` legacy OneDrive `image-sources.csv` paths were never in `C:\dev\DZONGA`).
+2. **Remaining Image Pipeline Limitations for Bulk Rollout:**
+   - **No Built-in Image Optimizer Step:** `fetch-commons-images.ts` stores raw full-resolution Wikimedia originals (often `10–46 MB`) directly in `public/destination/`; web resizing and archiving to `_originals/` remain a post-fetch step using `.NET` `System.Drawing` (plus `exif` orientation normalization if any candidate has `orient != 1`, since `System.Drawing` does not auto-rotate unless explicitly coded).
+   - **Author/Template Screening:** Some Commons contributors embed non-commercial preference text inside `Artist` templates even under `CC BY-SA 4.0`, and AI uploads can slip into Commons categories without structured metadata flags (`png`/aspect ratios); automated candidates still benefit from wikitext + visual review before promoting `verified="yes"`.
+   - **`credits:import` Alt Precedence:** `importImageCredits` prefers existing non-empty `alt` text in `data/images.ts` over CSV `alt`, so editing descriptive `alt` text after `fetch-commons-images.ts` writes truncated Wikimedia descriptions requires updating `data/images.ts` as well as `image-credits.csv`.
+3. **Intentional Dual Section Presentation in `DestinationPage.tsx`:** `DestinationPage.tsx` renders concise facts in `<VerifiedFacts />` + `<HowToReach />` and richer cards in `<PracticalGuide />`. Pre-existing design, not a defect, though worth keeping consistent when editing destination views.
+4. **Wave 1 & Early-Published Feature Parity Gap:** Wave 1 drafts (`varanasi`, `jaipur`, `hampi`, `amritsar`, `kutch`) lack `stayAndEat`, `travellerNotes`, `roads`, `region`, `tagline`, and `quickFacts` (unlike Waves 2 & 3). Similarly, `cherrapunji` lacks `stayAndEat`/`travellerNotes` and `roads`, and `alleppey` lacks top-level `tagline`/`region`/`quickFacts` strings.
+5. **Homepage Navigation Links:** `menu-overlay` links (`app/page.tsx:112`) and `.treasures` links (`app/page.tsx:215`) still link to `#explore` rather than `/explore?treasure=<slug>`.
+6. **Minor Code Hygiene / Debt:**
    - Unused `.manifesto` / `.manifesto-copy` CSS classes remain in `app/globals.css:251, 845–847` (replaced by `IdeaSection`).
    - `MotionProvider.tsx` checks `prefers-reduced-motion` on mount only (no `matchMedia.addEventListener('change', ...)` listener) and passes literal `duration: .8` in `useGsapSection` rather than a token from `lib/motion.ts`.
    - `data/destinations.ts` mirrors `nearby` inside `editorial.nearby` and top-level `nearby: string[]`, though `DestinationPage.tsx` only reads `d.editorial?.nearby`.
@@ -381,13 +393,12 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ## 10. Current Task Status
 
-- **Latest Completed Task (`2026-12-05`):** Phase 3B Image Pipeline Repair (uncommitted working tree on top of `6174d42`):
-  1. Built shared safe FS (`scripts/lib/fs-safe.ts`), RFC-4180 CSV (`scripts/lib/csv.ts`), AST-backed registry engine (`scripts/lib/image-registry.ts`), and pure binary image validator (`scripts/lib/image-validation.ts`).
-  2. Replaced fragile regex/string-splicing and duplicate CSV parsers across `sync-image-registry.ts`, `export-image-credits.ts`, `import-image-credits.ts`, `prefill-image-credits.ts`, `report-image-credits.ts`, `fetch-commons-images.ts`, and `seed-destinations.ts`, adding `--dry-run`, pre-write TypeScript validation, and rollback safeguards.
-  3. Removed the dead orphan override (`ladakh-speedy-sandy-ijfpvylrv5i-unsplash`), added explicit `destinationId` associations in `data/images.ts` and `image-credits.csv`, tightened `audit-images.ts` and `audit-publish.ts` (binary checks, exact license URL/version checks, ledger enforcement, AST reference coverage, anti-AI destination photography gate), and guarded UI attribution links.
-  4. Added comprehensive regression tests in [`scripts/test-image-pipeline.ts`](scripts/test-image-pipeline.ts) wired into `npm test`.
+- **Latest Completed Task (`2026-12-05`):** Phase 3C Automated Image Sourcing Pilot (uncommitted changes on top of checkpoint `177d099`):
+  1. Added live Wikimedia compatibility fixes (`LicenseUrl` trailing-slash normalization, search-rank `page.index` sorting, and `content-encoding` guard for compressed API responses) in [`scripts/fetch-commons-images.ts`](scripts/fetch-commons-images.ts) and [`scripts/test-image-pipeline.ts`](scripts/test-image-pipeline.ts).
+  2. Evaluated multi-query Wikimedia Commons candidates visually and by wikitext/metadata for `hampi`, `spiti-valley`, and `kaziranga` (rejecting AI-generated imagery, tourist-cluttered foregrounds, and HDR/haze defects).
+  3. Queued `9` curated pilot queries in [`data/image-requests.json`](data/image-requests.json), verified `--dry-run`, ran live downloads, archived `138.1 MB` of untouched originals to `_originals/destination/`, optimized all `9` web JPEGs to `2400px` wide (`7.2 MB` total), verified `image-credits.csv` + `data/images.ts` (`12` cleared total), and wired `images` + `gallery` onto `hampi`, `spiti-valley`, and `kaziranga` in [`data/destinations.ts`](data/destinations.ts) (all `status: 'draft'`).
 - **Recommended Next Task:**
-  1. Populate `data/image-requests.json` and run automated Wikimedia Commons / cleared image sourcing (`images:fetch`) for existing Wave 1–3 drafted destinations before publishing any new records.
+  1. Review the Phase 3C visual preview artifact; approve/publish pilot drafts when ready, and scale vetted Wikimedia sourcing across the remaining `12` researched drafts in Waves 1–3.
 
 ---
 
@@ -403,7 +414,7 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 | `npm run test:altitude` | Helper + SSR component assertions in `scripts/test-altitude-render.ts` across `ladakh`, `spiti-valley`, `tawang`, synthetic metrics, `alleppey`, `rishikesh` | **PASS** — `Altitude rendering tests passed: ladakh, spiti-valley, tawang, custom-generic, alleppey, rishikesh.` |
 | `npm run test:image-pipeline` | CSV parser/serializer, binary validation, AST registry sync/rollback, credit scripts, mocked Commons fetch + rollback, `destinationId`, license/ledger enforcement, and audit gates | **PASS** — `Image pipeline tests passed` |
 | `npm run audit:facts` | State slug validity, HTTPS source URLs, `YYYY-MM-DD` date validity, staleness (>365d / >90d for `permits`/`roads`), `bestSeason.months` (`1..12`) | **PASS** — `Fact audit: 81 facts, 0 errors` |
-| `npm run audit:images` | Banned hosts, binary signatures, exact license URL/version, `image-credits.csv` ledger, explicit `destinationId`, anti-AI destination photography check, AST ref scan | **PASS** — `Image audit: 3 total, 3 cleared, 0 errors, 0 warnings` (`cc-by=1`, `cc-by-sa=2`) |
+| `npm run audit:images` | Banned hosts, binary signatures, exact license URL/version, `image-credits.csv` ledger, explicit `destinationId`, anti-AI destination photography check, AST ref scan | **PASS** — `Image audit: 12 total, 12 cleared, 0 errors, 0 warnings` (`cc-by=2`, `cc-by-sa=10`) |
 | `npm run audit:publish` | Every `status: 'published'` destination has cleared non-AI `destinationId`-matched hero/gallery image on disk, `whyVisit`, `facts` | **PASS** — `Publish audit: 3 published destinations, 0 errors` |
 | `npm run lint` | `next lint` (`eslint-config-next` Core Web Vitals) | **PASS** — `✔ No ESLint warnings or errors` |
 | `npm run build` | Sequential gate: `audit:images && audit:facts && audit:publish && next build` | **PASS** — Compiled & generated `46/46` static pages (`/`, `/_not-found`, `/credits`, `/destinations/[id]` × 3, `/explore`, `/states`, `/states/[slug]` × 36) |
@@ -488,7 +499,7 @@ When starting a new session on DZÖNGA, follow this sequence before making any e
 
 1. **Orient in the Correct Workspace:**
    - Run `git -C C:\dev\DZONGA status --short` and `git -C C:\dev\DZONGA log -10 --oneline`.
-   - Confirm working tree state before making changes (Phase 2 baseline checkpoint `6174d42` on `2026-12-03`; Phase 3B image pipeline repair on `2026-12-05`).
+   - Confirm working tree state before making changes (Phase 2 baseline checkpoint `6174d42` on `2026-12-03`; Phase 3B checkpoint `177d099` and Phase 3C pilot on `2026-12-05`).
 2. **Read Core Contracts:**
    - `MOTION.md` (motion rules, tokens, `?motion=off`, calm zones)
    - `data/destinations.ts` lines 1–75 (exact TypeScript schema including `AltitudeMetric`)

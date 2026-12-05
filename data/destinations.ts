@@ -212,7 +212,11 @@ destinations.push(
     name: 'Hampi',
     state: 'karnataka',
     treasureTags: ['places', 'culture', 'stories'],
-    images: [],
+    images: ['karnataka-hampi-hampi-hemakuta-hill-virupaksha-temple-130632953'],
+    gallery: [
+      'karnataka-hampi-vittala-temple-garuda-stone-chariot-rupesh-sarkar-24-123136690',
+      'karnataka-hampi-hampi-india-lotus-mahal-95960667',
+    ],
     facts: {
       bestSeason: {
         value: {
@@ -831,6 +835,11 @@ destinations.push(
         lastVerified: '2026-11-27',
       },
     },
+    images: ['assam-kaziranga-indian-one-horned-rhinoceros-in-kaziranga-national-park-180312561'],
+    gallery: [
+      'assam-kaziranga-kaziranga-national-park-swamp-deer-169240229',
+      'assam-kaziranga-wild-water-buffalo-in-kaziranga-national-park-march-2025-by-tisha-mukher-163669565',
+    ],
     whyVisit: [
       'Sprawling across the fertile alluvial floodplains of the Brahmaputra River, Kaziranga National Park is one of the worlds greatest conservation triumphs. Home to over two-thirds of the planets Great Indian One-Horned Rhinoceroses, this UNESCO World Heritage Site unfolds across vast expanses of elephant grass, marshy water bodies (beels), and dense semi-evergreen forests. In the early morning mist, herds of wild water buffalo graze alongside swamp deer and wild elephants, while river birds and raptors circle the sky, evoking an untamed, primeval wilderness.',
     ],
@@ -1359,7 +1368,11 @@ destinations.push(
         lastVerified: '2026-11-24',
       },
     },
-    images: [],
+    images: ['himachal-pradesh-spiti-valley-nh505-spiti-kaza-losar-jun18-d72-7800-94174827'],
+    gallery: [
+      'himachal-pradesh-spiti-valley-key-monastery-spiti-valley-may-2016-49377169',
+      'himachal-pradesh-spiti-valley-dhankar-gompa-14-gje-66655426',
+    ],
     whyVisit: [
       'Spiti Valley is a high-altitude desert world carved by the Spiti River between dramatic scree slopes and snowy ridges. Ancient Tibetan Buddhist gompas such as Key, Tabo, and Dhankar cling like swallows\' nests to sheer cliffs above barren riverbeds, preserving thousand-year-old murals and peaceful prayer halls. The silence here is vast and untamed, punctuated only by wind in prayer flags and the ring of village streams. Come for the raw Himalayan scale, stay for the warmth of mud-brick village homestays, and leave touched by a pace of life governed purely by seasons and sunlight.',
     ],
