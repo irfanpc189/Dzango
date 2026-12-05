@@ -21,18 +21,22 @@ export default function CreditsPage() {
             <h2>{id}</h2>
             <p>{image.alt}</p>
             <p>
-              Photo:{' '}
+              {image.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
               {image.sourceUrl ? (
                 <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
                   {image.creator || 'Creator unknown'}
                 </a>
               ) : (
-                image.creator || 'Creator unknown'
+                <span>{image.creator || 'Creator unknown'}</span>
               )}
               ,{' '}
-              <a href={image.licenseUrl || '#'} target="_blank" rel="noopener noreferrer">
-                {formatLicense(image.license, image.licenseUrl)}
-              </a>
+              {image.licenseUrl ? (
+                <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">
+                  {formatLicense(image.license, image.licenseUrl)}
+                </a>
+              ) : (
+                <span>{formatLicense(image.license, image.licenseUrl)}</span>
+              )}
             </p>
           </article>
         ))}

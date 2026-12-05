@@ -1,10 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { images } from '../data/images';
+import { parseCsvTable, serializeCsv } from './lib/csv';
+import { atomicWriteFileSync, type Eol } from './lib/fs-safe';
+import {
+  compareAscii,
+  IMAGE_CREDITS_HEADERS,
+  readImageRegistry,
+  resolveRegistryImages,
+} from './lib/image-registry';
 
-const headers = ['id', 'file', 'guessed_source', 'guessed_creator', 'guessed_source_url', 'license', 'creator', 'sourceUrl', 'licenseUrl', 'alt', 'verified', 'unsplash_cdn_id', 'lens_url', 'tineye_url', 'notes'];
-const escape = (value: string) => `"${value.replace(/"/g, '""')}"`;
-function guess(file: string) {
+const rootDir = process.cwd();
+const dryRun = process.argv.includes('--dry-run');
+
+function guessSourceFromFilename(file: string): [string, string, string] {
   const name = path.basename(file);
   const unsplash = name.match(/^(.+)-([A-Za-z0-9]+)-unsplash\.[^.]+$/i);
   if (unsplash) return ['unsplash', unsplash[1], `https://unsplash.com/photos/${unsplash[2]}`];
@@ -13,12 +21,74 @@ function guess(file: string) {
   if (/^.+-[0-9]+\.[^.]+$/i.test(name)) return ['pixabay?', '', ''];
   return ['', '', ''];
 }
-const existingPath = path.join(process.cwd(), 'image-credits.csv');
-const existing = fs.existsSync(existingPath) ? parseExisting(fs.readFileSync(existingPath, 'utf8')) : new Map<string, string[]>();
-const rows = Object.entries(images).map(([id, image]) => { const [source, creator, sourceUrl] = guess(image.file); const prior = existing.get(id) ?? []; return [id, image.file, source, creator, sourceUrl, prior[5] || image.license || '', prior[6] || image.creator || '', prior[7] || image.sourceUrl || '', prior[8] || image.licenseUrl || '', prior[9] || image.alt, prior[10] || '', prior[11] || '', prior[12] || '', prior[13] || '', prior[14] || '']; });
-const output = path.join(process.cwd(), 'image-credits.csv');
-fs.writeFileSync(output, [headers, ...rows].map((row) => row.map(escape).join(',')).join('\n') + '\n', 'utf8');
-console.log(`Wrote ${rows.length} rows to ${output}`);
-console.log(`Filename-based guesses: ${rows.filter((row) => row[2]).length}`);
 
-function parseExisting(text: string) { const rows: string[][] = []; let row: string[] = [], cell = '', quoted = false; for (let i = 0; i < text.length; i++) { const c = text[i]; if (quoted && c === '"' && text[i + 1] === '"') { cell += '"'; i++; continue; } if (c === '"') { quoted = !quoted; continue; } if (!quoted && c === ',') { row.push(cell); cell = ''; continue; } if (!quoted && (c === '\n' || c === '\r')) { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; continue; } cell += c; } const map = new Map<string, string[]>(); for (const r of rows.slice(1)) if (r[0]) map.set(r[0], r); return map; }
+export function exportImageCredits(options?: { rootDir?: string; dryRun?: boolean }): {
+  rowCount: number;
+  guessedCount: number;
+  outputPath: string;
+} {
+  const cwd = options?.rootDir ?? rootDir;
+  const isDryRun = options?.dryRun ?? false;
+  const outputPath = path.join(cwd, 'image-credits.csv');
+
+  const parsedRegistry = readImageRegistry(cwd);
+  const images = resolveRegistryImages(parsedRegistry);
+
+  const existingById = new Map<string, Record<string, string>>();
+  let eol: Eol = '\n';
+  if (fs.existsSync(outputPath)) {
+    const table = parseCsvTable(fs.readFileSync(outputPath, 'utf8'), {
+      requiredColumns: ['id'],
+      uniqueKeyColumn: 'id',
+      allowEmpty: true,
+    });
+    eol = table.eol;
+    for (const row of table.rows) {
+      existingById.set(row.id.trim(), row);
+    }
+  }
+
+  const headers = Array.from(IMAGE_CREDITS_HEADERS);
+  const ids = Object.keys(images).sort(compareAscii);
+  let guessedCount = 0;
+
+  const rows: Record<string, string>[] = ids.map((id) => {
+    const image = images[id];
+    const [guessedSource, guessedCreator, guessedSourceUrl] = guessSourceFromFilename(image.file);
+    if (guessedSource) guessedCount += 1;
+    const prior = existingById.get(id) ?? {};
+
+    return {
+      id,
+      file: image.file,
+      destinationId: prior.destinationId || image.destinationId || '',
+      guessed_source: guessedSource,
+      guessed_creator: guessedCreator,
+      guessed_source_url: guessedSourceUrl,
+      license: prior.license || image.license || '',
+      creator: prior.creator || image.creator || '',
+      sourceUrl: prior.sourceUrl || image.sourceUrl || '',
+      licenseUrl: prior.licenseUrl || image.licenseUrl || '',
+      alt: prior.alt || image.alt,
+      verified: prior.verified || (image.status === 'cleared' ? 'yes' : ''),
+      unsplash_cdn_id: prior.unsplash_cdn_id || '',
+      lens_url: prior.lens_url || '',
+      tineye_url: prior.tineye_url || '',
+      notes: prior.notes || '',
+    };
+  });
+
+  const csvContent = serializeCsv(headers, rows, { eol, quoteAll: true, trailingNewline: true });
+  if (!isDryRun) {
+    atomicWriteFileSync(outputPath, csvContent);
+  }
+
+  return { rowCount: rows.length, guessedCount, outputPath };
+}
+
+if (require.main === module) {
+  const result = exportImageCredits({ rootDir, dryRun });
+  if (dryRun) console.log('[dry-run] No files written.');
+  console.log(`Wrote ${result.rowCount} rows to ${result.outputPath}`);
+  console.log(`Filename-based guesses: ${result.guessedCount}`);
+}

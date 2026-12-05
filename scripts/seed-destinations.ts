@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseCsvTable } from './lib/csv';
 
 const rootDir = path.resolve(__dirname, '..');
 const csvPath = path.join(rootDir, 'data', 'seed', 'destinations.csv');
@@ -25,9 +26,10 @@ while ((m = pairRegex.exec(stateNamesMatch[1])) !== null) {
   nameToSlug.set(m[2], m[1]);
 }
 
-const csvRaw = fs.readFileSync(csvPath, 'utf8').trim();
-const lines = csvRaw.split(/\r?\n/).filter(Boolean);
-const [header, ...rows] = lines;
+const csvTable = parseCsvTable(fs.readFileSync(csvPath, 'utf8'), {
+  requiredColumns: ['id', 'title', 'state', 'treasures'],
+  uniqueKeyColumn: 'id',
+});
 
 const destinationsContent = fs.readFileSync(destinationsPath, 'utf8');
 const existingIds = new Set<string>();
@@ -42,14 +44,11 @@ let skipped = 0;
 const newRecordsCode: string[] = [];
 const stateDestMap = new Map<string, string[]>();
 
-for (const row of rows) {
-  const parts = row.split(',');
-  if (parts.length < 4) continue;
-  const [id, title, stateName, treasures] = parts;
-  const cleanId = id.trim();
-  const cleanTitle = title.trim();
-  const cleanStateName = stateName.trim();
-  const cleanTreasures = treasures.trim().split('|').map((t) => t.trim()).filter(Boolean);
+for (const row of csvTable.rows) {
+  const cleanId = (row.id ?? '').trim();
+  const cleanTitle = (row.title ?? '').trim();
+  const cleanStateName = (row.state ?? '').trim();
+  const cleanTreasures = (row.treasures ?? '').trim().split('|').map((t) => t.trim()).filter(Boolean);
 
   const stateSlug = nameToSlug.get(cleanStateName);
   if (!stateSlug) {

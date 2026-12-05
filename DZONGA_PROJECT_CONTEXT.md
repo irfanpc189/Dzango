@@ -1,8 +1,8 @@
 # DZÖNGA — Project Context & Engineering Handoff
 
-**Generated:** `2026-12-02` *(Updated: `2026-12-03` for Phase 2 finalization & local checkpoint)*  
-**Authoritative Repository Root:** `C:\dev\DZONGA` (Git branch: `main`, upstream `origin/main`)  
-**Previous Base Commit:** `489a1c5` (`wave 3: research and draft Chitrakote Falls practical guide, stay & eat, and notes`, `2026-11-28 10:22:29 +0530`)
+- **Generated:** `2026-12-02` *(Updated: `2026-12-05` for Phase 3B Image Pipeline Repair)*
+- **Authoritative Repository Root:** `C:\dev\DZONGA` (Git branch: `main`, upstream `origin/main`)
+- **Base Commit (`HEAD`):** `6174d42` (`fix: stabilize destination season data and altitude rendering`, `2026-12-03 17:57:26 +0530`)
 
 > **Important Directory Warning:** A stale, non-Git snapshot of the project exists at `%USERPROFILE%\OneDrive\Desktop\DZONGA` (files last modified `2026-11-11`, lacking `.git/`, `lib/`, `MOTION.md`, and Wave 1–3 work). **Do NOT work in the Desktop copy.** All active development, Git history, audits, and builds live strictly in `C:\dev\DZONGA`.
 
@@ -194,16 +194,17 @@ DZONGA/
 ├── data/
 │   ├── destinations.ts             # Destination TypeScript schema + all 36 destination records + lookup helpers
 │   ├── states.ts                   # 36 States/UTs + destination ID mappings + getState()
-│   ├── images.ts                   # ImageRecord types, localFiles array, imageOverrides, generated images map, formatLicense()
+│   ├── images.ts                   # ImageRecord types (with destinationId), localFiles, imageOverrides, images map, formatLicense()
 │   ├── image-requests.json         # Search queries for Commons fetcher (currently Ladakh-only)
 │   └── seed/destinations.csv       # Seed CSV mapping 28 new destinations to states & treasure tags
 ├── lib/
 │   └── motion.ts                   # Immutable motion token definitions (durations, easings, rise, stagger)
 ├── public/destination/             # 36 state/UT folders (.gitkeep) + 3 cleared .jpg assets (kerala, ladakh, meghalaya)
-├── scripts/                        # tsx CLI tools for audits, seeding, Commons fetching, credit CSV sync
+├── scripts/                        # tsx CLI tools for audits, seeding, Commons fetching, credit CSV sync, regression tests
+│   └── lib/                        # Shared CSV parser/serializer, atomic FS helpers, AST image registry engine, binary validator
 ├── _originals/                     # Uncommitted/gitignored high-res originals of the 3 cleared images
-├── _quarantine/                    # Gitignored quarantined/unverified legacy image assets (56 files)
-├── image-credits.csv               # Tracking CSV synced with data/images.ts (currently 3 cleared rows)
+├── _quarantine/                    # Gitignored quarantined legacy image assets (56 files: 53 from image-sources.csv + 3 legacy Ladakh JPGs)
+├── image-credits.csv               # Verification ledger CSV synced with data/images.ts (3 cleared rows with destinationId)
 ├── image-sources.csv               # Gitignored source provenance sheet used by prefill/report scripts
 ├── MOTION.md                       # Motion rules, tokens, calm zones, ?motion=off contract
 ├── MOTION_AUDIT.md                 # Phase 0 baseline animation audit
@@ -303,18 +304,23 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
    - Marks facts older than 365 days as `stale`, and `permits` / `roads` older than 90 days as `fast-changing-stale` (warning statuses in table; does not fail exit code unless errors exist).
    - Verifies `bestSeason.value.months` (when present) only contains integers `1..12`.
 2. **`scripts/audit-images.ts`**:
-   - Scans `data`, `app`, `components`, `content`, `public` for banned `pinterest` / `pinimg.com` references.
-   - Validates every record in `images` (`data/images.ts`): `status === 'cleared'`, valid `imageLicenses`, `alt` doesn't start with `'Unverified'`, required `creator`/`alt`/`licenseUrl`/`sourceUrl` (or AI fields if `ai-generated`), local file exists in `public/`.
-   - Validates destination `state` slugs and `destination.images` IDs.
-   - Bans external `http(s)` image URLs and CSS `url(http...)` across `app/`, `components/`, `data/` (except `data/images.ts` provenance fields).
+   - Scans `data`, `app`, `components`, `content`, `public` for banned image hosts (`pinterest`, `pinimg.com`, `plus.unsplash.com`, `encrypted-tbn*.gstatic.com`, `gstatic.com/images`, watermarked stock domains).
+   - Validates `localFiles` entries (supported extensions `.jpg`/`.jpeg`/`.png`/`.webp`/`.avif`, no dotfiles/`.gitkeep`, no duplicate paths or slug collisions) and AST integrity of `data/images.ts`.
+   - Validates every record in `images` (`data/images.ts`): `status === 'cleared'`, valid `imageLicenses`, non-empty `alt` not starting with `'Unverified'`, exact license-family/version URL matching (`isLicenseUrlMatchingType`), valid non-CDN `sourceUrl` (`isSourceUrlValidForLicense`), local `/destination/` file existence, and actual binary signature/extension/completeness/dimensions via `validateImageBuffer`.
+   - Enforces the `image-credits.csv` verification ledger (`verified === "yes"` and matching `file`, `destinationId`, `license`, `creator`, `sourceUrl`, `licenseUrl`, `alt`; documented `notes` when `own` lacks `sourceUrl`; no silent ledger bypass).
+   - Enforces explicit `destinationId` association on `destination.images` and `destination.gallery`, blocks `ai-generated` / `illustrative: true` images from satisfying destination or state photography (`destination.images`, `destination.gallery`, `state.heroImage`, homepage featured showcases), and AST-audits `getImage(...)`, `imageId`, JSX `src`, and CSS `url(...)` references across `app/`, `components/`, and `data/`.
    - Warns on unreferenced images in `images`.
 3. **`scripts/audit-publish.ts`**:
    - Skips `status === 'draft'` destinations.
-   - Fails if any `status === 'published'` destination lacks: (a) `images[0]` present in `data/images.ts`, (b) non-empty `whyVisit`, or (c) non-empty `facts`.
+   - Fails if any `status === 'published'` destination lacks: (a) a cleared, non-AI (`license !== 'ai-generated'` and `!illustrative`) hero image (`images[0]`) and gallery images with explicit `destinationId === destination.id`, state-matched `/destination/<state>/` paths, and on-disk files, (b) non-empty `whyVisit`, or (c) non-empty `facts`.
 4. **Image Workflow Helpers (`scripts/`)**:
-   - `seed-destinations.ts`: Reads `data/seed/destinations.csv`, idempotently appends missing stubs to `data/destinations.ts`, updates `stateDestinations` in `data/states.ts`, creates `public/destination/<state>/.gitkeep`.
-   - `fetch-commons-images.ts`: Rate-limited Wikimedia Commons API fetcher (requires `COMMONS_CONTACT_EMAIL` env var, enforces `>= 1600px` width, CC0/Public Domain/CC-BY/CC-BY-SA excluding NC/ND, caches in `.cache/commons`, registers as `placeholder`).
-   - `export-image-credits.ts` -> `prefill-image-credits.ts` -> manual verification (`verified = "yes"`) -> `import-image-credits.ts` -> `sync-image-registry.ts` -> `report-image-credits.ts` (quarantines unproven files to `_quarantine/`).
+   - `scripts/lib/csv.ts`: Shared RFC-4180 CSV parser/serializer handling UTF-8 BOM, `\0` cleanup, CRLF/LF, quoted commas, multiline fields, escaped quotes, missing final newlines, and rejecting malformed records or duplicate IDs.
+   - `scripts/lib/fs-safe.ts`: EOL detection/normalization and `atomicWriteFileSync` (staged temp file + `fsyncSync` + byte check + rollback on post-write verification failure).
+   - `scripts/lib/image-registry.ts`: TypeScript AST parser and deterministic generator for `data/images.ts` with pre-write `ts.createProgram` typecheck validation and rollback safeguards.
+   - `scripts/lib/image-validation.ts`: Pure Node binary signature, chunk/marker completeness, and dimension validator for JPEG, PNG, WebP, and AVIF.
+   - `seed-destinations.ts`: Reads `data/seed/destinations.csv` via shared CSV parser, idempotently appends missing stubs to `data/destinations.ts`, updates `stateDestinations` in `data/states.ts`, creates `public/destination/<state>/.gitkeep`.
+   - `fetch-commons-images.ts`: Rate-limited Wikimedia Commons API fetcher (requires `COMMONS_CONTACT_EMAIL`, supports `--dry-run` / `--only` / `--max-requests`), validates downloaded binary signatures/completeness/`>= 1600px` width before caching or saving under `public/destination/<state-slug>/`, preserves exact CC version URLs, sets `destinationId`, and rolls back downloaded files, `data/images.ts`, and `image-credits.csv` on interruption or write error.
+   - `export-image-credits.ts` -> `prefill-image-credits.ts` -> verification (`verified = "yes"`) -> `import-image-credits.ts` -> `sync-image-registry.ts` (`--dry-run`, `--prune-orphans`) -> `report-image-credits.ts` (`--quarantine` with multi-folder ref scan and rollback).
 
 ---
 
@@ -333,16 +339,22 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ---
 
-## 9. Current Project Status (Phase 2 Finalized `2026-12-03`)
+## 9. Current Project Status (Phase 3B Image Pipeline Repair `2026-12-05`)
 
-### Completed & Stabilized State (Phase 2 Checkpoint `2026-12-03`)
+### Completed & Stabilized State (Phase 3B `2026-12-05`)
 - Design system, typography, CSS tokens, and accessible responsive layouts across `/`, `/explore`, `/states`, `/states/[slug]`, `/destinations/[id]`, and `/credits`.
 - Motion Phase 0 audit + Phase 1 implementation (`lib/motion.ts`, `MOTION.md`, `?motion=off`, touch guards, reduced motion).
 - 100% India state/UT seeding (`36` unique destinations in `data/destinations.ts` mapped 1:1 to all `36` states/UTs in `data/states.ts`, `0` duplicates, `0` missing refs).
+- **Repaired Image Pipeline (`scripts/lib/` + `scripts/`):**
+  - Deterministic AST-backed `data/images.ts` synchronization (`sync-image-registry.ts` with `--dry-run`, `--prune-orphans`, pre-write `ts.createProgram` validation, atomic writes + rollback, `.gitkeep`/dotfile filtering, slug collision detection).
+  - Shared RFC-4180 CSV utility (`scripts/lib/csv.ts`) integrated across `export`, `import`, `prefill`, `report`, `fetch`, `audit-images`, and `seed-destinations`.
+  - Pure binary image validation (`scripts/lib/image-validation.ts`) checking signatures, completeness, extension match, and `>= 1600px` width on downloads.
+  - Explicit `destinationId` association on `ImageRecord` and `image-credits.csv`, strict license URL/version matching, non-bypassable `image-credits.csv` ledger verification, AST coverage of homepage/hardcoded image references, and anti-AI destination photography enforcement across `audit:images` and `audit:publish`.
+  - Attribution UI safety guards in `DestinationPage.tsx`, `IdeaSection.tsx`, and `app/credits/page.tsx` when `sourceUrl`/`licenseUrl` is empty.
 - **3 published destinations** with cleared imagery (`ladakh`, `alleppey`, `cherrapunji`).
 - **15 non-empty draft destinations** across Waves 1, 2, and 3 (`araku-valley`, `tawang`, `kaziranga`, `bodh-gaya`, `chitrakote-falls` verified intact against `489a1c5`).
 - **18 empty seeded draft stubs** ready for future research waves.
-- **All TypeScript, `npm test` (`test:audit-facts` + `test:altitude`), ESLint, fact/image/publish audits, and `next build` (`46/46` pages) are GREEN.**
+- **All TypeScript, `npm test` (`test:audit-facts` + `test:altitude` + `test:image-pipeline`), ESLint, fact/image/publish audits, and `next build` (`46/46` pages) are GREEN.**
 
 ### Recovery & Phase 2 Finalization History (`2026-12-01` -> `2026-12-03`)
 - On `2026-12-01`, an uncommitted edit in `data/destinations.ts` accidentally reverted the 5 Wave 3 records to empty stubs and left a stray period syntax error on `rishikesh.facts.bestSeason.value.months` (`[9, 10, 11, 12, 1, 2, 3, 4, 5].`), breaking `tsc`, audits, and builds.
@@ -353,7 +365,7 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - **Permanent regression test integrated (`scripts/test-altitude-render.ts`, `package.json`):** Moved the SSR altitude regression suite into `scripts/test-altitude-render.ts` and exposed `npm run test:altitude` and `npm test`.
 
 ### Incomplete Features, Known Limitations & Technical Debt
-1. **Image Pipeline Stabilization & Licensing Clearance (Primary Next Blocker):** Only `3` images exist in `public/destination/` and `data/images.ts` (`ladakh`, `alleppey`, `cherrapunji`). All `15` researched drafts (Waves 1–3) remain `status: 'draft'` and hidden from production until Wikimedia Commons / Unsplash photography is sourced, downloaded, verified in `image-credits.csv`, and cleared in `data/images.ts` (`_quarantine/` holds `56` unverified legacy assets).
+1. **Cleared Photography Coverage (Primary Content Blocker):** Only `3` cleared photographs exist in `public/destination/`, `data/images.ts`, and `image-credits.csv` (`ladakh`, `alleppey`, `cherrapunji`). All `15` researched drafts (Waves 1–3) remain `status: 'draft'` and hidden from production until real cleared photography is sourced (`data/image-requests.json` currently contains only Ladakh queries, and live Wikimedia Commons fetching was not run during Phase 3B). `_quarantine/` holds `56` unverified legacy assets (`53` matching the `55` bad-host rows in `image-sources.csv` plus `3` legacy Ladakh JPEGs; `2` legacy OneDrive `image-sources.csv` paths were never in `C:\dev\DZONGA`).
 2. **Intentional Dual Section Presentation in `DestinationPage.tsx`:** `DestinationPage.tsx` renders concise facts in `<VerifiedFacts />` + `<HowToReach />` and richer cards in `<PracticalGuide />`. Pre-existing design, not a defect, though worth keeping consistent when editing destination views.
 3. **Wave 1 & Early-Published Feature Parity Gap:** Wave 1 drafts (`varanasi`, `jaipur`, `hampi`, `amritsar`, `kutch`) lack `stayAndEat`, `travellerNotes`, `roads`, `region`, `tagline`, and `quickFacts` (unlike Waves 2 & 3). Similarly, `cherrapunji` lacks `stayAndEat`/`travellerNotes` and `roads`, and `alleppey` lacks top-level `tagline`/`region`/`quickFacts` strings.
 4. **Homepage Navigation Links:** `menu-overlay` links (`app/page.tsx:112`) and `.treasures` links (`app/page.tsx:215`) still link to `#explore` rather than `/explore?treasure=<slug>`.
@@ -361,7 +373,7 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
    - Unused `.manifesto` / `.manifesto-copy` CSS classes remain in `app/globals.css:251, 845–847` (replaced by `IdeaSection`).
    - `MotionProvider.tsx` checks `prefers-reduced-motion` on mount only (no `matchMedia.addEventListener('change', ...)` listener) and passes literal `duration: .8` in `useGsapSection` rather than a token from `lib/motion.ts`.
    - `data/destinations.ts` mirrors `nearby` inside `editorial.nearby` and top-level `nearby: string[]`, though `DestinationPage.tsx` only reads `d.editorial?.nearby`.
-   - No E2E browser test runner (e.g., Playwright) exists beyond the `tsx` verification scripts (`scripts/test-audit-facts.ts` and `scripts/test-altitude-render.ts`).
+   - No E2E browser test runner (e.g., Playwright) exists beyond the `tsx` verification scripts (`scripts/test-audit-facts.ts`, `scripts/test-altitude-render.ts`, `scripts/test-image-pipeline.ts`).
    - Referenced `nearby` slugs without destination entries (e.g., `leh`, `sarnath`, `borra-caves`, `kaza`) render as non-linked `<div>` cards in `NearbyPlaces`.
    - Stale non-Git snapshot still exists at `%USERPROFILE%\OneDrive\Desktop\DZONGA`.
 
@@ -369,13 +381,13 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ## 10. Current Task Status
 
-- **Latest Completed Task (`2026-12-03`):** Phase 2 Finalization & Git Checkpoint (`fix: stabilize destination season data and altitude rendering`):
-  1. Verified `rishikesh` seasonal numbers, rafting windows, and temperature bounds directly against `incredibleindia.gov.in`, `uttarakhandtourism.gov.in` (`/destination/rishikesh` & `/feel-thrill/river-rafting`), and `dehradun.nic.in` (`/climate/` & `/tourist-place/dehradun/`), replacing generic homepage/misrouted citations and removing unverified estimates.
-  2. Confirmed all five recovered Wave 3 records (`araku-valley`, `tawang`, `kaziranga`, `bodh-gaya`, `chitrakote-falls`) remain intact relative to `489a1c5` (with only `tawang.facts.altitude.value` upgraded to `AltitudeMetric`).
-  3. Moved the altitude SSR regression suite into [`scripts/test-altitude-render.ts`](scripts/test-altitude-render.ts) and wired `"test"` and `"test:altitude"` in `package.json`.
-  4. Verified full `tsc`, `npm test`, all three `audit:*` gates, `next lint`, and `next build` (`46/46` routes).
+- **Latest Completed Task (`2026-12-05`):** Phase 3B Image Pipeline Repair (uncommitted working tree on top of `6174d42`):
+  1. Built shared safe FS (`scripts/lib/fs-safe.ts`), RFC-4180 CSV (`scripts/lib/csv.ts`), AST-backed registry engine (`scripts/lib/image-registry.ts`), and pure binary image validator (`scripts/lib/image-validation.ts`).
+  2. Replaced fragile regex/string-splicing and duplicate CSV parsers across `sync-image-registry.ts`, `export-image-credits.ts`, `import-image-credits.ts`, `prefill-image-credits.ts`, `report-image-credits.ts`, `fetch-commons-images.ts`, and `seed-destinations.ts`, adding `--dry-run`, pre-write TypeScript validation, and rollback safeguards.
+  3. Removed the dead orphan override (`ladakh-speedy-sandy-ijfpvylrv5i-unsplash`), added explicit `destinationId` associations in `data/images.ts` and `image-credits.csv`, tightened `audit-images.ts` and `audit-publish.ts` (binary checks, exact license URL/version checks, ledger enforcement, AST reference coverage, anti-AI destination photography gate), and guarded UI attribution links.
+  4. Added comprehensive regression tests in [`scripts/test-image-pipeline.ts`](scripts/test-image-pipeline.ts) wired into `npm test`.
 - **Recommended Next Task:**
-  1. Begin **Image Pipeline Stabilization & Clearance** (`scripts/fetch-commons-images.ts` / `image-credits.csv` / `data/images.ts`) for existing drafted destinations before publishing any Wave 1–3 records.
+  1. Populate `data/image-requests.json` and run automated Wikimedia Commons / cleared image sourcing (`images:fetch`) for existing Wave 1–3 drafted destinations before publishing any new records.
 
 ---
 
@@ -383,23 +395,24 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ### Available Verification Commands (`C:\dev\DZONGA`)
 
-| Command | Validates | Latest Run Result (`2026-12-03`) |
+| Command | Validates | Latest Run Result (`2026-12-05`) |
 |---|---|---|
 | `npx tsc --noEmit` | Full TypeScript strict typecheck across workspace | **PASS** — Exit `0` (`0` errors) |
-| `npm test` | Sequential test suite (`test:audit-facts` && `test:altitude`) | **PASS** — `Fact-date tests passed` & `Altitude rendering tests passed: ladakh, spiti-valley, tawang, custom-generic, alleppey, rishikesh.` |
+| `npm test` | Sequential test suite (`test:audit-facts` && `test:altitude` && `test:image-pipeline`) | **PASS** — All fact-date, altitude SSR, and image pipeline suites passed |
 | `npm run test:audit-facts` | Unit assertions on `factAge()` in `scripts/test-audit-facts.ts` (today, future, stale) | **PASS** — `Fact-date tests passed: today, future date, and stale date.` |
 | `npm run test:altitude` | Helper + SSR component assertions in `scripts/test-altitude-render.ts` across `ladakh`, `spiti-valley`, `tawang`, synthetic metrics, `alleppey`, `rishikesh` | **PASS** — `Altitude rendering tests passed: ladakh, spiti-valley, tawang, custom-generic, alleppey, rishikesh.` |
-| `npm run audit:facts` | State slug validity, HTTPS source URLs, `YYYY-MM-DD` date validity, staleness (>365d / >90d for `permits`/`roads`), `bestSeason.months` (`1..12`) | **PASS** — `Fact audit: 81 facts, 0 errors` (all `'ok'`, `rishikesh.bestSeason` age `0`, others `6–24` days) |
-| `npm run audit:images` | No Pinterest refs, cleared image status & licenses, required credits/files in `public/`, no external image URLs in `app/components/data/CSS`, unreferenced warnings | **PASS** — `Image audit: 3 total, 3 cleared, 0 errors, 0 warnings` (`cc-by=1`, `cc-by-sa=2`) |
-| `npm run audit:publish` | Every `status: 'published'` destination has cleared hero image, non-empty `whyVisit`, non-empty `facts` | **PASS** — `Publish audit: 3 published destinations, 0 errors` |
+| `npm run test:image-pipeline` | CSV parser/serializer, binary validation, AST registry sync/rollback, credit scripts, mocked Commons fetch + rollback, `destinationId`, license/ledger enforcement, and audit gates | **PASS** — `Image pipeline tests passed` |
+| `npm run audit:facts` | State slug validity, HTTPS source URLs, `YYYY-MM-DD` date validity, staleness (>365d / >90d for `permits`/`roads`), `bestSeason.months` (`1..12`) | **PASS** — `Fact audit: 81 facts, 0 errors` |
+| `npm run audit:images` | Banned hosts, binary signatures, exact license URL/version, `image-credits.csv` ledger, explicit `destinationId`, anti-AI destination photography check, AST ref scan | **PASS** — `Image audit: 3 total, 3 cleared, 0 errors, 0 warnings` (`cc-by=1`, `cc-by-sa=2`) |
+| `npm run audit:publish` | Every `status: 'published'` destination has cleared non-AI `destinationId`-matched hero/gallery image on disk, `whyVisit`, `facts` | **PASS** — `Publish audit: 3 published destinations, 0 errors` |
 | `npm run lint` | `next lint` (`eslint-config-next` Core Web Vitals) | **PASS** — `✔ No ESLint warnings or errors` |
 | `npm run build` | Sequential gate: `audit:images && audit:facts && audit:publish && next build` | **PASS** — Compiled & generated `46/46` static pages (`/`, `/_not-found`, `/credits`, `/destinations/[id]` × 3, `/explore`, `/states`, `/states/[slug]` × 36) |
 | `git diff --check` | Trailing whitespace / conflict markers in tracked changes | **PASS** — Exit `0`, no whitespace/marker errors |
 
 ### Utility Scripts (`package.json`)
-- `npm run seed:destinations` — Idempotently seeds `data/seed/destinations.csv` into `data/destinations.ts` and `data/states.ts`.
-- `npm run images:fetch` — Runs `scripts/fetch-commons-images.ts` (requires `COMMONS_CONTACT_EMAIL`).
-- `npm run credits:export` / `credits:prefill` / `credits:import` / `credits:sync` / `credits:report` — Image credit CSV pipeline.
+- `npm run seed:destinations` — Idempotently seeds `data/seed/destinations.csv` (via shared CSV parser) into `data/destinations.ts` and `data/states.ts`.
+- `npm run images:fetch` — Runs `scripts/fetch-commons-images.ts` (requires `COMMONS_CONTACT_EMAIL`; supports `--dry-run`, `--only`, `--max-requests`).
+- `npm run credits:export` / `credits:prefill` / `credits:import` / `credits:sync` / `credits:report` — Image credit & registry pipeline (`export`/`prefill`/`import`/`sync` support `--dry-run`; `sync` supports `--prune-orphans`; `report` supports `--quarantine`).
 
 ---
 
@@ -475,12 +488,12 @@ When starting a new session on DZÖNGA, follow this sequence before making any e
 
 1. **Orient in the Correct Workspace:**
    - Run `git -C C:\dev\DZONGA status --short` and `git -C C:\dev\DZONGA log -10 --oneline`.
-   - Confirm working tree state before making changes (Phase 2 baseline stabilization and tests were checkpointed on `2026-12-03`).
+   - Confirm working tree state before making changes (Phase 2 baseline checkpoint `6174d42` on `2026-12-03`; Phase 3B image pipeline repair on `2026-12-05`).
 2. **Read Core Contracts:**
    - `MOTION.md` (motion rules, tokens, `?motion=off`, calm zones)
    - `data/destinations.ts` lines 1–75 (exact TypeScript schema including `AltitudeMetric`)
-   - `data/states.ts` & `data/images.ts` (slug and image registry contracts)
-   - `scripts/audit-facts.ts`, `scripts/audit-images.ts`, `scripts/audit-publish.ts`, `scripts/test-altitude-render.ts`
+   - `data/states.ts` & `data/images.ts` (slug and image registry contracts including `destinationId`)
+   - `scripts/audit-facts.ts`, `scripts/audit-images.ts`, `scripts/audit-publish.ts`, `scripts/test-altitude-render.ts`, `scripts/test-image-pipeline.ts`
 3. **Establish Baseline Health:**
    - Run `cmd /c "cd /d C:\dev\DZONGA && npx tsc --noEmit && npm test && npm run lint && npm run audit:images && npm run audit:facts && npm run audit:publish"` (or inspect why a check fails).
 4. **Confirm Current Milestone with the User:**

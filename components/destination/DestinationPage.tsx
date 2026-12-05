@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import RegistryImage from '../images/RegistryImage';
 import { type AltitudeMetric, type Destination, getDestination, type VerifiedFact } from '../../data/destinations';
-import { formatLicense, getImage } from '../../data/images';
+import { formatLicense, getImage, type ImageRecord } from '../../data/images';
 import { getState } from '../../data/states';
 import { Reveal, SplitHeading } from './Primitives';
 
@@ -37,6 +37,33 @@ export function formatAltitudeSummary(value: AltitudeFactValue): string {
     .map((m) => `${m.label}: ${m.elevation}`)
     .join(' · ');
   return summary ? `${summary}. ${value.advice}` : value.advice;
+}
+
+function ImageCreditLine({ image }: { image: ImageRecord }) {
+  const label = image.license === 'ai-generated' ? 'Illustration' : 'Photo';
+  const creatorText = image.creator || 'Creator unknown';
+  const licenseText = formatLicense(image.license, image.licenseUrl);
+
+  return (
+    <>
+      {label}:{' '}
+      {image.sourceUrl ? (
+        <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {creatorText}
+        </a>
+      ) : (
+        <span>{creatorText}</span>
+      )}
+      {', '}
+      {image.licenseUrl ? (
+        <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">
+          {licenseText}
+        </a>
+      ) : (
+        <span>{licenseText}</span>
+      )}
+    </>
+  );
 }
 
 function Hero({ d }: { d: Destination }) {
@@ -87,7 +114,7 @@ function Hero({ d }: { d: Destination }) {
         </p>
         {image && (
           <small className="image-credit">
-            Photo: <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">{image.creator}</a>, <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">{formatLicense(image.license, image.licenseUrl)}</a>
+            <ImageCreditLine image={image} />
           </small>
         )}
       </div>
@@ -318,7 +345,7 @@ function Gallery({ d }: { d: Destination }) {
               </button>
               <figcaption>
                 {item.alt}<br />
-                <span>Photo: <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.creator}</a>, <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer">{formatLicense(item.license, item.licenseUrl)}</a></span>
+                <span><ImageCreditLine image={item} /></span>
               </figcaption>
             </figure>
           );
@@ -332,7 +359,7 @@ function Gallery({ d }: { d: Destination }) {
           </div>
           <p>
             {image.alt}<br />
-            <span>Photo: <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">{image.creator}</a>, <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">{formatLicense(image.license, image.licenseUrl)}</a></span>
+            <span><ImageCreditLine image={image} /></span>
           </p>
         </div>,
         document.body

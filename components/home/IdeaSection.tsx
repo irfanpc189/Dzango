@@ -54,22 +54,30 @@ export default function IdeaSection() {
             />
           </div>
           <figcaption>
-            Photo:{' '}
-            <a
-              href={ladakhImage.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {ladakhImage.creator}
-            </a>
+            {ladakhImage.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
+            {ladakhImage.sourceUrl ? (
+              <a
+                href={ladakhImage.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {ladakhImage.creator || 'Creator unknown'}
+              </a>
+            ) : (
+              <span>{ladakhImage.creator || 'Creator unknown'}</span>
+            )}
             ,{' '}
-            <a
-              href={ladakhImage.licenseUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {formatLicense(ladakhImage.license, ladakhImage.licenseUrl)}
-            </a>
+            {ladakhImage.licenseUrl ? (
+              <a
+                href={ladakhImage.licenseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {formatLicense(ladakhImage.license, ladakhImage.licenseUrl)}
+              </a>
+            ) : (
+              <span>{formatLicense(ladakhImage.license, ladakhImage.licenseUrl)}</span>
+            )}
           </figcaption>
         </figure>
       </div>
