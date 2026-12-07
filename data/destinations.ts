@@ -86,7 +86,11 @@ destinations.push(
     name: 'Varanasi',
     state: 'uttar-pradesh',
     treasureTags: ['culture', 'stories'],
-    images: [],
+    images: ['uttar-pradesh-varanasi-varanasi-2010-ghats3-14647377'],
+    gallery: [
+      'uttar-pradesh-varanasi-varanasi-munshi-ghat3-14647396',
+      'uttar-pradesh-varanasi-morning-aarti-at-assi-ghat-varanasi-1-146311170',
+    ],
     facts: {
       bestSeason: {
         value: {
@@ -150,7 +154,11 @@ destinations.push(
     name: 'Jaipur',
     state: 'rajasthan',
     treasureTags: ['places', 'culture', 'food'],
-    images: [],
+    images: ['rajasthan-jaipur-water-palace-jaipur-62587209'],
+    gallery: [
+      'rajasthan-jaipur-hawa-mahal-in-jaipur-india-140798068',
+      'rajasthan-jaipur-20191219-fort-amber-amer-jaipur-0955-9481-87589351',
+    ],
     facts: {
       bestSeason: {
         value: {
@@ -284,7 +292,11 @@ destinations.push(
     name: 'Amritsar',
     state: 'punjab',
     treasureTags: ['culture', 'food'],
-    images: [],
+    images: ['punjab-amritsar-photograph-of-the-golden-temple-at-night-amritsar-punjab-india-april-202-170975730'],
+    gallery: [
+      'punjab-amritsar-golden-temple-amritsar-india-123532267',
+      'punjab-amritsar-panorama-of-jallianwala-bagh-img-6348-50663447',
+    ],
     facts: {
       bestSeason: {
         value: {
@@ -348,7 +360,11 @@ destinations.push(
     name: 'Kutch',
     state: 'gujarat',
     treasureTags: ['places', 'culture', 'nature'],
-    images: [],
+    images: ['gujarat-kutch-rann-utsav-01-146641330'],
+    gallery: [
+      'gujarat-kutch-view-of-ran-of-kachchh-from-kala-dungar-kachchh-panoramio-54415824',
+      'gujarat-kutch-maldhari-with-cattle-kutch-gujarat-148294956',
+    ],
     facts: {
       bestSeason: {
         value: {
