@@ -506,6 +506,11 @@ destinations.push(
         lastVerified: '2026-11-27',
       },
     },
+    images: ['andhra-pradesh-araku-valley-araku-agricultural-fields-49752177'],
+    gallery: [
+      'andhra-pradesh-araku-valley-araku-valley-coffee-plantations-in-ananthagiri-hills-in-andhra-pradesh-0-147183739',
+      'andhra-pradesh-araku-valley-katiki-waterfall-49237260',
+    ],
     whyVisit: [
       'Araku Valley is a serene highland sanctuary in the Eastern Ghats where rolling hills, silver-oak shade trees, and organic coffee plantations meet ancient tribal traditions. Far from congested hill resorts, the valley invites travellers to slow down—winding through forested ghats, exploring cavernous limestone chambers at Borra, and tasting single-origin Arabica coffee brewed from beans cultivated by indigenous farmers. Come for the misty morning rail journey through mountain tunnels, and stay for the warm rhythm of tribal villages.',
     ],
@@ -685,6 +690,11 @@ destinations.push(
         lastVerified: '2026-11-27',
       },
     },
+    images: ['arunachal-pradesh-tawang-tawang-monastery-tibetan-buddhist-38093219'],
+    gallery: [
+      'arunachal-pradesh-tawang-sangestar-tso-tawang-arunachal-pradesh-india-171055849',
+      'arunachal-pradesh-tawang-buddhist-statue-inside-tawang-monastery-arunachal-pradesh-india-200390508',
+    ],
     whyVisit: [
       'Perched at 3,048 metres in the eastern Himalayas, Tawang is a dramatic mountain redoubt where Tibetan Buddhist spirituality blends into untamed alpine grandeur. Crowned by the massive 17th-century Tawang Monastery—the largest in India—the valley reveals whitewashed chortens fluttering with prayer flags, glacial lakes reflecting rugged granite crests, and gentle Monpa hamlets terraced with barley. Reaching Tawang through the high-altitude Sela Pass is an unforgettable journey across mist, snow, and rhododendron-covered valleys.',
     ],
@@ -1022,6 +1032,11 @@ destinations.push(
         lastVerified: '2026-11-27',
       },
     },
+    images: ['bihar-bodh-gaya-mahabodhi-temple-complex-bodhgaya-23-138059160'],
+    gallery: [
+      'bihar-bodh-gaya-mahabodhi-temple-south-wall-2-153202578',
+      'bihar-bodh-gaya-votive-stupas-mahabodhi-temple-complex-bodh-gaya-13-153188870',
+    ],
     whyVisit: [
       'Bodh Gaya is the spiritual heart of the Buddhist world—the sacred ground where Prince Siddhartha Gautama meditated beneath the Bodhi tree and attained supreme enlightenment over 2,500 years ago. Today, the majestic pyramidal spire of the Mahabodhi Temple rises above serene meditation gardens, ancient stone votive stupas, and the living descendant of the sacred peepal tree. Pilgrims in maroon, saffron, and grey robes from across Asia mingle in quiet circumambulation, chanting sutras amidst the scent of incense, butter lamps, and profound stillness.',
     ],
@@ -1188,6 +1203,11 @@ destinations.push(
         lastVerified: '2026-11-27',
       },
     },
+    images: ['chhattisgarh-chitrakote-falls-citrakoot-chitar-kot-water-falls-at-bastar-chhattisgarh-98199675'],
+    gallery: [
+      'chhattisgarh-chitrakote-falls-chitrakot-waterfall-56566787',
+      'chhattisgarh-chitrakote-falls-tirathgarh-jagdalpur-bastar-94065157',
+    ],
     whyVisit: [
       'Plunging nearly 30 metres over a sweeping horseshoe cliff on the Indravati River, Chitrakote Falls is Indias widest and most dramatic natural cataract. In the monsoon, the river swells to a thunderous expanse nearly 300 metres across, tossing up dense clouds of spray crowned by permanent rainbows. As the rains recede, the roar gentles into crystalline cascades streaming over tiered sandstone ledges against the ancient Sal forests of Bastar. Far from commercial tourist circuits, it is a landscape of untamed river power and rich tribal heritage.',
     ],

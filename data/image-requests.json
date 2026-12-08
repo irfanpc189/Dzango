@@ -40,5 +40,17 @@
   { "destinationId": "rishikesh", "query": "Aarti at Triveni Ghat Rishikesh.jpg", "count": 1 },
   { "destinationId": "darjeeling", "query": "Morning sunlight on Kangchenjunga summit view from Darjeeling, West Bengal.jpg", "count": 1 },
   { "destinationId": "darjeeling", "query": "BATASIA LOOP IN THE MIST.jpg", "count": 1 },
-  { "destinationId": "darjeeling", "query": "Darjeeling, India, Tea plantations in mountains.jpg", "count": 1 }
+  { "destinationId": "darjeeling", "query": "Darjeeling, India, Tea plantations in mountains.jpg", "count": 1 },
+  { "destinationId": "araku-valley", "query": "Araku Agricultural fields.jpg", "count": 1 },
+  { "destinationId": "araku-valley", "query": "Araku Valley coffee plantations in Ananthagiri hills in Andhra Pradesh 07.jpg", "count": 1 },
+  { "destinationId": "araku-valley", "query": "Katiki Waterfall.jpg", "count": 1 },
+  { "destinationId": "tawang", "query": "Tawang Monastery (Tibetan Buddhist).jpg", "count": 1 },
+  { "destinationId": "tawang", "query": "Sangestar Tso, Tawang, Arunachal Pradesh, India.jpg", "count": 1 },
+  { "destinationId": "tawang", "query": "Buddhist Statue inside Tawang Monastery, Arunachal Pradesh, India.jpg", "count": 1 },
+  { "destinationId": "bodh-gaya", "query": "Mahabodhi temple complex, Bodhgaya 23.jpg", "count": 1 },
+  { "destinationId": "bodh-gaya", "query": "Mahabodhi Temple South Wall (2).jpg", "count": 1 },
+  { "destinationId": "bodh-gaya", "query": "Votive Stupas - Mahabodhi Temple Complex - Bodh Gaya (13).jpg", "count": 1 },
+  { "destinationId": "chitrakote-falls", "query": "Citrakoot, Chitar Kot Water falls at Bastar Chhattisgarh.jpg", "count": 1 },
+  { "destinationId": "chitrakote-falls", "query": "Chitrakot waterfall.jpg", "count": 1 },
+  { "destinationId": "chitrakote-falls", "query": "Tirathgarh, Jagdalpur, Bastar.jpg", "count": 1 }
 ]
