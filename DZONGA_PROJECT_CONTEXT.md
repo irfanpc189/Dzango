@@ -339,9 +339,9 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ---
 
-## 9. Current Project Status (Master Execution Plan — Batch 6 Complete `2026-12-08`)
+## 9. Current Project Status (Master Execution Plan — Batch 7 Complete `2026-12-08`)
 
-### Completed & Stabilized State (Phase 3B + Phase 3C Pilot + Phase 3D Batches 1–2 + Stage A + Batches 4–6 `2026-12-08`)
+### Completed & Stabilized State (Phase 3B + Phase 3C Pilot + Phase 3D Batches 1–2 + Stage A + Batches 4–7 `2026-12-08`)
 - Design system, typography, CSS tokens, and accessible responsive layouts across `/`, `/explore`, `/states`, `/states/[slug]`, `/destinations/[id]`, and `/credits`.
 - Motion Phase 0 audit + Phase 1 implementation (`lib/motion.ts`, `MOTION.md`, `?motion=off`, touch guards, reduced motion).
 - 100% India state/UT seeding (`36` unique destinations in `data/destinations.ts` mapped 1:1 to all `36` states/UTs in `data/states.ts`, `0` duplicates, `0` missing refs).
@@ -359,7 +359,8 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - **Master Plan Stage A (`12` photos, committed in `8a2e595`):** `araku-valley` (Andhra Pradesh), `tawang` (Arunachal Pradesh), `bodh-gaya` (Bihar), `chitrakote-falls` (Chhattisgarh).
   - **Master Plan Batch 4 (`15` photos, committed in `67b74eb`):** `old-goa` (Goa), `ajanta-ellora` (Maharashtra), `konark` (Odisha), `hyderabad` (Telangana), `kurukshetra` (Haryana).
   - **Master Plan Batch 5 (`12` photos, committed in `d002763`):** `loktak-lake` (Manipur), `aizawl` (Mizoram), `kohima` (Nagaland), `agartala` (Tripura).
-  - **Master Plan Batch 6 (`12` photos, `2026-12-08`):** `gangtok` (Sikkim), `srinagar` (Jammu & Kashmir), `netarhat` (Jharkhand), `diu` (DNHDD).
+  - **Master Plan Batch 6 (`12` photos, committed in `0ab0297`):** `gangtok` (Sikkim), `srinagar` (Jammu & Kashmir), `netarhat` (Jharkhand), `diu` (DNHDD).
+  - **Master Plan Batch 7 (`15` photos, `2026-12-08`):** `havelock-island` (Andaman & Nicobar Islands), `agatti-island` (Lakshadweep), `old-delhi` (Delhi), `rock-garden` (Chandigarh), `puducherry` (Puducherry).
 - **0 non-empty Wave 1–3 draft destinations remaining without photography** (`15` non-empty researched drafts all have 3 cleared photos each).
 - **Live Wikimedia Integration Fixes Found & Fixed During Phase 3C (`scripts/fetch-commons-images.ts` + `scripts/test-image-pipeline.ts`):**
   - Normalized bare Wikimedia `extmetadata.LicenseUrl` values lacking a trailing slash (e.g., `https://creativecommons.org/licenses/by-sa/4.0` -> `.../4.0/`).
@@ -380,7 +381,7 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - **Permanent regression test integrated (`scripts/test-altitude-render.ts`, `package.json`):** Moved the SSR altitude regression suite into `scripts/test-altitude-render.ts` and exposed `npm run test:altitude` and `npm test`.
 
 ### Incomplete Features, Known Limitations & Technical Debt
-1. **Cleared Photography Coverage:** `87` cleared photographs now exist across `31` destinations in `public/destination/`, `data/images.ts`, and `image-credits.csv`. `data/image-requests.json` holds `93` requests. All `36` destinations contain researched facts and editorial content (`173` total facts, `0` errors).
+1. **Cleared Photography Coverage:** `102` cleared photographs now exist across all `36` destinations in `public/destination/`, `data/images.ts`, and `image-credits.csv`. `data/image-requests.json` holds `108` requests. All `36` destinations contain researched facts and editorial content (`173` total facts, `0` errors), with `3` published and `33` kept in `draft`.
 2. **Remaining Image Pipeline Limitations for Bulk Rollout:**
    - **No Built-in Image Optimizer Step:** `fetch-commons-images.ts` stores raw full-resolution Wikimedia originals (often `10–46 MB`) directly in `public/destination/`; web resizing and archiving to `_originals/` remain a post-fetch step using `.NET` `System.Drawing` (plus `exif` orientation normalization if any candidate has `orient != 1`, since `System.Drawing` does not auto-rotate unless explicitly coded).
    - **Author/Template Screening:** Some Commons contributors embed non-commercial preference text inside `Artist` templates even under `CC BY-SA 4.0`, and AI uploads can slip into Commons categories without structured metadata flags (`png`/aspect ratios); automated candidates still benefit from wikitext + visual review before promoting `verified="yes"`.
@@ -400,7 +401,9 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ## 10. Current Task Status
 
-- **Latest Completed Task (`2026-12-08`):** Master Execution Plan Batch 6 (`feat: research and source Batch 6 destinations` on top of Batch 5 checkpoint `d002763`):
+- **Latest Completed Task (`2026-12-08`):** Master Execution Plan Batch 7 (`feat: research and source Batch 7 destinations` on top of Batch 6 checkpoint `0ab0297`):
+  1. Downloaded `15` curated Wikimedia Commons photographs for `havelock-island`, `agatti-island`, `old-delhi`, `rock-garden`, and `puducherry`, archived originals to `_originals/destination/`, optimized web JPEGs, wired `images`/`gallery` into `data/destinations.ts`, and synced `102` cleared records (completing all 36 destinations!).
+- **Previous Completed Task (`2026-12-08`):** Master Execution Plan Batch 6 (`feat: research and source Batch 6 destinations` on top of Batch 5 checkpoint `d002763`):
   1. Downloaded `12` curated Wikimedia Commons photographs for `gangtok`, `srinagar`, `netarhat`, and `diu`, archived originals to `_originals/destination/`, optimized web JPEGs, wired `images`/`gallery` into `data/destinations.ts`, and synced `87` cleared records.
 - **Previous Completed Task (`2026-12-08`):** Master Execution Plan Batch 5 (`feat: research and source Batch 5 destinations` on top of Batch 4 checkpoint `67b74eb`):
   1. Completed Stage B research across all remaining 36 destination records (`173` total facts in `data/destinations.ts`, all drafts kept `status: 'draft'`).

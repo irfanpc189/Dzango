@@ -91,5 +91,20 @@
   { "destinationId": "netarhat", "query": "Beautyfull scene of betla park, jharkhand.jpg", "count": 1 },
   { "destinationId": "diu", "query": "Diu IMG.jpg", "count": 1 },
   { "destinationId": "diu", "query": "Naida Caves l Diu.jpg", "count": 1 },
-  { "destinationId": "diu", "query": "St. Paul Church - Diu - 001.jpg", "count": 1 }
+  { "destinationId": "diu", "query": "St. Paul Church - Diu - 001.jpg", "count": 1 },
+  { "destinationId": "havelock-island", "query": "Havelock Island, Radhanagar Beach before sunset, Andaman Islands.jpg", "count": 1 },
+  { "destinationId": "havelock-island", "query": "Havelock Island, Mangrove tree on the beach, Andaman Islands.jpg", "count": 1 },
+  { "destinationId": "havelock-island", "query": "Kalapathar Beach (50667938).jpeg", "count": 1 },
+  { "destinationId": "agatti-island", "query": "Lakshadweep - Agatti Islands.jpg", "count": 1 },
+  { "destinationId": "agatti-island", "query": "Anthan Beach in Agatti.jpg", "count": 1 },
+  { "destinationId": "agatti-island", "query": "Bangaram Island, Lakshadweep 20160325- DSC1780.jpg", "count": 1 },
+  { "destinationId": "old-delhi", "query": "20191203 Naubat Khana, Red Fort, Delhi 0456 6348 DxO.jpg", "count": 1 },
+  { "destinationId": "old-delhi", "query": "20191203 Jama Masjid, Delhi 0707 6468 DxO.jpg", "count": 1 },
+  { "destinationId": "old-delhi", "query": "20191203 Moti Masjid, Red Fort, Delhi 0502 6354 DxO.jpg", "count": 1 },
+  { "destinationId": "rock-garden", "query": "Chandigarh Rock Garden 4.jpg", "count": 1 },
+  { "destinationId": "rock-garden", "query": "Rock Garden, Chandigarh 40.jpg", "count": 1 },
+  { "destinationId": "rock-garden", "query": "Sukhna Lake Chandigarh Evening.jpg", "count": 1 },
+  { "destinationId": "puducherry", "query": "Beach Promenade, Pondicherry, India.jpg", "count": 1 },
+  { "destinationId": "puducherry", "query": "Pondicherry Municipality-2-white town-pondicherry-India.jpg", "count": 1 },
+  { "destinationId": "puducherry", "query": "Matrimandir, Auroville 03.jpg", "count": 1 }
 ]

@@ -3684,6 +3684,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['andaman-and-nicobar-islands-havelock-island-havelock-island-radhanagar-beach-before-sunset-andaman-islands-102119668'],
+    gallery: [
+      'andaman-and-nicobar-islands-havelock-island-havelock-island-mangrove-tree-on-the-beach-andaman-islands-102119646',
+      'andaman-and-nicobar-islands-havelock-island-kalapathar-beach-50667938-71366814',
+    ],
     whyVisit: [
       'Officially renamed Swaraj Dweep, Havelock Island pairs towering tropical rainforest canopies with some of the clearest turquoise water in the Bay of Bengal. Watch the sun drop over the wide white arc of Radhanagar Beach, paddle through quiet mangrove creeks at dawn, and dive vibrant hard-coral reefs off Elephant Beach and Nemo Reef.',
     ],
@@ -3780,6 +3785,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['chandigarh-rock-garden-chandigarh-rock-garden-4-50686064'],
+    gallery: [
+      'chandigarh-rock-garden-rock-garden-chandigarh-40-52611084',
+      'chandigarh-rock-garden-sukhna-lake-chandigarh-evening-98017247',
+    ],
     whyVisit: [
       'Begun secretly in a wooded gorge in 1957 by road inspector Nek Chand, Chandigarh’s Rock Garden transforms 40 acres of salvaged bangles, broken ceramics, electrical insulators, and river boulders into a surreal amphitheatre of waterfalls, archways, and thousands of mosaic figures. Paired with sunrise walks at nearby Sukhna Lake and Le Corbusier’s monumental concrete Capitol Complex, it reveals the whimsical counterpoint inside India’s best-known modernist city.',
     ],
@@ -3979,6 +3989,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['delhi-old-delhi-20191203-naubat-khana-red-fort-delhi-0456-6348-dxo-85834631'],
+    gallery: [
+      'delhi-old-delhi-20191203-jama-masjid-delhi-0707-6468-dxo-86924108',
+      'delhi-old-delhi-20191203-moti-masjid-red-fort-delhi-0502-6354-dxo-86332930',
+    ],
     whyVisit: [
       'Laid out by Emperor Shah Jahan in 1639 as the walled capital of Shahjahanabad, Old Delhi compresses four centuries of Mughal architecture, merchant havelis, and living culinary craft into a dense web of lanes. Step from the red sandstone ramparts of the Red Fort into the marble courtyard of Jama Masjid, wander Khari Baoli’s aromatic spice sacks, and taste centuries-old kachoris, parathas, and kebabs.',
     ],
@@ -4189,6 +4204,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['lakshadweep-agatti-island-lakshadweep-agatti-islands-59924868'],
+    gallery: [
+      'lakshadweep-agatti-island-anthan-beach-in-agatti-130102807',
+      'lakshadweep-agatti-island-bangaram-island-lakshadweep-20160325-dsc1780-60464005',
+    ],
     whyVisit: [
       'A slender 8-kilometre ribbon of white coral sand framed by coconut palms and a shallow, neon-turquoise lagoon, Agatti is the air gateway to India’s Lakshadweep coral archipelago. Spend quiet days snorkelling over sea-grass beds with green turtles, kayaking across glass-calm reef flats, and taking wooden-boat excursions to uninhabited sandbars at Bangaram and Thinnakara.',
     ],
@@ -4284,6 +4304,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['puducherry-beach-promenade-pondicherry-india-22581747'],
+    gallery: [
+      'puducherry-pondicherry-municipality-2-white-town-pondicherry-india-201327164',
+      'puducherry-matrimandir-auroville-03-113888664',
+    ],
     whyVisit: [
       'Facing the Bay of Bengal across a 1.5-kilometre stone sea-wall, Puducherry is a study in quiet cross-cultural grace. Mustard-ochre colonial villas draped in magenta bougainvillea line the grid streets of White Town, Tamil temple gopurams and spice markets hum just across the canal, and 12 kilometres north, Auroville’s golden Matrimandir sphere rises out of reforested red-earth groves.',
     ],
