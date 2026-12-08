@@ -28,5 +28,17 @@
   { "destinationId": "amritsar", "query": "Panorama of Jallianwala Bagh-IMG 6348.jpg", "count": 1 },
   { "destinationId": "kutch", "query": "Rann utsav 01.jpg", "count": 1 },
   { "destinationId": "kutch", "query": "View of ran of Kachchh from Kala Dungar, Kachchh - panoramio.jpg", "count": 1 },
-  { "destinationId": "kutch", "query": "Maldhari with cattle, Kutch, Gujarat.jpg", "count": 1 }
+  { "destinationId": "kutch", "query": "Maldhari with cattle, Kutch, Gujarat.jpg", "count": 1 },
+  { "destinationId": "khajuraho", "query": "Kandariya Mahadeva Temple, Khajuraho, Madhya Pradesh, India 002.jpg", "count": 1 },
+  { "destinationId": "khajuraho", "query": "Western Group of Temples, Khajuraho 20.jpg", "count": 1 },
+  { "destinationId": "khajuraho", "query": "Lakshmana Temple in Khajuraho.jpg", "count": 1 },
+  { "destinationId": "madurai", "query": "Meenakshi Temple, Gopuram, Madurai, India.jpg", "count": 1 },
+  { "destinationId": "madurai", "query": "Meenakshi Temple, Pillars, Madurai, India.jpg", "count": 1 },
+  { "destinationId": "madurai", "query": "S-TN-34 Meenakshi Amman Temple South Gopuram enriched with delicate Stucco works.jpg", "count": 1 },
+  { "destinationId": "rishikesh", "query": "Ganges and the Shivalik ranges, near Rishikesh.jpg", "count": 1 },
+  { "destinationId": "rishikesh", "query": "Rishikesh-Lakshman Jhula by Kaustubh Nayyar.jpg", "count": 1 },
+  { "destinationId": "rishikesh", "query": "Aarti at Triveni Ghat Rishikesh.jpg", "count": 1 },
+  { "destinationId": "darjeeling", "query": "Morning sunlight on Kangchenjunga summit view from Darjeeling, West Bengal.jpg", "count": 1 },
+  { "destinationId": "darjeeling", "query": "BATASIA LOOP IN THE MIST.jpg", "count": 1 },
+  { "destinationId": "darjeeling", "query": "Darjeeling, India, Tea plantations in mountains.jpg", "count": 1 }
 ]

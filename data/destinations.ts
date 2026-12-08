@@ -1613,7 +1613,11 @@ destinations.push(
         lastVerified: '2026-11-24',
       },
     },
-    images: [],
+    images: ['madhya-pradesh-khajuraho-kandariya-mahadeva-temple-khajuraho-madhya-pradesh-india-002-186361431'],
+    gallery: [
+      'madhya-pradesh-khajuraho-western-group-of-temples-khajuraho-20-51930797',
+      'madhya-pradesh-khajuraho-lakshmana-temple-in-khajuraho-123588190',
+    ],
     whyVisit: [
       'Khajuraho is an open-air celebration of life in sandstone, rising from the tranquil scrub and agricultural plains of Bundelkhand. Between 950 and 1050 CE, Chandela rulers and master artisans raised upwards of eighty-five soaring Nagara-style temples, of which twenty-two survive today. What draws travellers across oceans is the sheer expressive vitality carved into their facades: celestial sura-sundaris applying kohl or plucking thorns, intricate bands of musicians, ascetics, mythic beasts, and frankly celebratory erotic friezes that balance spirituality and human desire with breathtaking sculptural poise. Come at dawn when the buff sandstone warms to amber under the first light, linger through the quiet unpaved lanes of the old village, and discover a world where stone breathes with human grace.',
     ],
@@ -1881,7 +1885,11 @@ destinations.push(
         lastVerified: '2026-11-24',
       },
     },
-    images: [],
+    images: ['tamil-nadu-madurai-meenakshi-temple-gopuram-madurai-india-194228255'],
+    gallery: [
+      'tamil-nadu-madurai-meenakshi-temple-pillars-madurai-india-194228263',
+      'tamil-nadu-madurai-s-tn-34-meenakshi-amman-temple-south-gopuram-enriched-with-delicate-stuc-51779947',
+    ],
     whyVisit: [
       'Madurai is one of the world\'s great living temple cities, where life has turned in concentric squares around the Meenakshi Sundareswarar Temple for more than two millennia. The town wakes before dawn to the scent of freshly strung Madurai Malli jasmine, the chime of bells, and the rhythmic beat of parotta makers on street corners. Four soaring gopurams, swarming with thousands of polychrome stone sculptures of gods, demons, and celestial guardians, command the skyline from every angle. Yet Madurai is never merely a monument; it is a throbbing, nocturnal southern capital celebrated as Thoonga Nagaram—the city that never sleeps. Come for the staggering Dravidian stonework of the Thousand Pillar Hall, linger in midnight food messes over bun parotta and chilled Jigarthanda, and feel the sacred pulse of Tamil civilisation in full voice.',
     ],
@@ -2120,7 +2128,11 @@ destinations.push(
         lastVerified: '2026-11-27',
       },
     },
-    images: [],
+    images: ['uttarakhand-rishikesh-ganges-and-the-shivalik-ranges-near-rishikesh-7317362'],
+    gallery: [
+      'uttarakhand-rishikesh-rishikesh-lakshman-jhula-by-kaustubh-nayyar-59761668',
+      'uttarakhand-rishikesh-aarti-at-triveni-ghat-rishikesh-85637077',
+    ],
     whyVisit: [
       'Rishikesh is where the jade-green waters of the Ganges spill out from the steep Himalayan gorges into the gentle plains of northern India. The town carries a dual pulse: serene contemplation in century-old riverside ashrams where temple bells and chanting drift over the water at dusk, alongside the adrenaline of white-water rafts carving through foam rapids in upstream gorges. Across the iconic suspension bridges of Ram Jhula and Lakshman Jhula, the foothills rise sheer and green, dotted with temples, meditation caves, and cafes alive with travellers from across the globe. Come for the transcendent quiet of dawn meditation by the riverbanks, linger for the golden warmth of evening Ganga Aarti at Triveni Ghat, and discover a sanctuary where the physical mountain wilderness and spiritual devotion meet in effortless harmony.',
     ],
@@ -2348,7 +2360,11 @@ destinations.push(
         lastVerified: '2026-11-27',
       },
     },
-    images: [],
+    images: ['west-bengal-darjeeling-morning-sunlight-on-kangchenjunga-summit-view-from-darjeeling-west-benga-49409435'],
+    gallery: [
+      'west-bengal-darjeeling-batasia-loop-in-the-mist-134477650',
+      'west-bengal-darjeeling-darjeeling-india-tea-plantations-in-mountains-106327124',
+    ],
     whyVisit: [
       'Darjeeling clings to a high mountain ridge in the Eastern Himalayas at over 2,000 metres, where emerald tea gardens tumble down mist-laden valleys beneath the towering white ramparts of Mount Kangchenjunga. The town preserves a singular hill-station rhythm: the whistle of century-old steam locomotives climbing through street markets on the Darjeeling Himalayan Railway, early morning crowds watching the sunrise turn the world\'s third-highest peak to rose gold from Tiger Hill, and the warm aroma of fresh-baked pastries and first-flush tea at heritage cafes on Chowrasta Mall. Here, Victorian colonial stone churches stand beside Tibetan Buddhist gompas fluttering with prayer flags, while Nepali, Bhutia, and Lepcha traditions shape vibrant street bazaars. Come for the majesty of the high mountain views, linger for the timeless heritage of its tea estates, and leave with the cool mountain quiet of the Himalayan foothills.',
     ],
