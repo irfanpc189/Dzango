@@ -339,9 +339,9 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ---
 
-## 9. Current Project Status (Master Execution Plan — Batch 7 Complete `2026-12-08`)
+## 9. Current Project Status (Master Execution Plan Complete — Stage D `2026-12-08`)
 
-### Completed & Stabilized State (Phase 3B + Phase 3C Pilot + Phase 3D Batches 1–2 + Stage A + Batches 4–7 `2026-12-08`)
+### Completed & Stabilized State (Phase 3B + Phase 3C Pilot + Phase 3D + Master Plan Stages A–D `2026-12-08`)
 - Design system, typography, CSS tokens, and accessible responsive layouts across `/`, `/explore`, `/states`, `/states/[slug]`, `/destinations/[id]`, and `/credits`.
 - Motion Phase 0 audit + Phase 1 implementation (`lib/motion.ts`, `MOTION.md`, `?motion=off`, touch guards, reduced motion).
 - 100% India state/UT seeding (`36` unique destinations in `data/destinations.ts` mapped 1:1 to all `36` states/UTs in `data/states.ts`, `0` duplicates, `0` missing refs).
@@ -401,7 +401,10 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ## 10. Current Task Status
 
-- **Latest Completed Task (`2026-12-08`):** Master Execution Plan Batch 7 (`feat: research and source Batch 7 destinations` on top of Batch 6 checkpoint `0ab0297`):
+- **Latest Completed Task (`2026-12-08`):** Master Execution Plan Stage D (`feat: add editorial introductions for all 36 states and UTs` on top of Batch 7 checkpoint `8e6d6ad`):
+  1. Authored distinctive, geography-and-culture-grounded `intro` copy for all **36** Indian states and union territories in [`data/states.ts`](data/states.ts).
+  2. Verified `36/36` destinations researched (`173` facts, `0` errors), `102/102` cleared images (`3` published, `33` drafts), `36/36` state/UT intros, `tsc`, `npm test`, `audit:*`, `lint`, `credits:sync --dry-run`, `next build` (`46/46` static pages), and `0` contact email leaks.
+- **Previous Completed Task (`2026-12-08`):** Master Execution Plan Batch 7 (`feat: research and source Batch 7 destinations` on top of Batch 6 checkpoint `0ab0297`):
   1. Downloaded `15` curated Wikimedia Commons photographs for `havelock-island`, `agatti-island`, `old-delhi`, `rock-garden`, and `puducherry`, archived originals to `_originals/destination/`, optimized web JPEGs, wired `images`/`gallery` into `data/destinations.ts`, and synced `102` cleared records (completing all 36 destinations!).
 - **Previous Completed Task (`2026-12-08`):** Master Execution Plan Batch 6 (`feat: research and source Batch 6 destinations` on top of Batch 5 checkpoint `d002763`):
   1. Downloaded `12` curated Wikimedia Commons photographs for `gangtok`, `srinagar`, `netarhat`, and `diu`, archived originals to `_originals/destination/`, optimized web JPEGs, wired `images`/`gallery` into `data/destinations.ts`, and synced `87` cleared records.
@@ -425,7 +428,7 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - Reconsider the Amritsar daylight photograph (`punjab-amritsar-golden-temple-amritsar-india-123532267`) as a potential hero.
   - Reconsider the Kala Dungar gallery photograph (`gujarat-kutch-view-of-ran-of-kachchh-from-kala-dungar-kachchh-panoramio-54415824`) during final art direction.
 - **Recommended Next Task:**
-  1. Execute Master Plan Stage B & C (research + photography for the remaining 18 destinations in Batches 4–7) and Stage D (36 state/UT intros).
+  1. Visual review of contact sheets (`stageA` and `batch-4` through `batch-7`) and selective publishing of approved draft destinations.
 
 ---
 
