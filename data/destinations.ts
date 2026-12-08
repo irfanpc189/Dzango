@@ -1828,6 +1828,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['jharkhand-netarhat-netarhat-pine-forest-197728550'],
+    gallery: [
+      'jharkhand-netarhat-sunset-in-netarhatt-jharkhand-51928531',
+      'jharkhand-netarhat-beautyfull-scene-of-betla-park-jharkhand-51928529',
+    ],
     whyVisit: [
       'Known across eastern India as the Queen of Chotanagpur, Netarhat crowns a forested laterite plateau at 1,100 metres where sal groves meet quiet, colonial-era pine avenues. Travellers come for unhurried dawn views over valley mist, glowing amber evenings at Magnolia Sunset Point, and short forest walks to Upper Ghaghri and Lodh Falls—far from crowded Himalayan hill stations.',
     ],
@@ -2678,6 +2683,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['sikkim-gangtok-view-of-gangtok-city-from-ropeway-74942168'],
+    gallery: [
+      'sikkim-gangtok-rumtek-monastery-05-77581213',
+      'sikkim-gangtok-tsomgo-lake-alias-tsongmo-lake-or-changgu-lake-in-east-sikkim-02-148880563',
+    ],
     whyVisit: [
       'Spilling across a misty eastern Himalayan ridge at 1,650 metres, Gangtok blends cosmopolitan hill-town warmth with centuries-old Sikkimese Buddhist tradition. Spend mornings at Rumtek Monastery and the Namgyal Institute of Tibetology, catch sunrise over Kangchenjunga from Tashi View Point, and follow winding mountain roads up to glacial Tsomgo Lake.',
     ],
@@ -3866,6 +3876,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['dadra-and-nagar-haveli-and-daman-and-diu-diu-diu-img-122681691'],
+    gallery: [
+      'dadra-and-nagar-haveli-and-daman-and-diu-diu-naida-caves-l-diu-60529821',
+      'dadra-and-nagar-haveli-and-daman-and-diu-diu-st-paul-church-diu-001-81967588',
+    ],
     whyVisit: [
       'A tiny tidal island tucked off Gujarat’s Saurashtra coast, Diu pairs pastel Gujarati courtyard streets with four centuries of maritime Portuguese stone architecture. Walk the sea-facing cannon bastions of 16th-century Diu Fort, descend into sunlit shafts inside the quarried Naida Caves, and watch fishing trawlers slip past St. Paul’s Church at dusk.',
     ],
@@ -4072,6 +4087,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['jammu-and-kashmir-srinagar-empty-shikara-on-dal-lake-srinagar-india-2013-08-23-flickr-9967093983-40012517'],
+    gallery: [
+      'jammu-and-kashmir-srinagar-india-srinagar-023-nishat-bagh-mughal-gardens-8846653',
+      'jammu-and-kashmir-srinagar-shalimar-bagh-srinagar-49471089',
+    ],
     whyVisit: [
       'Cradled along the Jhelum River and mirror-still Dal and Nigeen lakes at 1,585 metres, Srinagar is a city of waterborne markets, cedar-carved houseboats, and terraced Mughal gardens framing the Zabarwan hills. Glide past dawn lotus beds in a wooden shikara, trace chinar-shaded terraces at Shalimar and Nishat Bagh, and warm up over saffron kahwa in the old city.',
     ],
