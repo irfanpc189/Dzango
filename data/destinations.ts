@@ -2255,6 +2255,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['manipur-loktak-lake-loktak-lake-manipur-01-104414504'],
+    gallery: [
+      'manipur-loktak-lake-loktak-lake-manipur-04-104414517',
+      'manipur-loktak-lake-loktak-lake-manipur-07-104414527',
+    ],
     whyVisit: [
       'Stretching across the Manipur valley near Moirang, Loktak is India’s largest freshwater lake in the Northeast and one of the most singular landscapes on the subcontinent. Circular islands of woven reeds and organic earth—known locally as phumdis—drift slowly across glassy water, supporting bamboo fishermen’s huts and sheltering Keibul Lamjao National Park, the world’s only floating wildlife sanctuary and last refuge of the endangered Sangai brow-antlered deer.',
     ],
@@ -2351,6 +2356,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['mizoram-aizawl-chaltlang-veng-view-aizawl-city-mizoram-panoramio-57271075'],
+    gallery: [
+      'mizoram-aizawl-reiek-31019826',
+      'mizoram-aizawl-on-the-heart-of-the-serene-land-58631096',
+    ],
     whyVisit: [
       'Clinging to a knife-edge ridge at 1,132 metres above sea level, Aizawl feels unlike any other state capital in India. Colourful timber-and-concrete houses cascade down misty slopes above the Tlawng valley, connected by steep stairways, zero-honking traffic discipline, and bustling hillside markets. Beyond the city’s museums and panoramic Durtlang cliffs, Reiek Tlang and nearby tribal villages open onto undisturbed blue hills.',
     ],
@@ -2448,6 +2458,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['nagaland-kohima-kohima-city-30017139'],
+    gallery: [
+      'nagaland-kohima-kohima-war-cemetery-34-142911937',
+      'nagaland-kohima-breathtaking-beauty-of-dzukou-valley-in-manipur-nagaland-border-edit-167262514',
+    ],
     whyVisit: [
       'Set along high ridges overlooking terraced Angami rice fields, Kohima carries both deep tribal heritage and poignant 20th-century history. Walk the serene terraced lawns of the 1944 Kohima War Cemetery, explore living conservation traditions in nearby Khonoma—Asia’s first green village—and trek into the bamboo-carpeted amphitheatre of Dzukou Valley.',
     ],
@@ -3091,6 +3106,11 @@ destinations.push(
         lastVerified: '2026-12-08',
       },
     },
+    images: ['tripura-agartala-right-facade-of-ujjayanta-palace-agartala-tripura-06-169021971'],
+    gallery: [
+      'tripura-agartala-neer-mahal-the-water-palace-of-tripura-06-177638413',
+      'tripura-agartala-hindu-dieties-on-unakoti-hills-tripura-india-106572254',
+    ],
     whyVisit: [
       'Graceful and unhurried, Agartala preserves the architectural legacy of the Manikya kings against lush Bengal-border plains. The gleaming white domes of Ujjayanta Palace—named by Rabindranath Tagore—anchor Mughal-inspired water gardens and the Tripura State Museum, while an hour south at Melaghar, the red-and-cream water palace of Neermahal floats serenely in the middle of Rudrasagar Lake.',
     ],
