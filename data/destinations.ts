@@ -1304,16 +1304,220 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Old Goa',
+    name: 'Old Goa',
     state: 'goa',
+    region: 'West',
+    treasures: ['culture', 'stories'],
     treasureTags: ['culture', 'stories'],
+    moods: ['Heritage', 'Architecture'],
+    tagline: 'Laterite cathedrals and cloistered ruins beside the Mandovi.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '1 to 2 days',
+      bestSeason: 'November to February',
+      nearestAirport: 'Goa Dabolim (GOI) / Manohar Mopa (GOX)',
+      nearestRailway: 'Karmali (KRMI) / Madgaon (MAO)',
+      languages: ['Konkani', 'English', 'Marathi', 'Hindi'],
+      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'November to February is the ideal window, offering dry sunshine, comfortable breezes, and lower humidity for walking the open heritage lawns between churches. Early December coincides with the annual Feast of St. Francis Xavier on December 3, drawing large pilgrim crowds. June to October brings lush monsoon greenery over the laterite ruins with heavy rain, while March to May turns hot and humid.',
+          months: [11, 12, 1, 2],
+        },
+        sources: [
+          { label: 'UNESCO World Heritage Centre - Churches and Convents of Goa', url: 'https://whc.unesco.org/en/list/234/' },
+          { label: 'Goa Tourism', url: 'https://goa-tourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Goa International Airport (Dabolim) / Manohar International Airport (Mopa)',
+          iata: 'GOI',
+          city: 'Dabolim / Mopa',
+          summary: 'Goa International Airport at Dabolim (GOI, ~26 km southwest) is the closest terminal, about 35 to 45 minutes by taxi. Manohar International Airport at Mopa (GOX, ~42 km north) also handles major domestic and international flights (~45 to 60 minutes drive).',
+        },
+        sources: [
+          { label: 'North Goa District Administration', url: 'https://northgoa.gov.in/' },
+          { label: 'Goa Tourism', url: 'https://goa-tourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Karmali Railway Station (KRMI)',
+          summary: 'Karmali station on the Konkan Railway sits just 3 to 5 km from Old Goa, a 10-minute auto-rickshaw ride from the Basilica of Bom Jesus. Major express trains also halt at Madgaon Junction (MAO, ~33 km) and Thivim (THVM, ~36 km).',
+        },
+        sources: [
+          { label: 'North Goa District Administration', url: 'https://northgoa.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Located roughly 9 km east of Panaji along the Mandovi River corridor. Frequent Kadamba Transport buses, taxis, and rented two-wheelers connect Panaji and coastal North and South Goa to the Old Goa heritage precinct in 15 to 25 minutes.',
+        },
+        sources: [
+          { label: 'North Goa District Administration', url: 'https://northgoa.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required. Entry to the Basilica of Bom Jesus, Se Cathedral, and Church of St. Cajetan is free during visiting hours (avoid service times for quiet sightseeing); modest attire is expected inside active churches. The ASI Archaeological Museum next to St. Francis of Assisi charges a nominal entry ticket and closes on Fridays.',
+        },
+        sources: [
+          { label: 'UNESCO World Heritage Centre - Churches and Convents of Goa', url: 'https://whc.unesco.org/en/list/234/' },
+          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    images: ['goa-old-goa-front-elevation-of-basilica-of-bom-jesus-152249538'],
+    gallery: [
+      'goa-old-goa-old-goa-se-cathedral-2-101265562',
+      'goa-old-goa-old-goa-church-of-st-augustine-101265568',
+    ],
+    whyVisit: [
+      'A short drive upriver from Panaji, the former 16th-century capital of Portuguese India opens into a serene, palm-shaded parkland of monumental whitewashed and raw laterite churches. Here, the Baroque facade of the Basilica of Bom Jesus stands opposite the vast Manueline-Tuscan Se Cathedral and the ruined belfry of St. Augustine rising out of green lawns. Beyond Goa’s beaches, Old Goa preserves five centuries of Indo-Portuguese stonecraft, gilded altars, and quiet monastic cloisters.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Step inside the Basilica of Bom Jesus', body: 'Admire the unplastered red laterite facade and the ornate silver casket and marble mausoleum holding the relics of St. Francis Xavier.' },
+        { title: 'Walk the vast nave of Se Cathedral', body: 'One of the largest churches in Asia, housing the famous Golden Bell and vaulted whitewashed chapels across the green square.' },
+        { title: 'Climb to the ruins of St. Augustine Tower', body: 'Stroll up Monte Santo to see the dramatic 46-metre laterite belfry standing alone above excavated convent walls.' },
+        { title: 'Visit the ASI Archaeological Museum & St. Francis of Assisi', body: 'Explore carved hero stones, Indo-Portuguese portraits, and gilded woodwork inside the adjacent convent galleries.' },
+      ],
+      nearby: [
+        { id: 'panaji', blurb: 'Goa’s riverside capital, 9 km west, known for the Latin Quarter of Fontainhas.' },
+        { id: 'divar-island', blurb: 'A quiet river island across the Mandovi ferry, 4 km north, lined with old villas and paddy bunds.' },
+      ],
+      stayAndEat: {
+        stay: [
+          { title: 'Panaji & Fontainhas heritage stays', body: 'Restored Indo-Portuguese boutique houses 15 minutes west give easy morning access to Old Goa before tour buses arrive.' },
+          { title: 'Mandovi riverside retreats', body: 'Quiet villas around Ribandar and Divar Island offer breezy river views close to the heritage precinct.' },
+        ],
+        eat: [
+          { title: 'Goan fish curry & Poi bakeries', body: 'Pair crisp wood-fired Goan poi bread with xitt-kodi, sorpotel, or prawn balchao in nearby Panaji and Ribandar.' },
+          { title: 'Bebinca & local confections', body: 'Look for layered coconut-jaggery bebinca and dodol from traditional Catholic bakeries around Old Goa and Panaji.' },
+        ],
+      },
+      travellerNotes: [
+        { title: 'Arrive early at 9:00 AM', body: 'The heritage lawns and churches are calmest between 9:00 and 10:30 AM before midday heat and coach groups.' },
+        { title: 'Dress respectfully for active churches', body: 'Cover shoulders and knees when entering the Basilica of Bom Jesus and Se Cathedral, and keep voices low during Mass.' },
+      ],
+    },
+    nearby: ['panaji', 'divar-island'],
   },
   {
     id: 'kurukshetra',
     status: 'draft',
     tier: 'standard',
     title: 'Kurukshetra',
+    name: 'Kurukshetra',
     state: 'haryana',
+    region: 'North',
+    treasures: ['culture', 'stories'],
     treasureTags: ['culture', 'stories'],
+    moods: ['Spiritual', 'Heritage'],
+    tagline: 'Sacred temple tanks, ancient banyans, and the mythic plains of the Gita.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '1 to 2 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Chandigarh (IXC) / New Delhi (DEL)',
+      nearestRailway: 'Kurukshetra Junction (KKDE)',
+      languages: ['Hindi', 'Haryanvi', 'Punjabi', 'English'],
+      budget: { budget: '1000', mid: '2500', comfort: '5500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March offers crisp, sunny winter days ideal for circumambulating Brahma Sarovar and visiting open-air heritage sites. Late November to December brings the annual International Gita Mahotsav, illuminating the ghats with evening lamps, classical performances, and crafts fairs. April to June is intensely hot across the northern plains.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Haryana Tourism - Kurukshetra', url: 'https://haryanatourism.gov.in/' },
+          { label: 'Kurukshetra District Administration', url: 'https://kurukshetra.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Shaheed Bhagat Singh International Airport (Chandigarh)',
+          iata: 'IXC',
+          city: 'Chandigarh',
+          summary: 'Chandigarh International Airport (IXC, ~95 km north) is the nearest commercial airport, about 1.5 to 2 hours via NH 44 / NH 152. Indira Gandhi International Airport in New Delhi (DEL, ~170 km south) offers wider international and domestic connections.',
+        },
+        sources: [
+          { label: 'Kurukshetra District Administration - How to Reach', url: 'https://kurukshetra.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Kurukshetra Junction (KKDE)',
+          summary: 'Located right in the city (~3 km from Brahma Sarovar) on the Delhi–Ambala main broad-gauge line, served by Shatabdi, Vande Bharat, and express trains from New Delhi and Chandigarh.',
+        },
+        sources: [
+          { label: 'Kurukshetra District Administration - How to Reach', url: 'https://kurukshetra.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Sits directly beside National Highway 44 (Grand Trunk Road) between New Delhi (~160 km, 3 to 3.5 hours) and Chandigarh (~95 km, 1.5 to 2 hours). Frequent Haryana Roadways buses stop at Pipli Bus Stand on NH 44 and New Kurukshetra Bus Stand.',
+        },
+        sources: [
+          { label: 'Kurukshetra District Administration - Accessibility', url: 'https://kurukshetra.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required. Brahma Sarovar and Jyotisar are open to visitors daily free of charge. Nominal entry tickets apply at the Sri Krishna Museum, Panorama & Science Centre, and ASI-protected Sheikh Chilli’s Tomb.',
+        },
+        sources: [
+          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+          { label: 'Haryana Tourism', url: 'https://haryanatourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    images: ['haryana-kurukshetra-brahma-sarovar-kurukshetra-2-66384330'],
+    gallery: [
+      'haryana-kurukshetra-banyan-tree-at-jyotisar-34604121',
+      'haryana-kurukshetra-sheikh-chilli-tomb-kurukshetra-haryana-india-40162544',
+    ],
+    whyVisit: [
+      'Known across Indian tradition as Dharmakshetra, Kurukshetra is a quiet pilgrimage city anchored by the vast red-sandstone steps of Brahma Sarovar and the ancient banyan shade of Jyotisar, where the Bhagavad Gita was spoken. Beyond its epic resonance, the town also preserves unexpected Mughal-era heritage at Sheikh Chilli’s Tomb and serene lakeside walks at dusk when temple bells echo across the water.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Walk the ghats of Brahma Sarovar at dusk', body: 'Stroll the expansive stone colonnade around the sacred tank and stay for the evening Ganga-style aarti and reflecting lamps.' },
+        { title: 'Visit Jyotisar, birthplace of the Bhagavad Gita', body: 'Sit beneath the sacred banyan grove 8 km west of town and catch the evening light-and-sound narration.' },
+        { title: 'Explore Sheikh Chilli’s Tomb & Harsh Ka Tila', body: 'Admire the 17th-century Persian-marble dome and excavated Kushana-era mound managed by the ASI in Thanesar.' },
+        { title: 'Tour the Sri Krishna Museum & Panorama', body: 'View regional manuscripts, Chola bronzes, and historical exhibits tracing the Mahabharata tradition.' },
+      ],
+      nearby: [
+        { id: 'pehowa', blurb: 'An ancient Saraswati tirtha town 27 km west, noted for heritage ghats and temples.' },
+        { id: 'chandigarh', blurb: 'Le Corbusier’s planned capital city 95 km north along NH 44.' },
+      ],
+      stayAndEat: {
+        stay: [
+          { title: 'Brahma Sarovar & Pipli stays', body: 'Haryana Tourism’s Parakeet Motel at Pipli and city hotels near Brahma Sarovar provide clean, convenient bases.' },
+        ],
+        eat: [
+          { title: 'North Indian vegetarian thalis & lassi', body: 'Local dhabas around Thanesar and Pipli serve hearty Haryanvi bajra rotis, kadhi pakora, and thick sweet lassi.' },
+        ],
+      },
+      travellerNotes: [
+        { title: 'Respect tank sanctity at Brahma Sarovar', body: 'Remove footwear before stepping onto the inner shrine bridges and avoid leather items near sacred temple sanctums.' },
+      ],
+    },
+    nearby: ['pehowa', 'chandigarh'],
   },
   {
     id: 'spiti-valley',
@@ -1555,8 +1759,96 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Netarhat',
+    name: 'Netarhat',
     state: 'jharkhand',
+    region: 'East',
+    treasures: ['nature', 'places'],
     treasureTags: ['nature', 'places'],
+    moods: ['Hills', 'Offbeat'],
+    tagline: 'Pine-scented plateau ridges and amber sunsets over the Chotanagpur hills.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Birsa Munda Airport, Ranchi (IXR)',
+      nearestRailway: 'Ranchi (RNC) / Lohardaga (LAD)',
+      languages: ['Hindi', 'Nagpuri', 'Kurukh', 'English'],
+      budget: { budget: '1100', mid: '2500', comfort: '5500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is the prime season, offering crisp plateau air, clear sunrise and sunset horizons, and cool winter nights at ~1,100 m elevation. July to September turns the surrounding forests and Upper Ghaghri and Lodh waterfalls lush green, though ghat roads require caution.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Jharkhand Tourism - Netarhat', url: 'https://tourism.jharkhand.gov.in/' },
+          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Birsa Munda Airport',
+          iata: 'IXR',
+          city: 'Ranchi',
+          summary: 'Located in Ranchi ~155 km southeast of Netarhat (~4 to 5 hours by road via Lohardaga or Gumla), with regular flights connecting to New Delhi, Mumbai, Bengaluru, and Kolkata.',
+        },
+        sources: [
+          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Ranchi Junction (RNC) / Lohardaga (LAD)',
+          summary: 'Ranchi Junction (~153 km) is the main broad-gauge hub; Lohardaga (~85 km) and Tori (~70 km) are closer regional railheads with limited passenger services.',
+        },
+        sources: [
+          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Reached via Ranchi–Lohardaga–Ghaghra–Netarhat (~155 km) climbing forested ghat bends onto the Pat plateau. JTDC coaches and private taxis ply from Ranchi daily.',
+        },
+        sources: [
+          { label: 'Jharkhand Tourism', url: 'https://tourism.jharkhand.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required for Indian or international visitors to visit Netarhat, Magnolia Point, or Upper Ghaghri Falls.',
+        },
+        sources: [
+          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Known across eastern India as the Queen of Chotanagpur, Netarhat crowns a forested laterite plateau at 1,100 metres where sal groves meet quiet, colonial-era pine avenues. Travellers come for unhurried dawn views over valley mist, glowing amber evenings at Magnolia Sunset Point, and short forest walks to Upper Ghaghri and Lodh Falls—far from crowded Himalayan hill stations.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Watch sunset from Magnolia Point', body: 'Look out 10 km west of town across unbroken forested ridges bathed in evening light.' },
+        { title: 'Sunrise & pine forest walk', body: 'Greet early light near Hotel Prabhat Vihar before wandering quiet planted pine trails.' },
+        { title: 'Visit Upper Ghaghri & Lodh Falls', body: 'Combine the nearby 4 km woodland stream at Upper Ghaghri with a day excursion to Lodh Falls (~60 km).' },
+      ],
+      nearby: [
+        { id: 'betla-national-park', blurb: 'Palamau tiger reserve and forest trails ~95 km north in Latehar district.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'JTDC Prabhat Vihar & plateau cottages', body: 'Stay along the eastern rim for direct sunrise access and quiet forest air.' }],
+        eat: [{ title: 'Jharkhandi homestyle thalis & rugra', body: 'Try local seasonal forest mushrooms (rugra), dhuska, and wood-fired rotis at plateau lodges.' }],
+      },
+      travellerNotes: [
+        { title: 'Pack warm layers even in autumn', body: 'Plateau nights drop sharply after sunset compared to Ranchi and the plains below.' },
+      ],
+    },
+    nearby: ['betla-national-park'],
   },
   {
     id: 'khajuraho',
@@ -1784,48 +2076,615 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Ajanta and Ellora',
+    name: 'Ajanta and Ellora',
     state: 'maharashtra',
+    region: 'West',
+    treasures: ['culture', 'stories', 'places'],
     treasureTags: ['culture', 'stories', 'places'],
+    moods: ['Heritage', 'Architecture'],
+    tagline: 'Monolithic basalt cliffs carved into living sanctuaries of faith and frescoes.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Chhatrapati Sambhajinagar / Aurangabad (IXU)',
+      nearestRailway: 'Aurangabad (AWB) / Jalgaon (JL)',
+      languages: ['Marathi', 'Hindi', 'Urdu', 'English'],
+      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is ideal, with pleasant daytime temperatures (15°C to 28°C) for walking the exposed basalt amphitheatres. July to September turns the Waghora gorge at Ajanta emerald green with cascading seasonal waterfalls, though stone paths can be slick. April to June brings intense Deccan heat above 40°C.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'UNESCO World Heritage Centre - Ajanta Caves', url: 'https://whc.unesco.org/en/list/242/' },
+          { label: 'UNESCO World Heritage Centre - Ellora Caves', url: 'https://whc.unesco.org/en/list/243/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Chhatrapati Sambhajinagar (Aurangabad) Airport',
+          iata: 'IXU',
+          city: 'Chhatrapati Sambhajinagar',
+          summary: 'Aurangabad Airport (IXU) serves as the primary base, situated ~35 km southeast of Ellora and ~100 km southwest of Ajanta, with daily flights from Mumbai, New Delhi, and Hyderabad.',
+        },
+        sources: [
+          { label: 'Maharashtra Tourism (MTDC)', url: 'https://www.maharashtratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Aurangabad (AWB) / Jalgaon Junction (JL)',
+          summary: 'Aurangabad station (AWB, ~30 km from Ellora) connects smoothly with Mumbai, Pune, and Hyderabad. For Ajanta alone, Jalgaon Junction (JL, ~58 km north) is the closest broad-gauge main-line railhead.',
+        },
+        sources: [
+          { label: 'Maharashtra Tourism (MTDC)', url: 'https://www.maharashtratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Ajanta and Ellora sit in opposite directions roughly 100 km apart via Chhatrapati Sambhajinagar. Ellora lies ~30 km northwest on the Daulatabad road, while Ajanta lies ~100 km northeast along NH 753F; MSRTC buses and day taxis run regularly from the city.',
+        },
+        sources: [
+          { label: 'Maharashtra Tourism (MTDC)', url: 'https://www.maharashtratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'Both UNESCO complexes are ticketed by the Archaeological Survey of India (ASI): ₹40 for Indian/SAARC/BIMSTEC visitors and ₹600 for foreign nationals (free under age 15). Note weekly closures: Ajanta is closed on Mondays; Ellora is closed on Tuesdays. At Ajanta, private vehicles stop at Fardapur/T-Point and visitors take an official green shuttle bus to the caves.',
+        },
+        sources: [
+          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+          { label: 'UNESCO World Heritage Centre - Ellora Caves', url: 'https://whc.unesco.org/en/list/243/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    images: ['maharashtra-ajanta-ellora-courtyard-and-mahabharata-reliefs-at-the-kailasa-temple-ellora-01-175855418'],
+    gallery: [
+      'maharashtra-ajanta-ellora-cave-26-ajanta-25862598',
+      'maharashtra-ajanta-ellora-ellora-caves-india-rock-cut-monastery-temple-caves-97156050',
+    ],
+    whyVisit: [
+      'Nowhere else on earth is human devotion carved into volcanic stone on the scale of Ajanta and Ellora. In Ajanta’s horseshoe river gorge, Buddhist monks painted glowing narrative murals of Bodhisattvas and courtly life across 30 caves dating from the 2nd century BCE to 6th century CE. Across the Deccan plateau at Ellora, Hindu, Buddhist, and Jain shrines stand side by side—culminating in Cave 16, the astonishing Kailasa Temple, chiselled downward from a single living basalt mountain.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Stand before the Kailasa Temple (Cave 16) at Ellora', body: 'Explore the multi-storey monolithic temple carved top-down from solid basalt, then climb the cliff rim above for the full aerial perspective.' },
+        { title: 'View the Bodhisattva murals in Ajanta Caves 1, 2 & 17', body: 'Use soft ambient lighting inside the viharas and chaitya halls to study Padmapani, Vajrapani, and Jataka tales.' },
+        { title: 'Walk the Jain and Buddhist caves of Ellora', body: 'Pair Cave 10 (Vishvakarma carpenter’s cave) with the finely detailed Indra Sabha (Cave 32) at the quiet northern end.' },
+        { title: 'Stop at Daulatabad Fort & Bibi Ka Maqbara en route', body: 'Visit the hilltop Devagiri fortress on the drive back from Ellora for sweeping Deccan views.' },
+      ],
+      nearby: [
+        { id: 'daulatabad-fort', blurb: 'Formidable medieval hilltop citadel 15 km from Chhatrapati Sambhajinagar on the Ellora road.' },
+        { id: 'lonar-crater', blurb: 'Ancient meteorite impact lake in Buldhana district, ~140 km east of Ajanta.' },
+      ],
+      stayAndEat: {
+        stay: [
+          { title: 'Chhatrapati Sambhajinagar city hotels', body: 'Basing in the city splits the 30 km Ellora run and 100 km Ajanta day trip comfortably.' },
+          { title: 'MTDC Fardapur near Ajanta', body: 'Staying near the Ajanta T-Point lets you catch the very first morning shuttle into the quiet canyon.' },
+        ],
+        eat: [
+          { title: 'Naan Qalia & Deccani Mughlai', body: 'Try Chhatrapati Sambhajinagar’s signature slow-cooked mutton qalia with tandoori naan, alongside local Maharashtrian thalis.' },
+        ],
+      },
+      travellerNotes: [
+        { title: 'Plan around Monday/Tuesday closures', body: 'Ajanta is closed every Monday and Ellora every Tuesday; dedicate separate days to each complex.' },
+        { title: 'No flash photography inside Ajanta', body: 'Flash is strictly prohibited to protect the delicate natural-pigment murals; carry a small torch or use regulated cave lighting.' },
+      ],
+    },
+    nearby: ['daulatabad-fort', 'lonar-crater'],
   },
   {
     id: 'loktak-lake',
     status: 'draft',
     tier: 'standard',
     title: 'Loktak Lake',
+    name: 'Loktak Lake',
     state: 'manipur',
+    region: 'Northeast',
+    treasures: ['nature', 'places'],
     treasureTags: ['nature', 'places'],
+    moods: ['Lakes', 'Offbeat'],
+    tagline: 'Floating phumdi meadows and misty hills across Northeast India’s largest lake.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Imphal (IMF)',
+      nearestRailway: 'Jiribam (JRBM) / Dimapur (DMV)',
+      languages: ['Meiteilon (Manipuri)', 'Hindi', 'English'],
+      budget: { budget: '1300', mid: '3000', comfort: '6500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is the prime season, offering cool dry mornings, clear reflections over the phumdis, and migrating waterfowl between November and March. June to September brings heavy monsoon rains.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Manipur Tourism - Loktak Lake', url: 'https://manipurtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Bir Tikendrajit International Airport',
+          iata: 'IMF',
+          city: 'Imphal',
+          summary: 'Located ~45 km north of Moirang and Sendra Island (around 1.5 hours by taxi along Tiddim Road), with domestic flights connecting to Guwahati, Kolkata, and New Delhi.',
+        },
+        sources: [
+          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Jiribam (JRBM) / Dimapur (DMV)',
+          summary: 'Imphal does not yet have a passenger terminal inside the city; Jiribam (~225 km west) and Dimapur in Nagaland (~215 km north) serve as regional railheads before road transit.',
+        },
+        sources: [
+          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected to Imphal via NH 2 (Tiddim Road) through Bishnupur to Moirang and Sendra Island (~45 km). Check local road and security advisories before overland inter-district travel.',
+        },
+        sources: [
+          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'Non-resident Indian citizens require an Inner Line Permit (ILP), obtainable online via the Manipur ILP portal or at Imphal Airport counters. Foreign nationals must check current Protected Area Permit (PAP) regulations and verify local travel advisories prior to arrival.',
+        },
+        sources: [
+          { label: 'Manipur ILP Official Portal', url: 'https://manipurilponline.mn.gov.in/' },
+          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Stretching across the Manipur valley near Moirang, Loktak is India’s largest freshwater lake in the Northeast and one of the most singular landscapes on the subcontinent. Circular islands of woven reeds and organic earth—known locally as phumdis—drift slowly across glassy water, supporting bamboo fishermen’s huts and sheltering Keibul Lamjao National Park, the world’s only floating wildlife sanctuary and last refuge of the endangered Sangai brow-antlered deer.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Watch sunrise from Sendra Island ridge', body: 'Look out over hundreds of ring-shaped phumdi fish farms and distant blue hills at dawn.' },
+        { title: 'Explore Keibul Lamjao National Park at dawn', body: 'Spot the rare Sangai deer grazing on floating vegetative mats from watchtowers near Phubala.' },
+        { title: 'Visit the INA Memorial at Moirang', body: 'See the historic site where the Indian National Army hoisted its tricolour in 1944.' },
+      ],
+      nearby: [
+        { id: 'imphal', blurb: 'Manipur’s capital 45 km north, home to Kangla Fort and Ima Keithel women’s market.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Sendra & Imphal homestays', body: 'Stay at Sendra Park & Resort overlooking the lake or base in Imphal for day excursions.' }],
+        eat: [{ title: 'Manipuri eromba & chak-hao', body: 'Sample fermented bamboo-shoot eromba, steamed lake fish, and purple black-rice kheer.' }],
+      },
+      travellerNotes: [
+        { title: 'Verify current advisories & ILP beforehand', body: 'Check local Manipur travel advisories and secure your ILP online ahead of flying into Imphal.' },
+      ],
+    },
+    nearby: ['imphal'],
   },
   {
     id: 'aizawl',
     status: 'draft',
     tier: 'standard',
     title: 'Aizawl',
+    name: 'Aizawl',
     state: 'mizoram',
+    region: 'Northeast',
+    treasures: ['culture', 'places'],
     treasureTags: ['culture', 'places'],
+    moods: ['Mountains', 'Offbeat'],
+    tagline: 'Steep ridge-top streets, choral hills, and sweeping views over the Lushai valleys.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '3 to 4 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Lengpui Airport (AJL)',
+      nearestRailway: 'Sairang / Bairabi (BRB)',
+      languages: ['Mizo', 'English', 'Hindi'],
+      budget: { budget: '1400', mid: '3200', comfort: '7000' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March brings crisp mountain skies (15°C to 25°C) with clear views across Mizoram’s forested ridges, culminating in festive Christmas choirs in December and Chapchar Kut in early March. June to August sees heavy monsoon rain and hillside landslides.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Lengpui Airport',
+          iata: 'AJL',
+          city: 'Aizawl',
+          summary: 'Situated ~32 km northwest of Aizawl (~1 hour winding hill drive), operating direct domestic flights to Kolkata, Guwahati, Imphal, and Shillong.',
+        },
+        sources: [
+          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Sairang / Bairabi (BRB)',
+          summary: 'The Bairabi–Sairang broad-gauge rail corridor brings passenger trains closer to Aizawl near Sairang (~20 km); Silchar in Assam (~170 km north) also serves as a road-rail transit hub.',
+        },
+        sources: [
+          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Linked north to Silchar via NH 306 / NH 6 (~5 to 6 hours by Sumo shared cab). Within Aizawl’s steep ridge, taxis and two-wheelers navigate vertical stair-linked neighbourhoods.',
+        },
+        sources: [
+          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'Indian citizens from outside Mizoram require an Inner Line Permit (ILP) under the Bengal Eastern Frontier Regulation, obtainable online via ilp.mizoram.gov.in or on arrival at Lengpui Airport and state entry gates (valid 15 days). Foreign nationals require a Protected Area Permit (PAP) and must register within 24 hours in Aizawl.',
+        },
+        sources: [
+          { label: 'Mizoram ILP Official Portal', url: 'https://ilp.mizoram.gov.in/' },
+          { label: 'Mizoram District Administration', url: 'https://mizoram.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Clinging to a knife-edge ridge at 1,132 metres above sea level, Aizawl feels unlike any other state capital in India. Colourful timber-and-concrete houses cascade down misty slopes above the Tlawng valley, connected by steep stairways, zero-honking traffic discipline, and bustling hillside markets. Beyond the city’s museums and panoramic Durtlang cliffs, Reiek Tlang and nearby tribal villages open onto undisturbed blue hills.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Climb Reiek Tlang heritage village & peak', body: 'Drive 29 km west for mist-swept cliffs, traditional Mizo huts, and sweeping valley vistas.' },
+        { title: 'Visit Solomon’s Temple & Mizoram State Museum', body: 'Explore Aizawl’s landmark white marble sanctuary and ethnography galleries.' },
+        { title: 'Sunset from Durtlang Hills', body: 'Watch city lights flicker along the spinal ridge as valley fog rises at dusk.' },
+      ],
+      nearby: [
+        { id: 'reiek', blurb: 'Scenic heritage peak and Mizo village 29 km west of Aizawl.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Aizawl ridge guesthouses & Tourist Lodge', body: 'Stay near Chaltlang or Zarkawt for walkable market access and ridge views.' }],
+        eat: [{ title: 'Bai, Sawhchiar & bamboo shoot dishes', body: 'Enjoy comforting Mizo vegetable stew (bai), spiced rice porridge, and smoked local greens.' }],
+      },
+      travellerNotes: [
+        { title: 'Apply for ILP online ahead of arrival', body: 'Securing the e-ILP before boarding avoids counter queues at Lengpui Airport.' },
+        { title: 'Sundays are quiet', body: 'Most shops, restaurants, and markets close on Sundays across Aizawl; plan logistics accordingly.' },
+      ],
+    },
+    nearby: ['reiek'],
   },
   {
     id: 'kohima',
     status: 'draft',
     tier: 'standard',
     title: 'Kohima',
+    name: 'Kohima',
     state: 'nagaland',
+    region: 'Northeast',
+    treasures: ['culture', 'stories'],
     treasureTags: ['culture', 'stories'],
+    moods: ['Mountains', 'Heritage', 'Offbeat'],
+    tagline: 'Terraced Angami hills, wartime memory, and the Hornbill crossroads.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '3 to 4 days',
+      bestSeason: 'October to May (Hornbill Dec 1–10)',
+      nearestAirport: 'Dimapur (DMU)',
+      nearestRailway: 'Dimapur (DMV)',
+      languages: ['Tenyidie', 'Nagamese', 'English', 'Hindi'],
+      budget: { budget: '1400', mid: '3200', comfort: '7000' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to May brings dry mountain weather and crisp mornings at ~1,440 m elevation (nights turn chilly from November to February). December 1 to 10 hosts the famed Hornbill Festival at Kisama Heritage Village. June to September brings lush Dzukou lilies but heavy monsoon rains and potential road slips.',
+          months: [10, 11, 12, 1, 2, 3, 4, 5],
+        },
+        sources: [
+          { label: 'Nagaland Tourism', url: 'https://tourism.nagaland.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Dimapur Airport',
+          iata: 'DMU',
+          city: 'Dimapur',
+          summary: 'Nagaland’s sole civil airport, ~70 km northwest of Kohima (~2.5 to 3.5 hours uphill via NH 29), with flights connecting to Kolkata and Guwahati.',
+        },
+        sources: [
+          { label: 'Dimapur District Administration', url: 'https://dimapur.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Dimapur Railway Station (DMV)',
+          summary: 'Major broad-gauge railhead ~70 km from Kohima, connected directly to Guwahati, Kolkata, and New Delhi; shared taxis and buses depart outside the station.',
+        },
+        sources: [
+          { label: 'Dimapur District Administration', url: 'https://dimapur.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected to Dimapur via NH 29 (~70 km, 2.5 to 3.5 hours) and south toward Imphal via NH 2. Local taxis link Kohima to Khonoma (~20 km) and Kisama (~12 km).',
+        },
+        sources: [
+          { label: 'Nagaland Tourism', url: 'https://tourism.nagaland.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'Non-indigenous Indian citizens require an Inner Line Permit (ILP), issued online at ilp.nagaland.gov.in or via facilitation desks (typically 15-day validity). Foreign nationals should verify current Protected/Restricted Area rules and register with the Foreigners Registration Officer on arrival.',
+        },
+        sources: [
+          { label: 'Nagaland ILP Official Portal', url: 'https://ilp.nagaland.gov.in/' },
+          { label: 'Nagaland Tourism', url: 'https://tourism.nagaland.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Set along high ridges overlooking terraced Angami rice fields, Kohima carries both deep tribal heritage and poignant 20th-century history. Walk the serene terraced lawns of the 1944 Kohima War Cemetery, explore living conservation traditions in nearby Khonoma—Asia’s first green village—and trek into the bamboo-carpeted amphitheatre of Dzukou Valley.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Walk the Kohima War Cemetery', body: 'Pay respects at Garrison Hill’s manicured terraces and read the famous Kohima Epitaph overlooking the ridge.' },
+        { title: 'Visit Khonoma Green Village & Kisama Heritage Village', body: 'Explore centuries-old alder farming in Khonoma (20 km) and Naga tribal morungs at Kisama (12 km).' },
+        { title: 'Trek into Dzukou Valley', body: 'Hike from Viswema or Jakhama trailheads to 2,450 m rolling alpine meadows and winding streams.' },
+      ],
+      nearby: [
+        { id: 'khonoma', blurb: 'Historic Angami warrior and conservation village 20 km west of Kohima.' },
+        { id: 'dzukou-valley', blurb: 'High-altitude valley of rolling bamboo and seasonal lilies on the Nagaland–Manipur border.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Kohima & Khonoma homestays', body: 'Stay in central Kohima or community-run heritage homestays in Khonoma.' }],
+        eat: [{ title: 'Naga smoked pork, axone & galho', body: 'Try traditional Angami rice porridge (galho), fermented soybean (axone), and bamboo-shoot stews.' }],
+      },
+      travellerNotes: [
+        { title: 'Secure ILP and book December early', body: 'Hornbill Festival weeks sell out months ahead; apply for your e-ILP before travelling.' },
+      ],
+    },
+    nearby: ['khonoma', 'dzukou-valley'],
   },
   {
     id: 'konark',
     status: 'draft',
     tier: 'standard',
     title: 'Konark',
+    name: 'Konark',
     state: 'odisha',
+    region: 'East',
+    treasures: ['culture', 'stories', 'places'],
     treasureTags: ['culture', 'stories', 'places'],
+    moods: ['Heritage', 'Architecture'],
+    tagline: 'A colossal stone chariot of the sun poised beside the Bay of Bengal.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '1 to 2 days',
+      bestSeason: 'October to February',
+      nearestAirport: 'Bhubaneswar (BBI)',
+      nearestRailway: 'Puri (PURI) / Bhubaneswar (BBS)',
+      languages: ['Odia', 'Hindi', 'English'],
+      budget: { budget: '1200', mid: '2800', comfort: '6500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to February is the prime season, bringing dry coastal breezes and mild days (15°C to 28°C) ideal for exploring the open khondalite stone complex. Early December hosts the open-air Konark Dance Festival against the illuminated temple backdrop. April to June is very hot and humid, while monsoon cyclones can affect coastal Odisha between July and October.',
+          months: [10, 11, 12, 1, 2],
+        },
+        sources: [
+          { label: 'Odisha Tourism - Konark Sun Temple', url: 'https://odishatourism.gov.in/' },
+          { label: 'UNESCO World Heritage Centre - Sun Temple, Konârak', url: 'https://whc.unesco.org/en/list/246/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Biju Patnaik International Airport',
+          iata: 'BBI',
+          city: 'Bhubaneswar',
+          summary: 'Located in Bhubaneswar approximately 65 km northwest of Konark (about 1.5 hours by taxi via Pipili and Gop), with direct domestic flights across major Indian cities.',
+        },
+        sources: [
+          { label: 'Odisha Tourism - Konark', url: 'https://odishatourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Puri Railway Station (PURI)',
+          summary: 'Puri (35 km southwest) is the closest major railhead, connected by scenic coastal Marine Drive buses and taxis in 45 to 60 minutes. Bhubaneswar Junction (BBS, ~65 km) handles wider express and Vande Bharat connections.',
+        },
+        sources: [
+          { label: 'Odisha Tourism - Konark', url: 'https://odishatourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected smoothly to Puri via the 35 km Puri–Konark Marine Drive and to Bhubaneswar via NH 316 and State Highway 13 (~65 km). Regular OSRTC buses and tourist cabs complete Odisha’s Golden Triangle circuit daily.',
+        },
+        sources: [
+          { label: 'Odisha Tourism - Konark', url: 'https://odishatourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No special permits are needed. The ASI-managed Sun Temple opens daily from 6:00 AM to 8:00 PM; entry is ₹40 for Indian/SAARC/BIMSTEC visitors (₹35 online) and ₹600 for foreign nationals (₹550 online), free under age 15. The nearby ASI Museum closes on Fridays.',
+        },
+        sources: [
+          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+          { label: 'UNESCO World Heritage Centre - Sun Temple, Konârak', url: 'https://whc.unesco.org/en/list/246/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    images: ['odisha-konark-konark-sun-temple-puri-district-odisha-india-178873944'],
+    gallery: [
+      'odisha-konark-wheel-engraved-in-the-13th-century-built-konark-sun-temple-in-orissa-ind-178874997',
+      'odisha-konark-13th-century-stone-curvings-at-konark-sun-temple-puri-district-odisha-in-187732649',
+    ],
+    whyVisit: [
+      'Raised in the 13th century by King Narasimhadeva I, the Sun Temple of Konark was conceived as a cosmic stone chariot for Surya, rolling on twenty-four intricately carved wheels pulled by seven galloping horses. Even without its collapsed main sanctum tower, the soaring Jagamohana porch, Natamandira dance pavilion, and crisp sandstone reliefs of musicians, celestial dancers, and solar sundials rank among the supreme achievements of Kalinga architecture.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Arrive at sunrise over the eastern Natamandira', body: 'Watch first light strike the eastern axis of the chariot temple as the carved wheels cast sharp diagonal shadows.' },
+        { title: 'Decode the twenty-four chariot wheels', body: 'Examine the spoke-and-axle sundials, seasonal medallions, and delicate stone lacework along the plinth.' },
+        { title: 'Walk Chandrabhaga Beach at dawn', body: 'Just 3 km from the temple, the quiet sandy shore marks the traditional coastal sunrise and Magha Saptami pilgrimage site.' },
+        { title: 'Visit the ASI Archaeological Museum & Raghurajpur', body: 'See recovered chlorite sculptures at the museum before stopping at Raghurajpur’s pattachitra craft village toward Puri.' },
+      ],
+      nearby: [
+        { id: 'puri', blurb: 'Sacred coastal town 35 km southwest along Marine Drive, home to the Jagannath Temple.' },
+        { id: 'bhubaneswar', blurb: 'Odisha’s temple city 65 km northwest, anchored by Lingaraja and Mukteswar temples.' },
+      ],
+      stayAndEat: {
+        stay: [
+          { title: 'Konark & Marine Drive eco-camps / OTDC', body: 'Stay near Chandrabhaga or along Marine Drive for sunrise temple access, or base in Puri or Bhubaneswar.' },
+        ],
+        eat: [
+          { title: 'Odia coastal thalis & chhena poda', body: 'Sample dalma, mustard-spiced Macha Besara, and caramelised baked cottage cheese chhena poda.' },
+        ],
+      },
+      travellerNotes: [
+        { title: 'Pair early morning visit with evening illumination', body: 'Midday sun reflects harshly off the stone plaza; dawn offers the best photography and cool air.' },
+      ],
+    },
+    nearby: ['puri', 'bhubaneswar'],
   },
   {
     id: 'gangtok',
     status: 'draft',
     tier: 'standard',
     title: 'Gangtok',
+    name: 'Gangtok',
     state: 'sikkim',
+    region: 'Northeast',
+    treasures: ['places', 'nature', 'food'],
     treasureTags: ['places', 'nature', 'food'],
+    moods: ['Mountains', 'Spiritual'],
+    tagline: 'Cloud-draped monastery ridges beneath the distant crest of Kangchenjunga.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '4 to 5 days',
+      bestSeason: 'March to May & October to December',
+      nearestAirport: 'Bagdogra (IXB) / Pakyong (PYG)',
+      nearestRailway: 'New Jalpaiguri (NJP)',
+      languages: ['Nepali', 'Sikkimese (Bhutia)', 'Lepcha', 'Hindi', 'English'],
+      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'March to May (spring rhododendron blooms, 10°C to 22°C) and October to mid-December (crisp autumn skies with the clearest Kangchenjunga views) are the prime windows. Late December to February brings snow at Tsomgo Lake and Nathula Pass; June to September brings heavy monsoon rain and landslides.',
+          months: [3, 4, 5, 10, 11, 12],
+        },
+        sources: [
+          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Bagdogra Airport (IXB) / Pakyong Airport (PYG)',
+          iata: 'IXB',
+          city: 'Siliguri / Pakyong',
+          summary: 'Bagdogra Airport (IXB, ~124 km south in West Bengal, 4 to 5 hours by road) is the main reliable hub. Pakyong Airport (PYG, ~31 km from Gangtok) handles regional flights subject to mountain weather.',
+        },
+        sources: [
+          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'New Jalpaiguri Junction (NJP)',
+          summary: 'Located in Siliguri (~120 km south, 4 to 5 hours uphill via NH 10 along the Teesta River), offering direct broad-gauge trains from Kolkata, New Delhi, Guwahati, and Mumbai.',
+        },
+        sources: [
+          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected to Siliguri/NJP via NH 10 along the scenic Teesta gorge. Shared Sumos and private taxis operate daily between Siliguri, Gangtok, Rumtek, and Tsomgo.',
+        },
+        sources: [
+          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'Indian nationals do not need a permit for Gangtok town, but require a Protected Area Permit (PAP) arranged at least a day ahead through a registered Sikkim tour operator for Tsomgo Lake, Baba Mandir, and Nathula Pass (carry Voter ID, Passport, or Driving Licence + photos; Aadhaar/PAN are not accepted for Nathula). Foreign nationals require an Inner Line Permit (ILP) to enter Sikkim and a Restricted Area Permit (RAP) for Tsomgo Lake; Nathula Pass is restricted to Indian citizens only.',
+        },
+        sources: [
+          { label: 'Sikkim Tourism - Permits', url: 'https://sikkimtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      altitude: {
+        value: {
+          base: { label: 'Gangtok town', elevation: '1,650 m' },
+          highPoint: { label: 'Nathula Pass', elevation: '4,310 m' },
+          advice: 'Gangtok sits at ~1,650 m (5,500 ft), while day trips climb steeply to Tsomgo Lake (3,750 m / 12,300 ft) and Nathula Pass (4,310 m / 14,140 ft). Spend at least one restful night in Gangtok before ascending, hydrate well, and carry warm layers.',
+        },
+        sources: [
+          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Spilling across a misty eastern Himalayan ridge at 1,650 metres, Gangtok blends cosmopolitan hill-town warmth with centuries-old Sikkimese Buddhist tradition. Spend mornings at Rumtek Monastery and the Namgyal Institute of Tibetology, catch sunrise over Kangchenjunga from Tashi View Point, and follow winding mountain roads up to glacial Tsomgo Lake.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Visit Rumtek Monastery & Enchey Monastery', body: 'Explore one of Tibetan Buddhism’s great Karma Kagyu seats across the valley and Gangtok’s 19th-century hilltop gompa.' },
+        { title: 'Sunrise at Tashi View Point & MG Marg evenings', body: 'Catch early alpine light on Kangchenjunga before strolling the pedestrian-only MG Marg promenade.' },
+        { title: 'Excursion to Tsomgo Lake & Nathula', body: 'Ascend to the sacred glacial lake at 3,750 m with a pre-arranged permit through a registered operator.' },
+      ],
+      nearby: [
+        { id: 'rumtek', blurb: 'Historic Karma Kagyu monastery 23 km across the valley from Gangtok.' },
+        { id: 'darjeeling', blurb: 'Historic Himalayan tea town ~100 km southwest across the Teesta valley.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'MG Marg & Development Area ridge stays', body: 'Choose walkable central hotels or hillside homestays overlooking the Rumtek ridge.' }],
+        eat: [{ title: 'Phagshapa, thukpa & Sikkimese momos', body: 'Warm up with steamed Tibetan momos, nettle soup, gundruk, and fermented millet tongba.' }],
+      },
+      travellerNotes: [
+        { title: 'Carry non-Aadhaar ID for high-altitude permits', body: 'Bring original Passport, Voter ID, or Driving Licence plus passport photos for Tsomgo and Nathula permits; Nathula is closed on Mondays and Tuesdays.' },
+      ],
+    },
+    nearby: ['rumtek', 'darjeeling'],
   },
   {
     id: 'madurai',
@@ -2056,16 +2915,204 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Hyderabad',
+    name: 'Hyderabad',
     state: 'telangana',
+    region: 'South',
+    treasures: ['food', 'culture', 'stories'],
     treasureTags: ['food', 'culture', 'stories'],
+    moods: ['Heritage', 'Food', 'City'],
+    tagline: 'Granite citadels, Qutb Shahi domes, and nocturnal Irani chai.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to February',
+      nearestAirport: 'Rajiv Gandhi International Airport (HYD)',
+      nearestRailway: 'Secunderabad (SC) / Hyderabad Deccan (HYB)',
+      languages: ['Telugu', 'Urdu', 'Hindi', 'English'],
+      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to February brings dry, comfortable weather (13°C to 28°C) suited to climbing Golconda Fort’s granite steps and walking the Old City around Charminar. July to September brings monsoon showers that cool the Deccan plateau, while March to June gets very hot with afternoon highs around 40°C.',
+          months: [10, 11, 12, 1, 2],
+        },
+        sources: [
+          { label: 'Telangana Tourism - Hyderabad', url: 'https://tourism.telangana.gov.in/' },
+          { label: 'Hyderabad District Administration', url: 'https://hyderabad.telangana.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Rajiv Gandhi International Airport (Shamshabad)',
+          iata: 'HYD',
+          city: 'Hyderabad',
+          summary: 'Located ~25 km south of Charminar and central Hyderabad via the PVNR Expressway and Outer Ring Road (40 to 60 minutes by taxi or Pushpak Airport Liner bus), offering extensive domestic and international connections.',
+        },
+        sources: [
+          { label: 'Hyderabad District Administration - How to Reach', url: 'https://hyderabad.telangana.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Secunderabad Junction (SC) / Hyderabad Deccan (HYB)',
+          summary: 'Well-served by three major railheads: Secunderabad Junction (SC, principal express and Vande Bharat hub), Hyderabad Deccan / Nampally (HYB, closest to Charminar and Old City), and Kacheguda (KCG).',
+        },
+        sources: [
+          { label: 'Hyderabad District Administration - How to Reach', url: 'https://hyderabad.telangana.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected nationwide via NH 44, NH 65, and NH 163, with the Hyderabad Metro Rail linking major corridors alongside TSRTC buses and city cabs.',
+        },
+        sources: [
+          { label: 'Telangana Tourism', url: 'https://tourism.telangana.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required. ASI-protected monuments such as Charminar and Golconda Fort charge standard entry tickets (typically ₹25 for Indian/SAARC visitors and ₹300 for foreign nationals); Qutb Shahi Tombs and Salar Jung Museum issue separate heritage tickets.',
+        },
+        sources: [
+          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+          { label: 'Telangana Tourism', url: 'https://tourism.telangana.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    images: ['telangana-hyderabad-iconic-charminar-in-hyderabad-india-133713140'],
+    gallery: [
+      'telangana-hyderabad-golconda-fort-and-hyderabad-city-82262744',
+      'telangana-hyderabad-qutb-shahi-tombs-sultan-muhammad-qutb-shah-tomb-from-hayat-bakshi-begum-138351825',
+    ],
+    whyVisit: [
+      'Founded in 1591 around the four-arched Charminar, Hyderabad layers Deccani Sultanate grandeur onto ancient granite boulders. Spend mornings exploring the acoustic citadel of Golconda Fort and the serene, manicured domes of the Qutb Shahi Tombs; spend evenings wandering Laad Bazaar’s bangle lanes and sharing slow-cooked dum biryani, haleem, and Irani chai beneath glowing minarets.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'See Charminar & Laad Bazaar at dawn or twilight', body: 'Walk the four-road intersection before traffic builds, then browse traditional lac bangles and pearl markets nearby.' },
+        { title: 'Climb Golconda Fort to the Bala Hissar pavilion', body: 'Test the historic clap-echo acoustics at Fateh Darwaza and climb past granite battlements for sunset views.' },
+        { title: 'Wander the Qutb Shahi Tombs complex', body: 'Stroll quiet gardens among grand stucco-trimmed basalt mausoleums just north of Golconda.' },
+        { title: 'Visit Chowmahalla Palace & Salar Jung Museum', body: 'Explore Nizami courtyard halls, vintage carriages, and one of India’s largest curated decorative art collections.' },
+      ],
+      nearby: [
+        { id: 'warangal', blurb: 'Kakatiya-era capital 145 km northeast, home to the Thousand Pillar Temple and Warangal Fort.' },
+        { id: 'bidar', blurb: 'Bahmani fortress town 140 km northwest, famed for bidriware metalwork and tiled madrasa.' },
+      ],
+      stayAndEat: {
+        stay: [
+          { title: 'Banjara Hills, Jubilee Hills & Old City heritage', body: 'Stay near Banjara Hills or Abids for quick access to both Old City monuments and Golconda.' },
+        ],
+        eat: [
+          { title: 'Hyderabadi Dum Biryani & Irani Chai', body: 'Seek out saffron-layered kachchi dum biryani, Osmania biscuits, and spiced Irani chai in historic Old City cafés.' },
+        ],
+      },
+      travellerNotes: [
+        { title: 'Time Old City walks early or late', body: 'Charminar streets grow dense in the late afternoon; mornings are best for photography, while evenings bring the food trail alive.' },
+      ],
+    },
+    nearby: ['warangal', 'bidar'],
   },
   {
     id: 'agartala',
     status: 'draft',
     tier: 'standard',
     title: 'Agartala',
+    name: 'Agartala',
     state: 'tripura',
+    region: 'Northeast',
+    treasures: ['culture', 'places'],
     treasureTags: ['culture', 'places'],
+    moods: ['Heritage', 'Offbeat'],
+    tagline: 'White royal domes, lakeside water palaces, and quiet Tripuri heritage.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Maharaja Bir Bikram Airport (IXA)',
+      nearestRailway: 'Agartala (AGTL)',
+      languages: ['Bengali', 'Kokborok', 'Hindi', 'English'],
+      budget: { budget: '1100', mid: '2600', comfort: '5500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is ideal, with pleasant temperatures (10°C to 25°C) for touring Ujjayanta Palace gardens, taking boat rides to Neermahal, and visiting Unakoti’s rock reliefs. June to September brings heavy monsoon showers.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Maharaja Bir Bikram Airport',
+          iata: 'IXA',
+          city: 'Agartala',
+          summary: 'Located ~12 km northwest of central Agartala (~25 to 30 minutes by taxi), operating direct flights to Kolkata, Guwahati, Bengaluru, and New Delhi.',
+        },
+        sources: [
+          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Agartala Railway Station (AGTL)',
+          summary: 'Broad-gauge terminus ~5 km south of the city centre, running express trains including the Tripura Sundari Express and Rajdhani links to Guwahati, Kolkata, and New Delhi.',
+        },
+        sources: [
+          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected to Assam via NH 8 across the hilly Baramura and Atharamura ranges, with smooth state highways linking Neermahal (~53 km south) and Sepahijala.',
+        },
+        sources: [
+          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No Inner Line Permit is required for Indian or foreign visitors to visit Agartala, Ujjayanta Palace, or Neermahal. Standard museum and boat entry tickets apply at heritage sites.',
+        },
+        sources: [
+          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Graceful and unhurried, Agartala preserves the architectural legacy of the Manikya kings against lush Bengal-border plains. The gleaming white domes of Ujjayanta Palace—named by Rabindranath Tagore—anchor Mughal-inspired water gardens and the Tripura State Museum, while an hour south at Melaghar, the red-and-cream water palace of Neermahal floats serenely in the middle of Rudrasagar Lake.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Tour Ujjayanta Palace & Tripura State Museum', body: 'Walk the manicured palace lawns and explore royal silverware, terracotta art, and Kokborok tribal textiles inside.' },
+        { title: 'Take a boat to Neermahal Water Palace', body: 'Ride across Rudrasagar Lake (~53 km south) to India’s largest lake palace, blending Hindu and Islamic pavilions.' },
+        { title: 'Excursion to Tripura Sundari Temple & Sepahijala', body: 'Combine the historic Udaipur lakeside shrine with forested trails in Sepahijala Wildlife Sanctuary.' },
+      ],
+      nearby: [
+        { id: 'neermahal', blurb: '1930 lakeside water palace on Rudrasagar Lake, 53 km south of Agartala.' },
+        { id: 'unakoti', blurb: 'Monumental 7th–9th century cliff-carved Shaivite reliefs in northern Tripura, ~145 km northeast.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Central Agartala & Sagarmahal', body: 'Stay near Ujjayanta Palace or at Sagarmahal Tourist Lodge on the banks of Rudrasagar Lake.' }],
+        eat: [{ title: 'Mui Borok & Bengali-Tripuri cuisine', body: 'Taste traditional Tripuri bamboo-shoot dishes (mui borok, wahan mosdeng) alongside local sweets.' }],
+      },
+      travellerNotes: [
+        { title: 'Check museum & Neermahal boat timings', body: 'Ujjayanta Palace Museum closes on Mondays; reach Melaghar before 4:30 PM for Rudrasagar boat crossings.' },
+      ],
+    },
+    nearby: ['neermahal', 'unakoti'],
   },
   {
     id: 'rishikesh',
@@ -2539,56 +3586,686 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Havelock Island',
+    name: 'Havelock Island (Swaraj Dweep)',
     state: 'andaman-and-nicobar-islands',
+    region: 'Islands',
+    treasures: ['places', 'nature'],
     treasureTags: ['places', 'nature'],
+    moods: ['Coast', 'Islands'],
+    tagline: 'White crescent beaches, mahua rainforests, and coral-fringed Andaman lagoons.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '3 to 4 days',
+      bestSeason: 'November to April (window Oct–May)',
+      nearestAirport: 'Port Blair / Sri Vijaya Puram (IXZ)',
+      nearestRailway: 'None (air & sea only)',
+      languages: ['Bengali', 'Hindi', 'Tamil', 'English'],
+      budget: { budget: '1800', mid: '4200', comfort: '9500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'November to April is peak season with calm seas, sunny days (24°C to 30°C), clear underwater visibility for scuba diving, and reliable ferry schedules. October and May are warm shoulder months, while June to September brings heavy southwest monsoon swells and frequent ferry disruptions.',
+          months: [11, 12, 1, 2, 3, 4],
+        },
+        sources: [
+          { label: 'Andaman & Nicobar Administration - Tourism', url: 'https://www.and.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Veer Savarkar International Airport',
+          iata: 'IXZ',
+          city: 'Sri Vijaya Puram (Port Blair)',
+          summary: 'Located in Port Blair (~55 km southwest across the sea), connected by direct domestic flights to Chennai, Kolkata, New Delhi, Bengaluru, and Hyderabad, followed by a 1.5 to 2.5 hour ferry crossing to Swaraj Dweep.',
+        },
+        sources: [
+          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'None on the islands',
+          summary: 'The Andaman and Nicobar archipelago has no rail network; all mainland visitors arrive by air into Port Blair (IXZ) or passenger ship before boarding inter-island ferries.',
+        },
+        sources: [
+          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'High-speed private catamarans (Makruzz, Nautika, Green Ocean) and government ferries link Haddo/Phoenix Bay jetties in Port Blair with Havelock Jetty in 90 to 150 minutes; book tickets well ahead in winter. On the island, paved roads connect Govind Nagar, Vijaynagar, and Radhanagar by scooter or taxi.',
+        },
+        sources: [
+          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'Indian citizens do not need a permit for Port Blair, Swaraj Dweep (Havelock), or Shaheed Dweep (Neil), though valid government photo ID (not PAN) is required for ferries. Most foreign nationals are exempt from Restricted Area Permits (RAP) across 30 inhabited tourist islands with a valid passport and Indian visa (nationals of Afghanistan, China, and Pakistan require prior clearance). Entry into designated Tribal Reserves (such as Jarawa and Sentinelese areas and the Nicobar Islands) is strictly prohibited under the Protection of Aboriginal Tribes Regulation.',
+        },
+        sources: [
+          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Officially renamed Swaraj Dweep, Havelock Island pairs towering tropical rainforest canopies with some of the clearest turquoise water in the Bay of Bengal. Watch the sun drop over the wide white arc of Radhanagar Beach, paddle through quiet mangrove creeks at dawn, and dive vibrant hard-coral reefs off Elephant Beach and Nemo Reef.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Sunset walk along Radhanagar Beach', body: 'Stroll two kilometres of powdery sand backed by tall mahua and gurjan forest.' },
+        { title: 'Snorkel or dive at Elephant Beach & Nemo Reef', body: 'Explore shallow staghorn coral gardens and clear Andaman reef drop-offs.' },
+        { title: 'Sunrise at Kalapathar Beach', body: 'Catch early morning light over black basalt outcrops and quiet palm-lined coves.' },
+      ],
+      nearby: [
+        { id: 'neil-island', blurb: 'Quieter sister island (Shaheed Dweep) 45 minutes south by catamaran, noted for Natural Bridge.' },
+        { id: 'port-blair', blurb: 'Capital gateway (Sri Vijaya Puram) 90 minutes southwest, home to Cellular Jail.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Govind Nagar & Vijaynagar beach cottages', body: 'Eco-cottages and dive resorts line the eastern beaches within easy scooter reach of Radhanagar.' }],
+        eat: [{ title: 'Island seafood & fresh coconut', body: 'Sample grilled reef fish, crab masala, and fresh tropical fruit at beachside shacks.' }],
+      },
+      travellerNotes: [
+        { title: 'Pre-book ferries & respect tribal reserve laws', body: 'Catamaran seats sell out weeks ahead in December–January; never attempt to enter or photograph restricted tribal territories.' },
+      ],
+    },
+    nearby: ['neil-island', 'port-blair'],
   },
   {
     id: 'rock-garden',
     status: 'draft',
     tier: 'standard',
     title: 'Rock Garden',
+    name: 'Rock Garden, Chandigarh',
     state: 'chandigarh',
+    region: 'North',
+    treasures: ['places', 'culture'],
     treasureTags: ['places', 'culture'],
+    moods: ['Architecture', 'City'],
+    tagline: 'Labyrinthine mosaics of salvaged porcelain, stone, and Shivalik light.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '1 to 2 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Shaheed Bhagat Singh International Airport (IXC)',
+      nearestRailway: 'Chandigarh Junction (CDG)',
+      languages: ['Hindi', 'Punjabi', 'English'],
+      budget: { budget: '1200', mid: '3000', comfort: '6800' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March brings crisp, sunny days (10°C to 24°C) suited to wandering the open-air courtyard mazes of Nek Chand’s Rock Garden and walking the Sukhna Lake promenade. February also hosts the annual Rose Festival. April to June exceeds 40°C.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Shaheed Bhagat Singh International Airport',
+          iata: 'IXC',
+          city: 'Chandigarh',
+          summary: 'Located ~14 km south of Sector 1 (~25 to 35 minutes by taxi or CTU airport bus), with direct flights to New Delhi, Mumbai, Bengaluru, Hyderabad, and Leh.',
+        },
+        sources: [
+          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Chandigarh Junction (CDG)',
+          summary: 'Located ~8 km southeast of Sector 1 (~20 minutes by cab or auto), linked to New Delhi in ~3 to 3.5 hours via Shatabdi and Vande Bharat trains.',
+        },
+        sources: [
+          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected to New Delhi (~250 km) via NH 44 and NH 152, and serves as the main road gateway to Shimla and Himachal Pradesh. Wide grid-sector boulevards make taxis and bicycles easy locally.',
+        },
+        sources: [
+          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required. Rock Garden (Sector 1) issues a nominal entry ticket at the gate; guided tours of the neighbouring UNESCO-listed Capitol Complex require free visitor registration at the Sector 1 Tourist Information Centre.',
+        },
+        sources: [
+          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Begun secretly in a wooded gorge in 1957 by road inspector Nek Chand, Chandigarh’s Rock Garden transforms 40 acres of salvaged bangles, broken ceramics, electrical insulators, and river boulders into a surreal amphitheatre of waterfalls, archways, and thousands of mosaic figures. Paired with sunrise walks at nearby Sukhna Lake and Le Corbusier’s monumental concrete Capitol Complex, it reveals the whimsical counterpoint inside India’s best-known modernist city.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Wander all three phases of Nek Chand’s Rock Garden', body: 'Duck through low stone arches into sunken courtyards filled with terracotta dancers, waterfalls, and mosaic walls.' },
+        { title: 'Morning walk at Sukhna Lake', body: 'Stroll the 3 km Shivalik-backed promenade or rent a rowboat across the calm reservoir.' },
+        { title: 'Tour Le Corbusier’s Capitol Complex', body: 'Register in Sector 1 to see the Open Hand Monument, High Court, and Secretariat.' },
+      ],
+      nearby: [
+        { id: 'sukhna-lake', blurb: 'Tree-lined Shivalik reservoir walking distance east of the Rock Garden.' },
+        { id: 'pinjore-gardens', blurb: '17th-century terraced Mughal gardens (Yadavindra Gardens) 20 km northeast toward Kalka.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Sector 17 & Sector 10/35 stays', body: 'Stay near green northern sectors for quick morning access to Rock Garden and Sukhna Lake.' }],
+        eat: [{ title: 'Punjabi tandoori classics & Sector 17 cafés', body: 'Enjoy butter chicken, chole bhature, and lassi across Sector 17, Sector 26, and Sector 35.' }],
+      },
+      travellerNotes: [
+        { title: 'Visit early for light and quiet courtyards', body: 'Arriving near the 9:00 AM opening lets you photograph the mosaic alcoves before midday crowds.' },
+      ],
+    },
+    nearby: ['sukhna-lake', 'pinjore-gardens'],
   },
   {
     id: 'diu',
     status: 'draft',
     tier: 'standard',
     title: 'Diu',
+    name: 'Diu',
     state: 'dadra-and-nagar-haveli-and-daman-and-diu',
+    region: 'West',
+    treasures: ['places', 'culture'],
     treasureTags: ['places', 'culture'],
+    moods: ['Coast', 'Heritage', 'Offbeat'],
+    tagline: 'Arabian Sea sea-walls, hollowed limestone caves, and palm-lined island lanes.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'October to February',
+      nearestAirport: 'Diu Airport (DIU) / Rajkot (HSR)',
+      nearestRailway: 'Veraval (VRL) / Delvada (DVA)',
+      languages: ['Gujarati', 'Hindi', 'English'],
+      budget: { budget: '1300', mid: '2900', comfort: '6500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to February brings dry coastal breezes and mild days (15°C to 30°C) suited to walking Diu Fort’s sea ramparts and exploring Naida Caves. March to May turns hot and humid, while June to September brings Arabian Sea monsoons and suspended water sports.',
+          months: [10, 11, 12, 1, 2],
+        },
+        sources: [
+          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Diu Airport (DIU)',
+          iata: 'DIU',
+          city: 'Diu',
+          summary: 'Located near Nagoa Beach with regional flights connecting to Mumbai/Ahmedabad depending on schedule; Rajkot (HSR, ~220 km) and Ahmedabad (AMD, ~365 km) serve as larger flight alternatives.',
+        },
+        sources: [
+          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Veraval Junction (VRL) / Delvada (DVA)',
+          summary: 'Veraval Junction (~90 km west) is the most practical major broad-gauge railhead with express links to Ahmedabad, Rajkot, and Mumbai. Delvada (~8 km north on the mainland) handles limited regional trains.',
+        },
+        sources: [
+          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Linked to Gujarat’s Saurashtra coast via road bridges from Una (~12 km) and Veraval (~90 km). Renting bicycles or scooters is the easiest way to tour the 13 km island.',
+        },
+        sources: [
+          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required. Diu Fort, St. Paul’s Church, and Naida Caves are open to visitors daily without special clearances.',
+        },
+        sources: [
+          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'A tiny tidal island tucked off Gujarat’s Saurashtra coast, Diu pairs pastel Gujarati courtyard streets with four centuries of maritime Portuguese stone architecture. Walk the sea-facing cannon bastions of 16th-century Diu Fort, descend into sunlit shafts inside the quarried Naida Caves, and watch fishing trawlers slip past St. Paul’s Church at dusk.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Walk the sea ramparts of Diu Fort', body: 'Explore the 1535 coastal citadel, lighthouse views, and Panikotha sea fort across the channel.' },
+        { title: 'Descend into the Naida Caves', body: 'Follow sunbeams through interconnected limestone quarry chambers just outside the old town wall.' },
+        { title: 'Visit St. Paul’s Church & Diu Museum', body: 'See ornate whitewashed Baroque woodwork and carved stone relics inside St. Thomas Church.' },
+      ],
+      nearby: [
+        { id: 'somnath', blurb: 'Historic coastal Jyotirlinga temple at Prabhas Patan near Veraval, ~85 km west.' },
+        { id: 'gir-national-park', blurb: 'Only wild habitat of the Asiatic lion at Sasan Gir, ~95 km northwest.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Nagoa Beach & Old Diu town', body: 'Stay along calm palm-fringed Nagoa or inside heritage guesthouses in Diu town.' }],
+        eat: [{ title: 'Fresh Saurashtra seafood & coastal curries', body: 'Enjoy grilled pomfret, prawn curry, and Gujarati thalis along the harbourfront.' }],
+      },
+      travellerNotes: [
+        { title: 'Visit Naida Caves in late morning', body: 'Overhead light shafts look sharpest between 10:00 AM and noon before afternoon shadows deepen.' },
+      ],
+    },
+    nearby: ['somnath', 'gir-national-park'],
   },
   {
     id: 'old-delhi',
     status: 'draft',
     tier: 'standard',
     title: 'Old Delhi',
+    name: 'Old Delhi',
     state: 'delhi',
+    region: 'North',
+    treasures: ['culture', 'food', 'stories'],
     treasureTags: ['culture', 'food', 'stories'],
+    moods: ['Heritage', 'Food', 'City'],
+    tagline: 'Sandstone battlements, spice-scented galis, and Mughal domes of Shahjahanabad.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '1 to 2 days',
+      bestSeason: 'October to March',
+      nearestAirport: 'Indira Gandhi International Airport (DEL)',
+      nearestRailway: 'Old Delhi (DLI) / New Delhi (NDLS)',
+      languages: ['Hindi', 'Urdu', 'Punjabi', 'English'],
+      budget: { budget: '1400', mid: '3400', comfort: '8500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March offers cool, walkable weather (10°C to 25°C) across unshaded Mughal courtyards and Chandni Chowk’s lanes, though late November to January often brings winter haze/smog. April to June exceeds 42°C.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+          { label: 'UNESCO World Heritage Centre - Red Fort Complex', url: 'https://whc.unesco.org/en/list/231/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Indira Gandhi International Airport',
+          iata: 'DEL',
+          city: 'New Delhi',
+          summary: 'Connected to Old Delhi in ~35 to 45 minutes via the Delhi Metro Airport Express (Orange Line) to New Delhi station, transferring to the Yellow Line (Chandni Chowk / Chawri Bazar) or Violet Line (Lal Qila / Jama Masjid).',
+        },
+        sources: [
+          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Old Delhi Junction (DLI) / New Delhi (NDLS)',
+          summary: 'Old Delhi Junction (DLI) sits right beside Chandni Chowk, while New Delhi (NDLS, ~3 km south) handles Rajdhani, Shatabdi, and Vande Bharat services nationwide.',
+        },
+        sources: [
+          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Delhi Metro (Yellow Line: Chandni Chowk, Chawri Bazar; Violet Line: Lal Qila, Jama Masjid) is the fastest way to bypass Old Delhi street traffic; inside the walled city, walk or take cycle-rickshaws.',
+        },
+        sources: [
+          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required. The ASI-managed Red Fort (Lal Qila) is open Tuesday to Sunday (closed Mondays) with standard entry tickets; Jama Masjid is free to enter outside prayer times (modest attire required; camera fee applies).',
+        },
+        sources: [
+          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Laid out by Emperor Shah Jahan in 1639 as the walled capital of Shahjahanabad, Old Delhi compresses four centuries of Mughal architecture, merchant havelis, and living culinary craft into a dense web of lanes. Step from the red sandstone ramparts of the Red Fort into the marble courtyard of Jama Masjid, wander Khari Baoli’s aromatic spice sacks, and taste centuries-old kachoris, parathas, and kebabs.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Walk the Red Fort (Lal Qila) pavilions', body: 'Enter through Lahori Gate to see Diwan-i-Aam, Diwan-i-Khas, and the Moti Masjid.' },
+        { title: 'Visit Jama Masjid & climb its southern minaret', body: 'Take in sweeping views across Old Delhi’s rooftops and sandstone domes.' },
+        { title: 'Explore Chandni Chowk & Khari Baoli Spice Market', body: 'Ride a cycle-rickshaw past Sis Ganj Gurudwara, Kinari Bazaar, and Asia’s largest wholesale spice market.' },
+      ],
+      nearby: [
+        { id: 'humayuns-tomb', blurb: '16th-century Mughal garden tomb in Nizamuddin East, 8 km south.' },
+        { id: 'qutb-minar', blurb: 'UNESCO medieval brick-and-sandstone tower complex in Mehrauli, 18 km south.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Connaught Place, Civil Lines & Haveli Dharampura', body: 'Stay inside a restored 19th-century Old Delhi haveli or two Metro stops south in Connaught Place.' }],
+        eat: [{ title: 'Paranthe Wali Gali, Karim’s & Old Famous Jalebi', body: 'Follow a guided morning or evening food walk for nihari, seekh kebabs, stuffed parathas, and jalebi.' }],
+      },
+      travellerNotes: [
+        { title: 'Use the Metro and start by 8:30 AM', body: 'Red Fort closes on Mondays; mornings offer open views of the monuments before wholesale market carts fill the lanes.' },
+      ],
+    },
+    nearby: ['humayuns-tomb', 'qutb-minar'],
   },
   {
     id: 'srinagar',
     status: 'draft',
     tier: 'standard',
     title: 'Srinagar',
+    name: 'Srinagar',
     state: 'jammu-and-kashmir',
+    region: 'North',
+    treasures: ['places', 'nature', 'culture'],
     treasureTags: ['places', 'nature', 'culture'],
+    moods: ['Lakes', 'Mountains', 'Heritage'],
+    tagline: 'Willow-fringed lakes, wooden shikaras, and terraced Mughal gardens.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '3 to 4 days',
+      bestSeason: 'April to October (autumn Chinars Sep–Nov)',
+      nearestAirport: 'Sheikh ul-Alam International Airport (SXR)',
+      nearestRailway: 'Srinagar / Banihal (BAHL)',
+      languages: ['Kashmiri', 'Urdu', 'Hindi', 'English'],
+      budget: { budget: '1600', mid: '3800', comfort: '8500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'April to October spans lush spring blossoms (tulip blooms in late March–April), pleasant 15°C to 28°C summer houseboat weather (May–August), and amber Chinar foliage in autumn (September–November). December to February brings sub-zero nights and winter snow.',
+          months: [4, 5, 6, 7, 8, 9, 10],
+        },
+        sources: [
+          { label: 'Jammu & Kashmir Tourism', url: 'https://jktourism.jk.gov.in/' },
+          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Sheikh ul-Alam International Airport',
+          iata: 'SXR',
+          city: 'Srinagar',
+          summary: 'Located ~12 to 15 km southwest of Dal Lake (~30 to 40 minutes by taxi), with high-frequency direct flights to New Delhi, Mumbai, Jammu, and Bengaluru.',
+        },
+        sources: [
+          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Srinagar (SINA) / Banihal (BAHL)',
+          summary: 'Srinagar station links the Kashmir Valley line via Banihal and the Pir Panjal tunnel; confirm current through-rail connectivity from Jammu Tawi (JAT) / Katra (SVDK) before booking.',
+        },
+        sources: [
+          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Connected to Jammu via NH 44 through the Banihal/Qazigund tunnel (~250 km, 6 to 8 hours weather permitting) and east toward Leh via Zoji La (May–October).',
+        },
+        sources: [
+          { label: 'Jammu & Kashmir Tourism', url: 'https://jktourism.jk.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No special travel permits are required for Indian or international visitors to stay in Srinagar or tour Dal Lake and the Mughal Gardens. Standard ticketed entry applies at Mughal gardens and Pari Mahal.',
+        },
+        sources: [
+          { label: 'Jammu & Kashmir Tourism', url: 'https://jktourism.jk.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      altitude: {
+        value: {
+          base: { label: 'Srinagar / Dal Lake', elevation: '1,585 m' },
+          highPoint: { label: 'Pari Mahal / Zabarwan foothills', elevation: '1,700 m' },
+          advice: 'Srinagar sits comfortably at 1,585 m (5,200 ft), requiring no special acclimatisation, though day trips to Gulmarg (2,650 m) or Sonamarg (2,800 m) bring crisp mountain air and rapid weather shifts.',
+        },
+        sources: [
+          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Cradled along the Jhelum River and mirror-still Dal and Nigeen lakes at 1,585 metres, Srinagar is a city of waterborne markets, cedar-carved houseboats, and terraced Mughal gardens framing the Zabarwan hills. Glide past dawn lotus beds in a wooden shikara, trace chinar-shaded terraces at Shalimar and Nishat Bagh, and warm up over saffron kahwa in the old city.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Dawn shikara ride on Dal & Nigeen lakes', body: 'Drift past floating vegetable gardens, willow channels, and cedar houseboat verandas at first light.' },
+        { title: 'Stroll Nishat Bagh, Shalimar Bagh & Pari Mahal', body: 'Walk terraced Mughal fountains and stone pavilions overlooking the lake below Zabarwan ridge.' },
+        { title: 'Explore Old City shrines & Jhelum bridges', body: 'Visit the carved deodar-pillar Jama Masjid and Shah-e-Hamdan shrine along historic wooden bazaars.' },
+      ],
+      nearby: [
+        { id: 'gulmarg', blurb: 'High alpine meadow and gondola ridge at 2,650 m, ~50 km west.' },
+        { id: 'pahalgam', blurb: 'Lidder river valley and pine trails at 2,740 m, ~90 km southeast.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Nigeen Lake houseboats & Boulevard hotels', body: 'Nigeen offers quieter cedar houseboats, while Boulevard Road keeps gardens and cafés close.' }],
+        eat: [{ title: 'Kashmiri wazwan, nadru & noon chai', body: 'Sample lotus-stem yakhni, rogan josh, bakerkhani flatbreads, and almond-studded kahwa.' }],
+      },
+      travellerNotes: [
+        { title: 'Use official J&K Tourism shikara rate cards', body: 'Confirm posted hourly rates at Dal Lake ghats before boarding and check NH 44 advisories in winter.' },
+      ],
+    },
+    nearby: ['gulmarg', 'pahalgam'],
   },
   {
     id: 'agatti-island',
     status: 'draft',
     tier: 'standard',
     title: 'Agatti Island',
+    name: 'Agatti Island',
     state: 'lakshadweep',
+    region: 'Islands',
+    treasures: ['nature', 'places'],
     treasureTags: ['nature', 'places'],
+    moods: ['Coast', 'Islands', 'Offbeat'],
+    tagline: 'A slender coral atoll ringed by luminous turquoise Lakshadweep lagoons.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '3 to 4 days',
+      bestSeason: 'October to March (clear seas to mid-May)',
+      nearestAirport: 'Agatti Airport (AGX)',
+      nearestRailway: 'Ernakulam / Kochi (via COK flights)',
+      languages: ['Malayalam (Jaseri)', 'English', 'Hindi'],
+      budget: { budget: '2500', mid: '5500', comfort: '11000' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'October to March is the prime season, offering calm turquoise lagoons, 24°C to 31°C breezes, and full scuba, kayaking, and reef boat operations. April to mid-May stays clear and warm before late-May to September monsoon swells suspend water sports and boat transfers.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Agatti Airport',
+          iata: 'AGX',
+          city: 'Agatti Island',
+          summary: 'Lakshadweep’s sole civil airport sits right on the southern tip of Agatti, connected by ~90-minute commercial flights from Cochin International Airport (COK) in Kochi.',
+        },
+        sources: [
+          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Ernakulam Junction / Town (ERS / ERN) via Kochi',
+          summary: 'Lakshadweep has no railway; mainland rail travellers disembark at Ernakulam/Kochi in Kerala before taking flights from COK or passenger vessels from Kochi Port.',
+        },
+        sources: [
+          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'A single palm-lined 8 km island road runs the length of Agatti; bicycles, auto-rickshaws, and resort jeeps connect the jetty, town, and lagoon beaches, while boats link Bangaram and Thinnakara.',
+        },
+        sources: [
+          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'Every non-native visitor (including Indian citizens) MUST obtain an official Lakshadweep Entry Permit (ePermit) online at lak.e-permit.utl.gov.in before travel; airlines deny boarding at Kochi without an approved permit. Apply at least 14 days ahead, list every island to be visited (Agatti, Bangaram, Thinnakara), and wait for ePermit approval before booking non-refundable tickets.',
+        },
+        sources: [
+          { label: 'Lakshadweep ePermit Official Portal', url: 'https://lak.e-permit.utl.gov.in/' },
+          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'A slender 8-kilometre ribbon of white coral sand framed by coconut palms and a shallow, neon-turquoise lagoon, Agatti is the air gateway to India’s Lakshadweep coral archipelago. Spend quiet days snorkelling over sea-grass beds with green turtles, kayaking across glass-calm reef flats, and taking wooden-boat excursions to uninhabited sandbars at Bangaram and Thinnakara.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Snorkel & dive the Agatti coral lagoon', body: 'Glide over shallow coral gardens and turtle habitats in crystal-clear sheltered water.' },
+        { title: 'Day boat to Bangaram & Thinnakara sandbars', body: 'Cross the turquoise channel by boat to uninhabited atoll sandbanks (ensure islands are named on your ePermit).' },
+        { title: 'Cycle the palm-lined island road at dusk', body: 'Ride quietly from the airstrip tip toward the northern lagoon jetty as fishing boats return.' },
+      ],
+      nearby: [
+        { id: 'bangaram', blurb: 'Uninhabited teardrop coral island 45 minutes north across the lagoon by boat.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'Agatti Island Beach Resort & homestays', body: 'Book registered beach cottages or SPORTS-approved packages well ahead of winter.' }],
+        eat: [{ title: 'Fresh lagoon tuna & coconut-milk curries', body: 'Enjoy grilled tuna, Malabar-style fish curry, and tender coconut water.' }],
+      },
+      travellerNotes: [
+        { title: 'Carry approved ePermit printout before COK check-in', body: 'Keep printed and digital copies of your ePermit and ID ready at Cochin Airport boarding.' },
+      ],
+    },
+    nearby: ['bangaram'],
   },
   {
     id: 'puducherry',
     status: 'draft',
     tier: 'standard',
     title: 'Puducherry',
+    name: 'Puducherry',
     state: 'puducherry',
+    region: 'South',
+    treasures: ['culture', 'food', 'places'],
     treasureTags: ['culture', 'food', 'places'],
+    moods: ['Coast', 'Heritage', 'Food'],
+    tagline: 'Ochre French Quarter facades, bougainvillea walls, and dawn waves on Promenade Beach.',
+    lastVerified: '2026-12-08',
+    quickFacts: {
+      idealDuration: '2 to 3 days',
+      bestSeason: 'Late October to March',
+      nearestAirport: 'Puducherry (PNY) / Chennai (MAA)',
+      nearestRailway: 'Puducherry (PDY) / Villupuram (VM)',
+      languages: ['Tamil', 'French', 'English'],
+      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+    },
+    facts: {
+      bestSeason: {
+        value: {
+          summary: 'Late October to March brings pleasant coastal breezes (20°C to 30°C) ideal for cycling White Town, walking Promenade Beach, and visiting Auroville (note northeast monsoon showers peak intermittently in October–December). April to June is hot and humid.',
+          months: [10, 11, 12, 1, 2, 3],
+        },
+        sources: [
+          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestAirport: {
+        value: {
+          name: 'Puducherry Airport (PNY) / Chennai International Airport (MAA)',
+          iata: 'MAA',
+          city: 'Puducherry / Chennai',
+          summary: 'Puducherry Airport at Lawspet (PNY, ~6 km) handles limited regional flights; most visitors fly into Chennai International Airport (MAA, ~150 km north) and drive 3 to 4 hours south along the scenic East Coast Road (ECR).',
+        },
+        sources: [
+          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      nearestRailway: {
+        value: {
+          station: 'Puducherry (PDY) / Villupuram Junction (VM)',
+          summary: 'Puducherry station sits ~2 km from Promenade Beach with trains to Chennai and Bengaluru; Villupuram Junction (~40 km west) connects to major broad-gauge routes across South India.',
+        },
+        sources: [
+          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      roads: {
+        value: {
+          summary: 'Linked to Chennai (~155 km) via the coastal East Coast Road (ECR / NH 32) and NH 32 via Tindivanam. Inside White Town and Heritage Town, rent bicycles or walk the pedestrian-friendly evening seafront.',
+        },
+        sources: [
+          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+      permits: {
+        value: {
+          summary: 'No travel permits are required. White Town streets, Promenade Beach, and Sri Aurobindo Ashram are free to visit; entering the inner meditation chamber of Auroville’s Matrimandir requires free advance online booking well ahead of arrival.',
+        },
+        sources: [
+          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+        ],
+        lastVerified: '2026-12-08',
+      },
+    },
+    whyVisit: [
+      'Facing the Bay of Bengal across a 1.5-kilometre stone sea-wall, Puducherry is a study in quiet cross-cultural grace. Mustard-ochre colonial villas draped in magenta bougainvillea line the grid streets of White Town, Tamil temple gopurams and spice markets hum just across the canal, and 12 kilometres north, Auroville’s golden Matrimandir sphere rises out of reforested red-earth groves.',
+    ],
+    editorial: {
+      thingsToDo: [
+        { title: 'Sunrise & evening stroll along Promenade Beach', body: 'Walk the traffic-free 1.5 km seafront past the Gandhi Statue, Old Lighthouse, and French War Memorial.' },
+        { title: 'Cycle the bougainvillea lanes of White Town', body: 'Admire restored Franco-Tamil villas, Sri Aurobindo Ashram, and the Basilica of the Sacred Heart of Jesus.' },
+        { title: 'Visit Auroville & Matrimandir Viewing Point', body: 'Explore Auroville’s Visitor Centre, artisanal paper and pottery studios, and the golden sphere gardens.' },
+      ],
+      nearby: [
+        { id: 'auroville', blurb: 'Experimental universal township and Matrimandir gardens 12 km north.' },
+        { id: 'mahabalipuram', blurb: 'UNESCO Pallava shore temples along the East Coast Road, ~95 km north.' },
+      ],
+      stayAndEat: {
+        stay: [{ title: 'White Town & Heritage Town boutique villas', body: 'Stay inside restored courtyard mansions within walking distance of the seafront.' }],
+        eat: [{ title: 'Franco-Tamil cafés, croissants & Chettinad kitchens', body: 'Pair morning espresso and almond croissants with wood-fired pizzas and Tamil coastal curries.' }],
+      },
+      travellerNotes: [
+        { title: 'Book Matrimandir passes days ahead', body: 'Walk-in visitors can view Matrimandir from the viewing point, while inner chamber meditation slots require advance online reservation.' },
+      ],
+    },
+    nearby: ['auroville', 'mahabalipuram'],
   },
 );
 export function getDestination(id: string) { return destinations.find((destination) => destination.id === id); }

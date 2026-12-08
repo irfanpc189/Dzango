@@ -339,9 +339,9 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ---
 
-## 9. Current Project Status (Master Execution Plan — Stage A Complete `2026-12-08`)
+## 9. Current Project Status (Master Execution Plan — Batch 4 Complete `2026-12-08`)
 
-### Completed & Stabilized State (Phase 3B + Phase 3C Pilot + Phase 3D Batches 1–2 + Stage A `2026-12-08`)
+### Completed & Stabilized State (Phase 3B + Phase 3C Pilot + Phase 3D Batches 1–2 + Stage A + Batch 4 `2026-12-08`)
 - Design system, typography, CSS tokens, and accessible responsive layouts across `/`, `/explore`, `/states`, `/states/[slug]`, `/destinations/[id]`, and `/credits`.
 - Motion Phase 0 audit + Phase 1 implementation (`lib/motion.ts`, `MOTION.md`, `?motion=off`, touch guards, reduced motion).
 - 100% India state/UT seeding (`36` unique destinations in `data/destinations.ts` mapped 1:1 to all `36` states/UTs in `data/states.ts`, `0` duplicates, `0` missing refs).
@@ -352,11 +352,12 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - Explicit `destinationId` association on `ImageRecord` and `image-credits.csv`, strict license URL/version matching, non-bypassable `image-credits.csv` ledger verification, AST coverage of homepage/hardcoded image references, and anti-AI destination photography enforcement across `audit:images` and `audit:publish`.
   - Attribution UI safety guards in `DestinationPage.tsx`, `IdeaSection.tsx`, and `app/credits/page.tsx` when `sourceUrl`/`licenseUrl` is empty.
 - **3 published destinations** with cleared imagery (`ladakh`, `alleppey`, `cherrapunji`).
-- **15 draft destinations** with cleared photography (`1` hero + `2` gallery each, `45` photos total; all kept `status: 'draft'`):
+- **20 draft destinations** with cleared photography (`1` hero + `2` gallery each, `60` photos total; all kept `status: 'draft'`):
   - **Phase 3C Pilot (`9` photos, committed in `9886fe7`):** `hampi` (Karnataka), `spiti-valley` (Himachal Pradesh), `kaziranga` (Assam).
   - **Phase 3D Batch 1 (`12` photos, committed in `17f5ee5`):** `varanasi` (Uttar Pradesh), `jaipur` (Rajasthan), `amritsar` (Punjab), `kutch` (Gujarat).
   - **Phase 3D Batch 2 (`12` photos, committed in `c45defc`):** `khajuraho` (Madhya Pradesh), `madurai` (Tamil Nadu), `rishikesh` (Uttarakhand), `darjeeling` (West Bengal).
-  - **Master Plan Stage A (`12` photos, `2026-12-08`):** `araku-valley` (Andhra Pradesh), `tawang` (Arunachal Pradesh), `bodh-gaya` (Bihar), `chitrakote-falls` (Chhattisgarh).
+  - **Master Plan Stage A (`12` photos, committed in `8a2e595`):** `araku-valley` (Andhra Pradesh), `tawang` (Arunachal Pradesh), `bodh-gaya` (Bihar), `chitrakote-falls` (Chhattisgarh).
+  - **Master Plan Batch 4 (`15` photos, `2026-12-08`):** `old-goa` (Goa), `ajanta-ellora` (Maharashtra), `konark` (Odisha), `hyderabad` (Telangana), `kurukshetra` (Haryana).
 - **0 non-empty Wave 1–3 draft destinations remaining without photography** (`15` non-empty researched drafts all have 3 cleared photos each).
 - **Live Wikimedia Integration Fixes Found & Fixed During Phase 3C (`scripts/fetch-commons-images.ts` + `scripts/test-image-pipeline.ts`):**
   - Normalized bare Wikimedia `extmetadata.LicenseUrl` values lacking a trailing slash (e.g., `https://creativecommons.org/licenses/by-sa/4.0` -> `.../4.0/`).
@@ -377,7 +378,7 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
   - **Permanent regression test integrated (`scripts/test-altitude-render.ts`, `package.json`):** Moved the SSR altitude regression suite into `scripts/test-altitude-render.ts` and exposed `npm run test:altitude` and `npm test`.
 
 ### Incomplete Features, Known Limitations & Technical Debt
-1. **Cleared Photography Coverage:** `48` cleared photographs now exist across `18` destinations in `public/destination/`, `data/images.ts`, and `image-credits.csv` (`3` previously published: `ladakh`, `alleppey`, `cherrapunji`; `9` Phase 3C Pilot assets; `12` Phase 3D Batch 1 assets; `12` Phase 3D Batch 2 assets; and `12` Master Plan Stage A assets). All `15` researched Wave 1–3 drafts remain `status: 'draft'` and hidden from production until approved/published; `18` empty seeded draft stubs remain for Stage B/C research and photography. `data/image-requests.json` holds `54` requests (`9` Ladakh, `9` Pilot, `12` Batch 1, `12` Batch 2, `12` Stage A). `_quarantine/` holds `56` unverified legacy assets (`53` matching the `55` bad-host rows in `image-sources.csv` plus `3` legacy Ladakh JPEGs; `2` legacy OneDrive `image-sources.csv` paths were never in `C:\dev\DZONGA`).
+1. **Cleared Photography Coverage:** `63` cleared photographs now exist across `23` destinations in `public/destination/`, `data/images.ts`, and `image-credits.csv` (`3` previously published: `ladakh`, `alleppey`, `cherrapunji`; `9` Pilot; `12` Batch 1; `12` Batch 2; `12` Stage A; and `15` Batch 4). Two dense Konark sandstone relief images (`odisha-konark-wheel-engraved-...-178874997` at `1,023.4 KB` and `odisha-konark-13th-century-stone-curvings-...-187732649` at `1,259.4 KB`) are preserved >900 KB at Q73 to retain carving detail. `data/image-requests.json` holds `69` requests.
 2. **Remaining Image Pipeline Limitations for Bulk Rollout:**
    - **No Built-in Image Optimizer Step:** `fetch-commons-images.ts` stores raw full-resolution Wikimedia originals (often `10–46 MB`) directly in `public/destination/`; web resizing and archiving to `_originals/` remain a post-fetch step using `.NET` `System.Drawing` (plus `exif` orientation normalization if any candidate has `orient != 1`, since `System.Drawing` does not auto-rotate unless explicitly coded).
    - **Author/Template Screening:** Some Commons contributors embed non-commercial preference text inside `Artist` templates even under `CC BY-SA 4.0`, and AI uploads can slip into Commons categories without structured metadata flags (`png`/aspect ratios); automated candidates still benefit from wikitext + visual review before promoting `verified="yes"`.
@@ -397,7 +398,10 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 
 ## 10. Current Task Status
 
-- **Latest Completed Task (`2026-12-08`):** Master Execution Plan Stage A (`feat: complete Stage A photography for Wave 3 drafts` on top of Batch 2 checkpoint `c45defc`):
+- **Latest Completed Task (`2026-12-08`):** Master Execution Plan Batch 4 (`feat: research and source Batch 4 destinations` on top of Stage A checkpoint `8a2e595`):
+  1. Researched and drafted `old-goa`, `ajanta-ellora`, `konark`, `hyderabad`, and `kurukshetra` (plus Stage B fact/editorial drafting for Batches 5 & 6) in `data/destinations.ts`, keeping all in `draft` status.
+  2. Downloaded `15` curated Wikimedia Commons photographs via `fetch-commons-images.ts`, archived untouched originals to `_originals/destination/`, optimized web JPEGs to `2400px` wide, updated `data/images.ts` & `image-credits.csv`, and synced `63` cleared records.
+- **Previous Completed Task (`2026-12-08`):** Master Execution Plan Stage A (`feat: complete Stage A photography for Wave 3 drafts` on top of Batch 2 checkpoint `c45defc`):
   1. Scouted Wikimedia Commons across `araku-valley`, `tawang`, `bodh-gaya`, and `chitrakote-falls`, visually screened candidates, and verified wikitext/metadata (`12` exact-title queries queued in `data/image-requests.json`).
   2. Downloaded via `fetch-commons-images.ts`, archived `113.78 MB` (`108.51 MiB`) of untouched originals to `_originals/destination/`, optimized all `12` web JPEGs to `2400px` wide (`7.80 MB` / `7.44 MiB` total — `93.14%` reduction; 11 `< 900 KB`, 1 dense canopy shot at `921.2 KB` Q75), updated `data/images.ts`, `image-credits.csv`, and `data/destinations.ts` (all 4 kept `status: 'draft'`), and synced `48` cleared records.
 - **Previous Completed Task (`2026-12-08`):** Phase 3D Bulk Image Sourcing (Batch 2) — visually reviewed & approved (`feat: complete Phase 3D batch 2 destination photography` on top of Batch 1 checkpoint `17f5ee5`):
