@@ -1,8 +1,8 @@
 # DZÖNGA — Project Context & Engineering Handoff
 
-- **Generated:** `2026-12-02` *(Updated: `2026-12-07` for Phase 3D Bulk Image Sourcing Batch 2)*
+- **Generated:** `2026-12-02` *(Updated: `2026-12-09` for Phase 5B Functionality, Accessibility & Self-Hosted Font Hardening)*
 - **Authoritative Repository Root:** `C:\dev\DZONGA` (Git branch: `main`, upstream `origin/main`)
-- **Base Commit (`HEAD`):** `17f5ee5` (`feat: complete Phase 3D batch 1 destination photography`, `2026-12-07`; builds on `9886fe7`, `177d099`, `6174d42`)
+- **Base Commit (`HEAD`):** Phase 5B checkpoints building on `1981159` (`de528df` + final Phase 5B verification checkpoint)
 
 > **Important Directory Warning:** A stale, non-Git snapshot of the project exists at `%USERPROFILE%\OneDrive\Desktop\DZONGA` (files last modified `2026-11-11`, lacking `.git/`, `lib/`, `MOTION.md`, and Wave 1–3 work). **Do NOT work in the Desktop copy.** All active development, Git history, audits, and builds live strictly in `C:\dev\DZONGA`.
 
@@ -82,7 +82,7 @@ Treasure indicator tokens:
 - `--treasure-nature: var(--green)`
 - `--treasure-stories: var(--charcoal)` (light) / `var(--white)` (dark)
 
-### Typography (`app/layout.tsx` via `next/font/google`)
+### Typography (`app/layout.tsx` via `next/font/local`)
 Only three font families are used across the entire site:
 1. **`Instrument Serif`** (`weight: 400`, styles `normal` & `italic`, `--font-instrument-serif` / `--font-serif`): Hero titles (`clamp(64px, 10vw, 150px)` / `clamp(72px, 12vw, 180px)`), section `h2` (`clamp(52px, 7vw, 106px)` / `clamp(58px, 8vw, 120px)`), card headings, menu links.
 2. **`Inter`** (`weights: 400, 500, 600`, `--font-inter` / `--font-sans`): Body prose (`15px–16px`, `line-height: 1.5–1.6`), uppercase eyebrow/micro-labels (`11px–12px`, `letter-spacing: 0.12em`), navigation links, metadata, source citations.
@@ -541,3 +541,25 @@ When starting a new session on DZÖNGA, follow this sequence before making any e
    - Check whether the next objective is continuing **bulk image sourcing** across the remaining `8` researched drafts (Waves 2–3), promoting approved drafted destinations to `'published'`, or starting **Wave 4** destination research across the remaining `18` empty stubs (`old-goa`, `kurukshetra`, `netarhat`, `ajanta-ellora`, `loktak-lake`, etc.).
 5. **Execute & Verify:**
    - Make minimal, targeted edits strictly inside `C:\dev\DZONGA`, run the full verification suite after the final edit, test UI changes at desktop + `390px` + `?motion=off`, and report exact file links and command results to the user.
+
+---
+
+## 16. Phase 5B Completion State (`2026-12-09`)
+
+- **Publishing Isolation & SEO:**
+  - `/credits` (`app/credits/page.tsx`) filters via `getVisibleDestinations()`, uses `<RegistryImage>`, and displays human-readable headings. Static `public/destination/` assets remain directly addressable by URL (filtering `/credits` prevents UI/sitemap discovery, not static file access control).
+  - Added `next.config.mjs`, `lib/site.ts`, `app/icon.svg`, `app/robots.ts` (preview/dev `disallow: /` guard), `app/sitemap.ts` (4 core + 3 published + 36 states = 43 URLs), `app/not-found.tsx`, `app/error.tsx`, `app/loading.tsx`, and `TouristDestination` / `WebSite` JSON-LD.
+- **Navigation, Discovery & Responsive Stability:**
+  - Shared `SiteHeader` (skip link, `aria-expanded`, modal `role="dialog"`, `Escape` close, focus trap & focus restoration, scroll lock) and `SiteFooter` across all routes.
+  - Explore (`ExploreClient.tsx`) supports immediate-feedback debounced keyword search (`q`), sorting (`featured`, `name`, `state`), active filter chips with individual clear buttons, dev-only `Status (Dev)` filter, `<Link>` transitions with `{ scroll: false }`, and a collapsible filter drawer below `1024px`.
+  - Homepage featured destinations driven by `getVisibleDestinations()`.
+  - Resolved `.why.dark` token collision, `.things` column alignment, `"Islands"` kicker grammar, `NearbyPlaces` production draft badge leak, `PracticalGuide` 3× fact repetition, Lightbox focus restoration + Prev/Next + counter + 44×44px Close button, and tablet (`768px`) / mobile (`360px`) responsive overflows.
+- **Self-Hosted Fonts & Motion:**
+  - Self-hosted `Instrument Serif`, `Inter`, and `Unbounded` WOFF2 files with SIL OFL 1.1 `LICENSE.txt` notices under `app/fonts/` via `next/font/local` (offline production builds succeed with zero external font requests).
+  - `MotionProvider.tsx` listens to `prefers-reduced-motion` `change` events dynamically and uses `motionTokens.durations.card` (`0.6s`); removed competing `html { scroll-behavior: smooth }` from `app/globals.css`.
+- **Verification & Remaining Items:**
+  - Baseline data preserved: 36 researched destinations, 36 state/UT intros, 102 cleared photographs, 173 audited facts, 3 published (`ladakh`, `alleppey`, `cherrapunji`), 33 drafts.
+  - Regression suite extended with `scripts/test-phase5b.ts` (`npm test`).
+  - **Deferred / Next Phase:**
+    - **D4 (Published destination galleries):** Sourcing up to 6 gallery images for `ladakh`, `alleppey`, and `cherrapunji` awaits owner `WIKIMEDIA_CONTACT_EMAIL` configuration.
+    - **Phase 6 Readiness:** Functional, accessibility, responsive, SEO, and offline build foundations are ready for Phase 6 (cinematic editorial redesign) and Phase 7 (motion architecture).

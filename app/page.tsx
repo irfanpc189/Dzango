@@ -2,41 +2,25 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getDestination } from '../data/destinations';
+import { getVisibleDestinations, type Destination } from '../data/destinations';
 import { getImage } from '../data/images';
 import { getState } from '../data/states';
-import { TREASURE_LINKS } from '../lib/site';
+import { SITE_URL, TREASURE_LINKS } from '../lib/site';
 import IdeaSection from '../components/home/IdeaSection';
 import RegistryImage from '../components/images/RegistryImage';
 import SiteHeader from '../components/layout/SiteHeader';
 import SiteFooter from '../components/layout/SiteFooter';
 
-const featuredDestinations = [
-  {
-    place: 'Ladakh',
-    slug: 'ladakh',
-    state: 'ladakh',
-    region: 'North',
-    imageId: 'ladakh-pangong-tso-ladakh' as const,
-    tag: 'High altitude / silence',
-  },
-  {
-    place: 'Alleppey',
-    slug: 'alleppey',
-    state: 'kerala',
-    region: 'South',
-    imageId: 'kerala-alleppey-backwaters' as const,
-    tag: 'Backwaters / green',
-  },
-  {
-    place: 'Cherrapunji',
-    slug: 'cherrapunji',
-    state: 'meghalaya',
-    region: 'Northeast',
-    imageId: 'meghalaya-cherrapunji-waterfall' as const,
-    tag: 'Rain / living roots',
-  },
-];
+const FEATURED_ORDER = ['ladakh', 'alleppey', 'cherrapunji'] as const;
+
+function getFeaturedDestinations(): Destination[] {
+  const visible = getVisibleDestinations();
+  const byId = new Map(visible.map((d) => [d.id, d]));
+  const ordered = FEATURED_ORDER.map((id) => byId.get(id)).filter((d): d is Destination => Boolean(d));
+  if (ordered.length >= 3) return ordered.slice(0, 3);
+  const seen = new Set(ordered.map((d) => d.id));
+  return [...ordered, ...visible.filter((d) => !seen.has(d.id))].slice(0, 3);
+}
 
 export default function Home() {
   const [intro, setIntro] = useState(true);
@@ -69,9 +53,21 @@ export default function Home() {
   };
 
   const heroImage = getImage('ladakh-pangong-tso-ladakh');
+  const featured = getFeaturedDestinations();
+  const siteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'DZÖNGA',
+    url: SITE_URL,
+    description: 'An immersive treasury of India’s places, cultures, landscapes and stories.',
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+      />
       <SiteHeader variant="overlay" />
       <main id="main-content" tabIndex={-1}>
         {intro && (
@@ -136,24 +132,25 @@ export default function Home() {
             <em>go next?</em>
           </h2>
           <div className="cards">
-            {featuredDestinations
-              .filter((d) => {
-                const dest = getDestination(d.slug);
-                return process.env.NODE_ENV !== 'production' || dest?.status === 'published';
-              })
-              .map((d, i) => (
-                <article className={`place-card card-${i}`} key={d.slug}>
-                  <Link href={`/destinations/${d.slug}`}>
+            {featured.map((d, i) => {
+              const img = d.images?.[0] ? getImage(d.images[0]) : null;
+              const regionLabel = d.region ? ` · ${d.region}` : '';
+              const moodTag = d.moods?.slice(0, 2).join(' / ') || d.tagline || d.treasureTags?.slice(0, 2).join(' / ') || '';
+              return (
+                <article className={`place-card card-${i}`} key={d.id}>
+                  <Link href={`/destinations/${d.id}`}>
                     <div className="place-image">
-                      <RegistryImage
-                        src={getImage(d.imageId).file}
-                        alt={getImage(d.imageId).alt}
-                        fill
-                        sizes="(max-width: 767px) 80vw, 33vw"
-                      />
+                      {img && (
+                        <RegistryImage
+                          src={img.file}
+                          alt={img.alt}
+                          fill
+                          sizes="(max-width: 767px) 80vw, 33vw"
+                        />
+                      )}
                       <span className="card-number">0{i + 1}</span>
                       <span className="card-arrow">↗</span>
-                      {getDestination(d.slug)?.status === 'draft' && (
+                      {d.status === 'draft' && (
                         <span className="draft-badge" style={{ position: 'absolute', top: 12, right: 12, zIndex: 2 }}>
                           Draft
                         </span>
@@ -162,18 +159,19 @@ export default function Home() {
                     <div className="card-meta">
                       <div>
                         <h3>
-                          {d.place}
-                          {getDestination(d.slug)?.status === 'draft' && (
+                          {d.title}
+                          {d.status === 'draft' && (
                             <span className="draft-badge draft-badge-inline">Draft</span>
                           )}
                         </h3>
-                        <p>{getState(d.state)?.name ?? d.state} · {d.region}</p>
+                        <p>{getState(d.state)?.name ?? d.state}{regionLabel}</p>
                       </div>
-                      <span>{d.tag}</span>
+                      {moodTag && <span>{moodTag}</span>}
                     </div>
                   </Link>
                 </article>
-              ))}
+              );
+            })}
           </div>
         </section>
 

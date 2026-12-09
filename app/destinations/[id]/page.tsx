@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDestination, getVisibleDestinations } from '../../../data/destinations';
 import { getImage } from '../../../data/images';
+import { getState } from '../../../data/states';
+import { SITE_URL } from '../../../lib/site';
 import DestinationPage from '../../../components/destination/DestinationPage';
 
 export function generateStaticParams() {
@@ -34,5 +36,27 @@ export default function DestinationRoute({ params }: { params: { id: string } })
   if (!destination || (isProd && destination.status !== 'published')) {
     notFound();
   }
-  return <DestinationPage destination={destination} />;
+  const hero = destination.images?.[0] ? getImage(destination.images[0]) : null;
+  const stateName = getState(destination.state)?.name ?? destination.state;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: destination.title,
+    description: destination.tagline || destination.whyVisit?.[0] || `${destination.title}, ${stateName}`,
+    url: `${SITE_URL}/destinations/${destination.id}`,
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: stateName,
+    },
+    ...(hero ? { image: `${SITE_URL}${hero.file}` } : {}),
+  };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <DestinationPage destination={destination} />
+    </>
+  );
 }

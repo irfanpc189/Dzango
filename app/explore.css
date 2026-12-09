@@ -137,6 +137,36 @@
   font-weight: 500;
   text-transform: uppercase;
   color: var(--charcoal);
+  margin: 0 0 14px;
+}
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.explore-layout .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--charcoal);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 500 12px Inter, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+.explore-layout .filter-chip:hover {
+  background: var(--sand);
+  color: var(--charcoal);
+}
+.explore-layout .filter-chip-clear {
+  border-color: var(--charcoal);
+  text-transform: uppercase;
+  letter-spacing: .08em;
 }
 .explore-note {
   font-size: 14px;

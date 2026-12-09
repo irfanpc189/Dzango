@@ -36,8 +36,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       // Ignore sessionStorage or location search errors in restricted environments
     }
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const shouldDisable = prefersReduced || motionDisabled;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const shouldDisable = mediaQuery.matches || motionDisabled;
     setReduced(shouldDisable);
 
     if (shouldDisable) {
@@ -53,7 +53,21 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     lenis.on('scroll', onScroll);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+
+    const onMotionPrefChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setReduced(true);
+        document.documentElement.setAttribute('data-motion', 'off');
+        window.__lenis = undefined;
+        lenis.off('scroll', onScroll);
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      }
+    };
+    mediaQuery.addEventListener('change', onMotionPrefChange);
+
     return () => {
+      mediaQuery.removeEventListener('change', onMotionPrefChange);
       window.__lenis = undefined;
       lenis.off('scroll', onScroll);
       gsap.ticker.remove(tick);
@@ -70,7 +84,7 @@ export function useGsapSection(ref: React.RefObject<HTMLElement>) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (motion) gsap.fromTo(ref.current, { opacity: 0, y: motionTokens.rise.distance }, { opacity: 1, y: 0, duration: .8, ease: motionTokens.easings.power2Out, scrollTrigger: { trigger: ref.current, start: 'top 85%' } });
+        if (motion) gsap.fromTo(ref.current, { opacity: 0, y: motionTokens.rise.distance }, { opacity: 1, y: 0, duration: motionTokens.durations.card, ease: motionTokens.easings.power2Out, scrollTrigger: { trigger: ref.current, start: 'top 85%' } });
       });
       return () => mm.revert();
     }, ref);

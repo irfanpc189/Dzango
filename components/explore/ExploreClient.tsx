@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { Destination, Treasure } from '../../data/destinations';
 import { states, getState } from '../../data/states';
@@ -23,11 +23,31 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const query = params.get('q') ?? '';
+  const [searchInput, setSearchInput] = useState(query);
   const selectedStates = params.getAll('state');
   const selectedTreasures = params.getAll('treasure');
   const month = Number(params.get('month') || 0);
   const sort = (params.get('sort') as SortOption) || 'featured';
   const statusFilter = params.get('status') || 'all';
+
+  useEffect(() => {
+    setSearchInput(query);
+  }, [query]);
+
+  useEffect(() => {
+    if (searchInput === query) return;
+    const timer = window.setTimeout(() => {
+      const next = new URLSearchParams(params.toString());
+      if (!searchInput.trim()) {
+        next.delete('q');
+      } else {
+        next.set('q', searchInput);
+      }
+      const qs = next.toString();
+      router.replace(`/explore${qs ? `?${qs}` : ''}`, { scroll: false });
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [searchInput, query, params, router]);
 
   const activeFilterCount =
     selectedStates.length +
@@ -63,7 +83,7 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
   const visibleStates = states.filter((s) => destinations.some((d) => d.state === s.slug));
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = searchInput.trim().toLowerCase();
     const filtered = destinations.filter((d) => {
       const stateOk = !selectedStates.length || selectedStates.includes(d.state);
       const tags = d.treasureTags ?? [];
@@ -99,7 +119,7 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
       });
     }
     return filtered;
-  }, [destinations, selectedStates, selectedTreasures, month, query, sort, isDev, statusFilter]);
+  }, [destinations, selectedStates, selectedTreasures, month, searchInput, sort, isDev, statusFilter]);
 
   return (
     <main id="main-content" tabIndex={-1} className="explore-page">
@@ -118,9 +138,9 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
             id="explore-search"
             name="q"
             type="search"
-            value={query}
+            value={searchInput}
             placeholder="Search e.g. Ladakh, Kerala, monastery, backwaters…"
-            onChange={(e) => update('q', e.target.value)}
+            onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
         <div className="explore-sort-field">
@@ -211,6 +231,48 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
 
         <section aria-live="polite">
           <p className="explore-count">{results.length} {results.length === 1 ? 'destination' : 'destinations'}</p>
+          {activeFilterCount > 0 && (
+            <div className="active-filters" aria-label="Active filters">
+              {query.trim() && (
+                <button type="button" className="filter-chip" onClick={() => update('q', '')}>
+                  Search: “{query.trim()}” <span aria-hidden="true">×</span>
+                </button>
+              )}
+              {selectedStates.map((slug) => (
+                <button
+                  type="button"
+                  key={`state-${slug}`}
+                  className="filter-chip"
+                  onClick={() => update('state', slug, false)}
+                >
+                  {getState(slug)?.name ?? slug} <span aria-hidden="true">×</span>
+                </button>
+              ))}
+              {selectedTreasures.map((tag) => (
+                <button
+                  type="button"
+                  key={`treasure-${tag}`}
+                  className="filter-chip"
+                  onClick={() => update('treasure', tag, false)}
+                >
+                  {tag} <span aria-hidden="true">×</span>
+                </button>
+              ))}
+              {month > 0 && (
+                <button type="button" className="filter-chip" onClick={() => update('month', '0')}>
+                  {months[month - 1] ?? `Month ${month}`} <span aria-hidden="true">×</span>
+                </button>
+              )}
+              {isDev && statusFilter !== 'all' && (
+                <button type="button" className="filter-chip" onClick={() => update('status', 'all')}>
+                  Status: {statusFilter} <span aria-hidden="true">×</span>
+                </button>
+              )}
+              <button type="button" className="filter-chip filter-chip-clear" onClick={clear}>
+                Clear all
+              </button>
+            </div>
+          )}
           {month ? (
             <p className="explore-note">Destinations without sourced month data are excluded for this month.</p>
           ) : null}

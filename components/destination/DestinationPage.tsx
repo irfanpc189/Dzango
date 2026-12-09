@@ -603,7 +603,7 @@ function NearbyPlaces({ d }: { d: Destination }) {
         {places.map(({ id, blurb }) => {
           const dest = getDestination(id);
           const isLinked = dest && (!isProd || dest.status === 'published');
-          const isDraft = dest?.status === 'draft';
+          const isDraft = !isProd && dest?.status === 'draft';
           const content = (
             <article className="nearby-card">
               <span>
