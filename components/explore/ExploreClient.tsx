@@ -3,9 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import type { Destination, Treasure } from '../../data/destinations';
-import { states, getState } from '../../data/states';
-import { getImage } from '../../data/images';
+import type { Treasure } from '../../data/destinations';
 import RegistryImage from '../images/RegistryImage';
 
 const treasures: Treasure[] = ['places', 'culture', 'food', 'nature', 'stories'];
@@ -16,7 +14,29 @@ const months = [
 
 type SortOption = 'featured' | 'name' | 'state';
 
-export default function ExploreClient({ destinations }: { destinations: Destination[] }) {
+export type ExploreDestinationItem = {
+  id: string;
+  title: string;
+  name?: string;
+  state: string;
+  stateName: string;
+  region?: string;
+  status: 'draft' | 'published';
+  tagline?: string;
+  treasureTags: Treasure[];
+  moods: string[];
+  bestMonths: number[];
+  searchText: string;
+  heroImage: { file: string; alt: string } | null;
+};
+
+export default function ExploreClient({
+  destinations,
+  visibleStates,
+}: {
+  destinations: ExploreDestinationItem[];
+  visibleStates: Array<{ slug: string; name: string }>;
+}) {
   const params = useSearchParams();
   const router = useRouter();
   const isDev = process.env.NODE_ENV !== 'production';
@@ -80,43 +100,30 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
 
   const clear = () => router.push('/explore', { scroll: false });
 
-  const visibleStates = states.filter((s) => destinations.some((d) => d.state === s.slug));
+  const stateNameBySlug = useMemo(
+    () => new Map(visibleStates.map((s) => [s.slug, s.name])),
+    [visibleStates],
+  );
 
   const results = useMemo(() => {
     const q = searchInput.trim().toLowerCase();
     const filtered = destinations.filter((d) => {
       const stateOk = !selectedStates.length || selectedStates.includes(d.state);
-      const tags = d.treasureTags ?? [];
+      const tags = d.treasureTags;
       const treasureOk =
         !selectedTreasures.length || selectedTreasures.some((tag) => tags.includes(tag as Treasure));
-      const monthOk = !month || Boolean(d.facts?.bestSeason?.value.months?.includes(month));
+      const monthOk = !month || d.bestMonths.includes(month);
       const statusOk = !isDev || statusFilter === 'all' || d.status === statusFilter;
       if (!stateOk || !treasureOk || !monthOk || !statusOk) return false;
       if (!q) return true;
-      const stateName = getState(d.state)?.name ?? d.state;
-      const haystack = [
-        d.title,
-        d.name,
-        stateName,
-        d.tagline,
-        ...(d.treasureTags ?? []),
-        ...(d.moods ?? []),
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
+      return d.searchText.includes(q);
     });
 
     if (sort === 'name') {
       return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
     }
     if (sort === 'state') {
-      return [...filtered].sort((a, b) => {
-        const sa = getState(a.state)?.name ?? a.state;
-        const sb = getState(b.state)?.name ?? b.state;
-        return sa.localeCompare(sb) || a.title.localeCompare(b.title);
-      });
+      return [...filtered].sort((a, b) => a.stateName.localeCompare(b.stateName) || a.title.localeCompare(b.title));
     }
     return filtered;
   }, [destinations, selectedStates, selectedTreasures, month, searchInput, sort, isDev, statusFilter]);
@@ -245,7 +252,7 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
                   className="filter-chip"
                   onClick={() => update('state', slug, false)}
                 >
-                  {getState(slug)?.name ?? slug} <span aria-hidden="true">×</span>
+                  {stateNameBySlug.get(slug) ?? slug} <span aria-hidden="true">×</span>
                 </button>
               ))}
               {selectedTreasures.map((tag) => (
@@ -279,7 +286,7 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
           {results.length ? (
             <div className="explore-grid">
               {results.map((d) => {
-                const image = d.images?.[0] ? getImage(d.images[0]) : null;
+                const image = d.heroImage;
                 return (
                   <Link className="explore-card" href={`/destinations/${d.id}`} key={d.id}>
                     <div className="explore-image">
@@ -301,7 +308,7 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
                       {d.title}
                       {d.status === 'draft' && <span className="draft-badge draft-badge-inline">Draft</span>}
                     </h2>
-                    <p>{getState(d.state)?.name ?? d.state}</p>
+                    <p>{d.stateName}</p>
                     <div>
                       {(d.treasureTags ?? []).map((tag) => (
                         <span key={tag} data-treasure={tag}>{tag}</span>

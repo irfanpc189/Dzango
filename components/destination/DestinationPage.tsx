@@ -1,12 +1,11 @@
-'use client';
-
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React from 'react';
 import Link from 'next/link';
+import ImageCreditLine from '../images/ImageCreditLine';
 import RegistryImage from '../images/RegistryImage';
 import { type AltitudeMetric, type Destination, getDestination, type VerifiedFact } from '../../data/destinations';
-import { formatLicense, getImage, type ImageRecord } from '../../data/images';
+import { formatLicense, getImage } from '../../data/images';
 import { getState } from '../../data/states';
+import DestinationGallery, { type GalleryItem } from './DestinationGallery';
 import { Reveal, SplitHeading } from './Primitives';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
@@ -39,33 +38,6 @@ export function formatAltitudeSummary(value: AltitudeFactValue): string {
     .map((m) => `${m.label}: ${m.elevation}`)
     .join(' · ');
   return summary ? `${summary}. ${value.advice}` : value.advice;
-}
-
-function ImageCreditLine({ image }: { image: ImageRecord }) {
-  const label = image.license === 'ai-generated' ? 'Illustration' : 'Photo';
-  const creatorText = image.creator || 'Creator unknown';
-  const licenseText = formatLicense(image.license, image.licenseUrl);
-
-  return (
-    <>
-      {label}:{' '}
-      {image.sourceUrl ? (
-        <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
-          {creatorText}
-        </a>
-      ) : (
-        <span>{creatorText}</span>
-      )}
-      {', '}
-      {image.licenseUrl ? (
-        <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">
-          {licenseText}
-        </a>
-      ) : (
-        <span>{licenseText}</span>
-      )}
-    </>
-  );
 }
 
 function Hero({ d }: { d: Destination }) {
@@ -116,7 +88,7 @@ function Hero({ d }: { d: Destination }) {
         </p>
         {image && (
           <small className="image-credit">
-            <ImageCreditLine image={image} />
+            <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
           </small>
         )}
       </div>
@@ -258,168 +230,20 @@ function ThingsToDo({ d }: { d: Destination }) {
 }
 
 function Gallery({ d }: { d: Destination }) {
-  const ids = d.gallery?.filter((id) => getImage(id)) ?? [];
-  const [active, setActive] = useState<number | null>(null);
-  const wasOpenRef = useRef(false);
-  const openerRef = useRef<HTMLElement | null>(null);
-  const lightboxRef = useRef<HTMLDivElement | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const items: GalleryItem[] = (d.gallery ?? [])
+    .map((id) => {
+      const image = getImage(id);
+      if (!image) return null;
+      return {
+        id,
+        image,
+        licenseText: formatLicense(image.license, image.licenseUrl),
+      };
+    })
+    .filter((entry): entry is GalleryItem => Boolean(entry));
 
-  const closeLightbox = () => {
-    setActive(null);
-  };
-
-  useEffect(() => {
-    if (active === null) {
-      if (wasOpenRef.current) {
-        wasOpenRef.current = false;
-        requestAnimationFrame(() => {
-          openerRef.current?.focus();
-        });
-      }
-      return;
-    }
-
-    wasOpenRef.current = true;
-    const main = document.querySelector('main');
-    main?.setAttribute('inert', '');
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    window.__lenis?.stop();
-
-    closeBtnRef.current?.focus();
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeLightbox();
-        return;
-      }
-      if (event.key === 'ArrowRight') {
-        setActive((prev) => (prev !== null ? (prev + 1) % ids.length : null));
-      }
-      if (event.key === 'ArrowLeft') {
-        setActive((prev) => (prev !== null ? (prev - 1 + ids.length) % ids.length : null));
-      }
-      if (event.key === 'Tab') {
-        const lightbox = lightboxRef.current;
-        if (!lightbox) return;
-        const focusableElements = Array.from(
-          lightbox.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), a[href]:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-          )
-        );
-        if (focusableElements.length === 0) {
-          event.preventDefault();
-          return;
-        }
-        const first = focusableElements[0];
-        const last = focusableElements[focusableElements.length - 1];
-        if (event.shiftKey) {
-          if (document.activeElement === first || !lightbox.contains(document.activeElement)) {
-            event.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (document.activeElement === last || !lightbox.contains(document.activeElement)) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-      }
-    };
-
-    document.addEventListener('keydown', onKey);
-
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      main?.removeAttribute('inert');
-      document.body.style.overflow = prevOverflow;
-      window.__lenis?.start();
-    };
-  }, [active, ids.length]);
-
-  if (!ids.length) return null;
-  const image = active === null ? null : getImage(ids[active]);
-
-  return (
-    <Reveal className="destination-gallery">
-      <p className="eyebrow">Gallery</p>
-      <h2>See the<br /><em>quiet.</em></h2>
-      <div className="gallery-grid">
-        {ids.map((id, index) => {
-          const item = getImage(id);
-          return (
-            <figure key={id}>
-              <button
-                className="gallery-trigger"
-                onClick={(e) => {
-                  openerRef.current = e.currentTarget;
-                  setActive(index);
-                }}
-                aria-label={`Open ${item.alt}`}
-              >
-                <div className="gallery-image">
-                  <RegistryImage src={item.file} alt={item.alt} fill sizes="(max-width: 767px) 100vw, 50vw" />
-                </div>
-              </button>
-              <figcaption>
-                {item.alt}<br />
-                <span><ImageCreditLine image={item} /></span>
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
-      {active !== null && image && typeof document !== 'undefined' && createPortal(
-        <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" ref={lightboxRef}>
-          <div className="lightbox-topbar">
-            {ids.length > 1 ? (
-              <span className="lightbox-counter">{active + 1} / {ids.length}</span>
-            ) : <span />}
-            <button
-              ref={closeBtnRef}
-              type="button"
-              className="lightbox-close"
-              onClick={closeLightbox}
-              aria-label="Close image viewer"
-            >
-              Close ×
-            </button>
-          </div>
-          {ids.length > 1 && (
-            <>
-              <button
-                type="button"
-                className="lightbox-nav lightbox-prev"
-                aria-label="Previous image"
-                onClick={() => setActive((prev) => (prev !== null ? (prev - 1 + ids.length) % ids.length : null))}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className="lightbox-nav lightbox-next"
-                aria-label="Next image"
-                onClick={() => setActive((prev) => (prev !== null ? (prev + 1) % ids.length : null))}
-              >
-                →
-              </button>
-            </>
-          )}
-          <div className="gallery-lightbox-image">
-            <RegistryImage src={image.file} alt={image.alt} fill sizes="100vw" />
-          </div>
-          <p>
-            {image.alt}<br />
-            <span><ImageCreditLine image={image} /></span>
-          </p>
-        </div>,
-        document.body
-      )}
-    </Reveal>
-  );
+  if (!items.length) return null;
+  return <DestinationGallery items={items} />;
 }
 
 function Reels() { return null; }

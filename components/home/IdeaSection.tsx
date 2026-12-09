@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { formatLicense, getImage } from '../../data/images';
+import type { ImageRecord } from '../../data/images';
 import { Reveal } from '../destination/Primitives';
 import RegistryImage from '../images/RegistryImage';
 
@@ -13,8 +13,13 @@ const treasures = [
   { slug: 'stories', label: 'Stories' },
 ] as const;
 
-export default function IdeaSection() {
-  const ladakhImage = getImage('ladakh-pangong-tso-ladakh');
+export default function IdeaSection({
+  ladakhImage,
+  licenseText,
+}: {
+  ladakhImage: ImageRecord;
+  licenseText: string;
+}) {
 
   return (
     <Reveal className="idea-chapter">
@@ -73,10 +78,10 @@ export default function IdeaSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {formatLicense(ladakhImage.license, ladakhImage.licenseUrl)}
+                {licenseText}
               </a>
             ) : (
-              <span>{formatLicense(ladakhImage.license, ladakhImage.licenseUrl)}</span>
+              <span>{licenseText}</span>
             )}
           </figcaption>
         </figure>
