@@ -34,43 +34,45 @@ export default function CreditsPage() {
             <em>care.</em>
           </h1>
         </header>
-        <section className="credits-grid" aria-label="Photography attributions">
-          {visibleEntries.map(([id, image]) => {
-            const dest = image.destinationId ? getDestination(image.destinationId) : undefined;
-            const heading = dest ? dest.title : id.replace(/-/g, ' ');
-            return (
-              <article className="credit-card" key={id}>
-                <div className="credit-image">
-                  <RegistryImage
-                    src={image.file}
-                    alt={image.alt}
-                    fill
-                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  />
-                </div>
-                <h2>{heading}</h2>
-                <p>{image.alt}</p>
-                <p>
-                  {image.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
-                  {image.sourceUrl ? (
-                    <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
-                      {image.creator || 'Creator unknown'}
-                    </a>
-                  ) : (
-                    <span>{image.creator || 'Creator unknown'}</span>
-                  )}
-                  ,{' '}
-                  {image.licenseUrl ? (
-                    <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">
-                      {formatLicense(image.license, image.licenseUrl)}
-                    </a>
-                  ) : (
-                    <span>{formatLicense(image.license, image.licenseUrl)}</span>
-                  )}
-                </p>
-              </article>
-            );
-          })}
+        <section className="credits-section" aria-label="Photography attributions">
+          <div className="credits-grid">
+            {visibleEntries.map(([id, image]) => {
+              const dest = image.destinationId ? getDestination(image.destinationId) : undefined;
+              const heading = dest ? dest.title : id.replace(/-/g, ' ');
+              return (
+                <article className="credit-card" key={id}>
+                  <div className="credit-image">
+                    <RegistryImage
+                      src={image.file}
+                      alt={image.alt}
+                      fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    />
+                  </div>
+                  <h2>{heading}</h2>
+                  <p>{image.alt}</p>
+                  <p>
+                    {image.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
+                    {image.sourceUrl ? (
+                      <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
+                        {image.creator || 'Creator unknown'}
+                      </a>
+                    ) : (
+                      <span>{image.creator || 'Creator unknown'}</span>
+                    )}
+                    ,{' '}
+                    {image.licenseUrl ? (
+                      <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">
+                        {formatLicense(image.license, image.licenseUrl)}
+                      </a>
+                    ) : (
+                      <span>{formatLicense(image.license, image.licenseUrl)}</span>
+                    )}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
         </section>
       </main>
       <SiteFooter />

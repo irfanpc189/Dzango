@@ -1,147 +1,173 @@
 .destination-hero {
-  min-height: 78vh;
-  padding: 10vh 10vw;
+  min-height: min(86vh, 840px);
+  padding: 108px var(--gutter-page) 56px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: var(--charcoal);
-  color: var(--white);
+  background: var(--obsidian);
+  color: var(--ivory);
 }
 .destination-hero .wordmark {
   position: absolute;
-  top: 36px;
-  left: 5vw;
+  top: 24px;
+  left: var(--gutter-page);
 }
 .destination-hero h1 {
-  font: clamp(72px, 12vw, 180px) 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
-  line-height: .8;
-  letter-spacing: -.06em;
-  margin: 9vh 0 30px;
-  color: var(--white);
+  font: 400 clamp(40px, 7.6vw, 132px)/.9 var(--font-serif);
+  letter-spacing: -.03em;
+  margin: 20px 0 24px;
+  color: var(--ivory);
+  max-width: 16ch;
 }
 .destination-hero h1 em {
-  font-size: .48em;
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(22px, 3vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
   font-style: italic;
+  color: var(--sand);
+  max-width: 28ch;
 }
 .destination-state {
-  font-family: Inter, Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: .12em;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .14em;
+  font-weight: 600;
   text-transform: uppercase;
   color: var(--sand);
+  margin: 0 0 12px;
 }
+.destination-state a {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.destination-state a:hover { color: var(--saffron); }
+
+/* Tabular Utility Sections (Quick & Verified Facts, Practical Guide) */
 .facts, .guide {
-  padding: 12vw 10vw;
-  background: var(--white);
-  color: var(--charcoal);
+  padding: var(--space-sec-compact) var(--gutter-page);
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.facts > *, .guide > *, .why-spread {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
 }
 .facts-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 70px;
+  gap: 24px var(--grid-gap);
+  margin-top: clamp(28px, 3.5vw, 48px);
   border-top: 1px solid var(--line);
-  padding-top: 20px;
+  padding-top: 24px;
 }
-.facts-grid small, .facts-grid strong {
-  display: block;
-}
+.facts-grid small, .facts-grid strong { display: block; }
 .facts-grid small {
-  font-family: Inter, Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: .12em;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .14em;
+  font-weight: 600;
   text-transform: uppercase;
-  color: rgba(32, 37, 37, 0.72);
-  margin-bottom: 18px;
+  color: var(--muted);
+  margin-bottom: 12px;
 }
 .facts-grid strong {
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.4;
-  color: var(--charcoal);
+  line-height: 1.5;
+  color: var(--ink);
 }
+.guide h2, .facts h2 {
+  font: 400 clamp(28px, 3.2vw, 46px)/1.04 var(--font-serif);
+  letter-spacing: -.015em;
+  margin: 14px 0 0;
+  color: var(--ink);
+}
+
+/* Asymmetric Why Visit Spread (12-Col on Limestone Sand) */
 .why {
-  padding: 13vw 10vw;
+  padding: var(--space-sec-major) var(--gutter-page);
   background: var(--sand);
-  color: var(--charcoal);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
 }
-.why h2, .guide h2 {
-  font: clamp(58px, 8vw, 120px) 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
-  line-height: .83;
-  letter-spacing: -.05em;
-  margin: 70px 0;
-  color: var(--charcoal);
+.why-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+.why-aside {
+  grid-column: 1 / span 4;
+  position: sticky;
+  top: 96px;
+}
+.why h2 {
+  font: 400 clamp(36px, 5vw, 72px)/.96 var(--font-serif);
+  letter-spacing: -.02em;
+  margin: 14px 0 0;
+  color: var(--ink);
 }
 .why-list {
+  grid-column: 6 / span 7;
   border-top: 1px solid var(--line);
-  max-width: 760px;
-  margin-left: auto;
 }
 .why-list article {
   display: grid;
-  grid-template-columns: 70px 1fr;
-  gap: 30px;
-  padding: 26px 0;
+  grid-template-columns: var(--index-col) 1fr;
+  gap: 24px;
+  padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
 .why-list span {
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   letter-spacing: .12em;
   font-weight: 600;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--green);
 }
 .why-list p {
-  font-size: 20px;
-  line-height: 1.4;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
   margin: 0;
-  color: var(--charcoal);
+  color: var(--ink);
+  max-width: 58ch;
 }
 .placeholder-note {
-  max-width: 520px;
+  max-width: 54ch;
   font-size: 18px;
-  line-height: 1.5;
-  color: var(--charcoal);
+  line-height: 1.55;
+  color: var(--ink);
 }
 .verified {
-  font-family: Inter, Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: .12em;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .14em;
+  font-weight: 600;
   text-transform: uppercase;
-  color: rgba(32, 37, 37, 0.72);
-  margin-top: 70px;
+  color: var(--muted);
+  margin-top: 32px;
 }
 
+@media (max-width: 1023px) {
+  .facts-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-spread { display: block; }
+  .why-aside { position: static; margin-bottom: 32px; }
+}
 @media (max-width: 767px) {
   .destination-hero {
-    min-height: 75vh;
-    padding: 12vh 7vw;
+    min-height: 75svh;
+    padding: 88px var(--gutter-page) 40px;
   }
-  .destination-hero h1 {
-    font-size: clamp(42px, 12vw, 72px);
-  }
-  .facts, .guide, .why {
-    padding: 22vw 7vw;
-  }
-  .facts-grid {
-    grid-template-columns: 1fr;
-    margin-top: 50px;
-  }
-  .why-list {
-    margin-top: 30px;
-  }
+  .facts-grid { grid-template-columns: 1fr; }
   .why-list article {
-    grid-template-columns: 40px 1fr;
-    gap: 12px;
-  }
-  .why-list p {
-    font-size: 17px;
+    grid-template-columns: var(--index-col) 1fr;
+    gap: 14px;
   }
 }

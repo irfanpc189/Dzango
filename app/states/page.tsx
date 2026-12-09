@@ -13,11 +13,25 @@ export const metadata: Metadata = {
 
 export default function StatesIndex() {
   const visibleIds = new Set(getVisibleDestinations().map((d) => d.id));
+  const stateCount = states.filter((s) => s.kind === 'state').length;
+  const utCount = states.filter((s) => s.kind === 'union-territory').length;
+
   return (
     <>
       <SiteHeader variant="light" />
       <main id="main-content" tabIndex={-1} className="states-index">
-        <h1>States and territories</h1>
+        <header className="states-index-header">
+          <p className="eyebrow">
+            {stateCount} states · {utCount} union territories
+          </p>
+          <h1>
+            Regions of<br />
+            <em>infinite India.</em>
+          </h1>
+          <p className="states-index-lead">
+            Every state and union territory holds a distinct chapter of terrain, architecture, food and living memory.
+          </p>
+        </header>
         {(['state', 'union-territory'] as const).map((kind) => (
           <section key={kind}>
             <h2>{kind === 'state' ? 'States' : 'Union territories'}</h2>

@@ -130,7 +130,7 @@ export default function ExploreClient({
 
   return (
     <main id="main-content" tabIndex={-1} className="explore-page">
-      <header>
+      <header className="explore-header">
         <p className="eyebrow">Explore</p>
         <h1>
           Find your<br />

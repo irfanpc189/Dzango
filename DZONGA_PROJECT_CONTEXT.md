@@ -1,8 +1,8 @@
 # DZÖNGA — Project Context & Engineering Handoff
 
-- **Generated:** `2026-12-02` *(Updated: `2026-12-09` for Phase 5B Functionality, Accessibility & Self-Hosted Font Hardening)*
+- **Generated:** `2026-12-02` *(Updated: `2026-12-09` for Phase 6B Living Monograph Design System & Editorial Templates)*
 - **Authoritative Repository Root:** `C:\dev\DZONGA` (Git branch: `main`, upstream `origin/main`)
-- **Base Commit (`HEAD`):** Phase 5B checkpoints building on `1981159` (`de528df` + final Phase 5B verification checkpoint)
+- **Base Commit (`HEAD`):** Phase 6B checkpoint building on `2c7f235`
 
 > **Important Directory Warning:** A stale, non-Git snapshot of the project exists at `%USERPROFILE%\OneDrive\Desktop\DZONGA` (files last modified `2026-11-11`, lacking `.git/`, `lib/`, `MOTION.md`, and Wave 1–3 work). **Do NOT work in the Desktop copy.** All active development, Git history, audits, and builds live strictly in `C:\dev\DZONGA`.
 
@@ -563,3 +563,18 @@ When starting a new session on DZÖNGA, follow this sequence before making any e
   - **Deferred / Next Phase:**
     - **D4 (Published destination galleries):** Sourcing up to 6 gallery images for `ladakh`, `alleppey`, and `cherrapunji` awaits owner `WIKIMEDIA_CONTACT_EMAIL` configuration.
     - **Phase 6 Readiness:** Functional, accessibility, responsive, SEO, and offline build foundations are ready for Phase 6 (cinematic editorial redesign) and Phase 7 (motion architecture).
+
+---
+
+## 17. Phase 6B Completion State (`2026-12-09`)
+
+- **Approved Direction 1 (*Living Monograph & Archival Cotton*):**
+  - Replaced synthetic CSS cyan/green gradients with pure material surfaces (`#FAF7F0` Archival Cotton, `#EFE7D6` Limestone Sand, `#181B1A` Obsidian Charcoal, `#244F3B` Peepal Green, `#A9442A` Gerua Terracotta, `#C9922B` Turmeric Brass, `#4D7B8A` River Slate).
+  - Unified `--gutter-page`, clamped `--space-sec-compact/major`, unified `--index-col` (`64px`, `40px` mobile), and bound all typography rules to `var(--font-serif)`, `var(--font-sans)`, and `var(--font-display)`.
+- **Template & Storyboard Upgrades:**
+  - **Homepage (`app/page.tsx`, `HomeClient.tsx`, `IdeaSection.tsx`):** Fixed `1920×1080` hero fold clipping (`min(100vh, 920px)` + 2-line display H1), added 2.3s threshold curtain, removed tilted `.place-card` rotation on Featured Landscapes, built sticky Obsidian **Five Treasures** showcase with interactive preview switching (`getVisibleDestinations()`-scoped), and added **Across 36 States & Territories** regional preview band.
+  - **Destinations (`DestinationPage.tsx`, `destination.css`, `destination-template.css`):** Fixed Cherrapunji `360px` italic `em` tracking collision (`-0.005em`, `1.15` line-height), added 12-col sticky asymmetric `WhyVisit` spread, differentiated storytelling vs tabular H2 hierarchy, and removed blocky box borders on `PracticalGuide` & `StayAndEat`.
+  - **Explore, States & Credits (`explore.css`, `states.css`, `StatePage.tsx`, `app/states/page.tsx`, `app/credits/page.tsx`):** Applied Monograph hairline architecture, added regional counts header on `/states`, and added verified visible regional hero plates on `/states/[slug]`.
+- **Preserved Invariants & Next Phase:**
+  - All `36` destinations (`3` published, `33` drafts), `36` state intros, `102` cleared photos, and `173` facts remain intact; `0` draft strings in `.next/static/chunks/*.js`.
+  - Ready for **Phase 7 (Bespoke Motion & Interactive Polish)** once approved (alongside separately tracked D4 gallery sourcing and Next.js major upgrade).

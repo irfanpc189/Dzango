@@ -171,17 +171,21 @@ function VerifiedFacts({ d }: { d: Destination }) {
 function WhyVisit({ d }: { d: Destination }) {
   return d.whyVisit?.length ? (
     <Reveal className="why">
-      <p className="eyebrow">Why visit</p>
-      <SplitHeading>
-        <h2>Come for the<br /><em>space to notice.</em></h2>
-      </SplitHeading>
-      <div className="why-list">
-        {d.whyVisit.map((item, i) => (
-          <article key={item}>
-            <span>0{i + 1}</span>
-            <p>{item}</p>
-          </article>
-        ))}
+      <div className="why-spread">
+        <div className="why-aside">
+          <p className="eyebrow">Why visit</p>
+          <SplitHeading>
+            <h2>Come for the<br /><em>space to notice.</em></h2>
+          </SplitHeading>
+        </div>
+        <div className="why-list">
+          {d.whyVisit.map((item, i) => (
+            <article key={item}>
+              <span>0{i + 1}</span>
+              <p>{item}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </Reveal>
   ) : null;

@@ -2,7 +2,8 @@ import Link from 'next/link';
 import type { StateRecord } from '../../data/states';
 import { type Destination, getDestination } from '../../data/destinations';
 import RegistryImage from '../images/RegistryImage';
-import { getImage } from '../../data/images';
+import ImageCreditLine from '../images/ImageCreditLine';
+import { formatLicense, getImage } from '../../data/images';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
 
@@ -11,7 +12,10 @@ export default function StatePage({ state }: { state: StateRecord }) {
   const destinations = state.destinations
     .map(getDestination)
     .filter((d): d is Destination => Boolean(d && (!isProd || d.status === 'published')));
-  const image = state.heroImage ? getImage(state.heroImage) : null;
+
+  const explicitHero = state.heroImage ? getImage(state.heroImage) : null;
+  const fallbackHeroDest = destinations.find((d) => d.images?.[0] && getImage(d.images[0]));
+  const heroPhoto = explicitHero ?? (fallbackHeroDest?.images?.[0] ? getImage(fallbackHeroDest.images[0]) : null);
 
   return (
     <>
@@ -28,32 +32,57 @@ export default function StatePage({ state }: { state: StateRecord }) {
           <p className="eyebrow">{state.kind.replace('-', ' ')}</p>
           <h1>{state.name}</h1>
           {state.intro ? <p>{state.intro}</p> : <p>Content coming soon.</p>}
-          {image && (
-            <div className="state-hero-image">
-              <RegistryImage src={image.file} alt={image.alt} fill />
-            </div>
+          {heroPhoto && (
+            <figure className="state-hero-figure">
+              <div className="state-hero-image">
+                <RegistryImage
+                  src={heroPhoto.file}
+                  alt={heroPhoto.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, 90vw"
+                />
+              </div>
+              <figcaption>
+                {fallbackHeroDest ? `Featured region plate: ${fallbackHeroDest.title} — ` : ''}
+                <ImageCreditLine
+                  image={heroPhoto}
+                  licenseText={formatLicense(heroPhoto.license, heroPhoto.licenseUrl)}
+                />
+              </figcaption>
+            </figure>
           )}
         </header>
         {destinations.length ? (
           <section className="state-destinations">
             <p className="eyebrow">Destinations</p>
             <div className="state-grid">
-              {destinations.map(
-                (destination) =>
-                  destination && (
-                    <Link href={`/destinations/${destination.id}`} key={destination.id}>
-                      <article>
-                        <h2>
-                          {destination.title}
-                          {destination.status === 'draft' && (
-                            <span className="draft-badge">Draft</span>
-                          )}
-                        </h2>
-                        {destination.tagline ? <p>{destination.tagline}</p> : null}
-                      </article>
-                    </Link>
-                  )
-              )}
+              {destinations.map((destination) => {
+                const thumb = destination.images?.[0] ? getImage(destination.images[0]) : null;
+                return (
+                  <Link href={`/destinations/${destination.id}`} key={destination.id}>
+                    <article>
+                      {thumb && (
+                        <div className="state-card-thumb">
+                          <RegistryImage
+                            src={thumb.file}
+                            alt={thumb.alt}
+                            fill
+                            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                          />
+                        </div>
+                      )}
+                      <h2>
+                        {destination.title}
+                        {destination.status === 'draft' && (
+                          <span className="draft-badge draft-badge-inline">Draft</span>
+                        )}
+                      </h2>
+                      {destination.tagline ? <p>{destination.tagline}</p> : null}
+                    </article>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         ) : (

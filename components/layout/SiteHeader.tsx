@@ -125,18 +125,20 @@ export default function SiteHeader({ variant = 'overlay' }: SiteHeaderProps) {
                 Close ×
               </button>
             </div>
-            <p className="eyebrow">Five treasures</p>
-            <div className="menu-links">
-              {TREASURE_LINKS.map((item, i) => (
-                <Link
-                  href={`/explore?treasure=${item.slug}`}
-                  onClick={() => setMenu(false)}
-                  key={item.slug}
-                >
-                  <small>0{i + 1}</small>
-                  {item.label}
-                </Link>
-              ))}
+            <div className="menu-body">
+              <p className="eyebrow">Five treasures</p>
+              <div className="menu-links">
+                {TREASURE_LINKS.map((item, i) => (
+                  <Link
+                    href={`/explore?treasure=${item.slug}`}
+                    onClick={() => setMenu(false)}
+                    key={item.slug}
+                  >
+                    <small>0{i + 1}</small>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
             </div>
             <p className="menu-footer">
               An atlas for the curious.<br />

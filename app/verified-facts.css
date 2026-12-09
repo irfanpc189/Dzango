@@ -1,6 +1,6 @@
 .verified-facts {
-  background: var(--white);
-  color: var(--charcoal);
+  background: var(--paper);
+  color: var(--ink);
 }
 .verified-facts .facts-grid {
   grid-template-columns: repeat(2, 1fr);
@@ -11,27 +11,27 @@
 }
 .verified-facts em {
   display: block;
-  font-family: Inter, Arial, sans-serif;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-style: normal;
   text-transform: uppercase;
   letter-spacing: .12em;
   font-weight: 500;
-  color: rgba(32, 37, 37, 0.72);
-  margin-top: 14px;
+  color: var(--muted);
+  margin-top: 12px;
 }
 .verified-facts details {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: 13px;
-  color: var(--charcoal);
+  color: var(--ink);
 }
 .verified-facts summary {
   cursor: pointer;
   color: var(--green);
-  font-family: Inter, Arial, sans-serif;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: .12em;
+  letter-spacing: .14em;
   font-weight: 600;
 }
 .verified-facts details a {
@@ -41,8 +41,8 @@
   margin-top: 8px;
 }
 .verified-facts details p {
-  line-height: 1.5;
-  color: var(--charcoal);
+  line-height: 1.55;
+  color: var(--ink);
 }
 .guide .facts-grid {
   grid-template-columns: repeat(2, 1fr);
