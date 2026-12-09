@@ -125,13 +125,13 @@
     padding: 12vh 7vw;
   }
   .destination-hero h1 {
-    font-size: 78px;
+    font-size: clamp(42px, 12vw, 72px);
   }
   .facts, .guide, .why {
     padding: 22vw 7vw;
   }
   .facts-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     margin-top: 50px;
   }
   .why-list {

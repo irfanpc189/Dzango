@@ -1,52 +1,79 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { getDestination, getVisibleDestinations } from '../../data/destinations';
 import { formatLicense, images } from '../../data/images';
+import SiteHeader from '../../components/layout/SiteHeader';
+import SiteFooter from '../../components/layout/SiteFooter';
+import RegistryImage from '../../components/images/RegistryImage';
+
+export const metadata: Metadata = {
+  title: 'Image Credits — DZÖNGA',
+  description: 'Verified photographer attributions, Wikimedia Commons source links, and open licenses for DZÖNGA photography.',
+  alternates: { canonical: '/credits' },
+};
 
 export default function CreditsPage() {
+  const isProd = process.env.NODE_ENV === 'production';
+  const visibleDestinations = getVisibleDestinations();
+  const visibleImageIds = new Set<string>();
+  for (const d of visibleDestinations) {
+    for (const id of d.images ?? []) visibleImageIds.add(id);
+    for (const id of d.gallery ?? []) visibleImageIds.add(id);
+  }
+  const visibleEntries = Object.entries(images).filter(
+    ([id]) => !isProd || visibleImageIds.has(id)
+  );
+
   return (
-    <main>
-      <header className="destination-hero dark">
-        <Link className="wordmark" href="/">
-          DZ<span>Ö</span>NGA <b />
-        </Link>
-        <p className="eyebrow">Image credits</p>
-        <h1>
-          Made with<br />
-          <em>care.</em>
-        </h1>
-      </header>
-      <section className="credits-grid">
-        {Object.entries(images).map(([id, image]) => (
-          <article className="credit-card" key={id}>
-            <div className="credit-image" style={{ backgroundImage: `url(${image.file})` }} />
-            <h2>{id}</h2>
-            <p>{image.alt}</p>
-            <p>
-              {image.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
-              {image.sourceUrl ? (
-                <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  {image.creator || 'Creator unknown'}
-                </a>
-              ) : (
-                <span>{image.creator || 'Creator unknown'}</span>
-              )}
-              ,{' '}
-              {image.licenseUrl ? (
-                <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">
-                  {formatLicense(image.license, image.licenseUrl)}
-                </a>
-              ) : (
-                <span>{formatLicense(image.license, image.licenseUrl)}</span>
-              )}
-            </p>
-          </article>
-        ))}
-      </section>
-      <footer className="footer dark">
-        <Link className="wordmark" href="/">
-          DZ<span>Ö</span>NGA <b />
-        </Link>
-        <p>Five treasures. Infinite India.</p>
-      </footer>
-    </main>
+    <>
+      <SiteHeader variant="overlay" />
+      <main id="main-content" tabIndex={-1}>
+        <header className="destination-hero dark credits-hero">
+          <p className="eyebrow">Image credits</p>
+          <h1>
+            Made with<br />
+            <em>care.</em>
+          </h1>
+        </header>
+        <section className="credits-grid" aria-label="Photography attributions">
+          {visibleEntries.map(([id, image]) => {
+            const dest = image.destinationId ? getDestination(image.destinationId) : undefined;
+            const heading = dest ? dest.title : id.replace(/-/g, ' ');
+            return (
+              <article className="credit-card" key={id}>
+                <div className="credit-image">
+                  <RegistryImage
+                    src={image.file}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  />
+                </div>
+                <h2>{heading}</h2>
+                <p>{image.alt}</p>
+                <p>
+                  {image.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
+                  {image.sourceUrl ? (
+                    <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      {image.creator || 'Creator unknown'}
+                    </a>
+                  ) : (
+                    <span>{image.creator || 'Creator unknown'}</span>
+                  )}
+                  ,{' '}
+                  {image.licenseUrl ? (
+                    <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">
+                      {formatLicense(image.license, image.licenseUrl)}
+                    </a>
+                  ) : (
+                    <span>{formatLicense(image.license, image.licenseUrl)}</span>
+                  )}
+                </p>
+              </article>
+            );
+          })}
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

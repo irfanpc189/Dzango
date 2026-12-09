@@ -1,6 +1,8 @@
 'use client';
+
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import type { Destination, Treasure } from '../../data/destinations';
 import { states, getState } from '../../data/states';
 import { getImage } from '../../data/images';
@@ -9,61 +11,173 @@ import RegistryImage from '../images/RegistryImage';
 const treasures: Treasure[] = ['places', 'culture', 'food', 'nature', 'stories'];
 const months = [
   'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
+
+type SortOption = 'featured' | 'name' | 'state';
 
 export default function ExploreClient({ destinations }: { destinations: Destination[] }) {
   const params = useSearchParams();
   const router = useRouter();
+  const isDev = process.env.NODE_ENV !== 'production';
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const query = params.get('q') ?? '';
   const selectedStates = params.getAll('state');
   const selectedTreasures = params.getAll('treasure');
   const month = Number(params.get('month') || 0);
+  const sort = (params.get('sort') as SortOption) || 'featured';
+  const statusFilter = params.get('status') || 'all';
+
+  const activeFilterCount =
+    selectedStates.length +
+    selectedTreasures.length +
+    (month ? 1 : 0) +
+    (query.trim() ? 1 : 0) +
+    (isDev && statusFilter !== 'all' ? 1 : 0);
+
+  const pushParams = (next: URLSearchParams) => {
+    const qs = next.toString();
+    router.push(`/explore${qs ? `?${qs}` : ''}`, { scroll: false });
+  };
 
   const update = (key: string, value: string, checked = true) => {
     const next = new URLSearchParams(params.toString());
-    if (key === 'month') {
-      value === '0' ? next.delete(key) : next.set(key, value);
+    if (key === 'month' || key === 'sort' || key === 'q' || key === 'status') {
+      if (!value || (key === 'month' && value === '0') || (key === 'sort' && value === 'featured') || (key === 'status' && value === 'all')) {
+        next.delete(key);
+      } else {
+        next.set(key, value);
+      }
     } else {
       const values = next.getAll(key).filter((x) => x !== value);
       if (checked) values.push(value);
       next.delete(key);
       values.forEach((x) => next.append(key, x));
     }
-    router.push(`/explore${next.toString() ? `?${next}` : ''}`);
+    pushParams(next);
   };
 
-  const clear = () => router.push('/explore');
+  const clear = () => router.push('/explore', { scroll: false });
 
   const visibleStates = states.filter((s) => destinations.some((d) => d.state === s.slug));
 
-  const results = useMemo(() => destinations.filter((d) => {
-    const stateOk = !selectedStates.length || selectedStates.includes(d.state);
-    const tags = d.treasureTags ?? [];
-    const treasureOk = !selectedTreasures.length || selectedTreasures.some((tag) => tags.includes(tag as Treasure));
-    const monthOk = !month || Boolean(d.facts?.bestSeason?.value.months?.includes(month));
-    return stateOk && treasureOk && monthOk;
-  }), [destinations, selectedStates, selectedTreasures, month]);
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = destinations.filter((d) => {
+      const stateOk = !selectedStates.length || selectedStates.includes(d.state);
+      const tags = d.treasureTags ?? [];
+      const treasureOk =
+        !selectedTreasures.length || selectedTreasures.some((tag) => tags.includes(tag as Treasure));
+      const monthOk = !month || Boolean(d.facts?.bestSeason?.value.months?.includes(month));
+      const statusOk = !isDev || statusFilter === 'all' || d.status === statusFilter;
+      if (!stateOk || !treasureOk || !monthOk || !statusOk) return false;
+      if (!q) return true;
+      const stateName = getState(d.state)?.name ?? d.state;
+      const haystack = [
+        d.title,
+        d.name,
+        stateName,
+        d.tagline,
+        ...(d.treasureTags ?? []),
+        ...(d.moods ?? []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (sort === 'name') {
+      return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sort === 'state') {
+      return [...filtered].sort((a, b) => {
+        const sa = getState(a.state)?.name ?? a.state;
+        const sb = getState(b.state)?.name ?? b.state;
+        return sa.localeCompare(sb) || a.title.localeCompare(b.title);
+      });
+    }
+    return filtered;
+  }, [destinations, selectedStates, selectedTreasures, month, query, sort, isDev, statusFilter]);
 
   return (
-    <main className="explore-page">
+    <main id="main-content" tabIndex={-1} className="explore-page">
       <header>
         <p className="eyebrow">Explore</p>
-        <h1>Find your<br /><em>next place.</em></h1>
+        <h1>
+          Find your<br />
+          <em>next place.</em>
+        </h1>
       </header>
+
+      <div className="explore-controls" role="search" aria-label="Search and sort destinations">
+        <div className="explore-search-field">
+          <label htmlFor="explore-search">Search places, states or moods</label>
+          <input
+            id="explore-search"
+            name="q"
+            type="search"
+            value={query}
+            placeholder="Search e.g. Ladakh, Kerala, monastery, backwaters…"
+            onChange={(e) => update('q', e.target.value)}
+          />
+        </div>
+        <div className="explore-sort-field">
+          <label htmlFor="explore-sort">Sort by</label>
+          <select
+            id="explore-sort"
+            name="sort"
+            value={sort}
+            onChange={(e) => update('sort', e.target.value)}
+          >
+            <option value="featured">Curated order</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="state">State / UT (A–Z)</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          className="explore-filter-toggle"
+          aria-expanded={filtersOpen}
+          aria-controls="explore-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+        >
+          {filtersOpen ? 'Hide filters' : `Filters${activeFilterCount ? ` (${activeFilterCount})` : ''}`}
+        </button>
+      </div>
+
       <div className="explore-layout">
-        <aside>
+        <aside id="explore-filters" className={filtersOpen ? 'filters-open' : ''}>
+          {isDev && (
+            <label className="month-label" htmlFor="explore-status">
+              Status (Dev)
+              <select
+                id="explore-status"
+                name="status"
+                value={statusFilter}
+                onChange={(e) => update('status', e.target.value)}
+              >
+                <option value="all">All ({destinations.length})</option>
+                <option value="published">Published only</option>
+                <option value="draft">Drafts only</option>
+              </select>
+            </label>
+          )}
           <fieldset>
             <legend>State / UT</legend>
-            {visibleStates.map((s) => (
-              <label key={s.slug}>
-                <input
-                  type="checkbox"
-                  checked={selectedStates.includes(s.slug)}
-                  onChange={(e) => update('state', s.slug, e.target.checked)}
-                />
-                {s.name}
-              </label>
-            ))}
+            <div className="filter-state-list">
+              {visibleStates.map((s) => (
+                <label key={s.slug}>
+                  <input
+                    type="checkbox"
+                    checked={selectedStates.includes(s.slug)}
+                    onChange={(e) => update('state', s.slug, e.target.checked)}
+                  />
+                  {s.name}
+                </label>
+              ))}
+            </div>
           </fieldset>
           <fieldset>
             <legend>Treasure</legend>
@@ -78,29 +192,42 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
               </label>
             ))}
           </fieldset>
-          <label className="month-label">
+          <label className="month-label" htmlFor="explore-month">
             Month
-            <select value={month} onChange={(e) => update('month', e.target.value)}>
+            <select
+              id="explore-month"
+              name="month"
+              value={month}
+              onChange={(e) => update('month', e.target.value)}
+            >
               <option value="0">Any</option>
               {months.map((name, i) => (
                 <option value={i + 1} key={name}>{name}</option>
               ))}
             </select>
           </label>
-          <button onClick={clear}>Clear all</button>
+          <button type="button" onClick={clear}>Clear all</button>
         </aside>
+
         <section aria-live="polite">
-          <p className="explore-count">{results.length} destinations</p>
-          {month ? <p className="explore-note">Destinations without sourced month data are excluded for this month.</p> : null}
+          <p className="explore-count">{results.length} {results.length === 1 ? 'destination' : 'destinations'}</p>
+          {month ? (
+            <p className="explore-note">Destinations without sourced month data are excluded for this month.</p>
+          ) : null}
           {results.length ? (
             <div className="explore-grid">
               {results.map((d) => {
                 const image = d.images?.[0] ? getImage(d.images[0]) : null;
                 return (
-                  <a className="explore-card" href={`/destinations/${d.id}`} key={d.id}>
+                  <Link className="explore-card" href={`/destinations/${d.id}`} key={d.id}>
                     <div className="explore-image">
                       {image ? (
-                        <RegistryImage src={image.file} alt={image.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                        <RegistryImage
+                          src={image.file}
+                          alt={image.alt}
+                          fill
+                          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                        />
                       ) : (
                         <div className="image-pending">
                           <span>Image pending</span>
@@ -118,14 +245,14 @@ export default function ExploreClient({ destinations }: { destinations: Destinat
                         <span key={tag} data-treasure={tag}>{tag}</span>
                       ))}
                     </div>
-                  </a>
+                  </Link>
                 );
               })}
             </div>
           ) : (
             <div className="explore-empty">
               <p>No destinations match these filters.</p>
-              <button onClick={clear}>Reset filters</button>
+              <button type="button" onClick={clear}>Reset filters</button>
             </div>
           )}
         </section>

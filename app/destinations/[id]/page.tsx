@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDestination, getVisibleDestinations } from '../../../data/destinations';
+import { getImage } from '../../../data/images';
 import DestinationPage from '../../../components/destination/DestinationPage';
 
 export function generateStaticParams() {
@@ -11,7 +12,20 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   const d = getDestination(params.id);
   const isProd = process.env.NODE_ENV === 'production';
   if (!d || (isProd && d.status !== 'published')) return {};
-  return { title: `${d.title} — DZÖNGA`, description: d.tagline || `${d.title}, ${d.state}` };
+  const title = `${d.title} — DZÖNGA`;
+  const description = d.tagline || d.whyVisit?.[0] || `${d.title}, ${d.state}`;
+  const hero = d.images?.[0] ? getImage(d.images[0]) : null;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/destinations/${d.id}` },
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      ...(hero ? { images: [{ url: hero.file, alt: hero.alt }] } : {}),
+    },
+  };
 }
 
 export default function DestinationRoute({ params }: { params: { id: string } }) {

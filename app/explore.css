@@ -5,11 +5,56 @@
   min-height: 100vh;
 }
 .explore-page h1 {
-  font: clamp(70px, 12vw, 160px) 'Instrument Serif', Georgia, serif;
+  font: clamp(44px, 11vw, 160px) 'Instrument Serif', Georgia, serif;
   font-weight: 400;
   line-height: .85;
-  margin: 40px 0 9vw;
+  margin: 40px 0 6vw;
   color: var(--charcoal);
+}
+.explore-controls {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.explore-search-field label,
+.explore-sort-field label {
+  display: block;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .12em;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--charcoal);
+}
+.explore-search-field input,
+.explore-sort-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--white);
+  color: var(--charcoal);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+}
+.explore-filter-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--charcoal);
+  color: var(--white);
+  border-radius: 4px;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  align-items: center;
+  justify-content: center;
 }
 .explore-layout {
   display: grid;
@@ -18,8 +63,11 @@
 }
 .explore-layout aside {
   position: sticky;
-  top: 30px;
+  top: 24px;
   align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding-right: 12px;
 }
 .explore-layout fieldset {
   border: 0;
@@ -199,22 +247,35 @@
   margin-top: 15px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1023px) {
   .explore-page {
-    padding: 22vw 7vw;
+    padding: 14vw 7vw;
+  }
+  .explore-controls {
+    grid-template-columns: 1fr;
+  }
+  .explore-filter-toggle {
+    display: inline-flex;
   }
   .explore-layout {
     display: block;
   }
   .explore-layout aside {
+    display: none;
     position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
     margin-bottom: 40px;
+  }
+  .explore-layout aside.filters-open {
+    display: block;
   }
   .explore-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .explore-grid {
     grid-template-columns: 1fr;
   }

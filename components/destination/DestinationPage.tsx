@@ -8,6 +8,8 @@ import { type AltitudeMetric, type Destination, getDestination, type VerifiedFac
 import { formatLicense, getImage, type ImageRecord } from '../../data/images';
 import { getState } from '../../data/states';
 import { Reveal, SplitHeading } from './Primitives';
+import SiteHeader from '../layout/SiteHeader';
+import SiteFooter from '../layout/SiteFooter';
 
 type AltitudeFactValue = {
   base?: AltitudeMetric;
@@ -90,12 +92,11 @@ function Hero({ d }: { d: Destination }) {
         )
       )}
       <div className="destination-shade" />
-      <Link className="wordmark" href="/">
-        DZ<span>Ö</span>NGA <b />
-      </Link>
       <div className="destination-hero-copy">
         {d.region ? (
-          <p className="eyebrow">{d.region} India · {d.tier}</p>
+          <p className="eyebrow">
+            {d.region === 'Islands' ? 'Islands' : `${d.region} India`} · {d.tier}
+          </p>
         ) : null}
         <h1>
           {d.title}
@@ -107,7 +108,8 @@ function Hero({ d }: { d: Destination }) {
           ) : null}
         </h1>
         <p className="destination-state">
-          {[stateName, ...tags].filter(Boolean).join(' · ')}
+          <Link href={`/states/${d.state}`}>{stateName}</Link>
+          {tags.length ? ` · ${tags.join(' · ')}` : ''}
           {d.status === 'draft' && (
             <span className="draft-badge draft-badge-inline">Draft</span>
           )}
@@ -143,9 +145,19 @@ function FactCard({ label, fact, text }: { label: string; fact?: VerifiedFact<un
 }
 
 function QuickFacts({ d }: { d: Destination }) {
+  const b = d.quickFacts?.budget;
+  const budgetText = [
+    b?.budget ? `Budget: ${b.budget}` : '',
+    b?.mid ? `Mid-range: ${b.mid}` : '',
+    b?.comfort ? `Comfort: ${b.comfort}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   const basics = [
     ['Ideal duration', d.quickFacts?.idealDuration],
     ['Languages', d.quickFacts?.languages?.join(' · ')],
+    ['Indicative daily budget', budgetText],
   ].filter(([, value]) => Boolean(value));
 
   if (!basics.length) return null;
@@ -186,7 +198,7 @@ function VerifiedFacts({ d }: { d: Destination }) {
 
 function WhyVisit({ d }: { d: Destination }) {
   return d.whyVisit?.length ? (
-    <Reveal className="why dark">
+    <Reveal className="why">
       <p className="eyebrow">Why visit</p>
       <SplitHeading>
         <h2>Come for the<br /><em>space to notice.</em></h2>
@@ -248,18 +260,27 @@ function ThingsToDo({ d }: { d: Destination }) {
 function Gallery({ d }: { d: Destination }) {
   const ids = d.gallery?.filter((id) => getImage(id)) ?? [];
   const [active, setActive] = useState<number | null>(null);
+  const wasOpenRef = useRef(false);
   const openerRef = useRef<HTMLElement | null>(null);
   const lightboxRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const closeLightbox = () => {
     setActive(null);
-    openerRef.current?.focus();
   };
 
   useEffect(() => {
-    if (active === null) return;
+    if (active === null) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        requestAnimationFrame(() => {
+          openerRef.current?.focus();
+        });
+      }
+      return;
+    }
 
+    wasOpenRef.current = true;
     const main = document.querySelector('main');
     main?.setAttribute('inert', '');
     const prevOverflow = document.body.style.overflow;
@@ -353,7 +374,40 @@ function Gallery({ d }: { d: Destination }) {
       </div>
       {active !== null && image && typeof document !== 'undefined' && createPortal(
         <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" ref={lightboxRef}>
-          <button ref={closeBtnRef} onClick={closeLightbox}>Close</button>
+          <div className="lightbox-topbar">
+            {ids.length > 1 ? (
+              <span className="lightbox-counter">{active + 1} / {ids.length}</span>
+            ) : <span />}
+            <button
+              ref={closeBtnRef}
+              type="button"
+              className="lightbox-close"
+              onClick={closeLightbox}
+              aria-label="Close image viewer"
+            >
+              Close ×
+            </button>
+          </div>
+          {ids.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-prev"
+                aria-label="Previous image"
+                onClick={() => setActive((prev) => (prev !== null ? (prev - 1 + ids.length) % ids.length : null))}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-next"
+                aria-label="Next image"
+                onClick={() => setActive((prev) => (prev !== null ? (prev + 1) % ids.length : null))}
+              >
+                →
+              </button>
+            </>
+          )}
           <div className="gallery-lightbox-image">
             <RegistryImage src={image.file} alt={image.alt} fill sizes="100vw" />
           </div>
@@ -416,13 +470,10 @@ export function StayAndEat({ d }: { d: Destination }) {
 export function PracticalGuide({ d }: { d: Destination }) {
   const permits = d.facts?.permits;
   const altitude = d.facts?.altitude;
-  const season = d.facts?.bestSeason;
-  const airport = d.facts?.nearestAirport;
-  const rail = d.facts?.nearestRailway;
   const roads = d.facts?.roads;
   const guide = d.editorial?.practicalGuide ?? d.practicalGuide;
 
-  if (!permits && !altitude && !season && !airport && !rail && !roads && !guide) return null;
+  if (!permits && !altitude && !roads && !guide) return null;
 
   return (
     <Reveal className="practical-guide">
@@ -480,51 +531,22 @@ export function PracticalGuide({ d }: { d: Destination }) {
           </article>
         )}
 
-        {season && (
-          <article className="practical-card">
-            <small>Best season</small>
-            <h3>When to visit</h3>
-            <p>{season.value.summary}</p>
-            {season.note && <p className="practical-note">{season.note}</p>}
-            <div className="practical-sources">
-              {season.sources.map((source) => (
-                <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
-                  {source.label}
-                </a>
-              ))}
-            </div>
-          </article>
-        )}
-
-        {(airport || rail || roads || guide?.houseboatAccess || guide?.ferryRoutes) && (
+        {(roads || guide?.houseboatAccess || guide?.ferryRoutes) && (
           <article className="practical-card access-card">
-            <small>How to reach</small>
-            <h3>{d.id === 'alleppey' ? 'Air, rail, road & water' : 'Air, rail & road access'}</h3>
-            {airport && (
-              <div className="practical-subitem">
-                <strong>By air:</strong>
-                <p>
-                  {airport.value.name} ({airport.value.iata}){airport.value.city ? `, ${airport.value.city}` : ''}.
-                  {airport.value.summary ? ` ${airport.value.summary}` : ''}
-                  {airport.note ? ` (${airport.note})` : ''}
-                </p>
-              </div>
-            )}
-            {rail && (
-              <div className="practical-subitem">
-                <strong>By rail:</strong>
-                <p>
-                  {rail.value.station}.
-                  {rail.value.summary ? ` ${rail.value.summary}` : ''}
-                  {rail.note ? ` (${rail.note})` : ''}
-                </p>
-              </div>
-            )}
+            <small>Ground & water access</small>
+            <h3>{d.id === 'alleppey' ? 'Road & backwater connectivity' : 'Roads & local transit'}</h3>
             {roads && (
               <div className="practical-subitem">
                 <strong>By road:</strong>
                 <p>{roads.value.summary}</p>
                 {roads.note && <p className="practical-note">{roads.note}</p>}
+                <div className="practical-sources">
+                  {roads.sources.map((source) => (
+                    <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+                      {source.label}
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
             {guide?.houseboatAccess && (
@@ -604,29 +626,24 @@ function NearbyPlaces({ d }: { d: Destination }) {
 
 export default function DestinationPage({ destination }: { destination: Destination }) {
   return (
-    <main className="destination-page">
-      <Hero d={destination} />
-      <QuickFacts d={destination} />
-      <VerifiedFacts d={destination} />
-      <WhyVisit d={destination} />
-      <HowToReach d={destination} />
-      <ThingsToDo d={destination} />
-      <Gallery d={destination} />
-      <Reels />
-      <StayAndEat d={destination} />
-      <PracticalGuide d={destination} />
-      <TravellerNotes d={destination} />
-      <Videos />
-      <NearbyPlaces d={destination} />
-      <footer className="footer dark">
-        <Link className="wordmark" href="/">DZ<span>Ö</span>NGA <b /></Link>
-        <p>Five treasures. Infinite India.</p>
-        <div>
-          <Link href="/explore">Explore</Link>
-          <Link href="/credits">Credits</Link>
-          <Link href="/">Home</Link>
-        </div>
-      </footer>
-    </main>
+    <>
+      <SiteHeader variant="overlay" />
+      <main id="main-content" tabIndex={-1} className="destination-page">
+        <Hero d={destination} />
+        <QuickFacts d={destination} />
+        <VerifiedFacts d={destination} />
+        <WhyVisit d={destination} />
+        <HowToReach d={destination} />
+        <ThingsToDo d={destination} />
+        <Gallery d={destination} />
+        <Reels />
+        <StayAndEat d={destination} />
+        <PracticalGuide d={destination} />
+        <TravellerNotes d={destination} />
+        <Videos />
+        <NearbyPlaces d={destination} />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

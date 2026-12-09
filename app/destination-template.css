@@ -71,6 +71,14 @@
   text-transform: uppercase;
   color: var(--green);
 }
+.things .treasure-list > div p {
+  grid-column: 2;
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--charcoal);
+  max-width: 62ch;
+}
 .destination-gallery, .nearby-places {
   padding: 12vw 10vw;
   background: var(--white);
@@ -149,17 +157,59 @@
   display: grid;
   place-items: center;
 }
-.gallery-lightbox > button {
+.lightbox-topbar {
   position: absolute;
-  top: 24px;
-  right: 24px;
+  top: 20px;
+  left: 5vw;
+  right: 5vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+.lightbox-counter {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.lightbox-close {
   color: var(--white);
   font-family: Inter, Arial, sans-serif;
   font-size: 12px;
   letter-spacing: .12em;
   font-weight: 500;
   text-transform: uppercase;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: rgba(32, 37, 37, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 4px;
+  color: var(--white);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
 .gallery-lightbox-image {
   position: relative;
   width: min(90vw, 1000px);
@@ -293,7 +343,7 @@
   font-size: 12px;
   color: var(--green);
   text-decoration: underline;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .altitude-metrics {
