@@ -1,14 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
 import type { ImageRecord } from '../../data/images';
 import { useGsapParallax, useGsapStagger } from '../motion/MotionProvider';
 import IdeaSection from './IdeaSection';
 import FiveTreasuresSection, { type TreasureShowcaseItem } from './FiveTreasuresSection';
 import RegistryImage from '../images/RegistryImage';
+import ImageCreditLine from '../images/ImageCreditLine';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
+import EditorialIndex from '../layout/EditorialIndex';
 
 export type FeaturedHomeCard = {
   id: string;
@@ -18,7 +20,8 @@ export type FeaturedHomeCard = {
   moodTag: string;
   tagline: string;
   status: 'draft' | 'published';
-  image: { file: string; alt: string } | null;
+  image: ImageRecord | null;
+  licenseText: string;
 };
 
 export type AtlasRegionGroup = {
@@ -47,78 +50,16 @@ export default function HomeClient({
   treasureShowcase: TreasureShowcaseItem[];
   atlasRegions: AtlasRegionGroup[];
 }) {
-  const [intro, setIntro] = useState(true);
-  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const heroMediaRef = useRef<HTMLDivElement>(null);
   const cardsGridRef = useRef<HTMLDivElement>(null);
 
   useGsapParallax(heroMediaRef, 6);
   useGsapStagger(cardsGridRef, '.place-card');
 
-  useEffect(() => {
-    let motionOff = false;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('motion') === 'off' || sessionStorage.getItem('motion') === 'off' || window.__motionOff) {
-        motionOff = true;
-      }
-    } catch {}
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (sessionStorage.getItem('dzonga-intro-seen') || reduced || motionOff) {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Synchronize existing state with the browser after hydration.
-      setIntro(false);
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      sessionStorage.setItem('dzonga-intro-seen', '1');
-      setIntro(false);
-    }, 2000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const skip = () => {
-    sessionStorage.setItem('dzonga-intro-seen', '1');
-    setIntro(false);
-  };
-
-  const handleCardScroll = () => {
-    const el = cardsGridRef.current;
-    if (!el || !el.children.length) return;
-    const firstChild = el.children[0] as HTMLElement | undefined;
-    if (!firstChild) return;
-    const step = firstChild.offsetWidth + 20;
-    if (step <= 0) return;
-    const idx = Math.max(0, Math.min(featured.length - 1, Math.round(el.scrollLeft / step)));
-    setActiveCardIndex(idx);
-  };
-
-  const scrollFeaturedTo = (targetIdx: number) => {
-    const el = cardsGridRef.current;
-    if (!el) return;
-    const clamped = Math.max(0, Math.min(featured.length - 1, targetIdx));
-    const child = el.children[clamped] as HTMLElement | undefined;
-    if (child) {
-      el.scrollTo({ left: child.offsetLeft - el.offsetLeft, behavior: 'smooth' });
-      setActiveCardIndex(clamped);
-    }
-  };
-
   return (
     <>
       <SiteHeader variant="overlay" />
-      <main id="main-content" tabIndex={-1}>
-        {intro && (
-          <section className="intro" aria-label="DZÖNGA introduction">
-            <div className="intro-copy">
-              Every place holds<br />
-              <em>a treasure.</em>
-            </div>
-            <button type="button" className="skip" onClick={skip}>
-              Skip intro <span aria-hidden="true">↗</span>
-            </button>
-          </section>
-        )}
-
+      <main id="main-content" className="editorial-home" tabIndex={-1}>
         <section id="top" tabIndex={-1} className="hero dark">
           <div className="hero-image" ref={heroMediaRef}>
             <RegistryImage
@@ -126,7 +67,7 @@ export default function HomeClient({
               alt={heroImage.alt}
               fill
               priority
-              sizes="100vw"
+              sizes="(max-width: 900px) 100vw, 58vw"
             />
           </div>
           <div className="hero-inner">
@@ -137,23 +78,20 @@ export default function HomeClient({
               Five treasures.<br />
               <em>Infinite India.</em>
             </h1>
-            <div className="hero-bottom-grid">
-              <p className="hero-intro">
-                A slow journey through the places, cultures, flavours, landscapes and stories that make this country impossible to hold in one frame.
-              </p>
-              <a className="circle-link" href="#explore">
-                Begin exploring <span aria-hidden="true">↓</span>
-              </a>
-            </div>
+            <p className="hero-intro">
+              A slow journey through the places, cultures, flavours, landscapes and stories that make this country impossible to hold in one frame.
+            </p>
+            <EditorialIndex>
+              <a href="#explore">Field dispatches <span aria-hidden="true">↓</span></a>
+              <a href="#treasures-heading">Five Treasures <span aria-hidden="true">↓</span></a>
+              <a href="#atlas-heading">Regional atlas <span aria-hidden="true">↓</span></a>
+            </EditorialIndex>
             <div className="hero-meta-bar">
               <div className="hero-credit">
                 <Link href="/credits">{heroCredit} ↗</Link>
               </div>
               <div className="hero-coords" aria-hidden="true">
                 33°45&apos;N 78°40&apos;E · Pangong Tso, Ladakh
-              </div>
-              <div className="scroll-note">
-                Scroll to wander <span aria-hidden="true">↓</span>
               </div>
             </div>
           </div>
@@ -179,8 +117,7 @@ export default function HomeClient({
             <div
               className="cards"
               ref={cardsGridRef}
-              onScroll={handleCardScroll}
-              aria-label="Featured destinations carousel"
+              aria-label="Featured destinations"
             >
               {featured.map((d, i) => (
                 <article className={`place-card card-${i}${i === 0 ? ' place-card-lead' : ''}`} key={d.id}>
@@ -192,10 +129,9 @@ export default function HomeClient({
                           alt={d.image.alt}
                           fill
                           loading="eager"
-                          sizes={i === 0 ? '(max-width: 1023px) 80vw, 48vw' : '(max-width: 1023px) 80vw, 24vw'}
+                          sizes={i === 0 ? '(max-width: 767px) 100vw, 52vw' : '(max-width: 767px) 100vw, 36vw'}
                         />
                       )}
-                      <span className="card-number">0{i + 1}</span>
                       <span className="card-arrow" aria-hidden="true">↗</span>
                       {d.status === 'draft' && (
                         <span className="draft-badge" style={{ position: 'absolute', top: 14, right: 48, zIndex: 2 }}>
@@ -219,41 +155,14 @@ export default function HomeClient({
                       </div>
                     </div>
                   </Link>
+                  {d.image && (
+                    <p className="editorial-dispatch-credit">
+                      <ImageCreditLine image={d.image} licenseText={d.licenseText} />
+                    </p>
+                  )}
                 </article>
               ))}
             </div>
-
-            {featured.length > 1 && (
-              <div className="cards-pager" aria-label="Featured carousel controls">
-                <span className="cards-counter">
-                  0{activeCardIndex + 1} / 0{featured.length}
-                </span>
-                <div className="cards-track" aria-hidden="true">
-                  <div
-                    className="cards-track-fill"
-                    style={{ width: `${((activeCardIndex + 1) / featured.length) * 100}%` }}
-                  />
-                </div>
-                <div className="cards-pager-btns">
-                  <button
-                    type="button"
-                    aria-label="Previous destination"
-                    disabled={activeCardIndex === 0}
-                    onClick={() => scrollFeaturedTo(activeCardIndex - 1)}
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next destination"
-                    disabled={activeCardIndex === featured.length - 1}
-                    onClick={() => scrollFeaturedTo(activeCardIndex + 1)}
-                  >
-                    →
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
@@ -290,7 +199,7 @@ export default function HomeClient({
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter editorial />
     </>
   );
 }

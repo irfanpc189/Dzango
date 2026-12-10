@@ -1,0 +1,194 @@
+.editorial-home {
+  --editorial-gap: clamp(24px, 4vw, 72px);
+  --editorial-measure: 48ch;
+  --editorial-display: clamp(58px, 6.6vw, 118px);
+}
+
+/* The photograph reads as a plate beside the masthead. */
+.editorial-home .hero {
+  min-height: clamp(680px, 88svh, 980px);
+  justify-content: center;
+  padding-block: clamp(112px, 14vh, 168px) 48px;
+}
+.editorial-home .hero::after { content: none; }
+.editorial-home .hero-image {
+  inset: 96px var(--gutter-page) 48px 46%;
+  opacity: 1;
+}
+.editorial-home .hero-inner { pointer-events: none; }
+.editorial-home .hero-inner a { pointer-events: auto; }
+.editorial-home .hero h1 {
+  font-size: var(--editorial-display);
+  line-height: .94;
+  margin-block: 0 28px;
+}
+.editorial-home .hero h1 em { color: var(--saffron); }
+.editorial-home .hero-intro { max-width: min(36ch, 38%); }
+.editorial-home .hero-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: max-content;
+  max-width: 40%;
+  margin-top: 24px;
+}
+.editorial-home .hero-coords { text-align: left; }
+.editorial-chapters {
+  display: grid;
+  width: min(29rem, 38%);
+  margin-top: 28px;
+}
+.editorial-chapters a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  border-block-start: 1px solid rgb(245 239 228 / .28);
+  font-size: .84rem;
+}
+.editorial-chapters a:is(:hover, :focus-visible) { color: var(--saffron); }
+.editorial-chapters span { color: var(--saffron); }
+.editorial-home :is(#explore, #treasures-heading, #atlas-heading) { scroll-margin-top: 24px; }
+
+.editorial-home .cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--editorial-gap);
+  overflow: visible;
+  padding: 0;
+}
+.editorial-home .place-card { min-width: 0; }
+.editorial-home .place-card-lead { grid-row: span 2; }
+.editorial-home .place-card > a { display: block; }
+.editorial-home .place-image { height: auto; aspect-ratio: 16 / 9; }
+.editorial-home .place-card-lead .place-image { aspect-ratio: 5 / 6; }
+.editorial-home .card-meta h3 { font-size: clamp(30px, 3.3vw, 57px); }
+.editorial-home .card-lead-tagline {
+  max-width: var(--editorial-measure);
+  font-size: clamp(19px, 2vw, 28px);
+}
+.editorial-dispatch-credit {
+  margin-block: 8px 0;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.editorial-dispatch-credit a { text-decoration: underline; text-underline-offset: .18em; }
+.editorial-home .treasures-split { column-gap: var(--editorial-gap); }
+.editorial-home .treasures-stage { min-width: 0; }
+
+.editorial-home .atlas-region-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--editorial-gap);
+  padding-top: 0;
+}
+.editorial-home .atlas-region-group {
+  display: grid;
+  grid-template-columns: minmax(7rem, .65fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding-block: clamp(18px, 3vw, 40px);
+}
+.editorial-home .atlas-region-links a { padding-block: 5px; }
+
+@media (max-width: 900px) {
+  .editorial-home .hero {
+    min-height: 0;
+    padding-block: 0 clamp(32px, 6vw, 56px);
+  }
+  .editorial-home .hero-image {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 10;
+    margin: 0 calc(-1 * var(--gutter-page)) 28px;
+  }
+  .editorial-home .hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 110px;
+    background: linear-gradient(rgb(24 27 26 / .8), rgb(24 27 26 / .48) 55%, transparent);
+    pointer-events: none;
+  }
+  .editorial-home .hero h1 { font-size: clamp(47px, 11vw, 86px); }
+  .editorial-home .hero-intro,
+  .editorial-home .hero-meta-bar { max-width: 100%; }
+  .editorial-chapters { width: 100%; }
+  .editorial-home .atlas-region-group { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .editorial-home .cards,
+  .editorial-home .atlas-region-grid { grid-template-columns: minmax(0, 1fr); }
+  .editorial-home .place-card-lead { grid-row: auto; }
+  .editorial-home .place-card-lead .place-image { aspect-ratio: 4 / 3; }
+  .editorial-home .atlas-region-group h3 { margin-bottom: 0; }
+}
+
+
+/* A continuous chapter index from the atlas into the field journal. */
+.ladakh-index {
+  padding: 0 var(--gutter-page);
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+.ladakh-index .editorial-chapters {
+  width: 100%;
+  max-width: var(--container-max);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  margin: auto;
+  padding-block: 12px;
+}
+.ladakh-index .editorial-chapters a { min-height: 52px; }
+.editorial-ladakh :is(#ladakh-essay, #ladakh-plates, #ladakh-field-notes) { scroll-margin-block-start: 24px; }
+.editorial-ladakh .destination-hero-image { min-height: clamp(540px, 85svh, 900px); }
+.editorial-ladakh .destination-hero-copy h1 {
+  font-size: clamp(66px, 10.5vw, 160px);
+  line-height: .88;
+}
+.editorial-ladakh .destination-hero-copy h1 em {
+  display: inline-block;
+  font-size: .36em;
+  line-height: 1.08;
+  max-width: 23ch;
+  margin-block-start: .45em;
+  color: var(--saffron);
+}
+.editorial-ladakh .why-list article p { max-width: 54ch; line-height: 1.5; }
+.editorial-ladakh .dest-interlude { min-height: clamp(340px, 62svh, 720px); }
+.editorial-footer .footer-inner {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.4fr);
+  gap: 24px var(--grid-gap);
+  align-items: start;
+}
+.editorial-footer .footer-inner > p { max-width: 42ch; }
+.editorial-footer-return {
+  align-self: center;
+  padding-block: 12px;
+  border-block-start: 1px solid currentColor;
+  color: var(--ivory);
+}
+.editorial-footer-return span { color: var(--saffron); }
+.editorial-home .treasure-row:focus-within { box-shadow: inset 2px 0 var(--saffron); }
+.editorial-home .idea-image figcaption { line-height: 1.55; }
+
+@media (max-width: 767px) {
+  .ladakh-index .editorial-chapters,
+  .editorial-footer .footer-inner { grid-template-columns: minmax(0, 1fr); }
+  .editorial-ladakh .destination-hero-image { min-height: max(500px, 72svh); }
+  .editorial-ladakh .destination-hero-copy h1 em { font-size: .42em; }
+}
+
+/* The photo reveals once, while the title and controls remain available. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .editorial-home .hero-image {
+    animation: editorial-open .72s cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+@keyframes editorial-open {
+  from { clip-path: inset(0 0 0 9%); opacity: .78; }
+  to { clip-path: inset(0); opacity: 1; }
+}

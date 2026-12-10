@@ -896,10 +896,45 @@ Destination and state route parameters and metadata now await the framework prom
 
 TypeScript, lint, existing tests, all content audits, the production build and all 14 Playwright checks passed. The audit counts are 108 cleared photographs, 173 facts and three published destinations. The build reports 48 static pages in its generation step versus 49 previously. Manifest comparison retained all 46 prior prerender entries and added two internal error entries. The homepage title matched. Homepage HTML script tags account for 202,319 gzip bytes on the baseline and 242,222 on the candidate when each referenced script is compressed independently. This is a like-for-like local estimate, distinct from the old 157 kB framework First Load JS metric.
 
-Representative desktop homepage and mobile Ladakh screenshots were visually compared against the foundation. Composition and gallery alignment matched, with slight image encoding differences. Screenshots reside in playwright/.artifacts/screenshots. Phase 7 is outside this migration.
+Representative desktop homepage and mobile Ladakh screenshots were visually compared against the foundation. Composition and gallery alignment matched, with slight image encoding differences. Screenshots reside in playwright/.artifacts/screenshots. The migration itself preserves the foundation design.
 
-### Local branch and patch workflow
+### Development and patch workflow
 
-Keep main at the Phase 6D rollback point and keep codex/phase65-next16 for framework and dependency changes. After owner review, create codex/phase7-editorial from the local migration checkpoint in a separate worktree. Keep creative changes in that branch and land framework patches on the migration branch first. Merge the validated patch into the creative branch and rerun the layout and interaction checks before integration.
+All upcoming work runs on main in C:\dev\DZONGA. Phase 7B is approved. The Phase 6D commit remains the rollback point. Apply future framework fixes directly on main as a focused change and rerun security, build and browser checks. The existing migration worktree records the isolated validation history.
 
 When the upstream release appears, confirm the affected versions and patched stable release, update the targeted dependencies and lockfile, rerun both audit scopes, lint, TypeScript, automated tests, the audited production build and all 14 Playwright tests. Keep previews bound to loopback pending security review. No issue-specific mitigation can be verified until upstream publishes the affected features.
+
+## 25. Earlier security assessment retained for reference
+
+### Pre-migration findings
+
+Foundation checkpoint: e5b4fe8d287c6f2974688095376543573d6da65e.
+
+The registry audit reports 13 affected package entries (2 critical, 7 high, 4 moderate). The production-only audit reports 2 (1 critical, 1 high).
+
+| Scope | Direct | Transitive |
+|---|---|---|
+| Production | next (critical) | postcss (high) |
+| Development | eslint-config-next (high), eslint (moderate) | cross-spawn (critical), @next/eslint-plugin-next, @typescript-eslint/parser, @typescript-eslint/typescript-estree, glob, minimatch (high), file-entry-cache, flat-cache, rimraf (moderate) |
+
+Playwright 1.65.2 is development-only and did not appear in either audit. Next.js 14.2.35 is outside upstream support. npm identifies Next.js 16.5.1 as its production remediation candidate. Confirm the target with a candidate lockfile audit before accepting it. Upstream references: https://nextjs.org/support-policy and https://github.com/vercel/next.js/security/advisories.
+
+The major migration requires owner approval. Check the Node.js minimum, React and React DOM peer requirements, React type updates, async route parameters, ESLint flat config and the replacement for next lint, bundler defaults, image optimizer behavior and cache settings. Revalidate the static route count, publication boundaries, GSAP and Lenis behavior, and responsive image and interaction behavior. Compare against the 157 kB homepage First Load JS baseline with equivalent measurements if the new build output changes its reporting.
+
+Sharp is absent from this baseline. Evaluate what the chosen Next.js version already includes before adding a direct dependency. For self-hosting, test native binaries on the deployment OS and architecture, audit the resolved package and native image libraries, and compare AVIF/WebP output, visual crops, latency and memory. For managed deployment, confirm which optimizer runs on the platform. Sharp is not a framework security fix. See https://nextjs.org/docs/messages/sharp-missing-in-production.
+
+Security changes and the separate security checkpoint are pending the framework decision. Phase 7 implementation remains on hold.
+
+## 26. Phase 7B editorial implementation
+
+The owner directed ongoing development on main in C:\dev\DZONGA. The Next.js 16.5.1 migration was fast-forwarded to 22a300c. The e5b4fe8 foundation remains the rollback commit. The independent migration worktree is retained as validation history. Local previews remain on loopback pending the upstream security review.
+
+The homepage now pairs a photographic plate with the masthead, gives readers direct links to its three main chapters, and presents featured destinations as an asymmetric editorial spread on wider screens and a continuous reading sequence on mobile. The regional index groups region headings and state links on a shared grid. Typography, chapter gaps and reading measure use named editorial tokens. Existing destination text, photographs, credits, and motion infrastructure underpin the new composition.
+
+Review the desktop and mobile homepage and dispatch screenshots against the Phase 6D baseline. Verify title and image balance, small-screen gutters, reading order, imagery, and chapter navigation. The five creative pillars and all individual 10/10 targets remain acceptance criteria for owner review.
+
+Set DZONGA_LOCAL_DIST=1 for the local production build and preview to keep QA output under .cache/phase7-local. Bind the preview to 127.0.0.1 and point DZONGA_BASE_URL at its port. Next.js may add the isolated output type paths to tsconfig.json during a build. Those generated paths are local QA state.
+
+### Phase 7B homepage and Ladakh prototypes
+
+The homepage now opens directly with a short photographic reveal, verified dispatch credits, and keyboard focus that follows the active Five Treasures chapter. Ladakh shares the chapter index and editorial footer, adds direct access to verified logistics, and leaves the gallery geometry intact. See [Phase 7B prototype review](PHASE_7B_REVIEW.md) for the reference decisions, individual quality assessments, measurements, and remaining owner review. The next creative phase requires owner approval.

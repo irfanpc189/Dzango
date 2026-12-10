@@ -1,3 +1,4 @@
+import EditorialIndex from '../layout/EditorialIndex';
 import React from 'react';
 import Link from 'next/link';
 import ImageCreditLine from '../images/ImageCreditLine';
@@ -151,7 +152,7 @@ function WhyVisit({ d }: { d: Destination }) {
   const stateName = getState(d.state)?.name ?? d.state;
 
   return (
-    <Reveal className="why">
+    <Reveal className="why" id={d.id === 'ladakh' ? 'ladakh-essay' : undefined}>
       <div className="why-spread">
         <div className="why-aside">
           <p className="eyebrow">Chapter I — The essence</p>
@@ -250,7 +251,7 @@ function Gallery({ d }: { d: Destination }) {
     .filter((entry): entry is GalleryItem => Boolean(entry));
 
   if (!items.length) return null;
-  return <DestinationGallery items={items} />;
+  return <DestinationGallery id={d.id === 'ladakh' ? 'ladakh-plates' : undefined} items={items} />;
 }
 
 export function StayAndEat({ d }: { d: Destination }) {
@@ -358,7 +359,7 @@ function VerifiedFacts({ d }: { d: Destination }) {
   if (!facts || Object.keys(facts).length === 0) return null;
 
   return (
-    <Reveal className="facts verified-facts">
+    <Reveal className="facts verified-facts" id={d.id === 'ladakh' ? 'ladakh-field-notes' : undefined}>
       <div className="chapter-bar">
         <div>
           <p className="eyebrow">Chapter IV — Field manual &amp; verified logistics</p>
@@ -538,8 +539,17 @@ export default function DestinationPage({ destination }: { destination: Destinat
   return (
     <>
       <SiteHeader variant="overlay" />
-      <main id="main-content" tabIndex={-1} className="destination-page">
+      <main id="main-content" tabIndex={-1} className={destination.id === 'ladakh' ? 'destination-page editorial-ladakh' : 'destination-page'}>
         <Hero d={destination} />
+        {destination.id === 'ladakh' && (
+          <div className="ladakh-index">
+            <EditorialIndex>
+              <a href="#ladakh-essay">Sense of place <span aria-hidden="true">↓</span></a>
+              <a href="#ladakh-plates">Photographic plates <span aria-hidden="true">↓</span></a>
+              <a href="#ladakh-field-notes">Verified logistics <span aria-hidden="true">↓</span></a>
+            </EditorialIndex>
+          </div>
+        )}
         <OverviewStrip d={destination} />
         <WhyVisit d={destination} />
         <Gallery d={destination} />
@@ -552,7 +562,7 @@ export default function DestinationPage({ destination }: { destination: Destinat
         <TravellerNotes d={destination} />
         <NearbyPlaces d={destination} />
       </main>
-      <SiteFooter />
+      <SiteFooter editorial={destination.id === 'ladakh'} />
     </>
   );
 }

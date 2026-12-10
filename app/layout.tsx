@@ -10,6 +10,7 @@ import { MotionProvider } from '../components/motion/MotionProvider';
 import { SITE_URL } from '../lib/site';
 import './states.css';
 import './explore.css';
+import './editorial-home.css';
 
 const instrumentSerif = localFont({
   src: [

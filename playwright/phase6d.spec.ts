@@ -52,6 +52,32 @@ for (const viewport of viewports) {
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('main')).toBeVisible();
       await assertNoHorizontalOverflow(page);
+      if (route === '/') {
+        const chapters = page.getByRole('navigation', { name: 'On this page' });
+        for (const [label, anchor] of [
+          ['Field dispatches', '#explore'],
+          ['Five Treasures', '#treasures-heading'],
+          ['Regional atlas', '#atlas-heading'],
+        ]) {
+          await expect(chapters.getByRole('link', { name: label })).toHaveAttribute('href', anchor);
+          await expect(page.locator(anchor)).toHaveCount(1);
+        }
+        const dispatches = await page.locator('.cards > article').evaluateAll((cards) =>
+          cards.map((card) => {
+            const { left, top } = card.getBoundingClientRect();
+            return { left, top };
+          }),
+        );
+        expect(dispatches).toHaveLength(3);
+        if (viewport.width <= 767) {
+          expect(dispatches.map(({ left }) => left)).toEqual(Array(3).fill(dispatches[0].left));
+          expect(dispatches[2].top).toBeGreaterThan(dispatches[1].top);
+          expect(dispatches[1].top).toBeGreaterThan(dispatches[0].top);
+        } else {
+          expect(dispatches[1].left).toBeGreaterThan(dispatches[0].left);
+          expect(dispatches[2].left).toBe(dispatches[1].left);
+        }
+      }
       const layout = await page.evaluate(() => {
         const rect = (selector: string) => {
           const element = document.querySelector(selector);
@@ -85,10 +111,16 @@ for (const viewport of viewports) {
           await expect(page.getByText(new RegExp(label, 'i')).first()).toBeVisible();
         }
       }
-      if (viewport.width === 1440 && route === '/') {
+      if ((viewport.width === 1440 || viewport.width === 390) && route === '/') {
         await page.goto('/?motion=off');
-        await page.waitForTimeout(300);
+        await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+        await page.evaluate(() => document.fonts.ready);
         await page.screenshot({ path: `playwright/.artifacts/screenshots/home-${viewport.width}x${viewport.height}.png` });
+        const dispatches = page.locator('#explore');
+        await dispatches.locator('img').evaluateAll(async (images) => {
+          await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
+        });
+        await dispatches.screenshot({ path: `playwright/.artifacts/screenshots/dispatches-${viewport.width}.png` });
       }
       if (viewport.width === 390 && route === '/destinations/ladakh') {
         await page.goto('/destinations/ladakh?motion=off');
@@ -158,4 +190,24 @@ test('reduced motion preference and runtime diagnostics', async ({ page }) => {
 test('default desktop motion initializes Lenis', async ({ page }) => {
   await page.goto('/?motion=on');
   await expect.poll(() => page.evaluate(() => Boolean((window as unknown as { __lenis?: unknown }).__lenis))).toBe(true);
+});
+
+test('mobile chapter selection and Ladakh index work by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const tabs = page.getByRole('tablist', { name: 'Five treasures selector' });
+  const places = tabs.getByRole('tab', { name: /Places/i });
+  const culture = tabs.getByRole('tab', { name: /Culture/i });
+  await places.press('ArrowRight');
+  await expect(culture).toBeFocused();
+  await expect(culture).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('link', { name: /Enter Culture archive/i })).toBeVisible();
+
+  await page.goto('/destinations/ladakh');
+  const plates = page.getByRole('navigation', { name: 'On this page' })
+    .getByRole('link', { name: /Photographic plates/ });
+  await plates.press('Enter');
+  await expect(page).toHaveURL(/#ladakh-plates$/);
+  await expect(page.locator('#ladakh-plates')).toBeInViewport();
 });

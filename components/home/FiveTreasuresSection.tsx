@@ -30,13 +30,19 @@ export default function FiveTreasuresSection({
   const activeItem = items[activeIndex] ?? items[0];
 
   const handleKeyDown = (event: React.KeyboardEvent, index: number) => {
+    let next: number;
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      setActiveIndex((index + 1) % items.length);
+      next = (index + 1) % items.length;
     } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      setActiveIndex((index - 1 + items.length) % items.length);
+      next = (index - 1 + items.length) % items.length;
+    } else if (event.key === 'Home' || event.key === 'End') {
+      next = event.key === 'Home' ? 0 : items.length - 1;
+    } else {
+      return;
     }
+    event.preventDefault();
+    setActiveIndex(next);
+    event.currentTarget.closest('[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   };
 
   if (!activeItem) return null;
@@ -65,9 +71,11 @@ export default function FiveTreasuresSection({
               type="button"
               role="tab"
               aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
               data-treasure={item.slug}
               className={`treasures-mobile-tab${isActive ? ' is-active' : ''}`}
               onClick={() => setActiveIndex(i)}
+              onKeyDown={(event) => handleKeyDown(event, i)}
             >
               <span>0{i + 1}</span> {item.label}
             </button>
@@ -140,6 +148,7 @@ export default function FiveTreasuresSection({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
                   className="treasure-row-trigger"
                   onClick={() => setActiveIndex(i)}
                   onFocus={() => setActiveIndex(i)}

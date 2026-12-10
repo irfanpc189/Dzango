@@ -90,7 +90,10 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
       : [...ordered, ...visible.filter((d) => !ordered.some((o) => o.id === d.id))].slice(0, 3);
 
   return selected.map((d) => {
-    const img = d.images?.[0] ? getImage(d.images[0]) : null;
+    const featureId = d.id === 'cherrapunji'
+      ? d.gallery?.find((id) => id.includes('nohkalikai')) ?? d.images?.[0]
+      : d.images?.[0];
+    const img = featureId ? getImage(featureId) : null;
     return {
       id: d.id,
       title: d.title,
@@ -99,7 +102,8 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
       moodTag: d.moods?.slice(0, 2).join(' / ') || d.treasureTags?.slice(0, 2).join(' / ') || '',
       tagline: d.tagline ?? '',
       status: d.status,
-      image: img ? { file: img.file, alt: img.alt } : null,
+      image: img,
+      licenseText: img ? formatLicense(img.license, img.licenseUrl) : '',
     };
   });
 }

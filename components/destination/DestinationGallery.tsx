@@ -13,7 +13,7 @@ export type GalleryItem = {
   licenseText: string;
 };
 
-export default function DestinationGallery({ items }: { items: GalleryItem[] }) {
+export default function DestinationGallery({ items, id }: { items: GalleryItem[]; id?: string }) {
   const [active, setActive] = useState<number | null>(null);
   const wasOpenRef = useRef(false);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -99,7 +99,7 @@ export default function DestinationGallery({ items }: { items: GalleryItem[] }) 
   const activeItem = active === null ? null : items[active];
 
   return (
-    <Reveal className="destination-gallery">
+    <Reveal className="destination-gallery" id={id}>
       <div className="chapter-bar">
         <div>
           <p className="eyebrow">Photographic plates</p>
