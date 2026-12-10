@@ -65,6 +65,7 @@ export default function HomeClient({
     } catch {}
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (sessionStorage.getItem('dzonga-intro-seen') || reduced || motionOff) {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Synchronize existing state with the browser after hydration.
       setIntro(false);
       return;
     }

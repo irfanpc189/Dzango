@@ -883,3 +883,23 @@ For every future creative implementation:
 Never claim 10/10 solely because automated tests pass.
 
 Technical correctness and creative excellence are separate requirements.
+
+## 24. Phase 6.5 migration candidate
+
+Branch: codex/phase65-next16. Rollback: e5b4fe8d287c6f2974688095376543573d6da65e. A verified Git bundle is saved in the original workspace under .cache/phase65-candidate/foundation.bundle.
+
+The isolated candidate uses Next.js and eslint-config-next 16.5.1, React and React DOM 19.3.1, TypeScript 5.9.3, ESLint 9.39.5 and Node 24.20.0. ESLint 10 conflicts with the current import, JSX accessibility and React plugin peer ranges. ESLint 9 satisfies those ranges but is deprecated in the registry. The targeted cross-spawn update resolves to 7.1.2. Playwright, GSAP and Lenis were retained. Sharp 0.35.6 resolves through Next.js as an optional dependency. No direct Sharp dependency is needed for this preview. Target-platform optimizer behavior still needs validation before deployment.
+
+Both npm audit scopes report zero findings, down from 13 full and two production package findings. That registry result does not cover the [announced December 15 security release](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026). Next.js will publish affected versions and patches at release time. This local migration checkpoint is approved for development. Public deployment and security sign-off remain pending review of the patched release and its advisories.
+
+Destination and state route parameters and metadata now await the framework promises. The build explicitly retains Webpack. ESLint uses flat config with three line-level exceptions for existing browser state synchronization. Playwright waits for the streamed loading landmark to settle before checking the rendered page.
+
+TypeScript, lint, existing tests, all content audits, the production build and all 14 Playwright checks passed. The audit counts are 108 cleared photographs, 173 facts and three published destinations. The build reports 48 static pages in its generation step versus 49 previously. Manifest comparison retained all 46 prior prerender entries and added two internal error entries. The homepage title matched. Homepage HTML script tags account for 202,319 gzip bytes on the baseline and 242,222 on the candidate when each referenced script is compressed independently. This is a like-for-like local estimate, distinct from the old 157 kB framework First Load JS metric.
+
+Representative desktop homepage and mobile Ladakh screenshots were visually compared against the foundation. Composition and gallery alignment matched, with slight image encoding differences. Screenshots reside in playwright/.artifacts/screenshots. Phase 7 is outside this migration.
+
+### Local branch and patch workflow
+
+Keep main at the Phase 6D rollback point and keep codex/phase65-next16 for framework and dependency changes. After owner review, create codex/phase7-editorial from the local migration checkpoint in a separate worktree. Keep creative changes in that branch and land framework patches on the migration branch first. Merge the validated patch into the creative branch and rerun the layout and interaction checks before integration.
+
+When the upstream release appears, confirm the affected versions and patched stable release, update the targeted dependencies and lockfile, rerun both audit scopes, lint, TypeScript, automated tests, the audited production build and all 14 Playwright tests. Keep previews bound to loopback pending security review. No issue-specific mitigation can be verified until upstream publishes the affected features.

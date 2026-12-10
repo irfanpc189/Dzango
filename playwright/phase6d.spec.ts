@@ -49,6 +49,7 @@ for (const viewport of viewports) {
     });
     for (const route of routes) {
       await page.goto(route);
+      await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('main')).toBeVisible();
       await assertNoHorizontalOverflow(page);
       const layout = await page.evaluate(() => {
@@ -147,6 +148,7 @@ test('reduced motion preference and runtime diagnostics', async ({ page }) => {
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
   expect(await page.evaluate(() => Boolean((window as unknown as { __lenis?: unknown }).__lenis))).toBe(false);
+  await expect(page.locator('main')).toHaveCount(1);
   await expect(page.locator('main')).toBeVisible();
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);

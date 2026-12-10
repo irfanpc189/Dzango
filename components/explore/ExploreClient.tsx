@@ -51,6 +51,7 @@ export default function ExploreClient({
   const statusFilter = params.get('status') || 'all';
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Synchronize existing state with the browser after hydration.
     setSearchInput(query);
   }, [query]);
 

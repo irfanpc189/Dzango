@@ -38,6 +38,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const shouldDisable = mediaQuery.matches || motionDisabled;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Synchronize existing state with the browser after hydration.
     setReduced(shouldDisable);
 
     if (shouldDisable) {
@@ -83,7 +84,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   return <MotionContext.Provider value={!reduced}>{children}</MotionContext.Provider>;
 }
 
-export function useGsapSection(ref: React.RefObject<HTMLElement>) {
+export function useGsapSection(ref: React.RefObject<HTMLElement | null>) {
   const motion = useContext(MotionContext);
   useEffect(() => {
     if (!ref.current || !motion) return;
@@ -108,7 +109,7 @@ export function useGsapSection(ref: React.RefObject<HTMLElement>) {
   }, [motion, ref]);
 }
 
-export function useGsapParallax(ref: React.RefObject<HTMLElement>, yPercent = 6) {
+export function useGsapParallax(ref: React.RefObject<HTMLElement | null>, yPercent = 6) {
   const motion = useContext(MotionContext);
   useEffect(() => {
     if (!ref.current || !motion) return;
@@ -139,7 +140,7 @@ export function useGsapParallax(ref: React.RefObject<HTMLElement>, yPercent = 6)
   }, [motion, ref, yPercent]);
 }
 
-export function useGsapImageClip(ref: React.RefObject<HTMLElement>) {
+export function useGsapImageClip(ref: React.RefObject<HTMLElement | null>) {
   const motion = useContext(MotionContext);
   useEffect(() => {
     if (!ref.current || !motion) return;
@@ -176,7 +177,7 @@ export function useGsapImageClip(ref: React.RefObject<HTMLElement>) {
   }, [motion, ref]);
 }
 
-export function useGsapStagger(ref: React.RefObject<HTMLElement>, itemSelector: string) {
+export function useGsapStagger(ref: React.RefObject<HTMLElement | null>, itemSelector: string) {
   const motion = useContext(MotionContext);
   useEffect(() => {
     if (!ref.current || !motion) return;

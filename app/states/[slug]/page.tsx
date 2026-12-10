@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import StatePage from '../../../components/state/StatePage';
 import { getState, states } from '../../../data/states';
 export function generateStaticParams() { return states.map(({ slug }) => ({ slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const state = getState(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const state = getState((await params).slug);
   if (!state) return { title: 'State | DZÖNGA' };
   const title = `${state.name} | DZÖNGA`;
   return {
@@ -17,4 +17,4 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     },
   };
 }
-export default function StateRoute({ params }: { params: { slug: string } }) { const state = getState(params.slug); if (!state) notFound(); return <StatePage state={state} />; }
+export default async function StateRoute({ params }: { params: Promise<{ slug: string }> }) { const state = getState((await params).slug); if (!state) notFound(); return <StatePage state={state} />; }
