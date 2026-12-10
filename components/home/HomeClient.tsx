@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Treasure } from '../../data/destinations';
 import type { ImageRecord } from '../../data/images';
+import { useGsapParallax, useGsapStagger } from '../motion/MotionProvider';
 import IdeaSection from './IdeaSection';
 import RegistryImage from '../images/RegistryImage';
 import SiteHeader from '../layout/SiteHeader';
@@ -54,6 +55,13 @@ export default function HomeClient({
   const [activeTreasure, setActiveTreasure] = useState<Treasure>(
     treasureShowcase[0]?.slug ?? 'places',
   );
+  const heroMediaRef = useRef<HTMLDivElement>(null);
+  const cardsGridRef = useRef<HTMLDivElement>(null);
+  const treasuresListRef = useRef<HTMLDivElement>(null);
+
+  useGsapParallax(heroMediaRef, 6);
+  useGsapStagger(cardsGridRef, '.place-card');
+  useGsapStagger(treasuresListRef, 'a');
 
   useEffect(() => {
     let motionOff = false;
@@ -102,7 +110,7 @@ export default function HomeClient({
         )}
 
         <section id="top" tabIndex={-1} className="hero dark">
-          <div className="hero-image">
+          <div className="hero-image" ref={heroMediaRef}>
             <RegistryImage
               src={heroImage.file}
               alt={heroImage.alt}
@@ -138,7 +146,7 @@ export default function HomeClient({
           </div>
         </section>
 
-        <IdeaSection ladakhImage={ideaImage} licenseText={ideaLicenseText} />
+        <IdeaSection featureImage={ideaImage} licenseText={ideaLicenseText} />
 
         <section id="explore" className="explore">
           <div className="section-top">
@@ -149,7 +157,7 @@ export default function HomeClient({
             Where will you<br />
             <em>go next?</em>
           </h2>
-          <div className="cards">
+          <div className="cards" ref={cardsGridRef}>
             {featured.map((d, i) => (
               <article className={`place-card card-${i}`} key={d.id}>
                 <Link href={`/destinations/${d.id}`}>
@@ -171,16 +179,16 @@ export default function HomeClient({
                     )}
                   </div>
                   <div className="card-meta">
-                    <div>
-                      <h3>
-                        {d.title}
-                        {d.status === 'draft' && (
-                          <span className="draft-badge draft-badge-inline">Draft</span>
-                        )}
-                      </h3>
+                    <h3>
+                      {d.title}
+                      {d.status === 'draft' && (
+                        <span className="draft-badge draft-badge-inline">Draft</span>
+                      )}
+                    </h3>
+                    <div className="card-meta-sub">
                       <p>{d.stateName}{d.regionLabel}</p>
+                      {d.moodTag && <span>{d.moodTag}</span>}
                     </div>
-                    {d.moodTag && <span>{d.moodTag}</span>}
                   </div>
                 </Link>
               </article>
@@ -213,7 +221,7 @@ export default function HomeClient({
               )}
             </div>
 
-            <div className="treasure-list">
+            <div className="treasure-list" ref={treasuresListRef}>
               {treasureShowcase.map((item, i) => (
                 <Link
                   href={`/explore?treasure=${item.slug}`}

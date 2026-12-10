@@ -69,10 +69,16 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
 }
 
 function getTreasureShowcase(visible: Destination[]): TreasureShowcaseItem[] {
+  // Prefer distinct visible destinations (starting with Alleppey / Cherrapunji) before repeating Ladakh hero
+  const preferredOrder = ['alleppey', 'cherrapunji', 'ladakh'];
+  const orderedVisible = [
+    ...preferredOrder.map((id) => visible.find((d) => d.id === id)).filter((d): d is Destination => Boolean(d)),
+    ...visible.filter((d) => !preferredOrder.includes(d.id)),
+  ];
   const usedIds = new Set<string>();
   return TREASURE_LINKS.map((item) => {
-    const matching = visible.filter((d) => (d.treasureTags ?? []).includes(item.slug) && d.images?.[0]);
-    const preferred = matching.find((d) => !usedIds.has(d.id)) ?? matching[0] ?? visible[0];
+    const matching = orderedVisible.filter((d) => (d.treasureTags ?? []).includes(item.slug) && d.images?.[0]);
+    const preferred = matching.find((d) => !usedIds.has(d.id)) ?? matching[0] ?? orderedVisible[0];
     if (preferred) usedIds.add(preferred.id);
     const img = preferred?.images?.[0] ? getImage(preferred.images[0]) : null;
     const stateName = preferred ? getState(preferred.state)?.name ?? preferred.state : 'India';
@@ -110,6 +116,7 @@ function getAtlasRegions(visible: Destination[]): AtlasRegionGroup[] {
 export default function Home() {
   const visible = getVisibleDestinations();
   const hero = getImage('ladakh-pangong-tso-ladakh');
+  const ideaImage = getImage('meghalaya-cherrapunji-waterfall');
   const featured = getFeaturedDestinations(visible);
   const treasureShowcase = getTreasureShowcase(visible);
   const atlasRegions = getAtlasRegions(visible);
@@ -130,8 +137,8 @@ export default function Home() {
       />
       <HomeClient
         heroImage={{ file: hero.file, alt: hero.alt }}
-        ideaImage={hero}
-        ideaLicenseText={formatLicense(hero.license, hero.licenseUrl)}
+        ideaImage={ideaImage}
+        ideaLicenseText={formatLicense(ideaImage.license, ideaImage.licenseUrl)}
         featured={featured}
         treasureShowcase={treasureShowcase}
         atlasRegions={atlasRegions}

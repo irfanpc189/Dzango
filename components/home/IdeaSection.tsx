@@ -1,8 +1,10 @@
 'use client';
 
+import { useRef } from 'react';
 import Link from 'next/link';
 import type { ImageRecord } from '../../data/images';
 import { Reveal } from '../destination/Primitives';
+import { useGsapImageClip } from '../motion/MotionProvider';
 import RegistryImage from '../images/RegistryImage';
 
 const treasures = [
@@ -14,12 +16,14 @@ const treasures = [
 ] as const;
 
 export default function IdeaSection({
-  ladakhImage,
+  featureImage,
   licenseText,
 }: {
-  ladakhImage: ImageRecord;
+  featureImage: ImageRecord;
   licenseText: string;
 }) {
+  const imageWrapRef = useRef<HTMLDivElement>(null);
+  useGsapImageClip(imageWrapRef);
 
   return (
     <Reveal className="idea-chapter">
@@ -31,50 +35,52 @@ export default function IdeaSection({
       </div>
 
       <div className="idea-grid">
-        <div className="idea-headline">
-          <h2>
-            Not a checklist.
-            <br />
-            <em>A deeper way in.</em>
-          </h2>
-        </div>
+        <div className="idea-text-col">
+          <div className="idea-headline">
+            <h2>
+              Not a checklist.
+              <br />
+              <em>A deeper way in.</em>
+            </h2>
+          </div>
 
-        <div className="idea-copy">
-          <p>
-            DZÖNGA is an atlas of places, cultures, food, nature and stories across India, written to help you understand a place before you go.
-          </p>
-          <Link href="/explore" className="idea-cta">
-            Explore the treasures <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="idea-copy">
+            <p>
+              DZÖNGA is an atlas of places, cultures, food, nature and stories across India, written to help you understand a place before you go.
+            </p>
+            <Link href="/explore" className="idea-cta">
+              Explore the treasures <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
 
         <figure className="idea-image">
-          <div className="idea-image-wrapper">
+          <div className="idea-image-wrapper" ref={imageWrapRef}>
             <RegistryImage
-              src={ladakhImage.file}
-              alt={ladakhImage.alt}
+              src={featureImage.file}
+              alt={featureImage.alt}
               width={720}
               height={960}
-              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 35vw, 420px"
+              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 38vw, 480px"
             />
           </div>
           <figcaption>
-            {ladakhImage.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
-            {ladakhImage.sourceUrl ? (
+            {featureImage.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}
+            {featureImage.sourceUrl ? (
               <a
-                href={ladakhImage.sourceUrl}
+                href={featureImage.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {ladakhImage.creator || 'Creator unknown'}
+                {featureImage.creator || 'Creator unknown'}
               </a>
             ) : (
-              <span>{ladakhImage.creator || 'Creator unknown'}</span>
+              <span>{featureImage.creator || 'Creator unknown'}</span>
             )}
             ,{' '}
-            {ladakhImage.licenseUrl ? (
+            {featureImage.licenseUrl ? (
               <a
-                href={ladakhImage.licenseUrl}
+                href={featureImage.licenseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >

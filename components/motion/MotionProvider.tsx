@@ -46,6 +46,12 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     }
     document.documentElement.removeAttribute('data-motion');
 
+    // Preserve native inertial touch scrolling on coarse-pointer mobile devices
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    if (isCoarsePointer) {
+      return;
+    }
+
     const lenis = new Lenis({ autoRaf: false });
     window.__lenis = lenis;
     const onScroll = () => ScrollTrigger.update();
@@ -80,14 +86,120 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 export function useGsapSection(ref: React.RefObject<HTMLElement>) {
   const motion = useContext(MotionContext);
   useEffect(() => {
-    if (!ref.current) return;
+    if (!ref.current || !motion) return;
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (motion) gsap.fromTo(ref.current, { opacity: 0, y: motionTokens.rise.distance }, { opacity: 1, y: 0, duration: motionTokens.durations.card, ease: motionTokens.easings.power2Out, scrollTrigger: { trigger: ref.current, start: 'top 85%' } });
+        gsap.fromTo(
+          ref.current,
+          { opacity: 0.01, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motionTokens.durations.card,
+            ease: motionTokens.easings.power2Out,
+            scrollTrigger: { trigger: ref.current, start: 'top 92%', once: true },
+          },
+        );
       });
       return () => mm.revert();
     }, ref);
     return () => ctx.revert();
   }, [motion, ref]);
+}
+
+export function useGsapParallax(ref: React.RefObject<HTMLElement>, yPercent = 6) {
+  const motion = useContext(MotionContext);
+  useEffect(() => {
+    if (!ref.current || !motion) return;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
+        const target = ref.current?.querySelector('img') ?? ref.current;
+        if (!target) return;
+        gsap.fromTo(
+          target,
+          { yPercent: 0 },
+          {
+            yPercent,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: ref.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+      return () => mm.revert();
+    }, ref);
+    return () => ctx.revert();
+  }, [motion, ref, yPercent]);
+}
+
+export function useGsapImageClip(ref: React.RefObject<HTMLElement>) {
+  const motion = useContext(MotionContext);
+  useEffect(() => {
+    if (!ref.current || !motion) return;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const img = ref.current?.querySelector('img');
+        gsap.fromTo(
+          ref.current,
+          { clipPath: 'inset(8% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.85,
+            ease: motionTokens.easings.power2Out,
+            scrollTrigger: { trigger: ref.current, start: 'top 88%', once: true },
+          },
+        );
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.05 },
+            {
+              scale: 1,
+              duration: 0.95,
+              ease: motionTokens.easings.power2Out,
+              scrollTrigger: { trigger: ref.current, start: 'top 88%', once: true },
+            },
+          );
+        }
+      });
+      return () => mm.revert();
+    }, ref);
+    return () => ctx.revert();
+  }, [motion, ref]);
+}
+
+export function useGsapStagger(ref: React.RefObject<HTMLElement>, itemSelector: string) {
+  const motion = useContext(MotionContext);
+  useEffect(() => {
+    if (!ref.current || !motion) return;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const items = ref.current?.querySelectorAll(itemSelector);
+        if (!items || !items.length) return;
+        gsap.fromTo(
+          items,
+          { opacity: 0.01, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motionTokens.durations.card,
+            stagger: 0.08,
+            ease: motionTokens.easings.power2Out,
+            scrollTrigger: { trigger: ref.current, start: 'top 88%', once: true },
+          },
+        );
+      });
+      return () => mm.revert();
+    }, ref);
+    return () => ctx.revert();
+  }, [motion, ref, itemSelector]);
 }
