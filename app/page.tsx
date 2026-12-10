@@ -6,8 +6,8 @@ import { SITE_URL, TREASURE_LINKS } from '../lib/site';
 import HomeClient, {
   type AtlasRegionGroup,
   type FeaturedHomeCard,
-  type TreasureShowcaseItem,
 } from '../components/home/HomeClient';
+import type { TreasureShowcaseItem } from '../components/home/FiveTreasuresSection';
 
 const FEATURED_ORDER = ['ladakh', 'alleppey', 'cherrapunji'] as const;
 
@@ -17,6 +17,22 @@ const TREASURE_DESCRIPTORS: Record<Treasure, string> = {
   food: 'Regional kitchens shaped by monsoon catch, altitude and spice routes.',
   nature: 'Wetlands, alpine deserts, rainforest roots and biosphere quiet.',
   stories: 'Oral histories, trade crossroads and unhurried ways of belonging.',
+};
+
+const TREASURE_DISPATCHES: Record<Treasure, string> = {
+  places: 'Terrain shapes every settlement: high cold deserts in Ladakh, tidal rice canals in Kerala, and limestone cliff villages above the Bangladesh plains.',
+  culture: 'Where monsoon mist meets highland plateaus, Khasi villages cultivate living root crossings shaped patiently across generations.',
+  food: 'Meals follow water and climate—pearl spot simmered in coconut and kokum along Alleppey lanes, or steaming thukpa after high mountain passes.',
+  nature: 'Wait long enough at Sohra and the clouds part over sheer mossy sandstone cliffs and roaring monsoon cascades.',
+  stories: 'At dusk on Vembanad waters, everyday ferry routines turn canals into quiet arteries of shared memory.',
+};
+
+const TREASURE_PLATE_FRAMING: Record<Treasure, { destOrder: string[]; objectPosition: string }> = {
+  places: { destOrder: ['ladakh', 'alleppey', 'cherrapunji'], objectPosition: '50% 45%' },
+  culture: { destOrder: ['cherrapunji', 'ladakh', 'alleppey'], objectPosition: '90% 24%' },
+  food: { destOrder: ['alleppey', 'ladakh', 'cherrapunji'], objectPosition: '36% 52%' },
+  nature: { destOrder: ['cherrapunji', 'alleppey', 'ladakh'], objectPosition: '88% 66%' },
+  stories: { destOrder: ['alleppey', 'cherrapunji', 'ladakh'], objectPosition: '76% 62%' },
 };
 
 const REGION_GROUPS: Array<{ region: string; slugs: string[] }> = [
@@ -61,7 +77,8 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
       title: d.title,
       stateName: getState(d.state)?.name ?? d.state,
       regionLabel: d.region ? ` · ${d.region}` : '',
-      moodTag: d.moods?.slice(0, 2).join(' / ') || d.tagline || d.treasureTags?.slice(0, 2).join(' / ') || '',
+      moodTag: d.moods?.slice(0, 2).join(' / ') || d.treasureTags?.slice(0, 2).join(' / ') || '',
+      tagline: d.tagline ?? '',
       status: d.status,
       image: img ? { file: img.file, alt: img.alt } : null,
     };
@@ -69,28 +86,34 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
 }
 
 function getTreasureShowcase(visible: Destination[]): TreasureShowcaseItem[] {
-  // Prefer distinct visible destinations (starting with Alleppey / Cherrapunji) before repeating Ladakh hero
-  const preferredOrder = ['alleppey', 'cherrapunji', 'ladakh'];
-  const orderedVisible = [
-    ...preferredOrder.map((id) => visible.find((d) => d.id === id)).filter((d): d is Destination => Boolean(d)),
-    ...visible.filter((d) => !preferredOrder.includes(d.id)),
-  ];
-  const usedIds = new Set<string>();
   return TREASURE_LINKS.map((item) => {
-    const matching = orderedVisible.filter((d) => (d.treasureTags ?? []).includes(item.slug) && d.images?.[0]);
-    const preferred = matching.find((d) => !usedIds.has(d.id)) ?? matching[0] ?? orderedVisible[0];
-    if (preferred) usedIds.add(preferred.id);
+    const framing = TREASURE_PLATE_FRAMING[item.slug];
+    const preferred =
+      framing.destOrder
+        .map((id) => visible.find((d) => d.id === id && d.images?.[0]))
+        .find((d): d is Destination => Boolean(d)) ??
+      visible.find((d) => (d.treasureTags ?? []).includes(item.slug) && d.images?.[0]) ??
+      visible[0];
     const img = preferred?.images?.[0] ? getImage(preferred.images[0]) : null;
     const stateName = preferred ? getState(preferred.state)?.name ?? preferred.state : 'India';
+    const regionsHint = visible
+      .filter((d) => (d.treasureTags ?? []).includes(item.slug))
+      .map((d) => d.title.replace(' (Sohra)', ''))
+      .slice(0, 3)
+      .join(' · ');
+
     return {
       slug: item.slug,
       label: item.label,
       descriptor: TREASURE_DESCRIPTORS[item.slug],
+      dispatch: TREASURE_DISPATCHES[item.slug],
+      regionsHint: regionsHint || 'India Archive',
       previewImage: img
         ? {
             file: img.file,
             alt: img.alt,
-            caption: `${preferred.title} (${stateName})`,
+            caption: `${preferred.title}, ${stateName} (${img.creator || 'Verified Commons'})`,
+            objectPosition: framing.objectPosition,
           }
         : null,
     };
@@ -137,6 +160,7 @@ export default function Home() {
       />
       <HomeClient
         heroImage={{ file: hero.file, alt: hero.alt }}
+        heroCredit={`Photo: ${hero.creator}, ${formatLicense(hero.license, hero.licenseUrl)}`}
         ideaImage={ideaImage}
         ideaLicenseText={formatLicense(ideaImage.license, ideaImage.licenseUrl)}
         featured={featured}

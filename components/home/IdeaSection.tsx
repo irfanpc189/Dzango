@@ -29,39 +29,39 @@ export default function IdeaSection({
     <Reveal className="idea-chapter">
       <div className="idea-topline">
         <div className="idea-label">
-          <p className="eyebrow">The idea</p>
-          <span className="idea-counter">01 — 02</span>
+          <p className="eyebrow">Chapter I — The monograph</p>
+          <span className="idea-counter">Philosophy</span>
         </div>
       </div>
 
       <div className="idea-grid">
         <div className="idea-text-col">
           <div className="idea-headline">
-            <h2>
-              Not a checklist.
-              <br />
-              <em>A deeper way in.</em>
-            </h2>
+            <h2>Not a checklist.</h2>
+            <p className="idea-subhead">
+              <em>A deeper way into India.</em>
+            </p>
           </div>
 
           <div className="idea-copy">
             <p>
-              DZÖNGA is an atlas of places, cultures, food, nature and stories across India, written to help you understand a place before you go.
+              DZÖNGA is an atlas of places, cultures, food, nature and stories across India—researched and photographed to help you understand a place before you set foot there.
             </p>
             <Link href="/explore" className="idea-cta">
-              Explore the treasures <span aria-hidden="true">↗</span>
+              Browse the archive <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
+
+        <div className="idea-spine" aria-hidden="true" />
 
         <figure className="idea-image">
           <div className="idea-image-wrapper" ref={imageWrapRef}>
             <RegistryImage
               src={featureImage.file}
               alt={featureImage.alt}
-              width={720}
-              height={960}
-              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 38vw, 480px"
+              fill
+              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 42vw, 560px"
             />
           </div>
           <figcaption>
@@ -93,16 +93,17 @@ export default function IdeaSection({
         </figure>
       </div>
 
-      <nav className="idea-pills" aria-label="Explore treasures">
-        {treasures.map((t) => (
+      <nav className="idea-index" aria-label="Explore treasures">
+        {treasures.map((t, i) => (
           <Link
             key={t.slug}
             href={`/explore?treasure=${t.slug}`}
-            className="idea-pill"
+            className="idea-index-item"
             data-treasure={t.slug}
           >
+            <span className="idea-index-num">0{i + 1}</span>
             <span className="idea-pill-dot" aria-hidden="true" />
-            <span>{t.label}</span>
+            <span className="idea-index-label">{t.label}</span>
           </Link>
         ))}
       </nav>

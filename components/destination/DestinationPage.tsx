@@ -6,7 +6,7 @@ import { type AltitudeMetric, type Destination, getDestination, type VerifiedFac
 import { formatLicense, getImage } from '../../data/images';
 import { getState } from '../../data/states';
 import DestinationGallery, { type GalleryItem } from './DestinationGallery';
-import { Reveal, SplitHeading } from './Primitives';
+import { Reveal } from './Primitives';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
 
@@ -40,6 +40,16 @@ export function formatAltitudeSummary(value: AltitudeFactValue): string {
   return summary ? `${summary}. ${value.advice}` : value.advice;
 }
 
+const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+function formatMonthRange(months?: number[]): string {
+  if (!months || !months.length) return 'Seasonal window';
+  const sorted = [...months];
+  const first = MONTH_ABBR[(sorted[0] - 1) % 12];
+  const last = MONTH_ABBR[(sorted[sorted.length - 1] - 1) % 12];
+  return first === last ? first : `${first} – ${last}`;
+}
+
 function Hero({ d }: { d: Destination }) {
   const image = d.images?.[0] ? getImage(d.images[0]) : null;
   const stateName = getState(d.state)?.name ?? d.state;
@@ -54,7 +64,7 @@ function Hero({ d }: { d: Destination }) {
           fill
           priority
           sizes="100vw"
-          className="destination-cover"
+          className={d.id === 'cherrapunji' ? 'destination-cover destination-cover-right' : 'destination-cover'}
         />
       ) : (
         process.env.NODE_ENV !== 'production' && (
@@ -65,6 +75,13 @@ function Hero({ d }: { d: Destination }) {
       )}
       <div className="destination-shade" />
       <div className="destination-hero-copy">
+        <nav className="dest-breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/states/${d.state}`}>{stateName}</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{d.title}</span>
+        </nav>
         {d.region ? (
           <p className="eyebrow">
             {d.region === 'Islands' ? 'Islands' : `${d.region} India`} · {d.tier}
@@ -93,6 +110,191 @@ function Hero({ d }: { d: Destination }) {
         )}
       </div>
     </header>
+  );
+}
+
+function OverviewStrip({ d }: { d: Destination }) {
+  const stateName = getState(d.state)?.name ?? d.state;
+  const bestMonths = d.facts?.bestSeason?.value.months;
+  const airport = d.facts?.nearestAirport?.value;
+  const altMetrics = d.facts?.altitude ? getAltitudeMetrics(d.facts.altitude.value) : [];
+  const languages = d.quickFacts?.languages;
+
+  const items: Array<{ label: string; value: string }> = [
+    { label: 'Region', value: d.region ? `${stateName} (${d.region})` : stateName },
+    { label: 'Ideal season', value: bestMonths?.length ? formatMonthRange(bestMonths) : 'See season guide below' },
+    {
+      label: 'Nearest gateway',
+      value: airport ? `${airport.name} (${airport.iata})` : d.facts?.nearestRailway?.value.station ?? 'Overland route',
+    },
+    altMetrics.length
+      ? { label: altMetrics[0].label, value: altMetrics.map((m) => m.elevation).join(' → ') }
+      : { label: languages?.length ? 'Languages' : 'Treasures', value: languages?.length ? languages.join(' · ') : (d.treasureTags ?? []).map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(' · ') || 'Places' },
+  ];
+
+  return (
+    <section className="dest-synopsis" aria-label="Destination synopsis">
+      <div className="dest-synopsis-grid">
+        {items.map((item) => (
+          <div className="dest-synopsis-cell" key={item.label}>
+            <small>{item.label}</small>
+            <strong>{item.value}</strong>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function WhyVisit({ d }: { d: Destination }) {
+  if (!d.whyVisit?.length) return null;
+  const stateName = getState(d.state)?.name ?? d.state;
+
+  return (
+    <Reveal className="why">
+      <div className="why-spread">
+        <div className="why-aside">
+          <p className="eyebrow">Chapter I — The essence</p>
+          <h2>Sense of place</h2>
+          <p className="why-aside-meta">{stateName}</p>
+        </div>
+        <div className="why-list">
+          {d.whyVisit.map((item, i) => (
+            <article key={item}>
+              <span>0{i + 1}</span>
+              <p>{item}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function DestinationInterlude({ d }: { d: Destination }) {
+  const image = d.images?.[0] ? getImage(d.images[0]) : null;
+  if (!image) return null;
+  const quote = d.tagline || `${d.title}, ${getState(d.state)?.name ?? d.state}`;
+  const isCherrapunji = d.id === 'cherrapunji';
+
+  return (
+    <Reveal className="dest-interlude dark">
+      <div className="dest-interlude-media">
+        <RegistryImage
+          src={image.file}
+          alt={image.alt}
+          fill
+          sizes="100vw"
+          className={isCherrapunji ? 'interlude-cover interlude-cover-right' : 'interlude-cover'}
+          style={isCherrapunji ? { objectPosition: '88% 48%' } : { objectPosition: '50% 35%' }}
+        />
+        <div className="dest-interlude-veil" />
+      </div>
+      <div className="dest-interlude-caption">
+        <blockquote>“{quote}”</blockquote>
+        <small className="image-credit">
+          <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
+        </small>
+      </div>
+    </Reveal>
+  );
+}
+
+function ThingsToDo({ d }: { d: Destination }) {
+  const items = d.editorial?.thingsToDo ?? [];
+  if (!items.length && (!d.treasures || !d.treasures.length)) return null;
+  return (
+    <Reveal className="things">
+      <div className="chapter-bar">
+        <div>
+          <p className="eyebrow">Chapter II — Field encounters</p>
+          <h2>Doors into {d.title}</h2>
+        </div>
+        <span className="chapter-count">
+          {items.length ? `0${items.length}`.slice(-2) : `0${d.treasures?.length ?? 0}`.slice(-2)} Curated Notes
+        </span>
+      </div>
+      <div className="treasure-grid">
+        {items.length
+          ? items.map((item, i) => (
+              <article className="treasure-grid-item" key={item.title}>
+                <span>0{i + 1}</span>
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </article>
+            ))
+          : (d.treasures ?? []).map((item, i) => (
+              <article className="treasure-grid-item" key={item}>
+                <span>0{i + 1}</span>
+                <strong>{item}</strong>
+              </article>
+            ))}
+      </div>
+    </Reveal>
+  );
+}
+
+function Gallery({ d }: { d: Destination }) {
+  const items: GalleryItem[] = (d.gallery ?? [])
+    .map((id) => {
+      const image = getImage(id);
+      if (!image) return null;
+      return {
+        id,
+        image,
+        licenseText: formatLicense(image.license, image.licenseUrl),
+      };
+    })
+    .filter((entry): entry is GalleryItem => Boolean(entry));
+
+  if (!items.length) return null;
+  return <DestinationGallery items={items} />;
+}
+
+export function StayAndEat({ d }: { d: Destination }) {
+  const stayAndEat = d.editorial?.stayAndEat ?? d.stayAndEat;
+  if (!stayAndEat) return null;
+  const stay = stayAndEat.stay ?? [];
+  const eat = stayAndEat.eat ?? [];
+  if (!stay.length && !eat.length) return null;
+
+  return (
+    <Reveal className="stay-eat">
+      <div className="chapter-bar">
+        <div>
+          <p className="eyebrow">Chapter III — Stay &amp; table</p>
+          <h2>Where to rest &amp; linger</h2>
+        </div>
+      </div>
+
+      {stay.length > 0 && (
+        <div className="stay-eat-group">
+          <h3 className="stay-eat-heading">Where to stay</h3>
+          <div className="stay-eat-grid">
+            {stay.map((item) => (
+              <article key={item.title} className="stay-eat-card">
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {eat.length > 0 && (
+        <div className="stay-eat-group">
+          <h3 className="stay-eat-heading">Regional kitchen</h3>
+          <div className="stay-eat-grid">
+            {eat.map((item) => (
+              <article key={item.title} className="stay-eat-card">
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+    </Reveal>
   );
 }
 
@@ -136,7 +338,7 @@ function QuickFacts({ d }: { d: Destination }) {
 
   return (
     <Reveal className="facts quick-facts">
-      <p className="eyebrow">Quick facts</p>
+      <p className="eyebrow">At a glance — Basics</p>
       <div className="facts-grid">
         {basics.map(([label, value]) => (
           <div key={label}>
@@ -155,7 +357,12 @@ function VerifiedFacts({ d }: { d: Destination }) {
 
   return (
     <Reveal className="facts verified-facts">
-      <p className="eyebrow">Verified travel facts</p>
+      <div className="chapter-bar">
+        <div>
+          <p className="eyebrow">Chapter IV — Field manual &amp; verified logistics</p>
+          <h2>Plan with verified certainty</h2>
+        </div>
+      </div>
       <div className="facts-grid">
         <FactCard label="Best season" fact={facts.bestSeason} text={facts.bestSeason?.value.summary ?? ''} />
         <FactCard label="Nearest airport" fact={facts.nearestAirport} text={facts.nearestAirport ? (facts.nearestAirport.value.summary ? `${facts.nearestAirport.value.name} (${facts.nearestAirport.value.iata}). ${facts.nearestAirport.value.summary}` : `${facts.nearestAirport.value.name}${facts.nearestAirport.value.city ? `, ${facts.nearestAirport.value.city}` : ''} (${facts.nearestAirport.value.iata})`) : ''} />
@@ -164,133 +371,6 @@ function VerifiedFacts({ d }: { d: Destination }) {
         <FactCard label="Permits" fact={facts.permits} text={facts.permits?.value.summary ?? ''} />
         <FactCard label="Altitude" fact={facts.altitude} text={facts.altitude ? formatAltitudeSummary(facts.altitude.value) : ''} />
       </div>
-    </Reveal>
-  );
-}
-
-function WhyVisit({ d }: { d: Destination }) {
-  return d.whyVisit?.length ? (
-    <Reveal className="why">
-      <div className="why-spread">
-        <div className="why-aside">
-          <p className="eyebrow">Why visit</p>
-          <SplitHeading>
-            <h2>Come for the<br /><em>space to notice.</em></h2>
-          </SplitHeading>
-        </div>
-        <div className="why-list">
-          {d.whyVisit.map((item, i) => (
-            <article key={item}>
-              <span>0{i + 1}</span>
-              <p>{item}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </Reveal>
-  ) : null;
-}
-
-function HowToReach({ d }: { d: Destination }) {
-  const airport = d.facts?.nearestAirport;
-  const rail = d.facts?.nearestRailway;
-  return airport || rail ? (
-    <Reveal className="guide">
-      <p className="eyebrow">How to reach</p>
-      <h2>Arrive<br /><em>with intention.</em></h2>
-      <div className="facts-grid">
-        <FactCard label="Nearest airport" fact={airport} text={airport ? (airport.value.summary ? `${airport.value.name} (${airport.value.iata}). ${airport.value.summary}` : `${airport.value.name}${airport.value.city ? `, ${airport.value.city}` : ''} (${airport.value.iata})`) : ''} />
-        <FactCard label="Nearest railhead" fact={rail} text={rail?.value.summary || rail?.value.station || ''} />
-      </div>
-    </Reveal>
-  ) : null;
-}
-
-function ThingsToDo({ d }: { d: Destination }) {
-  const items = d.editorial?.thingsToDo ?? [];
-  if (!items.length && (!d.treasures || !d.treasures.length)) return null;
-  return (
-    <Reveal className="things">
-      <p className="eyebrow">Things to do</p>
-      <h2>Many doors<br /><em>in.</em></h2>
-      <div className="treasure-list">
-        {items.length
-          ? items.map((item, i) => (
-              <div key={item.title}>
-                <span>0{i + 1}</span>
-                <strong>{item.title}</strong>
-                <p>{item.body}</p>
-              </div>
-            ))
-          : (d.treasures ?? []).map((item, i) => (
-              <div key={item}>
-                <span>0{i + 1}</span>
-                <strong>{item}</strong>
-              </div>
-            ))}
-      </div>
-    </Reveal>
-  );
-}
-
-function Gallery({ d }: { d: Destination }) {
-  const items: GalleryItem[] = (d.gallery ?? [])
-    .map((id) => {
-      const image = getImage(id);
-      if (!image) return null;
-      return {
-        id,
-        image,
-        licenseText: formatLicense(image.license, image.licenseUrl),
-      };
-    })
-    .filter((entry): entry is GalleryItem => Boolean(entry));
-
-  if (!items.length) return null;
-  return <DestinationGallery items={items} />;
-}
-
-function Reels() { return null; }
-
-export function StayAndEat({ d }: { d: Destination }) {
-  const stayAndEat = d.editorial?.stayAndEat ?? d.stayAndEat;
-  if (!stayAndEat) return null;
-  const stay = stayAndEat.stay ?? [];
-  const eat = stayAndEat.eat ?? [];
-  if (!stay.length && !eat.length) return null;
-
-  return (
-    <Reveal className="stay-eat">
-      <p className="eyebrow">Stay and eat</p>
-      <h2>Rest and<br /><em>replenish.</em></h2>
-
-      {stay.length > 0 && (
-        <div className="stay-eat-group">
-          <h3 className="stay-eat-heading">Where to stay</h3>
-          <div className="stay-eat-grid">
-            {stay.map((item) => (
-              <article key={item.title} className="stay-eat-card">
-                <strong>{item.title}</strong>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {eat.length > 0 && (
-        <div className="stay-eat-group">
-          <h3 className="stay-eat-heading">Food specialties</h3>
-          <div className="stay-eat-grid">
-            {eat.map((item) => (
-              <article key={item.title} className="stay-eat-card">
-                <strong>{item.title}</strong>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
     </Reveal>
   );
 }
@@ -305,13 +385,12 @@ export function PracticalGuide({ d }: { d: Destination }) {
 
   return (
     <Reveal className="practical-guide">
-      <p className="eyebrow">Practical guide</p>
-      <h2>Plan<br /><em>with certainty.</em></h2>
+      <p className="eyebrow">Advisories &amp; access</p>
       <div className="practical-grid">
         {permits && (
           <article className="practical-card">
             <small>Permits</small>
-            <h3>Protected & Inner Areas</h3>
+            <h3>Protected &amp; Inner Areas</h3>
             <p>{permits.value.summary}</p>
             {permits.note && <p className="practical-note">{permits.note}</p>}
             <div className="practical-sources">
@@ -327,7 +406,7 @@ export function PracticalGuide({ d }: { d: Destination }) {
         {altitude && (
           <article className="practical-card altitude-card">
             <small>Altitude warning</small>
-            <h3>High Altitude & Acclimatisation</h3>
+            <h3>High Altitude &amp; Acclimatisation</h3>
             <div className="altitude-metrics">
               {getAltitudeMetrics(altitude.value).map((metric) => (
                 <div key={metric.label}>
@@ -351,8 +430,8 @@ export function PracticalGuide({ d }: { d: Destination }) {
 
         {guide?.acclimatisation && (
           <article className="practical-card altitude-card">
-            <small>Stay duration & pace</small>
-            <h3>Pacing & Acclimatisation</h3>
+            <small>Stay duration &amp; pace</small>
+            <h3>Pacing &amp; Acclimatisation</h3>
             <p className="altitude-advice">
               <strong>Recommended pace:</strong> {guide.acclimatisation}
             </p>
@@ -361,7 +440,7 @@ export function PracticalGuide({ d }: { d: Destination }) {
 
         {(roads || guide?.houseboatAccess || guide?.ferryRoutes) && (
           <article className="practical-card access-card">
-            <small>Ground & water access</small>
+            <small>Ground &amp; water access</small>
             <h3>{d.id === 'alleppey' ? 'Road & backwater connectivity' : 'Roads & local transit'}</h3>
             {roads && (
               <div className="practical-subitem">
@@ -402,8 +481,7 @@ export function TravellerNotes({ d }: { d: Destination }) {
 
   return (
     <Reveal className="traveller-notes">
-      <p className="eyebrow">Traveller notes</p>
-      <h2>Travel<br /><em>with care.</em></h2>
+      <p className="eyebrow">Etiquette &amp; preparedness</p>
       <div className="traveller-notes-grid">
         {notes.map((note, i) => (
           <article key={note.title} className="traveller-note-card">
@@ -417,16 +495,18 @@ export function TravellerNotes({ d }: { d: Destination }) {
   );
 }
 
-function Videos() { return null; }
-
 function NearbyPlaces({ d }: { d: Destination }) {
   const places = d.editorial?.nearby ?? [];
   if (!places.length) return null;
   const isProd = process.env.NODE_ENV === 'production';
   return (
     <Reveal className="nearby-places">
-      <p className="eyebrow">Nearby places</p>
-      <h2>Keep<br /><em>going.</em></h2>
+      <div className="chapter-bar">
+        <div>
+          <p className="eyebrow">Further afield</p>
+          <h2>Adjacent corridors &amp; halts</h2>
+        </div>
+      </div>
       <div className="nearby-grid">
         {places.map(({ id, blurb }) => {
           const dest = getDestination(id);
@@ -458,17 +538,16 @@ export default function DestinationPage({ destination }: { destination: Destinat
       <SiteHeader variant="overlay" />
       <main id="main-content" tabIndex={-1} className="destination-page">
         <Hero d={destination} />
-        <QuickFacts d={destination} />
-        <VerifiedFacts d={destination} />
+        <OverviewStrip d={destination} />
         <WhyVisit d={destination} />
-        <HowToReach d={destination} />
-        <ThingsToDo d={destination} />
+        <DestinationInterlude d={destination} />
         <Gallery d={destination} />
-        <Reels />
+        <ThingsToDo d={destination} />
         <StayAndEat d={destination} />
+        <VerifiedFacts d={destination} />
+        <QuickFacts d={destination} />
         <PracticalGuide d={destination} />
         <TravellerNotes d={destination} />
-        <Videos />
         <NearbyPlaces d={destination} />
       </main>
       <SiteFooter />

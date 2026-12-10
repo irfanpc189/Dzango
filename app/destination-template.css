@@ -8,6 +8,10 @@
   object-fit: cover;
   transition: transform 0.8s cubic-bezier(.22,1,.36,1), filter 0.4s ease;
 }
+.destination-cover-right {
+  transform: scale(1.46);
+  transform-origin: 96% 48%;
+}
 @media (prefers-reduced-motion: reduce) {
   .destination-cover { transition: none !important; transform: none !important; }
 }
@@ -16,8 +20,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(24, 27, 26, 0.86) 0%, rgba(24, 27, 26, 0.54) 58%, rgba(24, 27, 26, 0.25) 100%),
-    linear-gradient(0deg, rgba(24, 27, 26, 0.84) 0%, rgba(24, 27, 26, 0) 60%);
+    linear-gradient(90deg, rgba(24, 27, 26, 0.86) 0%, rgba(24, 27, 26, 0.46) 54%, rgba(24, 27, 26, 0.14) 100%),
+    linear-gradient(0deg, rgba(24, 27, 26, 0.88) 0%, rgba(24, 27, 26, 0.14) 50%, rgba(24, 27, 26, 0) 70%);
 }
 .destination-hero-copy {
   position: relative;
@@ -26,6 +30,25 @@
   max-width: var(--container-max);
   margin-inline: auto;
 }
+.dest-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 18px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(239, 231, 214, 0.78);
+}
+.dest-breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--ivory);
+}
+.dest-breadcrumb a:hover { color: var(--saffron); }
 .image-credit {
   font-family: var(--font-sans);
   font-size: 11px;
@@ -36,7 +59,9 @@
 }
 .image-credit a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Section Shared Containers */
+/* Shared Chapter Bar & Section Shared Containers */
+.dest-synopsis > *,
+.dest-interlude-caption,
 .things > *,
 .destination-gallery > *,
 .nearby-places > *,
@@ -47,49 +72,156 @@
   max-width: var(--container-max);
   margin-inline: auto;
 }
+.dest-synopsis {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 28px var(--gutter-page);
+  border-top: 1px solid var(--line);
+}
+.dest-synopsis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px var(--grid-gap);
+}
+.dest-synopsis-cell {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.dest-synopsis-cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.dest-synopsis-cell small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .14em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.dest-synopsis-cell strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 1.5vw, 22px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
 
-/* Things to Do (Editorial Showcase Heading) */
+/* Panoramic Photographic Interlude */
+.dest-interlude {
+  position: relative;
+  min-height: clamp(340px, 48vh, 500px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px var(--gutter-page);
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+.dest-interlude-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.interlude-cover {
+  object-fit: cover;
+  transform: scale(1.04);
+}
+.interlude-cover-right {
+  transform: scale(1.36);
+  transform-origin: 90% 48%;
+}
+.dest-interlude-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(24, 27, 26, 0.88) 0%, rgba(24, 27, 26, 0.25) 55%, rgba(24, 27, 26, 0.14) 100%);
+}
+.dest-interlude-caption {
+  position: relative;
+  z-index: 1;
+}
+.dest-interlude-caption blockquote {
+  margin: 0 0 12px;
+  font: 400 italic clamp(24px, 3vw, 44px)/1.18 var(--font-serif);
+  color: var(--ivory);
+  max-width: 28ch;
+}
+
+.chapter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 3.5vw, 48px);
+}
+.chapter-bar h2 {
+  font: 400 clamp(32px, 4.2vw, 60px)/1.0 var(--font-serif);
+  letter-spacing: -.018em;
+  margin: 12px 0 0;
+  color: var(--ink);
+}
+.chapter-count {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* Things to Do (2-Column Architectural Folio Grid) */
 .things {
   padding: var(--space-sec-major) var(--gutter-page);
   background: var(--paper);
   color: var(--ink);
   border-top: 1px solid var(--line);
 }
-.things h2, .destination-gallery h2 {
-  font: 400 clamp(36px, 5vw, 72px)/.96 var(--font-serif);
-  letter-spacing: -.02em;
+.destination-gallery h2 {
+  font: 400 clamp(32px, 4.2vw, 60px)/1.0 var(--font-serif);
+  letter-spacing: -.018em;
   margin: 14px 0 clamp(32px, 4vw, 56px);
   color: var(--ink);
 }
-.things .treasure-list {
-  margin-top: 24px;
+.treasure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--grid-gap);
   border-top: 1px solid var(--line);
 }
-.things .treasure-list > div {
+.treasure-grid-item {
   display: grid;
   grid-template-columns: var(--index-col) 1fr;
-  padding: 24px 0;
+  align-content: start;
+  padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
-.things .treasure-list strong {
-  font: 400 clamp(26px, 3.8vw, 48px)/1.06 var(--font-serif);
-  color: var(--ink);
-}
-.things .treasure-list span {
+.treasure-grid-item span {
   font-family: var(--font-sans);
   font-size: 12px;
   letter-spacing: .12em;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--green);
+  padding-top: 8px;
 }
-.things .treasure-list > div p {
+.treasure-grid-item strong {
+  font: 400 clamp(24px, 2.5vw, 34px)/1.12 var(--font-serif);
+  color: var(--ink);
+}
+.treasure-grid-item p {
   grid-column: 2;
   margin: 10px 0 0;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.62;
-  color: var(--ink);
-  max-width: 62ch;
+  color: var(--muted);
+  max-width: 48ch;
 }
 
 /* Gallery (Limestone Sand Ground) & Nearby Places */
@@ -101,28 +233,18 @@
 }
 .nearby-places {
   padding: var(--space-sec-compact) var(--gutter-page) var(--space-sec-major);
-  background: var(--paper);
+  background: var(--sand);
   color: var(--ink);
   border-top: 1px solid var(--line);
 }
-.nearby-places h2,
-.practical-guide h2,
-.traveller-notes h2 {
-  font: 400 clamp(28px, 3.2vw, 46px)/1.04 var(--font-serif);
-  letter-spacing: -.015em;
-  margin: 14px 0 clamp(28px, 3.5vw, 48px);
-  color: var(--ink);
-}
-.stay-eat h2 {
-  font: 400 clamp(36px, 5vw, 68px)/.98 var(--font-serif);
-  letter-spacing: -.02em;
-  margin: 14px 0 clamp(28px, 3.5vw, 48px);
-  color: var(--ink);
-}
-
-.gallery-grid, .nearby-grid {
+.gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  gap: var(--grid-gap);
+}
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--grid-gap);
 }
 .gallery-image {
@@ -444,11 +566,23 @@
 }
 
 @media (max-width: 1023px) {
+  .dest-synopsis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dest-synopsis-cell:nth-child(3) { border-left: 0; padding-left: 0; }
+  .nearby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .traveller-note-card { grid-template-columns: var(--index-col) 1fr; gap: 10px 16px; }
   .traveller-note-card p { grid-column: 2; }
 }
 @media (max-width: 767px) {
   .destination-hero-image { min-height: 75svh; }
-  .things .treasure-list > div { grid-template-columns: var(--index-col) 1fr; }
+  .dest-synopsis-grid { grid-template-columns: 1fr; gap: 14px; }
+  .dest-synopsis-cell {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .dest-synopsis-cell:first-child { border-top: 0; padding-top: 0; }
+  .dest-interlude { min-height: 300px; padding: 32px var(--gutter-page); }
+  .treasure-grid { grid-template-columns: 1fr; }
   .gallery-grid, .nearby-grid, .practical-grid { grid-template-columns: 1fr; }
 }

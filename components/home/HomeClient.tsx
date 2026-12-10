@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import type { Treasure } from '../../data/destinations';
 import type { ImageRecord } from '../../data/images';
 import { useGsapParallax, useGsapStagger } from '../motion/MotionProvider';
 import IdeaSection from './IdeaSection';
+import FiveTreasuresSection, { type TreasureShowcaseItem } from './FiveTreasuresSection';
 import RegistryImage from '../images/RegistryImage';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
@@ -16,15 +16,9 @@ export type FeaturedHomeCard = {
   stateName: string;
   regionLabel: string;
   moodTag: string;
+  tagline: string;
   status: 'draft' | 'published';
   image: { file: string; alt: string } | null;
-};
-
-export type TreasureShowcaseItem = {
-  slug: Treasure;
-  label: string;
-  descriptor: string;
-  previewImage: { file: string; alt: string; caption: string } | null;
 };
 
 export type AtlasRegionGroup = {
@@ -38,6 +32,7 @@ export type AtlasRegionGroup = {
 
 export default function HomeClient({
   heroImage,
+  heroCredit,
   ideaImage,
   ideaLicenseText,
   featured,
@@ -45,6 +40,7 @@ export default function HomeClient({
   atlasRegions,
 }: {
   heroImage: { file: string; alt: string };
+  heroCredit: string;
   ideaImage: ImageRecord;
   ideaLicenseText: string;
   featured: FeaturedHomeCard[];
@@ -52,16 +48,12 @@ export default function HomeClient({
   atlasRegions: AtlasRegionGroup[];
 }) {
   const [intro, setIntro] = useState(true);
-  const [activeTreasure, setActiveTreasure] = useState<Treasure>(
-    treasureShowcase[0]?.slug ?? 'places',
-  );
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const heroMediaRef = useRef<HTMLDivElement>(null);
   const cardsGridRef = useRef<HTMLDivElement>(null);
-  const treasuresListRef = useRef<HTMLDivElement>(null);
 
   useGsapParallax(heroMediaRef, 6);
   useGsapStagger(cardsGridRef, '.place-card');
-  useGsapStagger(treasuresListRef, 'a');
 
   useEffect(() => {
     let motionOff = false;
@@ -79,19 +71,36 @@ export default function HomeClient({
     const timer = window.setTimeout(() => {
       sessionStorage.setItem('dzonga-intro-seen', '1');
       setIntro(false);
-      document.getElementById('top')?.focus();
-    }, 2350);
+    }, 2000);
     return () => window.clearTimeout(timer);
   }, []);
 
   const skip = () => {
     sessionStorage.setItem('dzonga-intro-seen', '1');
     setIntro(false);
-    document.getElementById('top')?.focus();
   };
 
-  const currentTreasure =
-    treasureShowcase.find((item) => item.slug === activeTreasure) ?? treasureShowcase[0];
+  const handleCardScroll = () => {
+    const el = cardsGridRef.current;
+    if (!el || !el.children.length) return;
+    const firstChild = el.children[0] as HTMLElement | undefined;
+    if (!firstChild) return;
+    const step = firstChild.offsetWidth + 20;
+    if (step <= 0) return;
+    const idx = Math.max(0, Math.min(featured.length - 1, Math.round(el.scrollLeft / step)));
+    setActiveCardIndex(idx);
+  };
+
+  const scrollFeaturedTo = (targetIdx: number) => {
+    const el = cardsGridRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(featured.length - 1, targetIdx));
+    const child = el.children[clamped] as HTMLElement | undefined;
+    if (child) {
+      el.scrollTo({ left: child.offsetLeft - el.offsetLeft, behavior: 'smooth' });
+      setActiveCardIndex(clamped);
+    }
+  };
 
   return (
     <>
@@ -121,7 +130,7 @@ export default function HomeClient({
           </div>
           <div className="hero-inner">
             <div className="hero-kicker">
-              A living atlas of India <span>—</span> 01 / 05
+              Volume I · Living Atlas <span>—</span> 36 States &amp; Territories
             </div>
             <h1>
               Five treasures.<br />
@@ -137,7 +146,10 @@ export default function HomeClient({
             </div>
             <div className="hero-meta-bar">
               <div className="hero-credit">
-                <Link href="/credits">Photo credits ↗</Link>
+                <Link href="/credits">{heroCredit} ↗</Link>
+              </div>
+              <div className="hero-coords" aria-hidden="true">
+                33°45&apos;N 78°40&apos;E · Pangong Tso, Ladakh
               </div>
               <div className="scroll-note">
                 Scroll to wander <span aria-hidden="true">↓</span>
@@ -150,106 +162,107 @@ export default function HomeClient({
 
         <section id="explore" className="explore">
           <div className="section-top">
-            <p className="eyebrow">Start anywhere</p>
+            <p className="eyebrow">Chapter II — Featured dispatches</p>
             <Link href="/explore">View all places ↗</Link>
           </div>
-          <h2>
-            Where will you<br />
-            <em>go next?</em>
-          </h2>
-          <div className="cards" ref={cardsGridRef}>
-            {featured.map((d, i) => (
-              <article className={`place-card card-${i}`} key={d.id}>
-                <Link href={`/destinations/${d.id}`}>
-                  <div className="place-image">
-                    {d.image && (
-                      <RegistryImage
-                        src={d.image.file}
-                        alt={d.image.alt}
-                        fill
-                        sizes="(max-width: 767px) 80vw, 33vw"
-                      />
-                    )}
-                    <span className="card-number">0{i + 1}</span>
-                    <span className="card-arrow" aria-hidden="true">↗</span>
-                    {d.status === 'draft' && (
-                      <span className="draft-badge" style={{ position: 'absolute', top: 14, right: 48, zIndex: 2 }}>
-                        Draft
-                      </span>
-                    )}
-                  </div>
-                  <div className="card-meta">
-                    <h3>
-                      {d.title}
-                      {d.status === 'draft' && (
-                        <span className="draft-badge draft-badge-inline">Draft</span>
-                      )}
-                    </h3>
-                    <div className="card-meta-sub">
-                      <p>{d.stateName}{d.regionLabel}</p>
-                      {d.moodTag && <span>{d.moodTag}</span>}
-                    </div>
-                  </div>
-                </Link>
-              </article>
-            ))}
+          <div className="explore-lead-row">
+            <h2>
+              Where will you <em>wander</em> next?
+            </h2>
+            <p className="explore-lead-note">
+              Three verified chapters open today across the high cold desert, coastal backwaters, and rainforest plateaus.
+            </p>
           </div>
-        </section>
 
-        <section className="treasures dark" aria-labelledby="treasures-heading">
-          <div className="treasures-split">
-            <div className="treasures-sticky">
-              <p className="eyebrow">The five treasures</p>
-              <h2 id="treasures-heading">
-                Every place<br />
-                <em>has many doors.</em>
-              </h2>
-              {currentTreasure?.previewImage && (
-                <div className="treasure-preview" aria-live="polite">
-                  <div className="treasure-preview-frame">
-                    <RegistryImage
-                      src={currentTreasure.previewImage.file}
-                      alt={currentTreasure.previewImage.alt}
-                      fill
-                      sizes="(max-width: 1023px) 100vw, 40vw"
-                    />
-                  </div>
-                  <p className="treasure-preview-caption">
-                    {currentTreasure.label} — {currentTreasure.previewImage.caption}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="treasure-list" ref={treasuresListRef}>
-              {treasureShowcase.map((item, i) => (
-                <Link
-                  href={`/explore?treasure=${item.slug}`}
-                  key={item.slug}
-                  data-treasure={item.slug}
-                  onMouseEnter={() => setActiveTreasure(item.slug)}
-                  onFocus={() => setActiveTreasure(item.slug)}
-                >
-                  <span>0{i + 1}</span>
-                  <div>
-                    <strong>{item.label}</strong>
-                    <small>{item.descriptor}</small>
-                  </div>
-                  <i aria-hidden="true">↗</i>
-                </Link>
+          <div className="cards-viewport">
+            <div
+              className="cards"
+              ref={cardsGridRef}
+              onScroll={handleCardScroll}
+              aria-label="Featured destinations carousel"
+            >
+              {featured.map((d, i) => (
+                <article className={`place-card card-${i}${i === 0 ? ' place-card-lead' : ''}`} key={d.id}>
+                  <Link href={`/destinations/${d.id}`}>
+                    <div className="place-image">
+                      {d.image && (
+                        <RegistryImage
+                          src={d.image.file}
+                          alt={d.image.alt}
+                          fill
+                          loading="eager"
+                          sizes={i === 0 ? '(max-width: 1023px) 80vw, 48vw' : '(max-width: 1023px) 80vw, 24vw'}
+                        />
+                      )}
+                      <span className="card-number">0{i + 1}</span>
+                      <span className="card-arrow" aria-hidden="true">↗</span>
+                      {d.status === 'draft' && (
+                        <span className="draft-badge" style={{ position: 'absolute', top: 14, right: 48, zIndex: 2 }}>
+                          Draft
+                        </span>
+                      )}
+                    </div>
+                    <div className="card-meta">
+                      <h3>
+                        {d.title}
+                        {d.status === 'draft' && (
+                          <span className="draft-badge draft-badge-inline">Draft</span>
+                        )}
+                      </h3>
+                      {i === 0 && d.tagline && (
+                        <p className="card-lead-tagline">{d.tagline}</p>
+                      )}
+                      <div className="card-meta-sub">
+                        <p>{d.stateName}{d.regionLabel}</p>
+                        {d.moodTag && <span>{d.moodTag}</span>}
+                      </div>
+                    </div>
+                  </Link>
+                </article>
               ))}
             </div>
+
+            {featured.length > 1 && (
+              <div className="cards-pager" aria-label="Featured carousel controls">
+                <span className="cards-counter">
+                  0{activeCardIndex + 1} / 0{featured.length}
+                </span>
+                <div className="cards-track" aria-hidden="true">
+                  <div
+                    className="cards-track-fill"
+                    style={{ width: `${((activeCardIndex + 1) / featured.length) * 100}%` }}
+                  />
+                </div>
+                <div className="cards-pager-btns">
+                  <button
+                    type="button"
+                    aria-label="Previous destination"
+                    disabled={activeCardIndex === 0}
+                    onClick={() => scrollFeaturedTo(activeCardIndex - 1)}
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next destination"
+                    disabled={activeCardIndex === featured.length - 1}
+                    onClick={() => scrollFeaturedTo(activeCardIndex + 1)}
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </section>
+
+        <FiveTreasuresSection items={treasureShowcase} />
 
         <section className="atlas-preview" aria-labelledby="atlas-heading">
           <div className="atlas-preview-header">
             <div>
-              <p className="eyebrow">36 states &amp; union territories</p>
-              <h2 id="atlas-heading">
-                North passes to<br />
-                <em>southern waters.</em>
-              </h2>
+              <p className="eyebrow">Chapter IV — 36 states &amp; union territories</p>
+              <h2 id="atlas-heading">Atlas of India by region</h2>
             </div>
             <Link className="atlas-all-link" href="/states">
               Browse all 36 regions ↗
