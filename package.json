@@ -21,7 +21,8 @@
     "images:fetch": "tsx scripts/fetch-commons-images.ts",
     "build": "npm run audit:images && npm run audit:facts && npm run audit:publish && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@types/node": "^20.14.12",
@@ -35,6 +36,7 @@
     "typescript": "^5.5.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.5",
     "tsx": "^4.23.15"

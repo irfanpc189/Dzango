@@ -20,19 +20,38 @@ const TREASURE_DESCRIPTORS: Record<Treasure, string> = {
 };
 
 const TREASURE_DISPATCHES: Record<Treasure, string> = {
-  places: 'Terrain shapes every settlement: high cold deserts in Ladakh, tidal rice canals in Kerala, and limestone cliff villages above the Bangladesh plains.',
-  culture: 'Where monsoon mist meets highland plateaus, Khasi villages cultivate living root crossings shaped patiently across generations.',
-  food: 'Meals follow water and climate—pearl spot simmered in coconut and kokum along Alleppey lanes, or steaming thukpa after high mountain passes.',
-  nature: 'Wait long enough at Sohra and the clouds part over sheer mossy sandstone cliffs and roaring monsoon cascades.',
-  stories: 'At dusk on Vembanad waters, everyday ferry routines turn canals into quiet arteries of shared memory.',
+  places: 'Terrain shapes settlements across extremes: high cold deserts in Ladakh, tidal rice canals in Kerala, and sandstone escarpments in Meghalaya.',
+  culture: 'Twelve-storey monastic walls at Thiksey overlook Indus poplars—whitewashed courtyards, prayer flags and gilded chapels alive with daily ritual.',
+  food: 'Meals follow water and climate—aboard timber kettuvallam houseboats and canal kitchens, fresh pearl spot meets coconut, kokum and mountain barley broth.',
+  nature: 'Wait long enough at Sohra and clouds part over Nohkalikai’s 340-metre plunge pool and forested plateau cliffs.',
+  stories: 'In Nongriat’s wet valleys, Khasi communities train living Ficus roots across streams over decades into bridges that carry generations.',
 };
 
-const TREASURE_PLATE_FRAMING: Record<Treasure, { destOrder: string[]; objectPosition: string }> = {
-  places: { destOrder: ['ladakh', 'alleppey', 'cherrapunji'], objectPosition: '50% 45%' },
-  culture: { destOrder: ['cherrapunji', 'ladakh', 'alleppey'], objectPosition: '90% 24%' },
-  food: { destOrder: ['alleppey', 'ladakh', 'cherrapunji'], objectPosition: '36% 52%' },
-  nature: { destOrder: ['cherrapunji', 'alleppey', 'ladakh'], objectPosition: '88% 66%' },
-  stories: { destOrder: ['alleppey', 'cherrapunji', 'ladakh'], objectPosition: '76% 62%' },
+const TREASURE_PLATE_TARGETS: Record<
+  Treasure,
+  { preferredImageId: string; ownerId: string; objectPosition: string }
+> = {
+  places: { preferredImageId: 'ladakh-pangong-tso-ladakh', ownerId: 'ladakh', objectPosition: '50% 45%' },
+  culture: {
+    preferredImageId: 'ladakh-thikse-monastery-leh-jammu-and-kashmir-han004-94619069',
+    ownerId: 'ladakh',
+    objectPosition: '50% 42%',
+  },
+  food: {
+    preferredImageId: 'kerala-alleppey-alleppey-boat-houses-90449257',
+    ownerId: 'alleppey',
+    objectPosition: '50% 62%',
+  },
+  nature: {
+    preferredImageId: 'meghalaya-cherrapunji-nohkalikai-falls-v2-wiki-103764866',
+    ownerId: 'cherrapunji',
+    objectPosition: '50% 50%',
+  },
+  stories: {
+    preferredImageId: 'meghalaya-cherrapunji-living-root-bridges-of-nongriat-village-in-east-khasi-hills-district-meg-56351901',
+    ownerId: 'cherrapunji',
+    objectPosition: '50% 50%',
+  },
 };
 
 const REGION_GROUPS: Array<{ region: string; slugs: string[] }> = [
@@ -86,16 +105,18 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
 }
 
 function getTreasureShowcase(visible: Destination[]): TreasureShowcaseItem[] {
+  const byId = new Map(visible.map((d) => [d.id, d]));
+  const visibleImageSet = new Set(visible.flatMap((d) => [...(d.images ?? []), ...(d.gallery ?? [])]));
+
   return TREASURE_LINKS.map((item) => {
-    const framing = TREASURE_PLATE_FRAMING[item.slug];
-    const preferred =
-      framing.destOrder
-        .map((id) => visible.find((d) => d.id === id && d.images?.[0]))
-        .find((d): d is Destination => Boolean(d)) ??
-      visible.find((d) => (d.treasureTags ?? []).includes(item.slug) && d.images?.[0]) ??
-      visible[0];
-    const img = preferred?.images?.[0] ? getImage(preferred.images[0]) : null;
-    const stateName = preferred ? getState(preferred.state)?.name ?? preferred.state : 'India';
+    const target = TREASURE_PLATE_TARGETS[item.slug];
+    const hasPreferred = visibleImageSet.has(target.preferredImageId);
+    const owner = hasPreferred
+      ? byId.get(target.ownerId)
+      : visible.find((d) => (d.treasureTags ?? []).includes(item.slug) && d.images?.[0]) ?? visible[0];
+    const imgId = hasPreferred ? target.preferredImageId : owner?.images?.[0];
+    const img = imgId ? getImage(imgId) : null;
+    const stateName = owner ? getState(owner.state)?.name ?? owner.state : 'India';
     const regionsHint = visible
       .filter((d) => (d.treasureTags ?? []).includes(item.slug))
       .map((d) => d.title.replace(' (Sohra)', ''))
@@ -112,8 +133,8 @@ function getTreasureShowcase(visible: Destination[]): TreasureShowcaseItem[] {
         ? {
             file: img.file,
             alt: img.alt,
-            caption: `${preferred.title}, ${stateName} (${img.creator || 'Verified Commons'})`,
-            objectPosition: framing.objectPosition,
+            caption: `${owner?.title ?? 'India'}, ${stateName} (${img.creator || 'Verified Commons'})`,
+            objectPosition: hasPreferred ? target.objectPosition : '50% 50%',
           }
         : null,
     };
@@ -139,7 +160,7 @@ function getAtlasRegions(visible: Destination[]): AtlasRegionGroup[] {
 export default function Home() {
   const visible = getVisibleDestinations();
   const hero = getImage('ladakh-pangong-tso-ladakh');
-  const ideaImage = getImage('meghalaya-cherrapunji-waterfall');
+  const ideaImage = getImage('meghalaya-cherrapunji-living-root-bridges-of-nongriat-village-in-east-khasi-hills-district-meg-56351901');
   const featured = getFeaturedDestinations(visible);
   const treasureShowcase = getTreasureShowcase(visible);
   const atlasRegions = getAtlasRegions(visible);

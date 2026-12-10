@@ -1,0 +1,159 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const viewports = [
+  { width: 1920, height: 1080 }, { width: 1440, height: 900 },
+  { width: 1280, height: 800 }, { width: 1024, height: 768 },
+  { width: 768, height: 1024 }, { width: 430, height: 932 },
+  { width: 390, height: 844 }, { width: 360, height: 800 },
+  { width: 320, height: 640 },
+];
+
+const routes = [
+  '/', '/explore', '/states', '/credits',
+  '/destinations/ladakh', '/destinations/alleppey', '/destinations/cherrapunji',
+];
+
+async function assertNoHorizontalOverflow(page: Page) {
+  const geometry = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+  }));
+  expect(geometry.scroll, JSON.stringify(geometry)).toBeLessThanOrEqual(geometry.viewport + 1);
+  expect(geometry.body, JSON.stringify(geometry)).toBeLessThanOrEqual(geometry.viewport + 1);
+}
+
+test('production preview is reachable and has expected build routes', async ({ page, baseURL }) => {
+  const response = await page.goto('/');
+  expect(response?.status()).toBe(200);
+  expect(page.url()).toBe(`${baseURL}/`);
+  await expect(page.getByRole('heading', { name: /five lenses for one continent/i })).toBeVisible();
+  for (const route of routes.slice(1)) {
+    const result = await page.request.get(route);
+    expect(result.status(), route).toBe(200);
+  }
+});
+
+for (const viewport of viewports) {
+  test(`responsive route sweep ${viewport.width}x${viewport.height}`, async ({ page }, testInfo) => {
+    await page.setViewportSize(viewport);
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    const failedRequests: string[] = [];
+    const measurements: unknown[] = [];
+    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+    page.on('pageerror', error => pageErrors.push(error.message));
+    page.on('requestfailed', request => {
+      const failure = request.failure()?.errorText ?? '';
+      if (!failure.includes('ERR_ABORTED')) failedRequests.push(`${request.url()} ${failure}`);
+    });
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.locator('main')).toBeVisible();
+      await assertNoHorizontalOverflow(page);
+      const layout = await page.evaluate(() => {
+        const rect = (selector: string) => {
+          const element = document.querySelector(selector);
+          if (!element) return null;
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return { x, y, width, height, right: x + width, bottom: y + height };
+        };
+        return { viewport: innerWidth, documentWidth: document.documentElement.scrollWidth, main: rect('main'), gallery: rect('.destination-gallery'), hero: rect('.destination-cover, .home-hero, .hero') };
+      });
+      measurements.push({ route, ...layout });
+      expect(layout.main?.x ?? -1, `${route} main left edge`).toBeGreaterThanOrEqual(0);
+      expect(layout.main?.right ?? viewport.width + 1, `${route} main right edge`).toBeLessThanOrEqual(viewport.width + 1);
+      if (route.startsWith('/destinations/')) {
+        const galleryImages = page.locator('.destination-gallery img');
+        await expect(galleryImages).toHaveCount(2);
+        for (const image of await galleryImages.all()) {
+          await expect(image).toHaveAttribute('alt', /.+/);
+          const figure = image.locator('xpath=ancestor::figure');
+          await expect(figure.locator('a[href*="commons.wikimedia.org"]')).toHaveCount(1);
+          await expect(figure.locator('a[href*="creativecommons.org/licenses/"]')).toHaveCount(1);
+          if (viewport.width === 1920 || viewport.width === 390) {
+            await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+            await image.evaluate((el: HTMLImageElement) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await expect(image).toHaveAttribute('src', /.+/, { timeout: 10000 });
+            await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { timeout: 15000 }).toBe(true);
+          }
+        }
+      }
+      if (route === '/credits') {
+        for (const label of ['Nubra Valley mountains', 'Thiksey Monastery', 'Alleppey backwaters', 'Kuttanad backwater', 'living root bridge', 'Nohkalikai Falls']) {
+          await expect(page.getByText(new RegExp(label, 'i')).first()).toBeVisible();
+        }
+      }
+      if (viewport.width === 1440 && route === '/') {
+        await page.goto('/?motion=off');
+        await page.waitForTimeout(300);
+        await page.screenshot({ path: `playwright/.artifacts/screenshots/home-${viewport.width}x${viewport.height}.png` });
+      }
+      if (viewport.width === 390 && route === '/destinations/ladakh') {
+        await page.goto('/destinations/ladakh?motion=off');
+        await page.locator('.destination-gallery').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(250);
+        await page.screenshot({ path: `playwright/.artifacts/screenshots/ladakh-${viewport.width}x${viewport.height}.png` });
+      }
+    }
+    await testInfo.attach('responsive-layout-measurements.json', {
+      body: JSON.stringify(measurements, null, 2),
+      contentType: 'application/json',
+    });
+    expect(consoleErrors, `${viewport.width} console errors`).toEqual([]);
+    expect(pageErrors, `${viewport.width} uncaught page errors`).toEqual([]);
+    expect(failedRequests, `${viewport.width} failed requests`).toEqual([]);
+  });
+}
+
+test('gallery dialog supports navigation, Escape, and focus restoration', async ({ page }) => {
+  await page.goto('/destinations/ladakh');
+  const opener = page.getByRole('button', { name: /^Open Nubra Valley/ });
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Image viewer' });
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Close image viewer' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(dialog.getByText(/2 \/ 2/)).toBeVisible();
+  const lastFocusable = dialog.locator('a[href]').last();
+  await page.keyboard.press('Shift+Tab');
+  await expect(lastFocusable).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Close image viewer' })).toBeFocused();
+  await expect(dialog).toContainText('Tiered whitewashed');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});
+
+test('Five Treasures responds to keyboard and archive links follow selection', async ({ page }) => {
+  await page.goto('/');
+  const tabs = page.getByRole('tab', { name: /places/i });
+  await tabs.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('link', { name: /enter culture archive/i })).toHaveAttribute('href', '/explore?treasure=culture');
+});
+
+test('reduced motion preference and runtime diagnostics', async ({ page }) => {
+  const consoleErrors: string[] = [];
+  const pageErrors: string[] = [];
+  const failedRequests: string[] = [];
+  page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('requestfailed', request => failedRequests.push(`${request.url()} ${request.failure()?.errorText ?? ''}`));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+  expect(await page.evaluate(() => Boolean((window as unknown as { __lenis?: unknown }).__lenis))).toBe(false);
+  await expect(page.locator('main')).toBeVisible();
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+  expect(failedRequests).toEqual([]);
+});
+
+test('default desktop motion initializes Lenis', async ({ page }) => {
+  await page.goto('/?motion=on');
+  await expect.poll(() => page.evaluate(() => Boolean((window as unknown as { __lenis?: unknown }).__lenis))).toBe(true);
+});

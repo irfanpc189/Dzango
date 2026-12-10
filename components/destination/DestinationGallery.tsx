@@ -100,8 +100,15 @@ export default function DestinationGallery({ items }: { items: GalleryItem[] }) 
 
   return (
     <Reveal className="destination-gallery">
-      <p className="eyebrow">Gallery</p>
-      <h2>See the<br /><em>quiet.</em></h2>
+      <div className="chapter-bar">
+        <div>
+          <p className="eyebrow">Photographic plates</p>
+          <h2>Frames from the field</h2>
+        </div>
+        <span className="chapter-count">
+          {`0${items.length}`.slice(-2)} {items.length === 1 ? 'Plate' : 'Plates'} · Select to inspect
+        </span>
+      </div>
       <div className="gallery-grid">
         {items.map(({ id, image: item, licenseText }, index) => (
           <figure key={id}>

@@ -9,7 +9,12 @@ import type { StateRecord } from '../data/states';
 import { runImageAudit } from './audit-images';
 import { runPublishAudit } from './audit-publish';
 import { exportImageCredits } from './export-image-credits';
-import { fetchCommonsImages, resolveCommonsLicense } from './fetch-commons-images';
+import {
+  fetchCommonsImages,
+  formatFetchCommonsHelp,
+  parseFetchCommonsCliArgs,
+  resolveCommonsLicense,
+} from './fetch-commons-images';
 import { importImageCredits } from './import-image-credits';
 import { parseCsv, parseCsvTable, serializeCsv } from './lib/csv';
 import { atomicWriteFileSync } from './lib/fs-safe';
@@ -1179,6 +1184,136 @@ async function main() {
     assert.ok(badText.includes('app/page.tsx: imageId "rajasthan-udaipur-lake" destinationId "udaipur" does not match slug "jaipur"'));
     assert.ok(badText.includes('hardcoded <img src="/destination/rajasthan/jaipur-hawa-mahal.jpg"> bypasses image registry'));
     assert.ok(badText.includes('Hardcoded CSS /destination/ asset bypasses registry in app/custom.css'));
+  });
+
+  // 7. CLI argument parsing, --help, validation, --requests safety, and --only vs --destination behavior
+  assert.equal(parseFetchCommonsCliArgs(['--help']).help, true);
+  assert.equal(parseFetchCommonsCliArgs(['-h']).help, true);
+  assert.ok(formatFetchCommonsHelp().includes('--requests <file>'));
+  assert.throws(() => parseFetchCommonsCliArgs(['--unknown-flag']), /Unknown or unexpected argument/);
+  assert.throws(() => parseFetchCommonsCliArgs(['--requests']), /Option --requests requires a value/);
+  assert.throws(() => parseFetchCommonsCliArgs(['--max-requests', '0']), /Invalid --max-requests/);
+  const parsedBatchArgs = parseFetchCommonsCliArgs([
+    '--dry-run',
+    '--requests',
+    'data/custom-batch.json',
+    '--destination',
+    'ladakh',
+    '--only',
+    'ExactQuery.jpg',
+    '--max-requests',
+    '12',
+  ]);
+  assert.deepEqual(parsedBatchArgs, {
+    help: false,
+    dryRun: true,
+    requestsPath: 'data/custom-batch.json',
+    destination: 'ladakh',
+    only: 'ExactQuery.jpg',
+    maxRequests: 12,
+  });
+
+  await withTempWorkspaceAsync(async (dir) => {
+    const registryPath = writeMinimalRegistry(dir, '', "'goa/seed.jpg'");
+    fs.mkdirSync(path.join(dir, 'data'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'data', 'batch.json'),
+      JSON.stringify([
+        { destinationId: 'ladakh', query: 'QueryA.png', count: 1 },
+        { destinationId: 'alleppey', query: 'QueryB.png', count: 1 },
+      ]),
+      'utf8'
+    );
+    const validPng = makeValidPng(1600, 900);
+    let requestedUrls: string[] = [];
+    const customFetch = (async (input: string | URL) => {
+      const url = String(input);
+      requestedUrls.push(url);
+      if (url.includes('commons.wikimedia.org/w/api.php')) {
+        const parsedUrl = new URL(url);
+        const q = parsedUrl.searchParams.get('gsrsearch') ?? 'item';
+        const idNum = q.includes('QueryA') ? 701 : 702;
+        return new Response(
+          JSON.stringify({
+            query: {
+              pages: {
+                [idNum]: {
+                  pageid: idNum,
+                  index: 1,
+                  title: `File:${q}`,
+                  imageinfo: [
+                    {
+                      mime: 'image/png',
+                      width: 1800,
+                      url: `https://mock.invalid/${idNum}.png`,
+                      extmetadata: {
+                        LicenseShortName: { value: 'CC BY 4.0' },
+                        LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                        Artist: { value: 'Photographer Test' },
+                        ImageDescription: { value: `Description for ${q}` },
+                      },
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response(new Uint8Array(validPng), { status: 200 });
+    }) as typeof fetch;
+
+    const getTestDest = (id: string): Destination | undefined =>
+      id === 'ladakh'
+        ? { id: 'ladakh', status: 'published', tier: 'standard', title: 'Ladakh', state: 'ladakh' }
+        : id === 'alleppey'
+          ? { id: 'alleppey', status: 'published', tier: 'standard', title: 'Alleppey', state: 'kerala' }
+          : undefined;
+
+    await assert.rejects(
+      () =>
+        fetchCommonsImages({
+          rootDir: dir,
+          contactEmail: 'test@example.invalid',
+          requestsPath: '../outside.json',
+          getDestinationFn: getTestDest,
+          fetchFn: customFetch,
+          skipRateLimitDelay: true,
+        }),
+      /Request file must resolve inside repository root/
+    );
+    assert.equal(requestedUrls.length, 0);
+
+    // --only matches exact query string (NOT destinationId)
+    const onlyDestResult = await fetchCommonsImages({
+      rootDir: dir,
+      contactEmail: 'test@example.invalid',
+      requestsPath: 'data/batch.json',
+      only: 'ladakh',
+      dryRun: true,
+      getDestinationFn: getTestDest,
+      fetchFn: customFetch,
+      skipRateLimitDelay: true,
+    });
+    assert.equal(onlyDestResult.fetched.length, 0);
+    assert.equal(onlyDestResult.requestsMade, 0);
+
+    // --destination filters by destinationId inside custom request file
+    const byDestResult = await fetchCommonsImages({
+      rootDir: dir,
+      contactEmail: 'test@example.invalid',
+      requestsPath: 'data/batch.json',
+      destination: 'alleppey',
+      dryRun: true,
+      getDestinationFn: getTestDest,
+      fetchFn: customFetch,
+      skipRateLimitDelay: true,
+    });
+    assert.equal(byDestResult.fetched.length, 1);
+    assert.ok(byDestResult.fetched[0].includes('kerala-alleppey-queryb-702'));
+    assert.equal(byDestResult.requestsMade, 2);
+    assert.ok(fs.existsSync(registryPath));
   });
 
   assert.ok(baseRegistryTemplate.includes('export const images'));

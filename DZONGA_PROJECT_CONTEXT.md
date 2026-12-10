@@ -578,3 +578,308 @@ When starting a new session on DZÖNGA, follow this sequence before making any e
 - **Preserved Invariants & Next Phase:**
   - All `36` destinations (`3` published, `33` drafts), `36` state intros, `102` cleared photos, and `173` facts remain intact; `0` draft strings in `.next/static/chunks/*.js`.
   - Ready for **Phase 7 (Bespoke Motion & Interactive Polish)** once approved (alongside separately tracked D4 gallery sourcing and Next.js major upgrade).
+
+---
+
+## 18. Phase 6D Recovery & Handoff (`2026-12-10`)
+
+### Recovery scope
+
+Phase 6D was inherited as an uncommitted working-tree change set on `main`. Existing user changes were preserved; no reset, rebuild, dependency installation, bulk image download, commit, push, or deployment was performed.
+
+The inherited changes cover the published gallery image pipeline and its data/UI integration: six new gallery photographs for Ladakh, Alleppey, and Cherrapunji; registry, destination, credits, and homepage updates; isolated Commons batch processing; destination filtering; and strict CLI/test validation. These are recorded as inherited changes, not as a new checkpoint.
+
+### Verified automated state
+
+- `npm run lint`: passed with zero ESLint warnings or errors.
+- `npm test`: passed: fact-date tests, altitude rendering, image-pipeline tests, and Phase 5B regression tests.
+- `npm run build`: passed image audit, fact audit, publish audit, TypeScript validation, and Next.js production build.
+- Production build generated 49 static routes.
+- Homepage First Load JS: 157 kB.
+- Image audit: 108 total, 108 cleared, 0 errors, 0 warnings.
+- Fact audit: 173 facts, 0 errors.
+- Publish audit: 3 published destinations, 0 errors.
+
+### Browser verification limitation
+
+The available desktop browser could not connect to the active local preview: `localhost:3000` timed out and the previously open `localhost:3055` preview refused the connection. Therefore the following are **not independently verified in this recovery**: 1440×900 visual layout, 390×844 mobile layout, live image cropping/loading, animation timing, browser console state, lightbox open/close behavior, and physical keyboard traversal.
+
+An accessibility-tree inspection of a previously rendered homepage did confirm visible semantics for the skip link, primary navigation, Five Treasures chapter tabs and links, three published destination links, image alt text, attribution links, and Credits navigation. This is supporting evidence only and does not replace fresh browser QA against the current working tree.
+
+### Design direction and next roadmap
+
+DZÖNGA remains an immersive digital encyclopedia and editorial atlas: Wikipedia-level knowledge, National Geographic-level storytelling, and Awwwards-level design. The design system should preserve the Living Monograph & Archival Cotton direction, editorial typography, cinematic image composition, hairline architecture, calm reading zones, accessibility, and performance. Future scope includes all 28 states and 8 union territories, food, culture, history, festivals, languages, people, architecture, craft, wildlife, documentaries, SEO articles, and interactive geography.
+
+Phase 7 is proposed—not started—as **Immersive Editorial Design & Motion Architecture**:
+
+1. Establish a route-level motion contract for page transitions, scroll reveals, parallax, and reduced-motion behavior using the existing GSAP/Lenis foundation.
+2. Define reusable editorial motion primitives and performance budgets before adding new effects.
+3. Prototype one destination and the homepage at desktop and mobile breakpoints, including lightbox focus management and keyboard behavior.
+4. Add browser-based visual/console regression coverage and capture approved reference screenshots.
+5. Only after approval, extend the motion system to the remaining published surfaces; defer state-encyclopedia implementation until the editorial foundation is accepted.
+
+### Checkpoint guidance
+
+Suggested checkpoint message for the owner: `Phase 6D: integrate verified published galleries and handoff documentation`. Do not commit until the owner reviews the current working tree and the browser QA limitation above. Keep the current uncommitted changes together for review; do not include unrelated edits.
+
+---
+
+## 19. Phase 6D Closure Attempt & Phase 7 Design Research (`2026-12-10`)
+
+### Phase 6D closure status
+
+Automated verification remains green. A fresh production build completed successfully and reported 49 generated routes, 157 kB homepage First Load JS, 108 cleared images, 173 audited facts, and 3 published destinations.
+
+Browser closure remains **blocked by the local execution environment**, not by a confirmed application regression. No accessible Node process or listener was found before startup. After rebuilding, `next start -p 3047` reported `Ready`, but PowerShell `Invoke-WebRequest`, `curl`, and the browser surface could not connect to that server. Because a live browser session could not be established, no Phase 6D checkpoint commit was created and no full closure claim is made.
+
+No unrelated process was terminated. No images, dependencies, content, attribution records, environment files, or generated scouting scripts were added or removed.
+
+### Design reference research
+
+The references were studied for principles rather than layout replication:
+
+- [National Geographic redesign](https://www.nationalgeographic.com/pages/article/website-redesign-relaunch-verticals): treat each story as a portal into exploration; use strong editorial packaging and curiosity-led entry points.
+- [Google Arts & Culture Explore](https://artsandculture.google.com/explore?hl=en) and [Museum Memory](https://artsandculture.google.com/experiment/UwFgDuAF8A7n0A): make curation itself interactive; let relationships between artefacts, themes, and spaces become discoverable.
+- [Sahapedia](https://www.sahapedia.org/about-us): combine articles, photo essays, video, oral histories, maps, timelines, multiple languages, and expert curation in an accessible open encyclopedia.
+- [SBS The Boat case study](https://www.distil.im/projects/the-boat): motion must serve narrative; a conventional scroller can transform into a spatial story when animation, illustration, sound, and interaction have a clear dramatic purpose.
+- [Bruno Simon](https://bruno-simon.com/): an extreme WebGL experience succeeds through explicit controls, quality settings, mobile/tablet input, and a documented technical model—but its game-like interaction should be treated as an optional mode, never as the only way to access knowledge.
+- [Awwwards mobile performance guidance](https://www.awwwards.org/brainfood-mobile-performance-vol3.pdf): favor transform/opacity for animation, avoid layout-triggering properties, target smooth frame delivery, and treat mobile performance as a design constraint.
+
+**Knowledge × Modern Design × Storytelling × Motion × Immersion.**
+
+These five pillars carry equal creative weight. The benchmarks are Wikipedia-level knowledge, National Geographic-level storytelling, Awwwards-level visual design, exceptional cinematic motion, and meaningful immersive 3D exploration. Animation, cinematic transitions, scroll-driven storytelling, and interactive 3D are core to the editorial experience. Hold typography, margins, padding, alignment, visual hierarchy, photography, originality, responsiveness, motion, and interaction design to a 10/10 quality target.
+
+### Current implementation audit
+
+#### Verified through code inspection
+
+- Typography already has a purposeful local font system: Instrument Serif, Inter, and Unbounded, with shared CSS variables.
+- The palette and spacing tokens support the Living Monograph direction, but many component-level transitions remain independently authored rather than centrally tokenized.
+- GSAP, ScrollTrigger, and Lenis are already installed and coordinated through `MotionProvider`.
+- Lenis and ScrollTrigger cleanup exists, including ticker removal and instance destruction.
+- Reduced-motion handling exists in `MotionProvider`, CSS media queries, and the `?motion=off` contract, but coverage should be tested per component rather than assumed globally.
+- Header navigation and gallery lightbox include focus restoration, focus trapping, Escape handling, and Lenis pause/resume behavior.
+- The gallery lightbox uses a semantic dialog and contain-style image presentation.
+- The current motion vocabulary is strongest on reveal, cover, hover, and intro transitions; it does not yet provide a full page-transition or shared-image-transition architecture.
+- The current image system is registry-driven and attribution-aware, which is an important foundation for future art direction.
+
+#### Inferred weaknesses requiring visual confirmation
+
+- Editorial hierarchy may still flatten when long fact-heavy destination sections accumulate after the cinematic opening.
+- The homepage and destination templates likely need more deliberate transitions between calm reading zones and high-energy visual chapters.
+- Parallax and horizontal storytelling primitives are not yet a named reusable system.
+- Navigation, page transitions, and lightbox transitions are not yet coordinated as one global temporal language.
+- Responsive re-composition—not just breakpoint resizing—should be reviewed at 768px and 390px once browser access is available.
+- Image art direction is strong at the registry level but needs a documented crop/focal-point policy per story role.
+
+### Proposed design system
+
+1. **Editorial grid:** retain the 12-column desktop structure, define explicit reading measure, index rail, image rail, and full-bleed exceptions; recompose to 4 columns on tablet and a single reading column plus intentional full-bleed moments on mobile.
+2. **Type roles:** display title, chapter marker, dek, body, caption, fact label, and metadata should each have a documented size, measure, leading, tracking, and maximum line count.
+3. **Story surfaces:** Archival Cotton for reading, Limestone Sand for transitions, Obsidian Charcoal for immersive chapters, and restrained Peepal/Gerua/Brass accents for wayfinding.
+4. **Image roles:** hero, portrait, landscape, detail, archival plate, gallery, and map texture each receive an aspect-ratio and focal-point contract.
+5. **Navigation:** persistent orientation through chapter markers, route title, progress cues, skip link, and an accessible menu; never require motion to discover the information architecture.
+6. **Content primitives:** `StoryIntro`, `ChapterMarker`, `EditorialFigure`, `FactTable`, `Timeline`, `Quote`, `MapPanel`, `VideoChapter`, `Gallery`, `RelatedStories`, and `Sources/Credits`.
+
+### Proposed motion architecture
+
+- **Motion tokens:** duration tiers, easing families, distance scales, stagger caps, and a motion intensity setting shared by CSS and GSAP.
+- **Entrance grammar:** one hero entrance per route, using staged typography and image masking; avoid animating every card independently.
+- **Scroll grammar:** use ScrollTrigger for chapter state changes, image scale/crop evolution, and small editorial reveals; reserve pinning for narrative cause-and-effect.
+- **Parallax:** use layered transforms with strict depth limits, disabled or simplified on touch and reduced-motion contexts.
+- **Horizontal chapters:** use native horizontal overflow or a bounded pinned sequence only when the content relationship is spatial; preserve keyboard and touch equivalents.
+- **Transitions:** establish a route transition shell and image identity keys so an outgoing image can become the incoming hero without blocking access to the destination document.
+- **Microinteractions:** use directional affordances, hover crop shifts, tab state changes, and focus feedback; no decorative cursor or motion-only feedback.
+- **Lifecycle:** every GSAP context, matchMedia branch, Lenis listener, ResizeObserver, and RAF must have explicit cleanup; avoid global mutable animation state beyond the existing Lenis bridge.
+- **Mobile:** shorten sequences, remove competing layers, avoid scroll hijacking, respect reduced motion, and prefer immediate content visibility.
+
+### 3D feasibility assessment
+
+The owner approved semantic SVG geography as the foundational accessibility and navigation layer. The long-term creative ambition includes interactive terrain, scroll-driven camera movement, and shader-based storytelling. Three.js, React Three Fiber, and WebGL remain approved for feasibility research and controlled prototyping once work resumes with owner approval. Dependency installation remains deferred.
+
+Recommended sequence:
+
+1. Start with a semantic SVG/HTML India map and synchronized state index.
+2. Add an optional terrain/photo depth treatment using CSS or a small canvas only if it improves comprehension.
+3. Evaluate Three.js for a focused terrain or geographic chapter, loaded on demand and isolated from the base route.
+4. Consider React Three Fiber only if the interaction model genuinely benefits from a React scene graph; do not use it merely as a visual layer.
+
+Every 3D chapter must have a static poster, accessible list/map alternative, keyboard controls, reduced-motion mode, low-quality mode, and a no-WebGL fallback. Budget the scene for mobile GPU limits, compressed textures, lazy loading, one active canvas, and no simultaneous heavy video/canvas layers.
+
+### Editorial component architecture
+
+Future content should be modeled as typed editorial blocks rather than destination-only fields. A route can compose an introduction, geographic context, chronology, voices, artefacts, food or craft modules, media chapters, gallery plates, related regions, and source records. Blocks must render meaningful HTML without JavaScript, then progressively enhance with motion, maps, and media.
+
+### Performance and accessibility requirements
+
+- Preserve static HTML and crawlable headings, captions, credits, and article text.
+- Keep motion on transform/opacity where possible; avoid layout and paint loops.
+- Set image dimensions, use responsive sources, lazy-load below the fold, and reserve space to prevent layout shift.
+- Maintain a single smooth-scroll owner and clean it up on route changes.
+- Support keyboard operation, visible focus, Escape behavior, focus restoration, reduced motion, touch input, and screen-reader labels for every interactive chapter.
+- Provide captions/transcripts for video and audio, descriptive alt text for editorial images, and a text alternative for maps and 3D.
+- Track Core Web Vitals, long tasks, animation frame drops, JavaScript transfer, image weight, and WebGL memory in representative devices.
+
+### Prioritized Phase 7 roadmap
+
+1. Approve the design and motion contracts; do not change branding yet.
+2. Build a small token layer for spacing, type roles, timing, easing, and motion intensity.
+3. Refactor one homepage chapter and one destination chapter onto reusable motion primitives.
+4. Add route-transition and shared-image-transition prototypes with reduced-motion fallbacks.
+5. Create a responsive editorial QA matrix for 1440×900, 1280×800, 768×1024, and 390×844.
+6. Add automated browser checks for console errors, focus order, lightbox behavior, image failures, and route transitions.
+7. Plan the semantic SVG geography layer and define controlled 3D prototypes around terrain, camera movement, and shaders. Evaluate them against editorial purpose, accessibility, and device performance.
+8. Reassess performance and accessibility on real low-power mobile hardware.
+9. Only after approval, extend the system to future editorial content types and state encyclopedia work.
+
+Phase 7 remains research and planning only. No new animation or 3D dependencies were installed, no state encyclopedia work began, and no additional photographs were downloaded.
+
+### Phase 6D browser QA and checkpoint
+
+The owner provisionally accepted the automated results and will test preview connectivity from an independent Windows PowerShell session. Pause implementation until the owner shares the connectivity results. Preserve the current working tree and reuse the completed research and image sourcing.
+
+Once browser access is established, check all six new gallery photographs and their crops, the homepage and Five Treasures, the three published destinations, and Credits at 1440 × 900, 1280 × 800, 768 × 1024, and 390 × 844. Verify navigation, lightbox behavior, keyboard access, and motion. Inspect browser console and network errors and capture screenshots. Fix confirmed Phase 6D regressions only, run lint, tests, and the audited production build, and review the staged diff for unrelated files, secrets, and generated artifacts. After verification passes, create the approved local checkpoint `Phase 6D: integrate verified published galleries and handoff documentation`. Push, deployment, and further draft publication remain outside this scope.
+
+### Phase 6.5 — Security Hardening (required before public deployment)
+
+Inspect the lockfile-resolved Next.js version and dependency tree against current upstream security advisories. Record affected versions and whether the relevant features are used in DZÖNGA. Select a targeted supported remediation based on the findings and review the lockfile and migration impact before applying it. Avoid blind upgrades and `npm audit fix --force`. Re-run the dependency audit, lint, tests, audited production build, and affected browser smoke checks. Resolve the Next.js dependency security concerns and document the evidence before any public deployment.
+
+## 20. Current foundation status
+
+The owner approved the desktop homepage and corrected mobile galleries as the Phase 6D foundation. Final creative acceptance remains open. The five equal pillars are **Knowledge × Modern Design × Storytelling × Motion × Immersion**.
+
+The fresh build generated 49 routes, with homepage First Load JS at 157 kB. Audits passed for 108 cleared photographs, 173 facts and three published destinations. All 14 Playwright checks passed across the nine approved viewport sizes. At 390 px, gallery heading, images and captions share a 21.44 px gutter. The item gap is 36 px and photographs retain a 4:3 ratio. Desktop geometry matched the prior build. Browser checks cover gallery attribution, lightbox focus wrapping and restoration, archive selection, reduced motion and Lenis startup. GSAP choreography and full accessibility remain outside the automated coverage.
+
+This status supersedes the earlier browser blocker and proposed checkpoint messages. Phase 6.5 is required before public deployment. Phase 7 requires owner approval.
+
+## 21. Mandatory creative quality contract
+
+Document the following individual quality targets:
+
+| Category | Required target |
+|---|---|
+| Margins | 10/10 |
+| Padding | 10/10 |
+| Alignment | 10/10 |
+| Spacing | 10/10 |
+| Typography | 10/10 |
+| Colour system | 10/10 |
+| Visual hierarchy | 10/10 |
+| Photography | 10/10 |
+| Image composition | 10/10 |
+| Caption readability | 10/10 |
+| Component consistency | 10/10 |
+| Modern appearance | 10/10 |
+| Originality | 10/10 |
+| Brand identity | 10/10 |
+| Navigation | 10/10 |
+| Responsiveness | 10/10 |
+| User experience | 10/10 |
+| Microinteractions | 10/10 |
+| Animation | 10/10 |
+| Cinematic transitions | 10/10 |
+| Scroll-driven storytelling | 10/10 |
+| Immersive 3D | 10/10 |
+| Accessibility | 10/10 |
+| Performance | 10/10 |
+
+These are aspirational acceptance targets, not achieved scores.
+
+Do not artificially assign perfect ratings.
+
+Use measurable geometry, visual evidence, interaction testing, performance measurements and critical human review.
+
+A high score in one category must not compensate for weaknesses in another.
+
+## 22. Phase 7 creative direction
+
+Document the following requirements for upcoming implementation. Do not implement them during Phase 6.5.
+
+Phase 7 must represent a substantial creative transformation rather than another minor CSS refinement.
+
+The current website is professional and editorial, but it is not yet sufficiently modern, experimental, original or immersive.
+
+Our intended direction is:
+
+**Modern Cinematic Editorial × Experimental Interactive Design × Immersive Digital Atlas**
+
+### Phase 7B — Modern editorial design system
+
+Develop a comprehensive visual system covering:
+
+- Precise responsive spacing and alignment.
+- Expressive contemporary typography.
+- Experimental editorial compositions.
+- Asymmetric layouts with intentional visual balance.
+- Strong photographic art direction.
+- Distinctive navigation.
+- Modern interactive components.
+- Consistent visual rhythm.
+- Exceptional mobile experiences.
+- Long-form editorial readability.
+
+Avoid generic AI-generated designs, conventional template compositions, repetitive card grids, unnecessary rounded containers and decorative gradients.
+
+Do not unnecessarily replace the established brand identity.
+
+### Phase 7C — Advanced cinematic motion
+
+Motion is a core creative pillar, not optional decoration.
+
+Future implementation must explore:
+
+- Cinematic entrance sequences.
+- Advanced GSAP choreography.
+- Seamless route transitions.
+- Shared-element image transitions.
+- Masked typography reveals.
+- Multi-layer parallax.
+- Scroll-driven storytelling.
+- Pinned editorial sequences.
+- Horizontal storytelling where appropriate.
+- Meaningful microinteractions.
+- Interactive navigation transitions.
+- Photographic depth and immersive compositions.
+
+Motion must remain responsive, accessible and performant.
+
+Avoid excessive loading sequences, repetitive fade-up animations, scroll hijacking and meaningless decorative movement.
+
+### Phase 8 — Immersive 3D exploration
+
+Preserve the approved ambition for:
+
+- Interactive geographical exploration.
+- Semantic SVG geography foundations.
+- Three.js and React Three Fiber feasibility.
+- WebGL experiences.
+- Interactive terrain.
+- Topographic landscapes.
+- Cinematic camera movement.
+- Shader-based transitions.
+- Meaningful spatial storytelling.
+
+3D must contribute to understanding India's geography, landscapes, heritage and culture.
+
+Provide accessible, reduced-motion, mobile and non-WebGL alternatives.
+
+Do not install 3D dependencies during the current phase.
+
+## 23. Quality verification framework
+
+For every future creative implementation:
+
+1. Inspect the existing experience.
+2. Identify measurable and visual weaknesses.
+3. Research relevant high-quality references.
+4. Establish explicit acceptance criteria.
+5. Implement within the approved scope.
+6. Test across desktop, tablet and mobile.
+7. Capture before-and-after evidence.
+8. Critically evaluate every design category.
+9. Correct confirmed weaknesses.
+10. Request independent visual approval.
+
+Never claim 10/10 solely because automated tests pass.
+
+Technical correctness and creative excellence are separate requirements.

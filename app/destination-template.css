@@ -176,10 +176,10 @@
   color: var(--green);
 }
 
-/* Things to Do (2-Column Architectural Folio Grid) */
+/* Things to Do (2-Column Architectural Folio Grid on Sand) */
 .things {
   padding: var(--space-sec-major) var(--gutter-page);
-  background: var(--paper);
+  background: var(--sand);
   color: var(--ink);
   border-top: 1px solid var(--line);
 }
@@ -224,10 +224,10 @@
   max-width: 48ch;
 }
 
-/* Gallery (Limestone Sand Ground) & Nearby Places */
+/* Gallery (Paper Ground for Crisp Contrast Beneath Sand Essay & Before Obsidian Interlude) */
 .destination-gallery {
   padding: var(--space-sec-major) var(--gutter-page);
-  background: var(--sand);
+  background: var(--paper);
   color: var(--ink);
   border-top: 1px solid var(--line);
 }
@@ -585,4 +585,6 @@
   .dest-interlude { min-height: 300px; padding: 32px var(--gutter-page); }
   .treasure-grid { grid-template-columns: 1fr; }
   .gallery-grid, .nearby-grid, .practical-grid { grid-template-columns: 1fr; }
+  .gallery-grid { row-gap: 36px; }
+  .gallery-grid > figure { margin: 0; }
 }

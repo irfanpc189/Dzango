@@ -172,10 +172,12 @@ function WhyVisit({ d }: { d: Destination }) {
 }
 
 function DestinationInterlude({ d }: { d: Destination }) {
-  const image = d.images?.[0] ? getImage(d.images[0]) : null;
+  const preferredId =
+    d.gallery?.[d.id === 'cherrapunji' && d.gallery.length > 1 ? 1 : 0] ?? d.images?.[0];
+  const image = preferredId ? getImage(preferredId) : null;
   if (!image) return null;
   const quote = d.tagline || `${d.title}, ${getState(d.state)?.name ?? d.state}`;
-  const isCherrapunji = d.id === 'cherrapunji';
+  const isLegacySmudge = image.file.includes('cherrapunji-waterfall');
 
   return (
     <Reveal className="dest-interlude dark">
@@ -185,8 +187,8 @@ function DestinationInterlude({ d }: { d: Destination }) {
           alt={image.alt}
           fill
           sizes="100vw"
-          className={isCherrapunji ? 'interlude-cover interlude-cover-right' : 'interlude-cover'}
-          style={isCherrapunji ? { objectPosition: '88% 48%' } : { objectPosition: '50% 35%' }}
+          className={isLegacySmudge ? 'interlude-cover interlude-cover-right' : 'interlude-cover'}
+          style={isLegacySmudge ? { objectPosition: '88% 48%' } : undefined}
         />
         <div className="dest-interlude-veil" />
       </div>
@@ -540,9 +542,9 @@ export default function DestinationPage({ destination }: { destination: Destinat
         <Hero d={destination} />
         <OverviewStrip d={destination} />
         <WhyVisit d={destination} />
-        <DestinationInterlude d={destination} />
         <Gallery d={destination} />
         <ThingsToDo d={destination} />
+        <DestinationInterlude d={destination} />
         <StayAndEat d={destination} />
         <VerifiedFacts d={destination} />
         <QuickFacts d={destination} />
