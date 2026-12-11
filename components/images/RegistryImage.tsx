@@ -11,7 +11,7 @@ const IMAGE_FOCAL_POSITIONS: Record<string, string> = {
 
 export default function RegistryImage(props: ImageProps) {
   const [missing, setMissing] = useState(false);
-  const { alt, src, style, ...rest } = props;
+  const { alt, src, style, onError, ...rest } = props;
   if (missing && process.env.NODE_ENV !== 'production') {
     return (
       <div className="image-pending" role="img" aria-label="Image pending">
@@ -26,5 +26,8 @@ export default function RegistryImage(props: ImageProps) {
       ? { ...style, objectPosition: defaultPosition }
       : style;
 
-  return <Image alt={alt} src={src} style={mergedStyle} {...rest} onError={() => setMissing(true)} />;
+  return <Image alt={alt} src={src} style={mergedStyle} {...rest} onError={(event) => {
+    setMissing(true);
+    onError?.(event);
+  }} />;
 }

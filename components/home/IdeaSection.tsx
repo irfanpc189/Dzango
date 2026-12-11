@@ -56,12 +56,14 @@ export default function IdeaSection({
 
         <figure className="idea-image">
           <div className="idea-image-wrapper">
-            <RegistryImage
-              src={featureImage.file}
-              alt={featureImage.alt}
-              fill
-              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 42vw, 560px"
-            />
+            <div className="idea-depth-layer">
+              <RegistryImage
+                src={featureImage.file}
+                alt={featureImage.alt}
+                fill
+                sizes="(max-width: 767px) 100vw, (max-width: 1200px) 42vw, 560px"
+              />
+            </div>
           </div>
           <figcaption>
             {featureImage.license === 'ai-generated' ? 'Illustration' : 'Photo'}:{' '}

@@ -195,7 +195,36 @@
   .editorial-ladakh .destination-hero-copy h1 em { font-size: clamp(18px, 4.9vw, 25px); }
 }
 
-.editorial-home .hero-depth-layer { position: absolute; inset: 0; }
+.editorial-home :is(.hero-depth-layer, .hero-entry-layer, .idea-depth-layer, .dispatch-depth-layer),
+.treasure-slide,
+.treasure-slide-depth { position: absolute; inset: 0; }
+.editorial-home [data-hero-line] { display: inline-block; }
+.treasure-slide[data-current="true"] { z-index: 1; }
+.treasure-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.treasure-slide.mood-stories img { filter: sepia(.2) contrast(1.06); }
+.treasure-slide.mood-nature img { filter: contrast(1.04) saturate(1.08); }
+.treasure-static-archive { margin-bottom: 24px; }
+.treasure-static-archive details { padding-block: 10px; border-block-start: 1px solid var(--line); }
+.treasure-static-archive summary { cursor: pointer; }
+.treasure-static-archive a { text-decoration: underline; }
+
+.treasures-stage {
+  --plate-cut: polygon(100% 0, 100% 0, 100% 100%, 85% 100%);
+  --plate-track: 4%;
+  --plate-type-track: .65em;
+}
+.treasures-stage[data-direction="backward"] {
+  --plate-cut: polygon(0 0, 15% 0, 0 100%, 0 100%);
+  --plate-track: -4%;
+  --plate-type-track: -.65em;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   :root[data-motion="on"] .editorial-home .hero-image { opacity: 1; }
@@ -211,9 +240,36 @@
   :root[data-motion="on"] .editorial-home .idea-cta:is(:focus-visible, :active) > span {
     transform: translateX(var(--motion-feedback-distance));
   }
+
+  :root[data-motion="on"] .treasures-stage[data-phase="waiting"] .treasure-slide[data-current="true"] {
+    visibility: hidden;
+  }
+  :root[data-motion="on"] .treasures-stage[data-phase="turning"] .treasure-slide[data-current="true"] {
+    animation: treasure-turn-in var(--plate-duration) var(--plate-ease) both;
+  }
+  :root[data-motion="on"] .treasures-stage[data-phase="turning"] .treasure-slide[data-current="true"] .treasure-slide-depth {
+    animation: treasure-depth-in var(--plate-duration) cubic-bezier(.18, .76, .28, 1) both;
+  }
+  :root[data-motion="on"] .treasures-stage[data-phase="turning"] .treasure-slide[data-current="false"] .treasure-slide-depth {
+    animation: treasure-depth-out var(--plate-duration) var(--plate-ease) both;
+  }
+  :root[data-motion="on"] .treasures-stage[data-phase="turning"] :is(.treasure-stage-roman, .treasure-slide[data-current="true"] .treasure-plate-code) {
+    animation: treasure-register .42s var(--plate-ease) both;
+  }
+  :root[data-motion="on"] .treasures-stage[data-phase="turning"] .treasure-stage-dispatch {
+    animation: treasure-register .45s .09s var(--plate-ease) both;
+  }
+
+  :root[data-motion="on"] .editorial-home :is(.editorial-dispatch-arrow, .treasure-stage-cta > span, .treasure-row-link > span) {
+    transition: transform var(--motion-feedback-duration) var(--motion-feedback-ease);
+  }
+  :root[data-motion="on"] .editorial-home .place-card > a:is(:focus-visible, :active) .editorial-dispatch-arrow,
+  :root[data-motion="on"] .editorial-home :is(.treasure-stage-cta, .treasure-row-link):is(:focus-visible, :active) > span {
+    transform: translate(3px, -3px);
+  }
 }
 
-@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   :root[data-motion="on"] .editorial-home .hero .editorial-chapters a:hover > span {
     transform: translateY(var(--motion-feedback-distance));
   }
@@ -221,6 +277,26 @@
   :root[data-motion="on"] .editorial-home .idea-cta:hover > span {
     transform: translateX(var(--motion-feedback-distance));
   }
+  :root[data-motion="on"] .editorial-home .place-card > a:hover .editorial-dispatch-arrow,
+  :root[data-motion="on"] .editorial-home :is(.treasure-stage-cta, .treasure-row-link):hover > span {
+    transform: translate(3px, -3px);
+  }
+}
+
+@keyframes treasure-turn-in {
+  from { clip-path: var(--plate-cut); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes treasure-depth-in {
+  from { transform: translateX(var(--plate-track)) scale(1.11); }
+  to { transform: translateX(0) scale(1); }
+}
+@keyframes treasure-depth-out {
+  to { transform: translateX(calc(-1 * var(--plate-track))) scale(1.09); }
+}
+@keyframes treasure-register {
+  from { transform: translateX(var(--plate-type-track)); opacity: .62; }
+  to { transform: translateX(0); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 768px) {
@@ -229,4 +305,9 @@
     transform: scale(1.02);
     transition: none;
   }
+}
+.atlas-preview-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
 }

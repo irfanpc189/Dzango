@@ -8,7 +8,7 @@ Phase 7C.1 extends the approved Phase 7B foundation at `4cada6b`. Knowledge, mod
 | --- | --- |
 | [Vita Travel](https://vita-travel.webflow.io/) | Live Chromium scrolled freely from the photographic introduction into retreats. The hero CTA points to a chapter anchor, though the automated click encountered moving geometry and a header intercept. Keep the title and CTA legible and the chapter hit area stationary. A photo mask and native anchor are low-cost ways to cue the sequence. |
 | [SBS The Boat](https://www.sbs.com.au/theboat/) | Live Chromium rendered the opening text and a full-viewport canvas. The introductory scene did not advance during the isolated wheel test. The [studio case study](https://distil.im/projects/the-boat) describes reader-paced multilayer illustrations and reactive sound. Stage photographic beats around editorial moments. Trial sparse DOM layers first and defer audio or WebGL to an explicitly entered experience. |
-| [Bruno Simon](https://bruno-simon.com/) | The live runtime mounted a canvas and interaction controls. The steering attempt did not establish scene movement in headless Chromium. The site documents keyboard, touch and gamepad input, a quality selector and a recovery action. Carry explicit controls and recovery into future terrain work, with renderer quality chosen independently from content. |
+| [Bruno Simon](https://bruno-simon.com/) | The live runtime mounted a canvas and interaction controls. The steering attempt did not establish scene movement in headless Chromium. The site documents keyboard, touch and gamepad input, a quality selector and a recovery action. Carry explicit controls and recovery into future cinematic scenes, with renderer quality chosen independently from content. |
 | [Awwwards](https://www.awwwards.com/) | Ordinary wheel input moved through the index. Active animation counts changed during the probe. Use the archive to compare individual techniques and inspect their interaction cost. Preserve native scrolling and links for the archive. |
 | [Visit Faroe Islands](https://visitfaroeislands.com/en) | The live page scrolled and hovering Plan Your Stay exposed the safe-hiking entry. Discovery and practical information have independent menus. DZÖNGA can use chapter motion for discovery while keeping logistics, state links and citations directly accessible. |
 
@@ -70,15 +70,71 @@ The legacy source accounts for five desktop and four mobile homepage triggers be
 
 Regression verification passed lint, TypeScript, existing automated tests, all three content audits and the production build (48/48 static output). All 19 Playwright tests passed, including the 15 existing tests across nine viewport sizes and four new lifecycle tests. The four cover resizing and repeated route cleanup, interruption and preference changes, modal focus and unlock, and the homepage with JavaScript disabled.
 
-## Phase 7C.2 immersive scroll plan
+## Phase 7C.2 signature motion
 
-Prototype one bounded editorial journey with two or three semantic chapters and a layered photograph. Map local ScrollTrigger progress to transforms. Keep text, anchors and reading order in normal flow. Consider selective pinning only if it improves the reading sequence, with a direct skip and a fully readable unpinned path. Use a native scroll container with visible controls and a vertical fallback if a horizontal sequence earns its place. Preserve Five Treasures selection semantics as its image transitions evolve. Compare desktop, touch and reduced-motion readings before extending the pattern to destinations.
+The horizon sets the rhythm. Pangong Tso opens from a tighter field of view, the two headline lines enter in separate beats, and the index and credit register as the image settles. The monograph and the lead field dispatch use the same visual idea at a slower pace. The photographic frame stays on the grid while the photograph approaches and settles as the reader scrolls. In Five Treasures the direction of travel comes from the selected chapter and the input, including the direction of a wrapped arrow-key selection.
+
+| Beat | Purpose and implementation |
+| --- | --- |
+| Pangong Tso | One GSAP timeline controls the aperture, scale, per-line masks, index and metadata. The aperture accelerates through the middle of the gesture, and the copy settles in successive beats. Desktop runs 1.28 s and touch runs .96 s. Draw the meaningful hero immediately; run the entrance only if the photo is ready within the opening window. Focus and scroll can complete the entrance early. |
+| Monograph and dispatch | Use local ScrollTrigger progress to move the photograph inside a stationary aperture. Two title masks and the monograph plate introduce the chapter. The dispatch starts a new title beat, then settles the Nubra plate as it approaches the reading line. Scale and travel are lower on touch. Copy, galleries and links stay in the approved flow. |
+| Five Treasures | The on-screen plate stays in view during a pending image decode. The new photograph cuts across on a diagonal in the direction of travel while the old plate moves away beneath it. Plate numbers stay attached to their photographs. The chapter label and description follow the cut. Current selection and archive navigation update immediately. Rapid selection replaces the pending turn, and reduced motion settles to the latest selection. |
+| Link feedback | Use stable hit areas and directional arrow movement for featured destinations and archives. Image depth runs on a wrapper so it can coexist with the existing hover response. Keep equivalent press and focus feedback, and keep standard controls on touch. |
+
+The first cut was recorded and reviewed at 1440 × 900 and 390 × 844. The horizon cleared too quickly and the chapter number could identify the outgoing photograph incorrectly. The second cut eased the aperture through a longer middle beat, increased photographed depth on the approach, and moved plate numbers inside their own image masks. It also removed a duplicate hero request uncovered in the first-cut network trace. The first-cut and final recordings are under `playwright/.artifacts/phase7c2/`.
+
+The OS and session motion overrides retain the current reading path and focus. The hero, monograph and dispatch remain in the initial HTML. Without JavaScript, an expandable index presents all five dispatch summaries, credited photo links and archive links alongside the static Places preview. The homepage uses native anchors, native touch scrolling and the existing desktop wheel smoothing. The existing sticky Treasures stage remains local to its section.
+
+### Phase 7C.2 references
+
+| Reference | Live observation and applied principle |
+| --- | --- |
+| [Vita Travel](https://vita-travel.webflow.io/) | A wheel gesture moved freely into the retreats. The separation between initial landscape and the next editorial action informed the monograph handoff. Sampled heading and image transforms did not establish a scroll transform. |
+| [Awwwards](https://www.awwwards.com/) | The featured site and listings followed native page scroll. Keep the chapter index readable and independent of the motion applied to the photographs. |
+| [SBS The Boat](https://www.sbs.com.au/theboat/) | Chromium rendered the opening text and full-viewport canvas. The wheel test did not advance the scene. The studio describes layered illustrations and reader-paced storytelling. Apply different depths at distinct narrative beats. [Distil case study](https://distil.im/projects/the-boat) |
+| [Bruno Simon](https://bruno-simon.com/) | The live canvas mounted. Steering remained unverified in headless Chromium. The documented controls, quality settings and recovery establish a useful precedent for explicit input and clear ways to exit immersive scenes. |
+| [Studio Freight](https://studiofreight.com/) | The landing rendered a stable navigation edge against a distinct opening frame. Wheel input did not displace that frame. Keep nav and credits registered while the hero image moves. |
+| [Active Theory](https://activetheory.net/) | The supplied domain redirected to a parked page. The studio's canonical portfolio reached its unsupported-browser screen in the test environment. The published portfolio interview supplied the context for preserving orientation while moving between scenes. [Studio interview](https://www.commarts.com/webpicks/active-theory-2) |
+| [Locomotive](https://locomotive.ca/en) | Chromium received an HTTP 403 challenge on the supplied hostname. The site text and official Scroll documentation were available through public research. Use bounded local progress with explicit speed differences. [Locomotive Scroll documentation](https://scroll.locomotive.ca/docs) |
+
+### Phase 7C.2 performance and validation
+
+Phase 7C.1 checkpoint `ce8e956` was profiled from build `uW91sbaOTSR65WbL_9gVW`. Phase 7C.2 uses build `czVgatxgu4Wjn4Gv94t9a`. The comparison uses three fresh headless Chromium contexts per build and profile on the same local host with warmed optimizer variants. Desktop uses 1440 × 900. Mobile uses 390 × 844, coarse input, DPR 2.625, 4× CPU slowdown, 125 ms latency and 1.6/0.75 Mbps down/up. Timing includes the same scroll through the monograph, dispatch and Five Treasures, then three Ladakh round trips.
+
+| Measure | Desktop 7C.1 → 7C.2 | Throttled mobile 7C.1 → 7C.2 |
+| --- | ---: | ---: |
+| Median LCP | 140 → 144 ms | 7,540 → 3,864 ms |
+| Median CLS | 0.000354 → 0.000354 | 0.000645 → 0.000645 |
+| Median scroll p95 frame interval | 16.7 → 16.7 ms | 16.8 → 16.8 ms |
+| Median script transfer | 213,205 → 214,912 B | 209,056 → 210,751 B |
+| Median script execution at startup checkpoint | 86 → 95 ms | 382 → 434 ms |
+| Startup long tasks per sample | 0–1 → 0 | 1 → 2 |
+| Homepage ScrollTriggers at settled top | 3 → 5 | 2 → 4 |
+| Post-GC median JS heap before and after three route cycles | 4.93 / 6.08 → 5.11 / 6.14 MiB | 4.71 / 6.03 → 4.88 / 6.07 MiB |
+
+On the 1.6 Mbps profile, the hero photograph was LCP. Its median TTFB, discovery delay, request duration and render delay changed from approximately 126 / 64 / 7,275 / 69 ms to 127 / 59 / 3,614 / 71 ms. The request interval includes time queued or sharing bandwidth. The baseline requested an extra 3840 px hero variant (323,538 B) and preloaded three dispatch photographs. The final pictures keep the approved mobile 1920 px / 209,087 B candidate at high priority, with no oversized startup request in the tested profile. Dispatch images use native lazy loading. The lower-priority 1080 px Pangong image serves the later Treasures plate. The median motion-provider readiness marker moved from 6,115 to 2,903 ms. It marks preference initialization; the raw measurements separately record script execution and observed effect starts.
+
+The separate 4 Mbps down / 1 Mbps up, 85 ms latency, 4× CPU mobile profile reached a median LCP of 1.60 s across three runs (1.41–1.64 s). The 1.6 Mbps profile remains above 2.5 s. Both throttled profiles initialized after the hero's early entrance window, so the static opening stays available and the scroll- and user-driven chapters carry the motion on those visits. Desktop LCP was heading text in both builds. Device, cache, browser and field effects still require measurement.
+
+No homepage triggers survived on the destination during the tested round trips. The measured scrolls recorded no intervals over 50 ms and the reduced-motion recordings used zero homepage triggers. The post-GC heap samples cover short cycles with warmed routes, and leave long-session memory behavior open. The slow-mobile runs still recorded a 277–323 ms startup task, which warrants physical-device profiling before adding additional effects.
+
+TypeScript, ESLint, the automated suite, and the image, fact and publish audits passed. The production build generated 48/48 static pages. All 24 Playwright tests passed, including the original 19 across nine viewports and five additions for directional plates, interruption, scroll cleanup, the no-JavaScript index and hero request sizing. The audits confirmed 108 cleared photographs, 173 verified facts, three published destinations and 33 drafts. The Git diff leaves the registry, audited content and production assets untouched.
+
+Sampled hero, monograph and Treasures boxes matched in desktop and mobile comparisons. The dispatch frames kept their horizontal edges and dimensions. Their initial viewport rectangles sit 18 px above Phase 7C.1 because the earlier cards started translated down by 18 px. The new sequence moves the photo inside the frame. Existing gallery geometry passed the viewport sweep.
+
+Raw evidence is under `playwright/.artifacts/phase7c2/` in `baseline`, `final`, `fast-mobile`, `first-cut` and `films`. The local profiling harness is `.cache/phase7c2-profile.cjs`. The full Playwright report is `playwright/.artifacts/report/index.html`.
 
 ## Switzer requirements for Phase 7C choreography
 
 Phase 7B.1 establishes upright Switzer as the display and reading typeface. Keep the two semantic hero lines as separate `data-hero-line` targets and keep the weight contrast between them. Use rendered Switzer metrics when setting masks and responsive type. Check glyph clearance for ascenders and descenders, the longest line at 320 px, and narrow tablet layouts before introducing a new sequence. Preserve readable content when the font loads slowly, after the temporary transforms and masks clear, and in reduced-motion and no-script modes. Unbounded is reserved for the existing wordmark.
 
 The Switzer review uses the existing entrance, scroll and plate timelines. [Local font setup and approval](DZONGA_PROJECT_CONTEXT.md)
+
+## Phase 7C.2P The Living Atlas
+
+The arrival uses Switzer and two scroll-linked planes. On wider screens, the Pangong photograph and the map separate during the cover’s exit using a CSS view timeline. The map-to-record cut opens the photograph along a horizontal aperture over 520 ms. It runs only after a place or lens choice. The active cut is canceled on the next choice, focus movement, history traversal, a motion-preference change or unmount. The record text, image box and image credit occupy stable positions throughout.
+
+The route uses the existing motion preference provider. Reduced motion and `?motion=off` keep the composition and suppress movement. Small screens keep the scroll sequence in normal flow with direct map and index links. CSS selection by fragment gives readers access to both lenses and return links with JavaScript disabled. See the [prototype review](PHASE_7C_2P_REVIEW.md) for Chromium verification and platform limits.
 
 ## Phase 7C.3 route transitions
 
@@ -89,4 +145,20 @@ The Switzer review uses the existing entrance, scroll and plate timelines. [Loca
 
 ## Phase 8 integration
 
-Keep semantic SVG geography and linked editorial routes as an accessibility foundation. Lazy mount future Three.js or React Three Fiber experiences after an explicit entry. Treat route-owned camera choreography and shader inputs as consumers of bounded progress. Use the renderer’s frame loop and avoid a second perpetual scroll loop. Pause offscreen and on document visibility changes, handle context loss and dispose of GPU resources and listeners on exit. Provide keyboard and touch input, a static view, quality selection and reset. Use a poster and ordinary atlas links where a renderer is unavailable. Establish texture, draw-call and frame budgets on representative devices before adding terrain or real-time effects.
+Keep semantic SVG geography and linked editorial routes as an accessibility foundation. Lazy mount future Three.js or React Three Fiber experiences after an explicit entry. Treat route-owned camera choreography and shader inputs as consumers of bounded progress. Use the renderer’s frame loop and avoid a second perpetual scroll loop. Pause offscreen and on document visibility changes, handle context loss and dispose of GPU resources and listeners on exit. Provide keyboard and touch input, a static view, quality selection and reset. Use a poster and ordinary atlas links where a renderer is unavailable. Establish texture, draw-call and frame budgets on representative devices before adding real-time effects.
+
+### Approved sequence after the recovery checkpoint
+
+The owner accepted The Living Atlas as the creative foundation. All 24 individual 10/10 quality targets remain in force. Preserve the interactive 2D SVG map and equivalent text index. Future 3D is for cinematic spatial experiences across photography, typography, scrolling, storytelling, galleries and transitions.
+
+1. Phase 8A — Cinematic 3D architecture and feasibility.
+2. Phase 8B — WebGL photography and spatial experience prototype.
+3. Phase 8C — Experimental typography and immersive scroll choreography.
+4. Phase 8D — Cinematic 3D integration across approved website experiences.
+5. Phase 7C.2F — Creative excellence refinement.
+6. Phase 7C.3 — Seamless cinematic page transitions.
+7. Phase 7C.4 — Immersive destination storytelling.
+8. Phase 7C.5 — Performance and accessibility.
+9. Phase 7C.6 — Final motion validation.
+
+Keep semantic text and native scrolling, with static fallbacks, on-demand rendering and disposal on exit. This checkpoint contains the validated homepage and atlas motion.

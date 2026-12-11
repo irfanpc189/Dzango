@@ -783,13 +783,6 @@ select:focus-visible {
 .treasure-preview {
   margin: 0;
 }
-.treasure-plate-reveal .treasure-preview-frame {
-  animation: treasure-wipe .55s cubic-bezier(.22, 1, .36, 1);
-}
-@keyframes treasure-wipe {
-  from { clip-path: inset(0 0 12% 0); opacity: 0.72; }
-  to { clip-path: inset(0 0 0 0); opacity: 1; }
-}
 .treasure-preview-frame {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -803,12 +796,6 @@ select:focus-visible {
 .treasure-preview-frame img.plate-crop-right {
   transform: scale(1.48);
   transform-origin: 96% 48%;
-}
-.mood-stories .treasure-preview-frame img {
-  filter: sepia(0.2) contrast(1.06);
-}
-.mood-nature .treasure-preview-frame img {
-  filter: contrast(1.04) saturate(1.08);
 }
 .treasure-plate-code {
   position: absolute;
@@ -1539,7 +1526,7 @@ select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro, .intro-copy, .treasure-plate-reveal .treasure-preview-frame { animation: none !important; }
+  .intro, .intro-copy { animation: none !important; }
   .hero-image, .hero-image img, .place-card, .place-image img, .treasure-row-trigger, .treasure-row::after, .explore-card, .explore-image img, .state-grid article, .destination-cover:not(.destination-cover-right), .treasure-preview-frame img:not(.plate-crop-right) {
     transition: none !important;
     transform: none !important;
@@ -1550,8 +1537,7 @@ select:focus-visible {
 }
 
 [data-motion='off'] .intro,
-[data-motion='off'] .intro-copy,
-[data-motion='off'] .treasure-plate-reveal .treasure-preview-frame {
+[data-motion='off'] .intro-copy {
   animation: none !important;
 }
 

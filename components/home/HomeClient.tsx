@@ -2,8 +2,9 @@
 
 import { type CSSProperties, useRef } from 'react';
 import Link from 'next/link';
+import { getImageProps } from 'next/image';
 import type { ImageRecord } from '../../data/images';
-import { useCinematicHero, useGsapStagger } from '../motion/useMotionEffects';
+import { useCinematicHero, useDispatchScene } from '../motion/useMotionEffects';
 import { motion } from '../../lib/motion';
 import IdeaSection from './IdeaSection';
 import FiveTreasuresSection, { type TreasureShowcaseItem } from './FiveTreasuresSection';
@@ -17,7 +18,10 @@ const feedbackStyle = {
   '--motion-feedback-duration': motion.feedback.duration,
   '--motion-feedback-ease': motion.feedback.ease,
   '--motion-feedback-distance': motion.feedback.distance,
+  '--plate-duration': `${motion.plates.duration}ms`,
+  '--plate-ease': motion.plates.ease,
 } as CSSProperties;
+const heroSizes = '(max-width: 767px) and (min-resolution: 1.5dppx) max(100vw, 62svh), (max-width: 767px) max(100vw, 110svh), 100vw';
 
 export type FeaturedHomeCard = {
   id: string;
@@ -58,10 +62,17 @@ export default function HomeClient({
   atlasRegions: AtlasRegionGroup[];
 }) {
   const heroRef = useRef<HTMLElement>(null);
-  const cardsGridRef = useRef<HTMLDivElement>(null);
+  const dispatchRef = useRef<HTMLElement>(null);
+  const { props: heroPicture } = getImageProps({
+    src: heroImage.file, alt: heroImage.alt, fill: true, sizes: heroSizes, loading: 'eager', fetchPriority: 'high',
+  });
+  const handheldCandidates = heroPicture.srcSet?.split(', ').filter(candidate => (
+    Number.parseInt(candidate.slice(candidate.lastIndexOf(' ') + 1), 10) <= 1920
+  ));
+  const handheldFallback = handheldCandidates?.at(-1)?.split(' ')[0];
 
   useCinematicHero(heroRef);
-  useGsapStagger(cardsGridRef, '.place-card');
+  useDispatchScene(dispatchRef);
 
   return (
     <>
@@ -70,13 +81,13 @@ export default function HomeClient({
         <section id="top" tabIndex={-1} className="hero dark" ref={heroRef}>
           <div className="hero-image">
             <div className="hero-depth-layer">
-              <RegistryImage
-                src={heroImage.file}
-                alt={heroImage.alt}
-                fill
-                priority
-                sizes="(max-width: 767px) and (min-resolution: 1.5dppx) max(100vw, 62svh), (max-width: 767px) max(100vw, 110svh), 100vw"
-              />
+              <div className="hero-entry-layer">
+                <picture>
+                  <source media="(max-width: 1023px)" sizes={heroSizes} srcSet={handheldCandidates?.join(', ')} />
+                  {/* Keep pre-viewport handheld requests within the approved size range. */}
+                  <img {...heroPicture} alt={heroImage.alt} src={handheldFallback ?? heroPicture.src} />
+                </picture>
+              </div>
             </div>
           </div>
           <div className="hero-inner">
@@ -84,8 +95,8 @@ export default function HomeClient({
               Volume I · Living Atlas <span>—</span> 36 States &amp; Territories
             </div>
             <h1>
-              Five treasures.<br />
-              <em>Infinite India.</em>
+              <span data-hero-line>Five treasures.</span><br />
+              <em data-hero-line>Infinite India.</em>
             </h1>
             <p className="hero-intro">
               A slow journey through the places, cultures, flavours, landscapes and stories that make this country impossible to hold in one frame.
@@ -108,7 +119,7 @@ export default function HomeClient({
 
         <IdeaSection featureImage={ideaImage} licenseText={ideaLicenseText} />
 
-        <section id="explore" className="explore">
+        <section id="explore" className="explore" ref={dispatchRef}>
           <div className="section-top">
             <p className="eyebrow">Chapter II — Featured dispatches</p>
             <Link href="/explore">View all places ↗</Link>
@@ -125,7 +136,6 @@ export default function HomeClient({
           <div className="cards-viewport">
             <div
               className="cards"
-              ref={cardsGridRef}
               aria-label="Featured destinations"
             >
               {featured.map((d, i) => (
@@ -133,13 +143,14 @@ export default function HomeClient({
                   <Link href={`/destinations/${d.id}`}>
                     <div className="place-image">
                       {d.image && (
-                        <RegistryImage
-                          src={d.image.file}
-                          alt={d.image.alt}
-                          fill
-                          loading="eager"
-                          sizes={i === 0 ? '(max-width: 767px) 140vw, min(82vw, 1400px)' : '(max-width: 767px) 100vw, 36vw'}
-                        />
+                        <div className="dispatch-depth-layer">
+                          <RegistryImage
+                            src={d.image.file}
+                            alt={d.image.alt}
+                            fill
+                            sizes={i === 0 ? '(max-width: 767px) 140vw, min(82vw, 1400px)' : '(max-width: 767px) 100vw, 36vw'}
+                          />
+                        </div>
                       )}
                       {d.status === 'draft' && (
                         <span className="draft-badge" style={{ position: 'absolute', top: 14, right: 48, zIndex: 2 }}>
@@ -185,9 +196,10 @@ export default function HomeClient({
               <p className="eyebrow">Chapter IV — 36 states &amp; union territories</p>
               <h2 id="atlas-heading">Atlas of India by region</h2>
             </div>
-            <Link className="atlas-all-link" href="/states">
-              Browse all 36 regions ↗
-            </Link>
+            <div className="atlas-preview-links">
+              <Link className="atlas-all-link" href="/living-atlas" prefetch={false}>Open the Living Atlas ↗</Link>
+              <Link className="atlas-all-link" href="/states">Browse all 36 regions ↗</Link>
+            </div>
           </div>
           <div className="atlas-region-grid">
             {atlasRegions.map((group) => (

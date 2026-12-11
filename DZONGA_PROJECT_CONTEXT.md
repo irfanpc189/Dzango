@@ -839,25 +839,21 @@ Motion must remain responsive, accessible and performant.
 
 Avoid excessive loading sequences, repetitive fade-up animations, scroll hijacking and meaningless decorative movement.
 
-### Phase 8 — Immersive 3D exploration
+### Cinematic spatial roadmap
 
-Preserve the approved ambition for:
+The owner accepted The Living Atlas as the creative foundation. All 24 individual 10/10 quality targets remain in force. Preserve the interactive 2D SVG map and equivalent text index. Future 3D is for cinematic spatial experiences across photography, typography, scrolling, storytelling, galleries and transitions.
 
-- Interactive geographical exploration.
-- Semantic SVG geography foundations.
-- Three.js and React Three Fiber feasibility.
-- WebGL experiences.
-- Interactive terrain.
-- Topographic landscapes.
-- Cinematic camera movement.
-- Shader-based transitions.
-- Meaningful spatial storytelling.
+1. Phase 8A — Cinematic 3D architecture and feasibility.
+2. Phase 8B — WebGL photography and spatial experience prototype.
+3. Phase 8C — Experimental typography and immersive scroll choreography.
+4. Phase 8D — Cinematic 3D integration across approved website experiences.
+5. Phase 7C.2F — Creative excellence refinement.
+6. Phase 7C.3 — Seamless cinematic page transitions.
+7. Phase 7C.4 — Immersive destination storytelling.
+8. Phase 7C.5 — Performance and accessibility.
+9. Phase 7C.6 — Final motion validation.
 
-3D must contribute to understanding India's geography, landscapes, heritage and culture.
-
-Provide accessible, reduced-motion, mobile and non-WebGL alternatives.
-
-Do not install 3D dependencies during the current phase.
+Each phase requires its own approval. Preserve keyboard navigation, reduced motion and static photographic alternatives. Phase 6.5 security clearance remains required before public deployment.
 
 ## 23. Quality verification framework
 
@@ -967,11 +963,19 @@ Final browser measurements match across Ladakh, Alleppey and Cherrapunji. At 144
 
 ## 27. Phase 7C.1 motion architecture and prototype
 
-Phase 7C.1 is available uncommitted on `main` for owner review. The prototype covers the homepage hero and monograph, with responsive photo and type entrances, desktop photo depth and chapter feedback. The existing showcase, editorial layout, colour application, typography, gallery geometry and published content remain the Phase 7B foundation.
+Phase 7C.1 covers the homepage hero and monograph, with responsive photo and type entrances, desktop photo depth and chapter feedback. The existing showcase, editorial layout, colour application, typography, gallery geometry and published content remain the Phase 7B foundation.
 
 [MOTION.md](MOTION.md) records reference observations, runtime ownership, typed tokens, accessibility and performance gates, and future route and 3D approaches. See `playwright/.artifacts/phase7c1/` for ignored profiles, recordings and screenshots. A verified Git bundle and the pre-existing workspace changes are saved locally under `.cache/phase7c1-backup/`.
 
-Wait for owner approval before starting the Phase 7C.2 narrative prototype. Phase 7C.3 route transitions, Phase 8 terrain work and public deployment remain separate decisions. The Phase 6.5 security clearance requirement and mobile hero image transfer trade-off remain open.
+The owner approved a separate local architecture checkpoint and asked for stronger cinematic choreography after rating the Phase 7C.1 motion prototype 6/10. The architecture is recorded at `ce8e9568611ad3cd8eff6fed9f9677a49b5c9f09` on `main`. The approved Phase 7B visual foundation is preserved at `4cada6b`.
+
+## 28. Phase 7C.2 signature cinematic experience
+
+The homepage motion now follows the landscape. A coordinated Pangong Tso opening leads into the monograph and field dispatch. Five Treasures uses direction-aware photo cuts and keeps navigation usable when a photograph is pending. Touch uses native scrolling and its own pacing. The motion-off settings preserve keyboard access and the static homepage includes an expandable archive with all five dispatch summaries and photo links.
+
+[MOTION.md](MOTION.md) records the research, decisions, iterations, validation and remaining performance limits. Lab and video evidence is stored under `playwright/.artifacts/phase7c2/`. The working implementation is unstaged for owner review. The five creative pillars and all 24 individual quality targets remain in force.
+
+Phase 7C.3 route transitions, Phase 8 cinematic spatial work and public deployment remain separate decisions. The Phase 6.5 security clearance requirement still applies.
 
 ## 29. Phase 7B.1 Switzer typography modernization
 
@@ -983,6 +987,28 @@ On a fresh checkout, download Switzer directly from Fontshare and place the supp
 
 The verified pre-change bundle and working-file copies are under `.cache/phase7b1-backup/`. Before-and-after evidence is under `playwright/.artifacts/phase7b1/`. All 24 individual quality targets remain in force.
 
-The nine-viewport typography sweep covered the homepage, Explore, States, three regional samples and all three published destinations (81 route-and-viewport combinations). No heading extended outside the viewport. All 24 Playwright tests passed on the review tree with the Phase 7C.2 work applied, along with TypeScript, ESLint, the automated tests, all three content audits and 48/48 static page generation. Both hero-line masks played and cleared in the normal-motion desktop and mobile recordings.
+The nine-viewport typography sweep covered the homepage, Explore, States, three regional samples and all three published destinations (81 route-and-viewport combinations). No heading extended outside the viewport. All 24 existing Playwright tests passed, along with TypeScript, ESLint, the automated tests, all three content audits and 48/48 static page generation. Both hero-line masks played and cleared in the normal-motion desktop and mobile recordings.
 
 On comparable loopback Chromium runs, homepage font transfer fell from 138,300 B across six requests to 64,772 B across two same-origin requests. The median of three desktop samples was 144 → 184 ms LCP and 0.000354 → 0.000089 CLS. Two mobile samples per version at 390 × 844 with 4× CPU slowdown and 1.6 Mbps down gave 3.852 → 3.504 s median LCP and 0.000645 → 0.000215 CLS. These are lab samples. Slow-mobile LCP and physical-device validation remain open.
+
+## 30. Phase 7C.2R creative direction reset
+
+The owner rated Phase 7C.2 at 5/10 and requested a rethink of the experience architecture. Its implementation remains uncommitted. Switzer, the Unbounded wordmark, the palette, the full-bleed photographic identity, authentic credits and semantic access remain protected. Layout, hierarchy and the chapter model are open for review. All 24 individual quality targets remain in force.
+
+[CREATIVE_DIRECTION_2.md](CREATIVE_DIRECTION_2.md) documents The Living Expedition, The Living Atlas and The Cultural Odyssey. Desktop and mobile storyboards, interaction frames, and the [side-by-side review](playwright/.artifacts/phase7c2r/comparison/index.html) are in ignored local artifact storage. The Living Atlas is the recommendation for review. Owner approval is pending.
+
+The verified starting backup is under `.cache/phase7c2r-backup/`. Production source is unchanged. Begin Phase 7C.2P only after the owner approves a direction and scope. Phase 7C.3 remains on hold.
+
+## 31. Phase 7C.2P The Living Atlas prototype
+
+The owner approved Direction B on December 11, 2026. The prototype lives at `/living-atlas`, linked from the homepage regional atlas and set to `noindex`. The Pangong Tso arrival leads to a Natural Earth coastline, an equivalent place index and a single editorial record for Ladakh, Cherrapunji or Alleppey. The Places and Nature lenses compare approved photographs at the same regional anchor. Each keeps its registry credit and links to the corresponding published destination.
+
+The URL fragment identifies the active place and lens. Native scrolling, deep links, browser history and a text index support the whole reading path. Switzer, the wordmark and the approved palette carry into the prototype. All five creative pillars and all 24 individual quality targets remain in force.
+
+[Phase 7C.2P review](PHASE_7C_2P_REVIEW.md) records the changes, production build, browser evidence, performance and remaining review items. The prototype is available locally for owner review. Phase 7C.3 and public deployment remain on hold.
+
+## 32. Phase 7C.2P recovery checkpoint
+
+The owner accepted The Living Atlas as the creative foundation. All 24 individual 10/10 quality targets remain in force. Preserve the interactive 2D SVG map and equivalent text index. Future 3D is for cinematic spatial experiences across photography, typography, scrolling, storytelling, galleries and transitions.
+
+The local recovery checkpoint covers the atlas, validated homepage choreography and both browser regression specs. Recovery files are in `.cache/phase7c2p-recovery/start/`. Phase 8A and later phases remain on hold.
