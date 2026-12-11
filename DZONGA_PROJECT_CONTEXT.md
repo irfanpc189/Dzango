@@ -83,10 +83,10 @@ Treasure indicator tokens:
 - `--treasure-stories: var(--charcoal)` (light) / `var(--white)` (dark)
 
 ### Typography (`app/layout.tsx` via `next/font/local`)
-Only three font families are used across the entire site:
-1. **`Instrument Serif`** (`weight: 400`, styles `normal` & `italic`, `--font-instrument-serif` / `--font-serif`): Hero titles (`clamp(64px, 10vw, 150px)` / `clamp(72px, 12vw, 180px)`), section `h2` (`clamp(52px, 7vw, 106px)` / `clamp(58px, 8vw, 120px)`), card headings, menu links.
-2. **`Inter`** (`weights: 400, 500, 600`, `--font-inter` / `--font-sans`): Body prose (`15px–16px`, `line-height: 1.5–1.6`), uppercase eyebrow/micro-labels (`11px–12px`, `letter-spacing: 0.12em`), navigation links, metadata, source citations.
-3. **`Unbounded`** (`weights: 500, 600`, `--font-unbounded` / `--font-display`): Reserved strictly for the `.wordmark` (`DZÖNGA`, `18px`, weight `600`, `letter-spacing: -0.08em`, underlined with `1px` line + terracotta dot).
+
+Switzer is the approved primary typeface, distributed as an upright 100–900 variable WOFF2. `--font-sans` is the shared stack. Unbounded 600 is reserved for the existing `.wordmark` at 18 px, with its original tracking, underline and terracotta dot.
+
+Use 760 for the homepage hero, 700 for destination and directory titles, 650 for major sections, 560 for chapter headings, 400 for paragraphs, 500 for navigation and 450 for captions and metadata. Use measured weight differences for inline emphasis and keep the typography upright. Mobile headings use a dedicated responsive scale. Content, media frames and layout spacing keep their existing grid.
 
 ### Layout Principles
 - **Generous viewport-scaled section padding:** `10vw`–`13vw` desktop padding; `22vw 7vw` / `14vw–24vw 7vw` mobile padding.
@@ -122,7 +122,7 @@ Only three font families are used across the entire site:
 - Styled draft destinations visibly in development via `.draft-badge` (terracotta badge) while excluding drafts entirely from production static builds.
 
 ### Things That Must NOT Be Changed Without Approval
-- Palette tokens, font stack (`Instrument Serif`, `Inter`, `Unbounded` wordmark), and light/dark `.dark` contracts.
+- Palette tokens, the Switzer type system, the Unbounded wordmark, and light/dark `.dark` contracts.
 - `components/destination/Primitives.tsx` (`Reveal` / `SplitHeading`) behavior and `MotionProvider.tsx` `?motion=off` contract.
 - Calm reading zones policy (no scroll-scrubbing, no continuous motion).
 - Fact provenance schema (`sources`, `lastVerified`) and image audit rules (`audit-images.ts`, `audit-publish.ts`).
@@ -138,7 +138,7 @@ Only three font families are used across the entire site:
 | **UI Library** | `react`, `react-dom` | `^18.3.1` | React 18; `createPortal` used for Gallery lightbox |
 | **Language** | `typescript` | `^5.5.4` | `strict: true`, `noEmit: true`, `moduleResolution: "bundler"` |
 | **Styling** | Vanilla CSS (`app/*.css`) | Native | 9 modular CSS files imported via `app/layout.tsx` (no Tailwind / CSS-in-JS) |
-| **Fonts** | `next/font/google` | Built into Next 14 | `Instrument_Serif`, `Inter`, `Unbounded` |
+| **Fonts** | `next/font/local` | Built into Next.js | Switzer variable upright and Unbounded 600 for the wordmark |
 | **Animation** | `gsap` (`ScrollTrigger`), `lenis` | `gsap ^3.13.0`, `lenis ^1.3.4` | Single Lenis + GSAP ticker setup |
 | **Data & Content** | TypeScript modules (`data/*.ts`), CSV, JSON | Native | `data/destinations.ts`, `data/states.ts`, `data/images.ts`, `data/seed/destinations.csv`, `image-credits.csv` |
 | **Image Handling** | `next/image` via `RegistryImage` | Built into Next 14 | Local assets in `public/destination/` only; dev missing-image placeholder |
@@ -505,7 +505,7 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 1. **Verify You Are in `C:\dev\DZONGA`:** Always check `git -C C:\dev\DZONGA status --short` first. Ignore `%USERPROFILE%\OneDrive\Desktop\DZONGA`.
 2. **Always Inspect Before Modifying:** Read target files, schemas, and related CSS before making edits.
 3. **Do Not Unnecessarily Rewrite Working Components:** Preserve `Primitives.tsx`, `MotionProvider.tsx`, `RegistryImage.tsx`, `ExploreClient.tsx`, and working sections unless explicitly asked.
-4. **Preserve the Existing Design Language:** Use only existing CSS variables, `Instrument Serif` / `Inter` / `Unbounded` (wordmark only), calm reading zones, and compositor-only animations defined in `MOTION.md`.
+4. **Preserve the Existing Design Language:** Use the existing CSS variables, Switzer, Unbounded for the wordmark, and the reading and motion conventions in `MOTION.md`.
 5. **Never Fabricate Destination Facts:** Every fact in `data/destinations.ts` must come from verified external/official sources read during the session, cite `https://` `sources` (specific sub-pages when possible), carry accurate `lastVerified`, and align `months` integers strictly with prose. Omit entry fee numbers unless explicitly verified from an official fee schedule; prefer `"ticketed, check official portal"`.
 6. **Respect Fact & Image Audit Rules:** Never add remote image URLs (`http`/`https`) in TSX/TS/CSS or reference Pinterest. Use `RegistryImage` backed by `data/images.ts` and `public/destination/`.
 7. **Keep Drafts Unflagged for Production Until Ready:** Do not change `status: 'draft'` to `'published'` unless a cleared hero image exists in `data/images.ts` and `audit:publish` passes.
@@ -972,3 +972,17 @@ Phase 7C.1 is available uncommitted on `main` for owner review. The prototype co
 [MOTION.md](MOTION.md) records reference observations, runtime ownership, typed tokens, accessibility and performance gates, and future route and 3D approaches. See `playwright/.artifacts/phase7c1/` for ignored profiles, recordings and screenshots. A verified Git bundle and the pre-existing workspace changes are saved locally under `.cache/phase7c1-backup/`.
 
 Wait for owner approval before starting the Phase 7C.2 narrative prototype. Phase 7C.3 route transitions, Phase 8 terrain work and public deployment remain separate decisions. The Phase 6.5 security clearance requirement and mobile hero image transfer trade-off remain open.
+
+## 29. Phase 7B.1 Switzer typography modernization
+
+The owner approved Switzer as the primary face across the site. This supersedes previous typeface proposals. The wordmark, palette, photographic cover, editorial grids and Phase 7C timelines retain their approved implementation.
+
+The local font comes from the [official Switzer page](https://www.fontshare.com/fonts/switzer). The [included ITF Free Font License](app/fonts/switzer/FFL.txt), version 2.0 dated 17 August 2026, permits commercial use and self-hosting for the licensee's own site. The license restricts modifying and redistributing the font software. DZÖNGA uses the publisher's WOFF2 unchanged and keeps the binary out of Git.
+
+On a fresh checkout, download Switzer directly from Fontshare and place the supplied `Fonts/WEB/fonts/Switzer-Variable.woff2` at `app/fonts/switzer/Switzer-Variable.woff2` before building. The file used for review has SHA-256 `d1bf801ffb1a6096def70a7c532255722ad87d948b13a8a586e342f7091f8ee4`. Once installed, the build and website use the local file, with no Fontshare API or CDN at runtime.
+
+The verified pre-change bundle and working-file copies are under `.cache/phase7b1-backup/`. Before-and-after evidence is under `playwright/.artifacts/phase7b1/`. All 24 individual quality targets remain in force.
+
+The nine-viewport typography sweep covered the homepage, Explore, States, three regional samples and all three published destinations (81 route-and-viewport combinations). No heading extended outside the viewport. All 24 Playwright tests passed on the review tree with the Phase 7C.2 work applied, along with TypeScript, ESLint, the automated tests, all three content audits and 48/48 static page generation. Both hero-line masks played and cleared in the normal-motion desktop and mobile recordings.
+
+On comparable loopback Chromium runs, homepage font transfer fell from 138,300 B across six requests to 64,772 B across two same-origin requests. The median of three desktop samples was 144 → 184 ms LCP and 0.000354 → 0.000089 CLS. Two mobile samples per version at 390 × 844 with 4× CPU slowdown and 1.6 Mbps down gave 3.852 → 3.504 s median LCP and 0.000645 → 0.000215 CLS. These are lab samples. Slow-mobile LCP and physical-device validation remain open.

@@ -74,6 +74,12 @@ Regression verification passed lint, TypeScript, existing automated tests, all t
 
 Prototype one bounded editorial journey with two or three semantic chapters and a layered photograph. Map local ScrollTrigger progress to transforms. Keep text, anchors and reading order in normal flow. Consider selective pinning only if it improves the reading sequence, with a direct skip and a fully readable unpinned path. Use a native scroll container with visible controls and a vertical fallback if a horizontal sequence earns its place. Preserve Five Treasures selection semantics as its image transitions evolve. Compare desktop, touch and reduced-motion readings before extending the pattern to destinations.
 
+## Switzer requirements for Phase 7C choreography
+
+Phase 7B.1 establishes upright Switzer as the display and reading typeface. Keep the two semantic hero lines as separate `data-hero-line` targets and keep the weight contrast between them. Use rendered Switzer metrics when setting masks and responsive type. Check glyph clearance for ascenders and descenders, the longest line at 320 px, and narrow tablet layouts before introducing a new sequence. Preserve readable content when the font loads slowly, after the temporary transforms and masks clear, and in reduced-motion and no-script modes. Unbounded is reserved for the existing wordmark.
+
+The Switzer review uses the existing entrance, scroll and plate timelines. [Local font setup and approval](DZONGA_PROJECT_CONTEXT.md)
+
 ## Phase 7C.3 route transitions
 
 1. Start with ordinary `Link` navigation. Use `onNavigate` for eligible same-origin soft navigations and a route-scoped effect for committed pathname/search state. A short entrance on committed content uses the existing GSAP layer and accommodates streaming. Leave navigation, modified clicks and scroll handling to Next.js. [Next.js Link](https://nextjs.org/docs/app/api-reference/components/link) · [usePathname](https://nextjs.org/docs/app/api-reference/functions/use-pathname)

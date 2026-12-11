@@ -14,19 +14,21 @@
   left: var(--gutter-page);
 }
 .destination-hero h1 {
-  font: 400 clamp(40px, 7.6vw, 132px)/.9 var(--font-serif);
-  letter-spacing: -.03em;
+  font: var(--type-title) clamp(33px, 7.25vw, 116px)/1.01 var(--font-sans);
+  letter-spacing: var(--tracking-display);
   margin: 20px 0 24px;
   color: var(--ivory);
-  max-width: 16ch;
+  max-width: 20ch;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .destination-hero h1 em {
   display: block;
   margin-top: 14px;
-  font-size: clamp(22px, 3vw, 46px);
-  line-height: 1.15;
-  letter-spacing: -0.005em;
-  font-style: italic;
+  font-size: clamp(18px, 2.55vw, 37px);
+  font-weight: var(--type-ui);
+  line-height: 1.23;
+  letter-spacing: 0;
   color: var(--sand);
   max-width: 28ch;
 }
@@ -83,8 +85,8 @@
   color: var(--ink);
 }
 .guide h2, .facts h2 {
-  font: 400 clamp(28px, 3.2vw, 46px)/1.04 var(--font-serif);
-  letter-spacing: -.015em;
+  font: var(--type-chapter) clamp(26px, 2.9vw, 42px)/1.12 var(--font-sans);
+  letter-spacing: var(--tracking-heading);
   margin: 14px 0 0;
   color: var(--ink);
 }
@@ -115,8 +117,8 @@
   margin: 16px 0 0;
 }
 .why h2 {
-  font: 400 clamp(34px, 4.4vw, 60px)/1.0 var(--font-serif);
-  letter-spacing: -.018em;
+  font: var(--type-section) clamp(30px, 3.65vw, 55px)/1.05 var(--font-sans);
+  letter-spacing: var(--tracking-heading);
   margin: 14px 0 0;
   color: var(--ink);
 }
@@ -125,9 +127,7 @@
   border-top: 1px solid var(--line);
 }
 .why-list article:first-child p {
-  font-family: var(--font-serif);
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.44;
+  font: var(--type-ui) clamp(18px, 1.6vw, 24px)/1.56 var(--font-sans);
   max-width: 48ch;
 }
 .why-list article {
@@ -146,8 +146,8 @@
   color: var(--green);
 }
 .why-list p {
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.55;
+  font-size: clamp(16px, 1.26vw, 19px);
+  line-height: 1.62;
   margin: 0;
   color: var(--ink);
   max-width: 58ch;

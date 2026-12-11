@@ -12,58 +12,18 @@ import './states.css';
 import './explore.css';
 import './editorial-home.css';
 
-const instrumentSerif = localFont({
-  src: [
-    {
-      path: './fonts/instrument-serif/instrument-serif-latin-400-normal.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: './fonts/instrument-serif/instrument-serif-latin-400-italic.woff2',
-      weight: '400',
-      style: 'italic',
-    },
-  ],
-  variable: '--font-instrument-serif',
-  display: 'swap',
-});
-
-const inter = localFont({
-  src: [
-    {
-      path: './fonts/inter/inter-latin-400-normal.woff2',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: './fonts/inter/inter-latin-500-normal.woff2',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: './fonts/inter/inter-latin-600-normal.woff2',
-      weight: '600',
-      style: 'normal',
-    },
-  ],
-  variable: '--font-inter',
+const switzer = localFont({
+  src: './fonts/switzer/Switzer-Variable.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--font-switzer',
   display: 'swap',
 });
 
 const unbounded = localFont({
-  src: [
-    {
-      path: './fonts/unbounded/unbounded-latin-500-normal.woff2',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: './fonts/unbounded/unbounded-latin-600-normal.woff2',
-      weight: '600',
-      style: 'normal',
-    },
-  ],
+  src: './fonts/unbounded/unbounded-latin-600-normal.woff2',
+  weight: '600',
+  style: 'normal',
   variable: '--font-unbounded',
   display: 'swap',
 });
@@ -88,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${unbounded.variable}`}>
+    <html lang="en" className={`${switzer.variable} ${unbounded.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content

@@ -103,10 +103,7 @@
 }
 .dest-synopsis-cell strong {
   display: block;
-  font-family: var(--font-serif);
-  font-size: clamp(19px, 1.5vw, 22px);
-  font-weight: 400;
-  line-height: 1.25;
+  font: var(--type-ui) clamp(17px, 1.35vw, 20px)/1.34 var(--font-sans);
   color: var(--ink);
 }
 
@@ -148,7 +145,7 @@
 }
 .dest-interlude-caption blockquote {
   margin: 0 0 12px;
-  font: 400 italic clamp(24px, 3vw, 44px)/1.18 var(--font-serif);
+  font: var(--type-ui) clamp(22px, 2.6vw, 40px)/1.22 var(--font-sans);
   color: var(--ivory);
   max-width: 28ch;
 }
@@ -162,8 +159,8 @@
   margin-bottom: clamp(28px, 3.5vw, 48px);
 }
 .chapter-bar h2 {
-  font: 400 clamp(32px, 4.2vw, 60px)/1.0 var(--font-serif);
-  letter-spacing: -.018em;
+  font: var(--type-chapter) clamp(29px, 3.5vw, 54px)/1.08 var(--font-sans);
+  letter-spacing: var(--tracking-heading);
   margin: 12px 0 0;
   color: var(--ink);
 }
@@ -184,8 +181,8 @@
   border-top: 1px solid var(--line);
 }
 .destination-gallery h2 {
-  font: 400 clamp(32px, 4.2vw, 60px)/1.0 var(--font-serif);
-  letter-spacing: -.018em;
+  font: var(--type-chapter) clamp(24px, 3.35vw, 52px)/1.12 var(--font-sans);
+  letter-spacing: var(--tracking-heading);
   margin: 14px 0 0;
   color: var(--ink);
 }
@@ -213,7 +210,7 @@
   padding-top: 8px;
 }
 .treasure-grid-item strong {
-  font: 400 clamp(24px, 2.5vw, 34px)/1.12 var(--font-serif);
+  font: var(--type-chapter) clamp(21px, 2.25vw, 31px)/1.16 var(--font-sans);
   color: var(--ink);
 }
 .treasure-grid-item p {
@@ -286,7 +283,7 @@
   padding: 20px 0;
 }
 .nearby-card span {
-  font: 400 clamp(26px, 3vw, 40px)/1.12 var(--font-serif);
+  font: var(--type-chapter) clamp(23px, 2.55vw, 37px)/1.16 var(--font-sans);
   text-transform: capitalize;
   color: var(--ink);
 }
@@ -450,7 +447,7 @@
   color: var(--green);
 }
 .practical-card h3 {
-  font: 400 clamp(24px, 2.6vw, 34px)/1.12 var(--font-serif);
+  font: var(--type-chapter) clamp(22px, 2.2vw, 31px)/1.18 var(--font-sans);
   color: var(--ink);
   margin: 0;
 }
@@ -463,7 +460,7 @@
 }
 .practical-card .practical-note {
   font-size: 13px;
-  font-style: italic;
+  font-weight: var(--type-caption);
   color: var(--muted);
 }
 .practical-sources {
@@ -488,7 +485,7 @@
 }
 .altitude-metrics div { display: flex; flex-direction: column; }
 .altitude-metrics strong {
-  font: 400 28px var(--font-serif);
+  font: var(--type-chapter) 26px/1.2 var(--font-sans);
   color: var(--ink);
 }
 .altitude-metrics span {
@@ -539,7 +536,7 @@
 }
 .stay-eat-card strong {
   display: block;
-  font: 400 clamp(24px, 2.4vw, 32px)/1.15 var(--font-serif);
+  font: var(--type-chapter) clamp(22px, 2.05vw, 29px)/1.2 var(--font-sans);
   color: var(--ink);
   margin-bottom: 8px;
 }
@@ -573,7 +570,7 @@
   color: var(--green);
 }
 .traveller-note-card strong {
-  font: 400 22px/1.2 var(--font-serif);
+  font: var(--type-chapter) 21px/1.24 var(--font-sans);
   color: var(--ink);
 }
 .traveller-note-card p {

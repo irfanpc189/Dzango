@@ -6,7 +6,7 @@
   aspect-ratio: 16/9;
   background: var(--charcoal);
   color: var(--white);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;

@@ -33,12 +33,14 @@
   padding-bottom: clamp(32px, 5vw, 64px);
 }
 .state-hero h1, .states-index h1 {
-  font: 400 clamp(40px, 7.2vw, 112px)/.92 var(--font-serif);
-  letter-spacing: -.025em;
+  font: var(--type-title) clamp(32px, 6.55vw, 102px)/1.04 var(--font-sans);
+  letter-spacing: var(--tracking-display);
   margin: 16px 0 24px;
   color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-.state-hero h1 em, .states-index h1 em { font-style: italic; }
+.state-hero h1 em, .states-index h1 em { font-weight: var(--type-chapter); }
 .state-hero > p:not(.eyebrow) {
   max-width: 58ch;
   font-size: clamp(16px, 1.3vw, 19px);
@@ -62,6 +64,7 @@
   margin-top: 10px;
   font-family: var(--font-sans);
   font-size: 12px;
+  font-weight: var(--type-caption);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -109,7 +112,7 @@
 }
 .state-card-thumb img { object-fit: cover; }
 .state-grid h2 {
-  font: 400 clamp(26px, 2.8vw, 38px)/1.12 var(--font-serif);
+  font: var(--type-title) clamp(23px, 2.45vw, 35px)/1.17 var(--font-sans);
   color: var(--ink);
   margin: 0 0 8px;
 }
@@ -144,7 +147,7 @@
   margin: 0;
 }
 .states-index section h2 {
-  font: 400 clamp(28px, 3.2vw, 42px)/1.1 var(--font-serif);
+  font: var(--type-chapter) clamp(25px, 2.8vw, 39px)/1.16 var(--font-sans);
   color: var(--ink);
   margin: 0 0 20px;
 }
