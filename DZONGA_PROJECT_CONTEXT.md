@@ -99,16 +99,10 @@ Only three font families are used across the entire site:
   - `.explore-layout`: Sticky `220px` filter `<aside>` + 3-column `.explore-grid`.
 
 ### Animation & Motion (`MOTION.md`, `MOTION_AUDIT.md`, `lib/motion.ts`)
-- **Centralized Tokens (`lib/motion.ts`):**
-  - `durations`: `micro: 0.25`, `card: 0.6`, `hero: 1.1`
-  - `easings`: `brand: [0.22, 1, 0.36, 1]`, `power2Out: 'power2.out'`, `easeOut: 'ease-out'`
-  - `rise`: `distance: 24`, `distancePx: '24px'`
-  - `stagger`: `micro: 0.3`, `peak: 0.3`
-- **Single Smooth-Scroll Engine:** One `Lenis({ autoRaf: false })` instance in `MotionProvider.tsx` driven by `gsap.ticker` (`lagSmoothing(0)`), synced with `ScrollTrigger.update`, and exposed on `window.__lenis`.
-- **Compositor-Only Rule:** Only `transform`, `opacity`, and `clip-path` may animate. Layout properties (`width`, `height`, `margin`, `padding`, `top/left`) are banned from transitions/animations.
-- **Touch Guards:** Card hover lifts (`.place-card`, `.place-image img`, `.treasure-list a`, `.explore-card`, `.explore-image img`, `.state-grid article`) are wrapped in `@media (hover: hover) and (pointer: fine)`.
-- **Calm Reading Zones:** Fact panels, `.why.dark`, `.idea-copy`, `.traveller-notes`, `.stay-eat`, `.practical-guide` receive at most a single `<Reveal>` entrance (`opacity: 0, y: 24` -> `1, 0` at `top 85%`)—no scroll-scrubbing, no parallax, no text splitting.
-- **`?motion=off` & Reduced-Motion Contract:** Visiting `?motion=off` sets `sessionStorage.setItem('motion', 'off')` and `window.__motionOff = true` (cleared with `?motion=on`). Together with `(prefers-reduced-motion: reduce)`, this sets `data-motion="off"` on `<html>`, disables Lenis/GSAP, skips the 6.5s intro wipe immediately, and disables CSS animations/transitions (`!important`).
+- [MOTION.md](MOTION.md) is the current motion specification. `MOTION_AUDIT.md` records the historical Phase 0 audit. `lib/motion.ts` defines shared feedback, editorial and cinematic tokens.
+- `MotionProvider.tsx` owns preference handling and a single Lenis instance on enabled fine pointers. Lenis schedules frames during wheel interpolation and synchronizes ScrollTrigger through its scroll callback. Touch devices retain native scrolling.
+- `useMotionEffects.ts` owns component-scoped GSAP effects. Dense editorial passages stay static during reading. Separate clipping boundaries and moving photo layers, and revert animations on route or preference changes.
+- `?motion=off` persists for the session, `?motion=on` clears the override and the OS reduced-motion preference takes precedence. The application preserves the homepage’s server-rendered reading order and chapter anchors without JavaScript.
 
 ### Responsive Design
 - Mobile breakpoint `@media (max-width: 767px)` (plus `800px` and `480px` in `app/explore.css`).
@@ -963,10 +957,18 @@ At 390 px and 2× density the hero variant rose from 828 px / 43 KB to 1080 px /
 
 ### Phase 7B accepted foundation
 
-The owner accepted the restored colour identity, full-bleed hero and responsive editorial refinements as the Phase 7B creative foundation. All 24 individual 10/10 targets remain acceptance criteria for future work. Phase 7C awaits owner approval.
+The owner accepted the restored colour identity, full-bleed hero and responsive editorial refinements as the Phase 7B creative foundation. All 24 individual 10/10 targets remain acceptance criteria for future work. Phase 7C.1 uses checkpoint `4cada6bdb57eda04ec9dbb91a5ebe61d9e70845a`.
 
 The desktop gallery's 40 px inset came from the browser's default figure margin. The gallery now resets figure margins at every breakpoint, uses two equal desktop columns and retains the established one-column mobile geometry. Browser tests compare heading, plate, caption and grid edges on all three published destinations. Photos, source links, controls and motion behavior remain intact.
 
 For future performance work, the 390 px homepage hero delivers approximately 72 KB at 2× instead of 43 KB and 209 KB at 3× instead of 88 KB. This buys detail in the portrait cover crop. Investigate an approved, provenance-preserving mobile crop and measure transfer and LCP together before changing the image strategy.
 
 Final browser measurements match across Ladakh, Alleppey and Cherrapunji. At 1440 × 900, the heading, first photo and caption align at x = 79.1875 px with a 31.68 px column gap and plates approximately 624.97 × 468.72 px. At 390 × 844, the x = 21.4375 px gutter, 347.125 × 260.344 px plates and 36 px row gap are preserved. Five local CLS samples per viewport measured 0.00031–0.00035 desktop and 0.00064 mobile. Desktop and mobile evidence is in playwright/.artifacts/phase7b-final.
+
+## 27. Phase 7C.1 motion architecture and prototype
+
+Phase 7C.1 is available uncommitted on `main` for owner review. The prototype covers the homepage hero and monograph, with responsive photo and type entrances, desktop photo depth and chapter feedback. The existing showcase, editorial layout, colour application, typography, gallery geometry and published content remain the Phase 7B foundation.
+
+[MOTION.md](MOTION.md) records reference observations, runtime ownership, typed tokens, accessibility and performance gates, and future route and 3D approaches. See `playwright/.artifacts/phase7c1/` for ignored profiles, recordings and screenshots. A verified Git bundle and the pre-existing workspace changes are saved locally under `.cache/phase7c1-backup/`.
+
+Wait for owner approval before starting the Phase 7C.2 narrative prototype. Phase 7C.3 route transitions, Phase 8 terrain work and public deployment remain separate decisions. The Phase 6.5 security clearance requirement and mobile hero image transfer trade-off remain open.

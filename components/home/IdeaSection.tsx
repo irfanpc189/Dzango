@@ -3,8 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import type { ImageRecord } from '../../data/images';
-import { Reveal } from '../destination/Primitives';
-import { useGsapImageClip } from '../motion/MotionProvider';
+import { useEditorialEntrance } from '../motion/useMotionEffects';
 import RegistryImage from '../images/RegistryImage';
 
 const treasures = [
@@ -22,11 +21,11 @@ export default function IdeaSection({
   featureImage: ImageRecord;
   licenseText: string;
 }) {
-  const imageWrapRef = useRef<HTMLDivElement>(null);
-  useGsapImageClip(imageWrapRef);
+  const sectionRef = useRef<HTMLElement>(null);
+  useEditorialEntrance(sectionRef);
 
   return (
-    <Reveal className="idea-chapter">
+    <section className="idea-chapter" ref={sectionRef}>
       <div className="idea-topline">
         <div className="idea-label">
           <p className="eyebrow">Chapter I — The monograph</p>
@@ -56,7 +55,7 @@ export default function IdeaSection({
         <div className="idea-spine" aria-hidden="true" />
 
         <figure className="idea-image">
-          <div className="idea-image-wrapper" ref={imageWrapRef}>
+          <div className="idea-image-wrapper">
             <RegistryImage
               src={featureImage.file}
               alt={featureImage.alt}
@@ -107,6 +106,6 @@ export default function IdeaSection({
           </Link>
         ))}
       </nav>
-    </Reveal>
+    </section>
   );
 }

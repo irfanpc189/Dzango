@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import type { ImageRecord } from '../../data/images';
 import ImageCreditLine from '../images/ImageCreditLine';
 import RegistryImage from '../images/RegistryImage';
+import { lockPageScroll } from '../motion/scrollLock';
 import { Reveal } from './Primitives';
 
 export type GalleryItem = {
@@ -15,6 +16,7 @@ export type GalleryItem = {
 
 export default function DestinationGallery({ items, id }: { items: GalleryItem[]; id?: string }) {
   const [active, setActive] = useState<number | null>(null);
+  const isOpen = active !== null;
   const wasOpenRef = useRef(false);
   const openerRef = useRef<HTMLElement | null>(null);
   const lightboxRef = useRef<HTMLDivElement | null>(null);
@@ -25,23 +27,19 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
   };
 
   useEffect(() => {
-    if (active === null) {
+    if (!isOpen) {
       if (wasOpenRef.current) {
         wasOpenRef.current = false;
-        requestAnimationFrame(() => {
-          openerRef.current?.focus();
+        const frame = requestAnimationFrame(() => {
+          if (openerRef.current?.isConnected) openerRef.current.focus({ preventScroll: true });
         });
+        return () => cancelAnimationFrame(frame);
       }
       return;
     }
 
     wasOpenRef.current = true;
-    const main = document.querySelector('main');
-    main?.setAttribute('inert', '');
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    window.__lenis?.stop();
+    const release = lockPageScroll(document.querySelector('main'));
 
     closeBtnRef.current?.focus();
 
@@ -89,11 +87,9 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
 
     return () => {
       document.removeEventListener('keydown', onKey);
-      main?.removeAttribute('inert');
-      document.body.style.overflow = prevOverflow;
-      window.__lenis?.start();
+      release();
     };
-  }, [active, items.length]);
+  }, [isOpen, items.length]);
 
   if (!items.length) return null;
   const activeItem = active === null ? null : items[active];

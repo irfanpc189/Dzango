@@ -1,24 +1,21 @@
 export const motion = {
-  durations: {
-    micro: 0.25,
-    card: 0.6,
-    hero: 1.1,
+  feedback: { duration: '180ms', ease: 'cubic-bezier(.22, 1, .36, 1)', distance: '3px' },
+  editorial: {
+    duration: 0.6, ease: 'power2.out', distance: 18, stagger: 0.08,
+    chapter: { duration: 0.64, mobileDuration: 0.46, distance: 8, aperture: 8, start: 'top 86%' },
   },
-  easings: {
-    brand: [0.22, 1, 0.36, 1],
-    power2Out: 'power2.out',
-    easeOut: 'ease-out',
-  },
-  rise: {
-    distance: 24,
-    distancePx: '24px',
-  },
-  stagger: {
-    micro: 0.3,
-    peak: 0.3,
+  cinematic: {
+    duration: 0.72,
+    mobileDuration: 0.46,
+    ease: 'power3.out',
+    distance: 7,
+    mobileDistance: 4,
+    aperture: 7,
+    mobileAperture: 4,
+    titleOffset: 0.08,
+    depth: { travelPercent: 1.5, endScale: 1.04 },
+    maxIntroDelayMs: 1500,
   },
 } as const;
 
 export type MotionTokens = typeof motion;
-
-export default motion;

@@ -194,13 +194,38 @@
   .editorial-ladakh .destination-hero-copy h1 em { font-size: .42em; }
 }
 
-/* The photo reveals once, while the title and controls remain available. */
+.editorial-home .hero-depth-layer { position: absolute; inset: 0; }
+
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .editorial-home .hero-image {
-    animation: editorial-open .72s cubic-bezier(.22, 1, .36, 1) both;
+  :root[data-motion="on"] .editorial-home .hero-image { opacity: 1; }
+
+  :root[data-motion="on"] .editorial-home :is(.hero .editorial-chapters a, .idea-cta) > span {
+    transition: transform var(--motion-feedback-duration) var(--motion-feedback-ease);
+  }
+
+  :root[data-motion="on"] .editorial-home .hero .editorial-chapters a:is(:focus-visible, :active) > span {
+    transform: translateY(var(--motion-feedback-distance));
+  }
+
+  :root[data-motion="on"] .editorial-home .idea-cta:is(:focus-visible, :active) > span {
+    transform: translateX(var(--motion-feedback-distance));
   }
 }
-@keyframes editorial-open {
-  from { clip-path: inset(0 0 0 9%); opacity: .78; }
-  to { clip-path: inset(0); opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  :root[data-motion="on"] .editorial-home .hero .editorial-chapters a:hover > span {
+    transform: translateY(var(--motion-feedback-distance));
+  }
+
+  :root[data-motion="on"] .editorial-home .idea-cta:hover > span {
+    transform: translateX(var(--motion-feedback-distance));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 768px) {
+  :root[data-motion="on"] .editorial-home .hero .hero-image img {
+    /* Retain the Phase 7B crop while the parent layer owns scroll depth. */
+    transform: scale(1.02);
+    transition: none;
+  }
 }

@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
+import { type CSSProperties, useRef } from 'react';
 import Link from 'next/link';
 import type { ImageRecord } from '../../data/images';
-import { useGsapParallax, useGsapStagger } from '../motion/MotionProvider';
+import { useCinematicHero, useGsapStagger } from '../motion/useMotionEffects';
+import { motion } from '../../lib/motion';
 import IdeaSection from './IdeaSection';
 import FiveTreasuresSection, { type TreasureShowcaseItem } from './FiveTreasuresSection';
 import RegistryImage from '../images/RegistryImage';
@@ -11,6 +12,12 @@ import ImageCreditLine from '../images/ImageCreditLine';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
 import EditorialIndex from '../layout/EditorialIndex';
+
+const feedbackStyle = {
+  '--motion-feedback-duration': motion.feedback.duration,
+  '--motion-feedback-ease': motion.feedback.ease,
+  '--motion-feedback-distance': motion.feedback.distance,
+} as CSSProperties;
 
 export type FeaturedHomeCard = {
   id: string;
@@ -50,25 +57,27 @@ export default function HomeClient({
   treasureShowcase: TreasureShowcaseItem[];
   atlasRegions: AtlasRegionGroup[];
 }) {
-  const heroMediaRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const cardsGridRef = useRef<HTMLDivElement>(null);
 
-  useGsapParallax(heroMediaRef, 6);
+  useCinematicHero(heroRef);
   useGsapStagger(cardsGridRef, '.place-card');
 
   return (
     <>
       <SiteHeader variant="overlay" />
-      <main id="main-content" className="editorial-home" tabIndex={-1}>
-        <section id="top" tabIndex={-1} className="hero dark">
-          <div className="hero-image" ref={heroMediaRef}>
-            <RegistryImage
-              src={heroImage.file}
-              alt={heroImage.alt}
-              fill
-              priority
-              sizes="(max-width: 767px) and (min-resolution: 1.5dppx) max(100vw, 62svh), (max-width: 767px) max(100vw, 110svh), 100vw"
-            />
+      <main id="main-content" className="editorial-home" tabIndex={-1} style={feedbackStyle}>
+        <section id="top" tabIndex={-1} className="hero dark" ref={heroRef}>
+          <div className="hero-image">
+            <div className="hero-depth-layer">
+              <RegistryImage
+                src={heroImage.file}
+                alt={heroImage.alt}
+                fill
+                priority
+                sizes="(max-width: 767px) and (min-resolution: 1.5dppx) max(100vw, 62svh), (max-width: 767px) max(100vw, 110svh), 100vw"
+              />
+            </div>
           </div>
           <div className="hero-inner">
             <div className="hero-kicker">

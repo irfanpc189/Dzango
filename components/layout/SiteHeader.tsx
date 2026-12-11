@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { TREASURE_LINKS } from '../../lib/site';
+import { lockPageScroll } from '../motion/scrollLock';
 
 type SiteHeaderProps = {
   variant?: 'overlay' | 'light';
@@ -19,11 +20,7 @@ export default function SiteHeader({ variant = 'overlay' }: SiteHeaderProps) {
   useEffect(() => {
     if (menu) {
       wasOpenRef.current = true;
-      const main = document.querySelector('main');
-      main?.setAttribute('inert', '');
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      window.__lenis?.stop();
+      const release = lockPageScroll(document.querySelector('main'));
 
       closeBtnRef.current?.focus();
 
@@ -64,15 +61,14 @@ export default function SiteHeader({ variant = 'overlay' }: SiteHeaderProps) {
       document.addEventListener('keydown', onKeyDown);
       return () => {
         document.removeEventListener('keydown', onKeyDown);
-        main?.removeAttribute('inert');
-        document.body.style.overflow = prevOverflow;
-        window.__lenis?.start();
+        release();
       };
     } else if (wasOpenRef.current) {
       wasOpenRef.current = false;
-      requestAnimationFrame(() => {
-        menuBtnRef.current?.focus();
+      const frame = requestAnimationFrame(() => {
+        if (menuBtnRef.current?.isConnected) menuBtnRef.current.focus({ preventScroll: true });
       });
+      return () => cancelAnimationFrame(frame);
     }
   }, [menu]);
 
