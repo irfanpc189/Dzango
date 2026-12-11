@@ -106,7 +106,7 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
           <h2>Frames from the field</h2>
         </div>
         <span className="chapter-count">
-          {`0${items.length}`.slice(-2)} {items.length === 1 ? 'Plate' : 'Plates'} · Select to inspect
+          {`0${items.length}`.slice(-2)} {items.length === 1 ? 'Plate' : 'Plates'}
         </span>
       </div>
       <div className="gallery-grid">
@@ -122,6 +122,7 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
             >
               <div className="gallery-image">
                 <RegistryImage src={item.file} alt={item.alt} fill sizes="(max-width: 767px) 100vw, 50vw" />
+                <span className="gallery-open-cue" aria-hidden="true">View photo ↗</span>
               </div>
             </button>
             <figcaption>

@@ -90,9 +90,10 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
       : [...ordered, ...visible.filter((d) => !ordered.some((o) => o.id === d.id))].slice(0, 3);
 
   return selected.map((d) => {
-    const featureId = d.id === 'cherrapunji'
-      ? d.gallery?.find((id) => id.includes('nohkalikai')) ?? d.images?.[0]
-      : d.images?.[0];
+    const featureId = d.gallery?.find((id) =>
+      (d.id === 'cherrapunji' && id.includes('nohkalikai')) ||
+      (d.id === 'ladakh' && id.includes('nubra-valley')),
+    ) ?? d.images?.[0];
     const img = featureId ? getImage(featureId) : null;
     return {
       id: d.id,

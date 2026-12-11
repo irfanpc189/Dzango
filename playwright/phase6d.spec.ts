@@ -91,6 +91,31 @@ for (const viewport of viewports) {
       expect(layout.main?.x ?? -1, `${route} main left edge`).toBeGreaterThanOrEqual(0);
       expect(layout.main?.right ?? viewport.width + 1, `${route} main right edge`).toBeLessThanOrEqual(viewport.width + 1);
       if (route.startsWith('/destinations/')) {
+        const gallery = page.locator('.destination-gallery');
+        const geometry = await gallery.evaluate((el) => {
+          const heading = el.querySelector('h2')!.getBoundingClientRect();
+          const grid = el.querySelector('.gallery-grid')!.getBoundingClientRect();
+          const plates = Array.from(el.querySelectorAll('figure'), (figure) => {
+            const image = figure.querySelector('.gallery-image')!.getBoundingClientRect();
+            const caption = figure.querySelector('figcaption')!.getBoundingClientRect();
+            return { x: image.x, right: image.right, width: image.width, height: image.height, captionX: caption.x };
+          });
+          return { headingX: heading.x, gridRight: grid.right, plates };
+        });
+        expect(geometry.plates).toHaveLength(2);
+        expect(geometry.plates[0].x).toBeCloseTo(geometry.headingX, 1);
+        for (const plate of geometry.plates) {
+          expect(plate.captionX).toBeCloseTo(plate.x, 1);
+          expect(plate.width / plate.height).toBeCloseTo(4 / 3, 2);
+        }
+        expect(geometry.plates[1].right).toBeCloseTo(geometry.gridRight, 1);
+        if (viewport.width < 768) {
+          expect(geometry.plates[1].x).toBeCloseTo(geometry.headingX, 1);
+        } else {
+          expect(geometry.plates[1].x).toBeGreaterThan(geometry.plates[0].right);
+          expect(Math.abs(geometry.plates[1].width - geometry.plates[0].width)).toBeLessThan(0.1);
+        }
+        measurements.push({ route, galleryGeometry: geometry });
         const galleryImages = page.locator('.destination-gallery img');
         await expect(galleryImages).toHaveCount(2);
         for (const image of await galleryImages.all()) {

@@ -67,7 +67,7 @@ export default function HomeClient({
               alt={heroImage.alt}
               fill
               priority
-              sizes="(max-width: 900px) 100vw, 58vw"
+              sizes="(max-width: 767px) and (min-resolution: 1.5dppx) max(100vw, 62svh), (max-width: 767px) max(100vw, 110svh), 100vw"
             />
           </div>
           <div className="hero-inner">
@@ -129,10 +129,9 @@ export default function HomeClient({
                           alt={d.image.alt}
                           fill
                           loading="eager"
-                          sizes={i === 0 ? '(max-width: 767px) 100vw, 52vw' : '(max-width: 767px) 100vw, 36vw'}
+                          sizes={i === 0 ? '(max-width: 767px) 140vw, min(82vw, 1400px)' : '(max-width: 767px) 100vw, 36vw'}
                         />
                       )}
-                      <span className="card-arrow" aria-hidden="true">↗</span>
                       {d.status === 'draft' && (
                         <span className="draft-badge" style={{ position: 'absolute', top: 14, right: 48, zIndex: 2 }}>
                           Draft
@@ -140,12 +139,15 @@ export default function HomeClient({
                       )}
                     </div>
                     <div className="card-meta">
-                      <h3>
-                        {d.title}
-                        {d.status === 'draft' && (
-                          <span className="draft-badge draft-badge-inline">Draft</span>
-                        )}
-                      </h3>
+                      <div className="editorial-dispatch-title">
+                        <h3>
+                          {d.title}
+                          {d.status === 'draft' && (
+                            <span className="draft-badge draft-badge-inline">Draft</span>
+                          )}
+                        </h3>
+                        <span className="editorial-dispatch-arrow" aria-hidden="true">↗</span>
+                      </div>
                       {i === 0 && d.tagline && (
                         <p className="card-lead-tagline">{d.tagline}</p>
                       )}

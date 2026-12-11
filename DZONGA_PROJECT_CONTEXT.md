@@ -938,3 +938,35 @@ Set DZONGA_LOCAL_DIST=1 for the local production build and preview to keep QA ou
 ### Phase 7B homepage and Ladakh prototypes
 
 The homepage now opens directly with a short photographic reveal, verified dispatch credits, and keyboard focus that follows the active Five Treasures chapter. Ladakh shares the chapter index and editorial footer, adds direct access to verified logistics, and leaves the gallery geometry intact. See [Phase 7B prototype review](PHASE_7B_REVIEW.md) for the reference decisions, individual quality assessments, measurements, and remaining owner review. The next creative phase requires owner approval.
+
+### Phase 7B owner colour correction
+
+The owner rejected the black-and-gold colour application. Use the Phase 6D implementation at e5b4fe8 and the migration at 22a300c as the source of truth for palette, surface distribution, headline colours, accents, typography and logo. Changing those brand choices requires owner approval. Explore composition, image sequence, motion, interaction and 3D within that constraint.
+
+The correction retains the editorial chapter navigation, asymmetric dispatch grid, regional alignment, gallery, focus handling and motion alternatives. The homepage reuses the foundation full-bleed photo and contrast overlay, with ivory headlines and saffron limited to small cues. Ladakh restores its sand deck and uses paper and forest green for the new chapter index. The lead Ladakh dispatch uses the already-cleared Nubra Valley plate, with its own recorded photo attribution. The layout reserves a full-width grid for hero credits so font loading cannot squeeze the coordinates into a second row.
+
+In the corrected 1440 px capture, the gap from the end of the upper secondary dispatch to the next dispatch fell from 149 px to 36 px. Five repeat desktop Chromium loads recorded CLS of approximately 0.00031–0.00035 after the correction. The prior run reproduced a 0.085 outlier whose shift sources included the masthead and the credit row; the credit row lost about 26 px as fonts resolved. Five corrected mobile loads recorded approximately 0.00064–0.00067. These are local lab samples. The fifteen Playwright checks and the existing regression suite passed. Visual evidence is in playwright/.artifacts/colour-after and the corrections await owner approval.
+
+### Phase 7B final visual refinement
+
+The approved full-bleed cover, contrast overlay, headline colours, brand palette, typography and wordmark are the review baseline. The desktop chapter index has stronger rules and visible focus. The mobile index uses three full-width 44 px rows with right-aligned arrows. The two-column hero credit grid remains in place on desktop.
+
+The dispatch link indicator now sits next to the title in forest green, with an underline on the title for hover and keyboard focus. The mobile section label and archive link have an explicit gap, and the archive label stays on one line. The desktop spread retains the asymmetric lead, the 36 px gap between secondary dispatches at 1440 px, and the credited Nubra Valley photograph. The gallery count sits closer to the heading and each plate has a visible View photo cue. The 390 px plate width, aspect ratio, gutter and captions remain intact.
+
+The Pangong Tso source measures 2400 × 1800 and Nubra Valley measures 2400 × 1170. Both cover crops need more source pixels than the width of the visible frame implies. The responsive size hints account for that crop, with a restrained mobile high-density hint for the hero to limit transfer. Next.js still handles AVIF/WebP optimization with the existing configuration. Full-density rendering is bounded by the available source detail.
+
+Evidence is stored under playwright/.artifacts/refinement-before and playwright/.artifacts/refinement-after. Keep the refinements for owner review before advancing to Phase 7C. The 24 individual 10/10 targets remain the acceptance contract.
+
+Final verification passed the audited production build, lint, TypeScript, the existing automated tests and all 15 Playwright tests at the nine approved viewport sizes. The final browser report and screenshots are in the ignored Playwright artifacts directory. Five local reduced-motion samples recorded desktop CLS of 0.00031 and mobile CLS of 0.00064–0.00066. Mobile hero height remained 776 px at 390 × 844. Ladakh plates remain 347.13 × 260.34 px at the 21.44 px gutter, with the count now alongside the heading at that width. The sampled minimum contrast of the mobile intro rose from 4.13:1 to 5.04:1 with localized shading. Tab navigation confirmed a visible 2 px chapter-link outline, and Escape returned focus to the gallery opener.
+
+At 390 px and 2× density the hero variant rose from 828 px / 43 KB to 1080 px / 72 KB. At 3× it rose from 1200 px / 88 KB to 1920 px / 209 KB. Nubra at desktop 1× moved from 750 px / 13 KB to 1200 px / 30 KB. The sharper variants cost additional transfer, and the original image bounds recoverable detail. These are local samples, with no field performance claim.
+
+### Phase 7B accepted foundation
+
+The owner accepted the restored colour identity, full-bleed hero and responsive editorial refinements as the Phase 7B creative foundation. All 24 individual 10/10 targets remain acceptance criteria for future work. Phase 7C awaits owner approval.
+
+The desktop gallery's 40 px inset came from the browser's default figure margin. The gallery now resets figure margins at every breakpoint, uses two equal desktop columns and retains the established one-column mobile geometry. Browser tests compare heading, plate, caption and grid edges on all three published destinations. Photos, source links, controls and motion behavior remain intact.
+
+For future performance work, the 390 px homepage hero delivers approximately 72 KB at 2× instead of 43 KB and 209 KB at 3× instead of 88 KB. This buys detail in the portrait cover crop. Investigate an approved, provenance-preserving mobile crop and measure transfer and LCP together before changing the image strategy.
+
+Final browser measurements match across Ladakh, Alleppey and Cherrapunji. At 1440 × 900, the heading, first photo and caption align at x = 79.1875 px with a 31.68 px column gap and plates approximately 624.97 × 468.72 px. At 390 × 844, the x = 21.4375 px gutter, 347.125 × 260.344 px plates and 36 px row gap are preserved. Five local CLS samples per viewport measured 0.00031–0.00035 desktop and 0.00064 mobile. Desktop and mobile evidence is in playwright/.artifacts/phase7b-final.

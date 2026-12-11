@@ -4,38 +4,23 @@
   --editorial-display: clamp(58px, 6.6vw, 118px);
 }
 
-/* The photograph reads as a plate beside the masthead. */
-.editorial-home .hero {
-  min-height: clamp(680px, 88svh, 980px);
-  justify-content: center;
-  padding-block: clamp(112px, 14vh, 168px) 48px;
-}
-.editorial-home .hero::after { content: none; }
-.editorial-home .hero-image {
-  inset: 96px var(--gutter-page) 48px 46%;
-  opacity: 1;
-}
-.editorial-home .hero-inner { pointer-events: none; }
-.editorial-home .hero-inner a { pointer-events: auto; }
+/* Use the foundation's full-bleed photograph and existing contrast overlay. */
 .editorial-home .hero h1 {
   font-size: var(--editorial-display);
   line-height: .94;
   margin-block: 0 28px;
 }
-.editorial-home .hero h1 em { color: var(--saffron); }
-.editorial-home .hero-intro { max-width: min(36ch, 38%); }
+.editorial-home .hero-intro { max-width: 42ch; }
 .editorial-home .hero-meta-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  width: max-content;
-  max-width: 40%;
+  grid-template-columns: 1fr auto;
   margin-top: 24px;
 }
-.editorial-home .hero-coords { text-align: left; }
+.editorial-home .hero-coords { text-align: right; }
 .editorial-chapters {
   display: grid;
-  width: min(29rem, 38%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 16px;
+  width: min(32rem, 100%);
   margin-top: 28px;
 }
 .editorial-chapters a {
@@ -44,17 +29,32 @@
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
-  border-block-start: 1px solid rgb(245 239 228 / .28);
+  border-block-start: 1px solid var(--line);
   font-size: .84rem;
 }
-.editorial-chapters a:is(:hover, :focus-visible) { color: var(--saffron); }
-.editorial-chapters span { color: var(--saffron); }
+.editorial-chapters a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
+.editorial-chapters span { color: var(--green); }
+.editorial-home .hero .editorial-chapters span { color: var(--saffron); }
+.editorial-home .hero .editorial-chapters a {
+  border-block-start-color: rgb(245 239 228 / .42);
+  color: var(--ivory);
+  font-weight: 600;
+}
+.editorial-home .hero .editorial-chapters a:is(:hover, :focus-visible) {
+  border-block-start-color: var(--ivory);
+}
+.editorial-home .hero .editorial-chapters a:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
 .editorial-home :is(#explore, #treasures-heading, #atlas-heading) { scroll-margin-top: 24px; }
 
 .editorial-home .cards {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: var(--editorial-gap);
+  grid-auto-rows: max-content;
+  gap: clamp(24px, 2.5vw, 40px) var(--editorial-gap);
+  align-content: start;
   overflow: visible;
   padding: 0;
 }
@@ -62,8 +62,24 @@
 .editorial-home .place-card-lead { grid-row: span 2; }
 .editorial-home .place-card > a { display: block; }
 .editorial-home .place-image { height: auto; aspect-ratio: 16 / 9; }
-.editorial-home .place-card-lead .place-image { aspect-ratio: 5 / 6; }
+.editorial-home .place-card-lead .place-image { aspect-ratio: 5 / 4; }
 .editorial-home .card-meta h3 { font-size: clamp(30px, 3.3vw, 57px); }
+.editorial-dispatch-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.editorial-dispatch-arrow {
+  color: var(--green);
+  font: 500 1rem / 1 var(--font-sans);
+  flex: none;
+}
+.editorial-home .place-card > a:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .12em;
+}
 .editorial-home .card-lead-tagline {
   max-width: var(--editorial-measure);
   font-size: clamp(19px, 2vw, 28px);
@@ -93,28 +109,7 @@
 .editorial-home .atlas-region-links a { padding-block: 5px; }
 
 @media (max-width: 900px) {
-  .editorial-home .hero {
-    min-height: 0;
-    padding-block: 0 clamp(32px, 6vw, 56px);
-  }
-  .editorial-home .hero-image {
-    position: relative;
-    inset: auto;
-    aspect-ratio: 16 / 10;
-    margin: 0 calc(-1 * var(--gutter-page)) 28px;
-  }
-  .editorial-home .hero-image::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 110px;
-    background: linear-gradient(rgb(24 27 26 / .8), rgb(24 27 26 / .48) 55%, transparent);
-    pointer-events: none;
-  }
   .editorial-home .hero h1 { font-size: clamp(47px, 11vw, 86px); }
-  .editorial-home .hero-intro,
-  .editorial-home .hero-meta-bar { max-width: 100%; }
-  .editorial-chapters { width: 100%; }
   .editorial-home .atlas-region-group { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -124,14 +119,32 @@
   .editorial-home .place-card-lead { grid-row: auto; }
   .editorial-home .place-card-lead .place-image { aspect-ratio: 4 / 3; }
   .editorial-home .atlas-region-group h3 { margin-bottom: 0; }
+  .editorial-home .hero-meta-bar { grid-template-columns: 1fr; }
+  .editorial-home .hero .editorial-chapters {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    margin-top: 16px;
+  }
+  .editorial-home .hero .editorial-chapters a { gap: 12px; }
+  .editorial-home .hero h1 { margin-bottom: 20px; }
+  .editorial-home .hero-meta-bar { margin-top: 16px; }
+  .editorial-home .hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 43%, rgb(24 27 26 / .2) 66%, transparent 84%);
+    pointer-events: none;
+  }
+  .editorial-home .section-top { gap: 12px; }
+  .editorial-home .section-top a { flex: none; white-space: nowrap; }
 }
 
 
 /* A continuous chapter index from the atlas into the field journal. */
 .ladakh-index {
   padding: 0 var(--gutter-page);
-  background: var(--obsidian);
-  color: var(--ivory);
+  background: var(--paper);
+  color: var(--ink);
 }
 .ladakh-index .editorial-chapters {
   width: 100%;
@@ -154,7 +167,7 @@
   line-height: 1.08;
   max-width: 23ch;
   margin-block-start: .45em;
-  color: var(--saffron);
+  color: var(--sand);
 }
 .editorial-ladakh .why-list article p { max-width: 54ch; line-height: 1.5; }
 .editorial-ladakh .dest-interlude { min-height: clamp(340px, 62svh, 720px); }
@@ -171,8 +184,7 @@
   border-block-start: 1px solid currentColor;
   color: var(--ivory);
 }
-.editorial-footer-return span { color: var(--saffron); }
-.editorial-home .treasure-row:focus-within { box-shadow: inset 2px 0 var(--saffron); }
+.editorial-home .treasure-row:focus-within { box-shadow: inset 2px 0 var(--green); }
 .editorial-home .idea-image figcaption { line-height: 1.55; }
 
 @media (max-width: 767px) {

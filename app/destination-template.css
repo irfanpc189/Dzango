@@ -186,9 +186,10 @@
 .destination-gallery h2 {
   font: 400 clamp(32px, 4.2vw, 60px)/1.0 var(--font-serif);
   letter-spacing: -.018em;
-  margin: 14px 0 clamp(32px, 4vw, 56px);
+  margin: 14px 0 0;
   color: var(--ink);
 }
+.destination-gallery .chapter-bar { gap: 12px 20px; }
 .treasure-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -239,9 +240,10 @@
 }
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--grid-gap);
 }
+.gallery-grid > figure { margin: 0; }
 .nearby-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -302,6 +304,22 @@
   background: none;
   text-align: left;
   cursor: zoom-in;
+}
+.gallery-trigger:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+.gallery-open-cue {
+  position: absolute;
+  inset: auto 10px 10px auto;
+  padding: 6px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .75rem / 1.25 var(--font-sans);
+}
+.gallery-trigger:is(:hover, :focus-visible) .gallery-open-cue {
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 
 /* Monograph Lightbox */
@@ -586,5 +604,4 @@
   .treasure-grid { grid-template-columns: 1fr; }
   .gallery-grid, .nearby-grid, .practical-grid { grid-template-columns: 1fr; }
   .gallery-grid { row-gap: 36px; }
-  .gallery-grid > figure { margin: 0; }
 }
