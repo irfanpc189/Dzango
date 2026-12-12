@@ -41,7 +41,8 @@ export default function StatesIndex() {
                 .map((item) => {
                   const count = item.destinations.filter((id) => visibleIds.has(id)).length;
                   return (
-                    <Link href={`/states/${item.slug}`} key={item.slug}>
+                    <Link href={`/states/${item.slug}`} key={item.slug} className="states-index-link">
+                      <small className="state-index-number" aria-hidden="true">{String(states.filter((candidate) => candidate.kind === kind).indexOf(item) + 1).padStart(2, '0')}</small>
                       <span>{item.name}</span>
                       {count > 0 && <small className="state-count">{count}</small>}
                     </Link>

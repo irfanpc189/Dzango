@@ -20,7 +20,7 @@ export default function StatePage({ state }: { state: StateRecord }) {
   return (
     <>
       <SiteHeader variant="light" />
-      <main id="main-content" tabIndex={-1} className="state-page">
+      <main id="main-content" tabIndex={-1} className="state-page" data-state-tier={state.tier}>
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>
@@ -56,12 +56,12 @@ export default function StatePage({ state }: { state: StateRecord }) {
         {destinations.length ? (
           <section className="state-destinations">
             <p className="eyebrow">Destinations</p>
-            <div className="state-grid">
+            <div className="state-grid" aria-label={`${state.name} destination records`}>
               {destinations.map((destination) => {
                 const thumb = destination.images?.[0] ? getImage(destination.images[0]) : null;
                 return (
                   <Link href={`/destinations/${destination.id}`} key={destination.id}>
-                    <article>
+                    <article data-state-record>
                       {thumb && (
                         <div className="state-card-thumb">
                           <RegistryImage

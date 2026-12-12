@@ -31,6 +31,7 @@
 .state-hero {
   border-bottom: 1px solid var(--line);
   padding-bottom: clamp(32px, 5vw, 64px);
+  position: relative;
 }
 .state-hero h1, .states-index h1 {
   font: var(--type-title) clamp(32px, 6.55vw, 102px)/1.04 var(--font-sans);
@@ -56,6 +57,8 @@
   aspect-ratio: 16 / 9;
   background: var(--sand);
   overflow: hidden;
+  view-timeline-name: --state-hero;
+  view-timeline-axis: block;
 }
 .state-hero-image img {
   object-fit: cover;
@@ -90,6 +93,10 @@
   border-top: 1px solid var(--line);
   padding: 20px 0;
   transition: transform .25s ease;
+}
+.state-grid article[data-state-record] {
+  view-timeline-name: --state-record;
+  view-timeline-axis: block;
 }
 @media (hover: hover) and (pointer: fine) {
   .state-grid article:hover {
@@ -138,6 +145,18 @@
 .states-index-header {
   border-bottom: 1px solid var(--line);
   padding-bottom: clamp(28px, 4vw, 48px);
+  position: relative;
+  isolation: isolate;
+}
+.states-index-header::before {
+  content: '36 / REGIONAL RECORDS';
+  position: absolute;
+  inset: 0 0 auto auto;
+  color: var(--green);
+  font: 500 10px/1 var(--font-sans);
+  letter-spacing: .14em;
+  writing-mode: vertical-rl;
+  transform: translateY(2px);
 }
 .states-index-lead {
   max-width: 54ch;
@@ -168,7 +187,15 @@
   font-size: 15px;
   color: var(--ink);
   transition: color .2s, padding-left .2s;
+  gap: 10px;
 }
+.states-index-link .state-index-number {
+  width: 24px;
+  color: var(--green);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.states-index-link > span { flex: 1; }
 .states-index a:hover {
   color: var(--green);
 }
@@ -199,4 +226,34 @@
   .states-index section > div {
     grid-template-columns: 1fr;
   }
+  .states-index-header::before { writing-mode: horizontal-tb; inset: auto 0 0; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] .state-hero-image img {
+      animation: state-photo-depth linear both;
+      animation-timeline: --state-hero;
+      animation-range: entry 0% exit 100%;
+    }
+    html[data-motion='on'] .state-grid article[data-state-record] {
+      animation: state-record-register linear both;
+      animation-timeline: --state-record;
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes state-photo-depth {
+  from { transform: scale(1.08) translateY(-1.5%); }
+  to { transform: scale(1) translateY(1.5%); }
+}
+@keyframes state-record-register {
+  from { opacity: .25; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state-hero-image img,
+  .state-grid article[data-state-record] { animation: none !important; transform: none !important; }
 }
