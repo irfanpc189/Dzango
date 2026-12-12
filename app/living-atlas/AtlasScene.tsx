@@ -29,6 +29,7 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
       cutRevision += 1;
       cut?.cancel();
       cut = undefined;
+      scene?.removeAttribute('data-atlas-transition');
     }
 
     function handleChoice(event: MouseEvent) {
@@ -59,10 +60,17 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
         const revision = cutRevision;
         void photograph.decode().then(() => {
           if (cutRevision !== revision || window.location.hash !== link.hash) return;
+          scene.dataset.atlasTransition = link.dataset.atlasChoice === 'lens' ? 'lens' : 'place';
           cut = plate.animate([
             { clipPath: 'inset(7% 0 9% 0)', transform: 'scale(1.03)' },
             { clipPath: 'inset(0% 0 0% 0)', transform: 'scale(1)' },
           ], { duration: 520, easing: 'cubic-bezier(.22, .65, .3, 1)' });
+          cut.finished.then(() => {
+            if (cutRevision === revision) {
+              scene.removeAttribute('data-atlas-transition');
+              cut = undefined;
+            }
+          }).catch(() => undefined);
         }, () => { /* The record remains readable if the photograph fails to decode. */ });
       });
     }

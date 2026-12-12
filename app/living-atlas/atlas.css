@@ -243,6 +243,25 @@
 .atlas-record-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; }
 .atlas-record-actions a { color: var(--atlas-green); border-bottom: 1px solid var(--atlas-green); }
 
+/* Register the selected field record after its photographic plate cuts in. */
+.atlas-record:target .atlas-record-locator,
+.atlas-record:target h3,
+.atlas-record:target .atlas-lenses,
+.atlas-record:target .atlas-record-story,
+.atlas-record:target .atlas-record-actions {
+  animation: atlas-record-register 560ms cubic-bezier(.22, .65, .3, 1) both;
+}
+.atlas-record:target h3 { animation-delay: 55ms; }
+.atlas-record:target .atlas-lenses { animation-delay: 90ms; }
+.atlas-record:target .atlas-record-story { animation-delay: 135ms; }
+.atlas-record:target .atlas-record-actions { animation-delay: 180ms; }
+.living-atlas[data-atlas-transition='lens'] .atlas-record:target h3 { color: var(--atlas-green); }
+
+@keyframes atlas-record-register {
+  from { opacity: .22; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
 @supports selector(:has(*)) {
   .atlas-record { display: none; }
   .living-atlas:not(:has(.atlas-record:target, .atlas-return-anchor:target)) [data-atlas-default],
@@ -293,6 +312,14 @@
   .atlas-record-story { margin-top: 20px; }
   .atlas-record-story h4 { max-width: 21ch; }
   .atlas-plate { aspect-ratio: 1.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-record:target .atlas-record-locator,
+  .atlas-record:target h3,
+  .atlas-record:target .atlas-lenses,
+  .atlas-record:target .atlas-record-story,
+  .atlas-record:target .atlas-record-actions { animation: none; }
 }
 
 @keyframes atlas-shoreline {
