@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { StateRecord } from '../../data/states';
+import { states, type StateRecord } from '../../data/states';
 import { type Destination, getDestination } from '../../data/destinations';
 import RegistryImage from '../images/RegistryImage';
 import ImageCreditLine from '../images/ImageCreditLine';
@@ -13,14 +13,19 @@ export default function StatePage({ state }: { state: StateRecord }) {
     .map(getDestination)
     .filter((d): d is Destination => Boolean(d && (!isProd || d.status === 'published')));
 
-  const explicitHero = state.heroImage ? getImage(state.heroImage) : null;
-  const fallbackHeroDest = destinations.find((d) => d.images?.[0] && getImage(d.images[0]));
+  const candidate = state.heroImage ? getImage(state.heroImage) : null;
+  const explicitHero = candidate?.status === 'cleared' ? candidate : null;
+  const fallbackHeroDest = destinations.find((d) => d.images?.[0] && getImage(d.images[0])?.status === 'cleared');
   const heroPhoto = explicitHero ?? (fallbackHeroDest?.images?.[0] ? getImage(fallbackHeroDest.images[0]) : null);
+  const stateIndex = states.findIndex((candidate) => candidate.slug === state.slug);
+  const previousState = states[(stateIndex - 1 + states.length) % states.length];
+  const nextState = states[(stateIndex + 1) % states.length];
 
   return (
     <>
       <SiteHeader variant="light" />
-      <main id="main-content" tabIndex={-1} className="state-page" data-state-tier={state.tier}>
+      <main id="main-content" tabIndex={-1} className="state-page culture-region" data-state-tier={state.tier}
+        data-photograph={heroPhoto ? 'available' : 'unavailable'}>
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>
@@ -29,9 +34,11 @@ export default function StatePage({ state }: { state: StateRecord }) {
           <span aria-current="page">{state.name}</span>
         </nav>
         <header className="state-hero">
-          <p className="eyebrow">{state.kind.replace('-', ' ')}</p>
-          <h1>{state.name}</h1>
-          {state.intro ? <p>{state.intro}</p> : <p>Content coming soon.</p>}
+          <div className="culture-region-title">
+            <p className="eyebrow">{state.kind === 'state' ? 'State' : 'Union territory'}</p>
+            <h1>{state.name}</h1>
+          </div>
+          {state.intro && <p className="culture-region-overview">{state.intro}</p>}
           {heroPhoto && (
             <figure className="state-hero-figure">
               <div className="state-hero-image">
@@ -44,7 +51,7 @@ export default function StatePage({ state }: { state: StateRecord }) {
                 />
               </div>
               <figcaption>
-                {fallbackHeroDest ? `Featured region plate: ${fallbackHeroDest.title} — ` : ''}
+                {!explicitHero && fallbackHeroDest ? `${fallbackHeroDest.title} · ` : ''}
                 <ImageCreditLine
                   image={heroPhoto}
                   licenseText={formatLicense(heroPhoto.license, heroPhoto.licenseUrl)}
@@ -62,7 +69,7 @@ export default function StatePage({ state }: { state: StateRecord }) {
                 return (
                   <Link href={`/destinations/${destination.id}`} key={destination.id}>
                     <article data-state-record>
-                      {thumb && (
+                      {thumb?.status === 'cleared' && thumb.file !== heroPhoto?.file && (
                         <div className="state-card-thumb">
                           <RegistryImage
                             src={thumb.file}
@@ -79,6 +86,7 @@ export default function StatePage({ state }: { state: StateRecord }) {
                         )}
                       </h2>
                       {destination.tagline ? <p>{destination.tagline}</p> : null}
+                      <span className="region-open" aria-hidden="true">Read destination ↗</span>
                     </article>
                   </Link>
                 );
@@ -87,10 +95,8 @@ export default function StatePage({ state }: { state: StateRecord }) {
           </section>
         ) : (
           <section className="state-empty">
-            <p className="eyebrow">Destinations</p>
-            <p>
-              Destinations for {state.name} are currently being verified for publication.
-            </p>
+            <h2>Destination coverage</h2>
+            <p>There are no published destinations for {state.name} yet.</p>
             <div className="status-actions">
               <Link className="status-primary" href="/explore">Explore published places</Link>
               <Link className="status-secondary" href="/states">All states &amp; territories</Link>
@@ -103,6 +109,11 @@ export default function StatePage({ state }: { state: StateRecord }) {
             <p>{state.facts.bestSeason?.value}</p>
           </section>
         ) : null}
+        <nav className="state-continue" aria-label="Continue regional discovery">
+          <Link href={`/states/${previousState.slug}`}><span>Previous region</span><strong>{previousState.name}</strong><i aria-hidden="true">←</i></Link>
+          <Link href="/states" className="state-continue-index"><span>Regional index</span><strong>All 36 records</strong><i aria-hidden="true">↗</i></Link>
+          <Link href={`/states/${nextState.slug}`}><span>Next region</span><strong>{nextState.name}</strong><i aria-hidden="true">→</i></Link>
+        </nav>
       </main>
       <SiteFooter />
     </>
