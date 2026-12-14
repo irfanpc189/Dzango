@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
+import fs from 'node:fs';
 
 const baseURL = process.env.DZONGA_BASE_URL ?? 'http://127.0.0.1:3070';
+const systemChrome = process.env.DZONGA_CHROME_PATH ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
 export default defineConfig({
   testDir: './playwright',
@@ -15,6 +17,7 @@ export default defineConfig({
     baseURL,
     browserName: 'chromium',
     headless: true,
+    ...(fs.existsSync(systemChrome) ? { launchOptions: { executablePath: systemChrome } } : {}),
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off',

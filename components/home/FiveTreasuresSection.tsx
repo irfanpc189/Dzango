@@ -83,9 +83,9 @@ export default function FiveTreasuresSection({
     }
     event.preventDefault();
     select(next, event.key.startsWith('Arrow') ? (event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 'forward' : 'backward') : undefined);
-    const nextTab = event.currentTarget.closest('[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next];
-    nextTab?.focus({ preventScroll: true });
-    nextTab?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    const nextButton = event.currentTarget.closest('[role="group"]')?.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')[next];
+    nextButton?.focus({ preventScroll: true });
+    nextButton?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
   };
 
   if (!activeItem) return null;
@@ -105,16 +105,16 @@ export default function FiveTreasuresSection({
       </div>
 
       {/* Mobile horizontal doorway selector so 320-1023px keeps full interactive visual storytelling */}
-      <div className="treasures-mobile-tabs" role="tablist" aria-label="Five treasures selector">
+      <div className="treasures-mobile-tabs" role="group" aria-label="Five treasures selector">
         {items.map((item, i) => {
           const isActive = i === activeIndex;
           return (
             <button
               key={item.slug}
               type="button"
-              role="tab"
               aria-controls="treasure-panel"
-              aria-selected={isActive}
+              aria-pressed={isActive}
+              aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home End"
               tabIndex={isActive ? 0 : -1}
               data-treasure={item.slug}
               className={`treasures-mobile-tab${isActive ? ' is-active' : ''}`}
@@ -127,7 +127,7 @@ export default function FiveTreasuresSection({
         })}
       </div>
       <noscript>
-        <style>{`.treasures [role="tablist"] { display: none; } .treasures-split { grid-template-columns: 1fr; } .treasures-spine { display: none; }`}</style>
+        <style>{`.treasures .treasures-mobile-tabs, .treasures .treasure-list { display: none; } .treasures-split { grid-template-columns: 1fr; } .treasures-spine { display: none; }`}</style>
         <nav className="treasure-static-archive" aria-label="Treasure archives">
           {items.map(item => (
             <details key={item.slug}>
@@ -141,7 +141,7 @@ export default function FiveTreasuresSection({
       </noscript>
 
       <div className="treasures-split">
-        <div className="treasures-stage" id="treasure-panel" role="tabpanel" aria-label={`${activeItem.label} treasure`} data-phase={phase} data-direction={selection.direction}>
+        <div className="treasures-stage" id="treasure-panel" role="region" aria-label={`${activeItem.label} treasure`} data-phase={phase} data-direction={selection.direction}>
           <span className="treasure-announcement" aria-live="polite">{activeItem.label} · {ROMAN_NUMERALS[activeIndex]} of V</span>
           <div className="treasure-stage-bar" data-treasure={activeItem.slug}>
             <span className="treasure-stage-roman" key={activeItem.slug}>
@@ -207,7 +207,7 @@ export default function FiveTreasuresSection({
 
         <div className="treasures-spine" aria-hidden="true" />
 
-        <div className="treasure-list" role="tablist" aria-label="Five treasures chapter index">
+        <div className="treasure-list" role="group" aria-label="Five treasures chapter index">
           {items.map((item, i) => {
             const isActive = i === activeIndex;
             return (
@@ -221,9 +221,9 @@ export default function FiveTreasuresSection({
               >
                 <button
                   type="button"
-                  role="tab"
                   aria-controls="treasure-panel"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
+                  aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home End"
                   tabIndex={isActive ? 0 : -1}
                   className="treasure-row-trigger"
                   onClick={() => select(i)}

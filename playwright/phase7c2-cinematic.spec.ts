@@ -4,18 +4,18 @@ test('treasure plate turns follow keyboard direction and retain only the selecte
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'on');
-  const panel = page.getByRole('tabpanel');
+  const panel = page.getByRole('region', { name: / treasure$/ });
   const frame = panel.locator('.treasure-preview-frame');
-  const selector = page.getByRole('tablist', { name: 'Five treasures selector' });
-  const places = selector.getByRole('tab', { name: /Places/i });
-  const culture = selector.getByRole('tab', { name: /Culture/i });
-  const stories = selector.getByRole('tab', { name: /Stories/i });
+  const selector = page.getByRole('group', { name: 'Five treasures selector' });
+  const places = selector.getByRole('button', { name: /Places/i });
+  const culture = selector.getByRole('button', { name: /Culture/i });
+  const stories = selector.getByRole('button', { name: /Stories/i });
   await places.focus();
   const box = await frame.boundingBox();
 
   await places.press('ArrowRight');
   await expect(culture).toBeFocused();
-  await expect(culture).toHaveAttribute('aria-selected', 'true');
+  await expect(culture).toHaveAttribute('aria-pressed', 'true');
   await expect(panel).toHaveAttribute('data-direction', 'forward');
   await expect(panel).toHaveAccessibleName('Culture treasure');
   await expect(panel).toHaveAttribute('data-phase', 'still');
@@ -44,15 +44,15 @@ test('switching to reduced motion during a delayed plate request settles the lat
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'on');
-  const panel = page.getByRole('tabpanel');
-  const selector = page.getByRole('tablist', { name: 'Five treasures selector' });
+  const panel = page.getByRole('region', { name: / treasure$/ });
+  const selector = page.getByRole('group', { name: 'Five treasures selector' });
   try {
-    await selector.getByRole('tab', { name: /Culture/i }).click();
+    await selector.getByRole('button', { name: /Culture/i }).click();
     await expect(panel).toHaveAttribute('data-phase', 'waiting');
     await expect(panel.locator('[data-current="false"]')).toHaveCount(1);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(panel).toHaveAttribute('data-phase', 'still');
-    await selector.getByRole('tab', { name: /Food/i }).click();
+    await selector.getByRole('button', { name: /Food/i }).click();
     await expect(panel).toHaveAccessibleName('Food treasure');
   } finally {
     releaseImage();

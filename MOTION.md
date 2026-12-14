@@ -202,3 +202,9 @@ Verified through `playwright/phase8d2r-smooth-anchor.spec.ts` (8 tests, desktop 
 ## Phase 8D.1R final homepage approval (2026-12-14)
 
 The owner approved the finalized Phase 8D.1R homepage (`HomeClient.tsx`, `IdeaSection.tsx`, `SiteHeader.tsx`, `useMotionEffects.ts`, `editorial-home.css`): full-bleed Pangong Tso arrival with finite reverse-safe ScrollTrigger depth, Nongriat monograph plate, field dispatches, unchanged Five Treasures choreography (`tabIndex={-1}` on `#treasures-heading` only), and a static 3/2/1-column Regional Atlas directory (`20 px` desktop / `18 px` mobile forest-green headings, zero interactive disclosure toggles). Repeated Pixel 7 throttled mobile LCP measured `2,296–2,488 ms` (median `2,312 ms`), and all 52 Playwright tests pass.
+
+## Phase 7C.5 + 7C.6 motion validation (2026-12-14)
+
+Approved choreography remains frozen. The final production suite passed the homepage top-boundary, scroll interruption, history restoration, reduced-motion and Five Treasures tests. The 32-cycle Chrome soak observed one or two pending animation frames on sampled returns and an active Lenis document class. The production bundle did not expose GSAP or ScrollTrigger counters to that probe. Repeated mobile lab measurements and remaining frame pacing and physical-device checks are in the [technical validation report](PHASE_7C_5_6_TECHNICAL_VALIDATION_REVIEW.md).
+
+The closure updates Five Treasures accessibility semantics while retaining the existing keyboard direction, plate turn and reduced-motion paths. Explore only changes preview-label wrapping when space runs out. The geometry comparison and enlarged-text regression are recorded in the same report.

@@ -32,6 +32,13 @@ test('production preview is reachable and has expected build routes', async ({ p
     const result = await page.request.get(route);
     expect(result.status(), route).toBe(200);
   }
+  for (const route of ['/hero-lab', '/destinations/varanasi']) {
+    const result = await page.request.get(route);
+    expect(result.status(), route).toBe(404);
+  }
+  const favicon = await page.request.get('/favicon.ico');
+  expect(favicon.status()).toBe(200);
+  expect(favicon.headers()['content-type']).toContain('image/svg+xml');
 });
 
 for (const viewport of viewports) {
@@ -142,9 +149,10 @@ for (const viewport of viewports) {
         await page.evaluate(() => document.fonts.ready);
         await page.screenshot({ path: `playwright/.artifacts/screenshots/home-${viewport.width}x${viewport.height}.png` });
         const dispatches = page.locator('#explore');
-        await dispatches.locator('img').evaluateAll(async (images) => {
-          await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
-        });
+        for (const image of await dispatches.locator('img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate((element: HTMLImageElement) => element.decode());
+        }
         await dispatches.screenshot({ path: `playwright/.artifacts/screenshots/dispatches-${viewport.width}.png` });
       }
       if (viewport.width === 390 && route === '/destinations/ladakh') {
@@ -186,10 +194,20 @@ test('gallery dialog supports navigation, Escape, and focus restoration', async 
 });
 
 test('Five Treasures responds to keyboard and archive links follow selection', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const tabs = page.getByRole('tab', { name: /places/i });
-  await tabs.focus();
+  const index = page.getByRole('group', { name: 'Five treasures chapter index' });
+  const places = index.getByRole('button', { name: /places/i });
+  await expect(places).toHaveAttribute('aria-pressed', 'true');
+  await expect(index.getByRole('link')).toHaveCount(5);
+  await expect(index.getByRole('link', { name: 'Explore Culture destinations' })).toHaveAttribute('href', '/explore?treasure=culture');
+  await places.focus();
   await page.keyboard.press('ArrowRight');
+  const culture = index.getByRole('button', { name: /culture/i });
+  await expect(culture).toBeFocused();
+  await expect(culture).toHaveAttribute('aria-pressed', 'true');
+  await expect(places).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('region', { name: 'Culture treasure' })).toHaveAttribute('id', 'treasure-panel');
   await expect(page.getByRole('link', { name: /enter culture archive/i })).toHaveAttribute('href', '/explore?treasure=culture');
 });
 
@@ -217,16 +235,44 @@ test('default desktop motion initializes Lenis', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => Boolean((window as unknown as { __lenis?: unknown }).__lenis))).toBe(true);
 });
 
+test('Explore keeps enlarged text and keyboard controls inside narrow viewports', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/explore');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+  await page.evaluate(async () => {
+    document.documentElement.style.fontSize = '200%';
+    await document.fonts.ready;
+  });
+  const previews = page.getByRole('group', { name: 'Preview a destination' });
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await assertNoHorizontalOverflow(page);
+    for (const button of await previews.getByRole('button').all()) {
+      expect(await button.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    const cherrapunji = previews.getByRole('button', { name: 'Cherrapunji' });
+    await cherrapunji.press('Enter');
+    await expect(cherrapunji).toHaveAttribute('aria-pressed', 'true');
+    await filters.press('Enter');
+    await expect(page.getByRole('button', { name: 'Hide filters' })).toHaveAttribute('aria-expanded', 'true');
+    await assertNoHorizontalOverflow(page);
+    await page.keyboard.press('Escape');
+    await expect(filters).toBeFocused();
+  }
+});
+
 test('mobile chapter selection and Ladakh index work by keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const tabs = page.getByRole('tablist', { name: 'Five treasures selector' });
-  const places = tabs.getByRole('tab', { name: /Places/i });
-  const culture = tabs.getByRole('tab', { name: /Culture/i });
+  const tabs = page.getByRole('group', { name: 'Five treasures selector' });
+  const places = tabs.getByRole('button', { name: /Places/i });
+  const culture = tabs.getByRole('button', { name: /Culture/i });
   await places.press('ArrowRight');
   await expect(culture).toBeFocused();
-  await expect(culture).toHaveAttribute('aria-selected', 'true');
+  await expect(culture).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('link', { name: /Enter Culture archive/i })).toBeVisible();
 
   await page.goto('/destinations/ladakh');
