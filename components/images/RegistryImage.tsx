@@ -1,13 +1,7 @@
 'use client';
 import Image, { type ImageProps } from 'next/image';
 import { useState } from 'react';
-
-const IMAGE_FOCAL_POSITIONS: Record<string, string> = {
-  // Frame out the blurry left foreground edge on Cherrapunji so cards focus on the cliff and twin falls.
-  '/destination/meghalaya/cherrapunji-waterfall.jpg': '88% 48%',
-  // Center Diskit Buddha & golden mountain ridge while trimming the tiny dark right-edge artifact.
-  '/destination/ladakh/nubra-valley-landscape-59732962.jpg': '42% 50%',
-};
+import { getImageFocalPosition } from '../../lib/image-focus';
 
 export default function RegistryImage(props: ImageProps) {
   const [missing, setMissing] = useState(false);
@@ -20,7 +14,7 @@ export default function RegistryImage(props: ImageProps) {
     );
   }
   const srcKey = typeof src === 'string' ? src : '';
-  const defaultPosition = IMAGE_FOCAL_POSITIONS[srcKey];
+  const defaultPosition = getImageFocalPosition(srcKey);
   const mergedStyle =
     defaultPosition && !style?.objectPosition
       ? { ...style, objectPosition: defaultPosition }

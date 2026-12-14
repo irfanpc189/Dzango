@@ -1,12 +1,15 @@
 import EditorialIndex from '../layout/EditorialIndex';
 import React, { ViewTransition } from 'react';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import ImageCreditLine from '../images/ImageCreditLine';
 import RegistryImage from '../images/RegistryImage';
-import { type AltitudeMetric, type Destination, getDestination, type VerifiedFact } from '../../data/destinations';
+import { type AltitudeMetric, type Destination, getDestination, getVisibleDestinations, type VerifiedFact } from '../../data/destinations';
 import { formatLicense, getImage } from '../../data/images';
 import { getState } from '../../data/states';
+import { getImageFocalPosition } from '../../lib/image-focus';
 import DestinationGallery, { type GalleryItem } from './DestinationGallery';
+import DestinationArrivalStage from './DestinationArrivalStage';
 import { Reveal } from './Primitives';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
@@ -55,64 +58,128 @@ function Hero({ d }: { d: Destination }) {
   const image = d.images?.[0] ? getImage(d.images[0]) : null;
   const stateName = getState(d.state)?.name ?? d.state;
   const tags = (d.moods && d.moods.length ? d.moods : (d.treasureTags ?? []).map((t) => t.charAt(0).toUpperCase() + t.slice(1)));
+  const heroClassName = 'destination-cover';
+  const heroFocus = image ? getImageFocalPosition(image.file) : undefined;
+  const heroDesktop = image
+    ? getImageProps({
+        src: image.file,
+        alt: image.alt,
+        fill: true,
+        sizes: '100vw',
+        quality: 75,
+        loading: 'eager',
+        fetchPriority: 'high',
+        className: heroClassName,
+        style: heroFocus ? { objectPosition: heroFocus } : undefined,
+      }).props
+    : null;
+  const heroHandheld = image
+    ? getImageProps({
+        src: image.file,
+        alt: image.alt,
+        fill: true,
+        sizes: '100vw',
+        quality: 45,
+        loading: 'eager',
+        fetchPriority: 'high',
+        className: heroClassName,
+        style: heroFocus ? { objectPosition: heroFocus } : undefined,
+      }).props
+    : null;
+  const handheldCandidates = heroHandheld?.srcSet?.split(', ').filter((candidate) => (
+    Number.parseInt(candidate.slice(candidate.lastIndexOf(' ') + 1), 10) <= 1080
+  ));
+  const handheldFallback = handheldCandidates?.at(-1)?.split(' ')[0];
+  const handheldSrcSet = handheldCandidates?.join(', ');
 
   return (
-    <header className="destination-hero destination-hero-image dark">
-      {image ? (
-        <ViewTransition name={'explore-photo-' + d.id} default="none" share="explore-passage">
-          <RegistryImage
-            src={image.file}
-            alt={image.alt}
-            fill
-            priority
-            sizes="100vw"
-            className={d.id === 'cherrapunji' ? 'destination-cover destination-cover-right' : 'destination-cover'}
-          />
-        </ViewTransition>
-      ) : (
-        process.env.NODE_ENV !== 'production' && (
-          <div className="image-pending" role="img" aria-label="Image pending">
-            <span>Image pending</span>
-          </div>
-        )
-      )}
-      <div className="destination-shade" />
-      <div className="destination-hero-copy">
-        <nav className="dest-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href={`/states/${d.state}`}>{stateName}</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{d.title}</span>
-        </nav>
-        {d.region ? (
-          <p className="eyebrow">
-            {d.region === 'Islands' ? 'Islands' : `${d.region} India`} · {d.tier}
-          </p>
-        ) : null}
-        <h1>
-          {d.title}
-          {d.tagline ? (
-            <>
-              <br />
-              <em>{d.tagline}</em>
-            </>
+    <div className="dest-arrival">
+      <nav className="dest-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/" prefetch={false}>Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={`/states/${d.state}`} prefetch={false}>{stateName}</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.title}</span>
+      </nav>
+      <header className="destination-hero" data-cinematic-arrival="monograph">
+        <div className="dest-hero-title">
+          {d.region ? (
+            <p className="eyebrow">
+              {d.region === 'Islands' ? 'Islands' : `${d.region} India`} · {d.tier}{d.altName ? ` · ${d.altName}` : ''}
+            </p>
           ) : null}
-        </h1>
-        <p className="destination-state">
-          <Link href={`/states/${d.state}`}>{stateName}</Link>
-          {tags.length ? ` · ${tags.join(' · ')}` : ''}
-          {d.status === 'draft' && (
-            <span className="draft-badge draft-badge-inline">Draft</span>
+          <h1>
+            <span className="destination-title-line">{d.title}</span>
+          </h1>
+        </div>
+        <div className="dest-hero-meta">
+          {d.tagline ? <p className="dest-hero-tagline">{d.tagline}</p> : null}
+          <p className="destination-state">
+            <Link href={`/states/${d.state}`} prefetch={false}>{stateName}</Link>
+            {tags.length ? ` · ${tags.join(' · ')}` : ''}
+            {d.status === 'draft' && (
+              <span className="draft-badge draft-badge-inline">Draft</span>
+            )}
+          </p>
+          <a className="destination-field-entry" href="#destination-synopsis">
+            Enter the field guide <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <figure className="dest-hero-figure">
+          <div className="dest-hero-frame">
+            {image && heroDesktop && heroHandheld ? (
+              <>
+                <link
+                  rel="preload"
+                  as="image"
+                  media="(max-width: 1023px)"
+                  href={handheldFallback}
+                  imageSrcSet={handheldSrcSet}
+                  imageSizes="100vw"
+                  fetchPriority="high"
+                />
+                <link
+                  rel="preload"
+                  as="image"
+                  media="(min-width: 1024px)"
+                  href={heroDesktop.src}
+                  imageSrcSet={heroDesktop.srcSet}
+                  imageSizes="100vw"
+                  fetchPriority="high"
+                />
+                <div className="destination-camera">
+                  <picture>
+                    <source media="(min-width: 1024px)" sizes="100vw" srcSet={heroDesktop.srcSet} />
+                    <ViewTransition name={'explore-photo-' + d.id} default="none" share="explore-passage">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        {...heroHandheld}
+                        alt={image.alt}
+                        srcSet={handheldSrcSet}
+                        src={handheldFallback ?? heroHandheld.src}
+                      />
+                    </ViewTransition>
+                  </picture>
+                </div>
+                <DestinationArrivalStage destinationId={d.id} />
+                <div className="dest-space-veil" aria-hidden="true" />
+              </>
+            ) : (
+              process.env.NODE_ENV !== 'production' && (
+                <div className="image-pending" role="img" aria-label="Image pending">
+                  <span>Image pending</span>
+                </div>
+              )
+            )}
+          </div>
+          {image && (
+            <figcaption className="image-credit destination-hero-credit">
+              <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
+            </figcaption>
           )}
-        </p>
-        {image && (
-          <small className="image-credit">
-            <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
-          </small>
-        )}
-      </div>
-    </header>
+        </figure>
+      </header>
+    </div>
   );
 }
 
@@ -136,7 +203,7 @@ function OverviewStrip({ d }: { d: Destination }) {
   ];
 
   return (
-    <section className="dest-synopsis" aria-label="Destination synopsis">
+    <section className="dest-synopsis" aria-label="Destination synopsis" id="destination-synopsis" tabIndex={-1}>
       <div className="dest-synopsis-grid">
         {items.map((item) => (
           <div className="dest-synopsis-cell" key={item.label}>
@@ -180,7 +247,7 @@ function DestinationInterlude({ d }: { d: Destination }) {
   const image = preferredId ? getImage(preferredId) : null;
   if (!image) return null;
   const quote = d.tagline || `${d.title}, ${getState(d.state)?.name ?? d.state}`;
-  const isLegacySmudge = image.file.includes('cherrapunji-waterfall');
+  const interludeFocus = getImageFocalPosition(image.file);
 
   return (
     <Reveal className="dest-interlude dark">
@@ -190,8 +257,8 @@ function DestinationInterlude({ d }: { d: Destination }) {
           alt={image.alt}
           fill
           sizes="100vw"
-          className={isLegacySmudge ? 'interlude-cover interlude-cover-right' : 'interlude-cover'}
-          style={isLegacySmudge ? { objectPosition: '88% 48%' } : undefined}
+          className="interlude-cover"
+          style={interludeFocus ? { objectPosition: interludeFocus } : undefined}
         />
         <div className="dest-interlude-veil" />
       </div>
@@ -527,7 +594,7 @@ function NearbyPlaces({ d }: { d: Destination }) {
             </article>
           );
           return isLinked ? (
-            <Link href={`/destinations/${id}`} key={id}>{content}</Link>
+            <Link href={`/destinations/${id}`} key={id} prefetch={false}>{content}</Link>
           ) : (
             <div key={id}>{content}</div>
           );
@@ -537,11 +604,50 @@ function NearbyPlaces({ d }: { d: Destination }) {
   );
 }
 
+function DestinationContinue({ d }: { d: Destination }) {
+  const stateName = getState(d.state)?.name ?? d.state;
+  const visible = getVisibleDestinations();
+  const index = visible.findIndex((item) => item.id === d.id);
+  const nextDestination = visible.length > 1
+    ? visible[(index >= 0 ? index + 1 : 0) % visible.length]
+    : null;
+
+  return (
+    <div className="dest-continue-wrap">
+      <nav className="dest-continue" aria-label="Continue destination discovery">
+        <Link href={`/states/${d.state}`} prefetch={false}>
+          <span>Regional context</span>
+          <strong>{stateName}</strong>
+          <i aria-hidden="true">←</i>
+        </Link>
+        <Link href="/explore" className="dest-continue-index" prefetch={false}>
+          <span>All destinations</span>
+          <strong>Explore archive</strong>
+          <i aria-hidden="true">↗</i>
+        </Link>
+        {nextDestination ? (
+          <Link href={`/destinations/${nextDestination.id}`} prefetch={false}>
+            <span>Next chapter</span>
+            <strong>{nextDestination.title}</strong>
+            <i aria-hidden="true">→</i>
+          </Link>
+        ) : (
+          <Link href="/states" prefetch={false}>
+            <span>Regional index</span>
+            <strong>States &amp; territories</strong>
+            <i aria-hidden="true">→</i>
+          </Link>
+        )}
+      </nav>
+    </div>
+  );
+}
+
 export default function DestinationPage({ destination }: { destination: Destination }) {
   return (
     <>
-      <SiteHeader variant="overlay" />
-      <main id="main-content" tabIndex={-1} className={destination.id === 'ladakh' ? 'destination-page editorial-ladakh' : 'destination-page'}>
+      <SiteHeader variant="light" />
+      <main id="main-content" tabIndex={-1} className={destination.id === 'ladakh' ? 'destination-page culture-destination editorial-ladakh' : 'destination-page culture-destination'}>
         <Hero d={destination} />
         {destination.id === 'ladakh' && (
           <div className="ladakh-index">
@@ -563,6 +669,7 @@ export default function DestinationPage({ destination }: { destination: Destinat
         <PracticalGuide d={destination} />
         <TravellerNotes d={destination} />
         <NearbyPlaces d={destination} />
+        <DestinationContinue d={destination} />
       </main>
       <SiteFooter editorial={destination.id === 'ladakh'} />
     </>

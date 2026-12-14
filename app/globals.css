@@ -1527,11 +1527,11 @@ select:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .intro, .intro-copy { animation: none !important; }
-  .hero-image, .hero-image img, .place-card, .place-image img, .treasure-row-trigger, .treasure-row::after, .explore-card, .explore-image img, .state-grid article, .destination-cover:not(.destination-cover-right), .treasure-preview-frame img:not(.plate-crop-right) {
+  .hero-image, .hero-image img, .place-card, .place-image img, .treasure-row-trigger, .treasure-row::after, .explore-card, .explore-image img, .state-grid article, .destination-cover, .treasure-preview-frame img:not(.plate-crop-right) {
     transition: none !important;
     transform: none !important;
   }
-  .destination-cover-right, .plate-crop-right {
+  .plate-crop-right {
     transition: none !important;
   }
 }
@@ -1550,12 +1550,11 @@ select:focus-visible {
 [data-motion='off'] .explore-card,
 [data-motion='off'] .explore-image img,
 [data-motion='off'] .state-grid article,
-[data-motion='off'] .destination-cover:not(.destination-cover-right),
+[data-motion='off'] .destination-cover,
 [data-motion='off'] .treasure-preview-frame img:not(.plate-crop-right) {
   transition: none !important;
   transform: none !important;
 }
-[data-motion='off'] .destination-cover-right,
 [data-motion='off'] .plate-crop-right {
   transition: none !important;
 }

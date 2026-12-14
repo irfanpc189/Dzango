@@ -5,6 +5,7 @@ const nextConfig = {
     : {}),
   images: {
     formats: ['image/avif', 'image/webp'],
+    qualities: [45, 75],
   },
 };
 

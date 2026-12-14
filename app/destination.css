@@ -1,36 +1,51 @@
-.destination-hero {
-  min-height: min(86vh, 840px);
-  padding: 108px var(--gutter-page) 56px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: var(--obsidian);
-  color: var(--ivory);
+.destination-page {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
 }
-.destination-hero .wordmark {
-  position: absolute;
-  top: 24px;
-  left: var(--gutter-page);
+.dest-arrival {
+  padding: var(--space-sec-compact) var(--gutter-page) clamp(32px, 4.5vw, 56px);
+  background: var(--paper);
+  color: var(--ink);
+}
+.dest-arrival > * {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+.destination-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .48fr);
+  align-items: end;
+  gap: 18px clamp(20px, 5vw, 80px);
+  border-top: 4px solid var(--green);
+  padding-top: clamp(22px, 4vw, 56px);
+  position: relative;
+}
+.destination-hero .eyebrow {
+  color: var(--green);
+  margin: 0;
 }
 .destination-hero h1 {
-  font: var(--type-title) clamp(33px, 7.25vw, 116px)/1.01 var(--font-sans);
-  letter-spacing: var(--tracking-display);
-  margin: 20px 0 24px;
-  color: var(--ivory);
-  max-width: 20ch;
+  font: var(--type-title) clamp(34px, 6.8vw, 112px)/.94 var(--font-sans);
+  letter-spacing: -.055em;
+  margin: 12px 0 0;
+  color: var(--ink);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.destination-hero h1 em {
-  display: block;
-  margin-top: 14px;
-  font-size: clamp(18px, 2.55vw, 37px);
-  font-weight: var(--type-ui);
-  line-height: 1.23;
-  letter-spacing: 0;
-  color: var(--sand);
-  max-width: 28ch;
+.dest-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dest-hero-tagline {
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.46;
+  color: var(--ink);
 }
 .destination-state {
   font-family: var(--font-sans);
@@ -38,15 +53,15 @@
   letter-spacing: .14em;
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--sand);
-  margin: 0 0 12px;
+  color: var(--muted);
+  margin: 0;
 }
 .destination-state a {
-  color: var(--ivory);
+  color: var(--green);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.destination-state a:hover { color: var(--saffron); }
+.destination-state a:hover { color: var(--terracotta); }
 
 /* Tabular Utility Sections (Quick & Verified Facts, Practical Guide) */
 .facts, .guide {
@@ -175,8 +190,8 @@
 }
 @media (max-width: 767px) {
   .destination-hero {
-    min-height: 75svh;
-    padding: 88px var(--gutter-page) 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
   .facts-grid { grid-template-columns: 1fr; }
   .why-list article {

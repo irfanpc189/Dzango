@@ -1,11 +1,83 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useMotionEnabled } from '../../components/motion/MotionProvider';
+import { getLastPopStateAgeMs } from '../../components/motion/smoothScroll';
+
+type AtlasHistoryState = {
+  __NA?: boolean;
+  dzongaAtlasScrollY?: number;
+};
 
 export default function AtlasScene({ children, defaultSite }: { children: ReactNode; defaultSite: string }) {
   const root = useRef<HTMLElement>(null);
   const motion = useMotionEnabled();
+
+  useLayoutEffect(() => {
+    const state = window.history.state as AtlasHistoryState | null;
+    const savedY = state?.dzongaAtlasScrollY;
+    if (typeof savedY !== 'number' || !Number.isFinite(savedY) || getLastPopStateAgeMs() > 4000) return;
+
+    let active = true;
+    let raf1 = 0;
+    let raf2 = 0;
+    const targetY = Math.max(0, Math.round(savedY));
+
+    const applySavedScroll = () => {
+      if (!active) return;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const clampedY = Math.min(targetY, maxScroll);
+      if (Math.abs(window.scrollY - clampedY) > 1) {
+        window.scrollTo({ top: clampedY, behavior: 'instant' });
+      }
+      if (window.__lenis && Math.abs(window.__lenis.scroll - clampedY) > 1) {
+        window.__lenis.scrollTo(clampedY, { immediate: true, force: true });
+      }
+      if (document.activeElement instanceof HTMLElement && document.activeElement.classList.contains('atlas-record')) {
+        document.activeElement.blur();
+      }
+    };
+
+    const stop = () => {
+      if (!active) return;
+      active = false;
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onGuardScroll);
+      document.removeEventListener('focusin', onGuardFocus, true);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('pointerdown', stop);
+      window.removeEventListener('keydown', onKeyInterrupt);
+    };
+
+    const onGuardScroll = () => applySavedScroll();
+    const onGuardFocus = (event: FocusEvent) => {
+      if (event.target instanceof HTMLElement && event.target.classList.contains('atlas-record')) {
+        applySavedScroll();
+      }
+    };
+    const onKeyInterrupt = (event: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) stop();
+    };
+
+    applySavedScroll();
+    raf1 = requestAnimationFrame(() => {
+      applySavedScroll();
+      raf2 = requestAnimationFrame(applySavedScroll);
+    });
+    const timer = window.setTimeout(stop, 650);
+
+    window.addEventListener('scroll', onGuardScroll, { passive: true });
+    document.addEventListener('focusin', onGuardFocus, true);
+    window.addEventListener('wheel', stop, { passive: true, once: true });
+    window.addEventListener('touchstart', stop, { passive: true, once: true });
+    window.addEventListener('pointerdown', stop, { passive: true, once: true });
+    window.addEventListener('keydown', onKeyInterrupt);
+
+    return stop;
+  }, []);
 
   useEffect(() => {
     const scene = root.current;
@@ -23,6 +95,34 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
         if (link.dataset.atlasSelect === site) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
+    }
+
+    function onHashChange() {
+      syncSelection();
+      const state = window.history.state as AtlasHistoryState | null;
+      if (!state?.__NA) {
+        // Ensure native fragment history entries keep Next.js router state for Back navigation.
+        window.history.replaceState(state, '', window.location.href);
+      }
+    }
+
+    function saveScrollBeforeRouteLeave(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!anchor || anchor.hasAttribute('data-atlas-choice') || anchor.hasAttribute('download')) return;
+      if (anchor.target && anchor.target !== '_self') return;
+      try {
+        const url = new URL(anchor.href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+        const nextState: AtlasHistoryState = {
+          ...(window.history.state as Record<string, unknown> | null),
+          dzongaAtlasScrollY: Math.round(window.scrollY),
+        };
+        window.history.replaceState(nextState, '', window.location.href);
+      } catch {
+        // Ignore malformed links.
+      }
     }
 
     function cancelCut() {
@@ -77,15 +177,17 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
 
     syncSelection();
     scene.addEventListener('click', handleChoice);
+    document.addEventListener('click', saveScrollBeforeRouteLeave, true);
     document.addEventListener('focusin', cancelCut);
-    window.addEventListener('hashchange', syncSelection);
+    window.addEventListener('hashchange', onHashChange);
     window.addEventListener('popstate', cancelCut);
     return () => {
       cancelAnimationFrame(frame);
       cancelCut();
       scene.removeEventListener('click', handleChoice);
+      document.removeEventListener('click', saveScrollBeforeRouteLeave, true);
       document.removeEventListener('focusin', cancelCut);
-      window.removeEventListener('hashchange', syncSelection);
+      window.removeEventListener('hashchange', onHashChange);
       window.removeEventListener('popstate', cancelCut);
     };
   }, [motion]);

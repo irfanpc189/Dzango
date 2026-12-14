@@ -4,8 +4,17 @@ import { createContext, Suspense, useCallback, useContext, useEffect, useRef, us
 import { usePathname, useSearchParams } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { bindScrollEngine } from './scrollLock';
+import {
+  bindSmoothScrollEngine,
+  clearPendingCrossPageHash,
+  installGlobalAnchorNavigation,
+  markHistoryPopState,
+  resolveCrossPageHashArrival,
+  setSmoothScrollMotionEnabled,
+  stopSmoothScroll,
+} from './smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 const MotionContext = createContext(false);
@@ -17,18 +26,23 @@ declare global {
 }
 
 function stopScrollInterpolation() {
-  const lenis = window.__lenis;
-  if (lenis?.isScrolling === 'smooth' && !lenis.isStopped) {
-    lenis.stop();
-    lenis.start();
-  }
+  stopSmoothScroll();
+}
+
+function handleHistoryPopState() {
+  markHistoryPopState();
+  clearPendingCrossPageHash();
+  stopSmoothScroll();
 }
 
 function MotionQuery({ sync }: { sync: (param: string | null) => void }) {
   const pathname = usePathname();
   const param = useSearchParams().get('motion');
   useEffect(() => sync(param), [param, sync]);
-  useEffect(stopScrollInterpolation, [pathname, param]);
+  useEffect(() => {
+    stopScrollInterpolation();
+    resolveCrossPageHashArrival(pathname);
+  }, [pathname, param]);
   return null;
 }
 
@@ -50,6 +64,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
     const allow = !reduced.matches && !optedOut;
     document.documentElement.dataset.motion = allow ? 'on' : 'off';
+    setSmoothScrollMotionEnabled(allow);
     setEnabled(allow);
   }, []);
 
@@ -57,46 +72,71 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const updatePreference = () => sync(new URLSearchParams(window.location.search).get('motion'));
     reduced.addEventListener('change', updatePreference);
-    window.addEventListener('popstate', stopScrollInterpolation);
+    window.addEventListener('popstate', handleHistoryPopState);
+    const uninstallAnchors = installGlobalAnchorNavigation();
     return () => {
       reduced.removeEventListener('change', updatePreference);
-      window.removeEventListener('popstate', stopScrollInterpolation);
+      window.removeEventListener('popstate', handleHistoryPopState);
+      uninstallAnchors();
       delete document.documentElement.dataset.motion;
     };
   }, [sync]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {
+      bindSmoothScrollEngine(undefined);
+      return;
+    }
     const pointer = window.matchMedia('(pointer: fine)');
 
     function mountLenis() {
-      const lenis = new Lenis({ autoRaf: false });
-      window.__lenis = lenis;
+      let disposed = false;
       let frame = 0;
+      let unbindLock: (() => void) | undefined;
+      let activeLenis: Lenis | undefined;
 
-      function tick(time: number) {
-        frame = 0;
-        if (lenis.isScrolling !== 'smooth') return;
-        lenis.raf(time);
-        if (lenis.isScrolling === 'smooth') frame = requestAnimationFrame(tick);
-      }
+      void import('lenis').then(({ default: LenisCtor }) => {
+        if (disposed) return;
+        const lenis = new LenisCtor({
+          autoRaf: false,
+          // Keep wheel response connected to the user's input while avoiding
+          // the long tail of the default interpolation on editorial pages.
+          lerp: 0.16,
+          smoothWheel: true,
+        });
+        activeLenis = lenis;
+        window.__lenis = lenis;
 
-      function onInput() {
-        // The input event precedes Lenis starting its interpolation.
-        if (!frame) {
-          lenis.raf(performance.now());
-          frame = requestAnimationFrame(tick);
+        function tick(time: number) {
+          frame = 0;
+          if (lenis.isScrolling !== 'smooth') return;
+          lenis.raf(time);
+          if (lenis.isScrolling === 'smooth') frame = requestAnimationFrame(tick);
         }
-      }
 
-      const unbind = bindScrollEngine(lenis);
-      lenis.on('scroll', () => ScrollTrigger.update());
-      lenis.on('virtual-scroll', onInput);
+        function ensureFrame() {
+          if (!frame) {
+            lenis.raf(performance.now());
+            frame = requestAnimationFrame(tick);
+          }
+        }
+
+        unbindLock = bindScrollEngine(lenis);
+        bindSmoothScrollEngine(lenis, ensureFrame);
+        lenis.on('scroll', () => ScrollTrigger.update());
+        lenis.on('virtual-scroll', ensureFrame);
+      });
+
       return () => {
+        disposed = true;
         cancelAnimationFrame(frame);
-        unbind();
-        lenis.destroy();
-        delete window.__lenis;
+        bindSmoothScrollEngine(undefined);
+        unbindLock?.();
+        if (activeLenis) {
+          activeLenis.destroy();
+          if (window.__lenis === activeLenis) delete window.__lenis;
+          activeLenis = undefined;
+        }
       };
     }
 

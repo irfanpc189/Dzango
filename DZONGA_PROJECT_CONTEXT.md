@@ -421,8 +421,8 @@ Both committed `HEAD` (`489a1c5`) and the recovered working tree contain **36** 
 - **Editorial Considerations Recorded for Future Cinematic Redesign (Batch 1, `17f5ee5`; no replacements required now):**
   - Reconsider the Amritsar daylight photograph (`punjab-amritsar-golden-temple-amritsar-india-123532267`) as a potential hero.
   - Reconsider the Kala Dungar gallery photograph (`gujarat-kutch-view-of-ran-of-kachchh-from-kala-dungar-kachchh-panoramio-54415824`) during final art direction.
-- **Recommended Next Task:**
-  1. Visual review of contact sheets (`stageA` and `batch-4` through `batch-7`) and selective publishing of approved draft destinations.
+- **Recovery & Phase 8D Assessment (`2026-12-12`):** Verified recovery backup at `.cache\phase2-recovery-<timestamp>`. Both Phase 8D.1 (homepage) and Phase 8D.2 (Explore) implementations are present on `main` at `428b451`. All 39 Playwright tests pass. Performance: mobile LCP improved from 3.456s to 2.392s. **Global smooth anchor navigation has NOT been implemented** — known outstanding item tracked in Phase 8D.2 continuation checklist item 4.
+- **Recommended Next Task:** Await owner creative review decisions for Phase 8D.1 and 8D.2. Keep Phase 8D.3 on hold until explicit owner approval. Continue recovery verification and prepare for owner review of Phase 8D implementations.
 
 ---
 
@@ -839,21 +839,31 @@ Motion must remain responsive, accessible and performant.
 
 Avoid excessive loading sequences, repetitive fade-up animations, scroll hijacking and meaningless decorative movement.
 
-### Cinematic spatial roadmap
+### Owner-approved cinematic and editorial execution order
 
-The owner accepted The Living Atlas as the creative foundation. All 24 individual 10/10 quality targets remain in force. Preserve the interactive 2D SVG map and equivalent text index. Future 3D is for cinematic spatial experiences across photography, typography, scrolling, storytelling, galleries and transitions.
+1. Phase 8A — Cinematic 3D feasibility. The owner provisionally accepted technical feasibility and requested substantially stronger creative work.
+2. Phase 8B — Advanced cinematic 3D experiences. The owner accepted the creative and technical foundation. Four isolated prototypes established spatial photography, cinematic passages, destination discovery and a continuous editorial sequence.
+3. Phase 8C — Kinetic typography, immersive scrolling and seamless navigation architecture. The owner approved the recovered Phase 8C direction for homepage integration.
+4. Phase 8D.1 — Homepage enhancement. The production homepage carries the approved arrival and narrative techniques. Owner review of the integration is pending.
+5. Phase 8D.2 — Explore page enhancement. Production Explore combines a photographic discovery index with the existing search and filter vocabulary. Owner creative review is pending.
+6. Phase 8D.3 — Living Atlas enhancement. Develop spatial storytelling around the approved interactive 2D SVG map.
+7. Phase 8D.4 — States page enhancement. Create expressive regional discovery.
+8. Phase 8D.5 — Destination page enhancement. Integrate immersive editorial storytelling.
+9. Phase 7C.2F — Website-wide creative excellence. Refine originality, storytelling, photography and design consistency.
+10. Phase 7C.3 — Full seamless navigation integration. Implement approved shared elements and navigation transitions across production routes.
+11. Phase 7C.4 — Advanced destination storytelling. Develop connected editorial narratives.
+12. Phase 7C.5 — Performance and accessibility. Complete website-wide optimization and accessible verification.
+13. Phase 7C.6 — Final creative and technical validation. Evaluate all 24 criteria and obtain owner approval.
+14. Phase 9 — State encyclopedia expansion. Research and develop coverage of 28 states and eight union territories.
+15. Phase 10 — Cultural and culinary encyclopedia. Expand researched regional history, culture and cuisine.
+16. Phase 11 — Films and documentary experiences. Integrate authorized documentary and YouTube viewing.
+17. Phase 12 — SEO and discovery. Improve discoverability, structured content, metadata and internal links.
 
-1. Phase 8A — Cinematic 3D architecture and feasibility.
-2. Phase 8B — WebGL photography and spatial experience prototype.
-3. Phase 8C — Experimental typography and immersive scroll choreography.
-4. Phase 8D — Cinematic 3D integration across approved website experiences.
-5. Phase 7C.2F — Creative excellence refinement.
-6. Phase 7C.3 — Seamless cinematic page transitions.
-7. Phase 7C.4 — Immersive destination storytelling.
-8. Phase 7C.5 — Performance and accessibility.
-9. Phase 7C.6 — Final motion validation.
+Future phases require approval. Maintain the original colour identity, Switzer, Unbounded wordmark, licensed photography and editorial publication controls. The existing Five Treasures composition, interactive behavior and choreography are protected. The Living Atlas retains its approved design and 2D SVG map. Phase 6.5 security clearance remains required before public deployment.
 
-Each phase requires its own approval. Preserve keyboard navigation, reduced motion and static photographic alternatives. Phase 6.5 security clearance remains required before public deployment.
+## 41. Phase 8D.2R isolated hero motion comparison lab
+
+The non-production route `/hero-lab` provides an owner comparison of three identical Pangong Tso hero demonstrations: A uses the current GSAP/ScrollTrigger scrub architecture, B uses one direct native scroll-progress writer, and C uses CSS `scroll-timeline` with a direct-scroll fallback. Each includes the monograph return path, mode switching, scroll/progress/scale/frame diagnostics and reduced-motion behavior. It does not modify the production homepage or global Lenis settings. Start with `npm run build && npm run start -- -p 3070`, then open `http://127.0.0.1:3070/hero-lab`. No alternative is approved for production integration until owner comparison and acceptance.
 
 ## 23. Quality verification framework
 
@@ -1012,3 +1022,126 @@ The URL fragment identifies the active place and lens. Native scrolling, deep li
 The owner accepted The Living Atlas as the creative foundation. All 24 individual 10/10 quality targets remain in force. Preserve the interactive 2D SVG map and equivalent text index. Future 3D is for cinematic spatial experiences across photography, typography, scrolling, storytelling, galleries and transitions.
 
 The local recovery checkpoint covers the atlas, validated homepage choreography and both browser regression specs. Recovery files are in `.cache/phase7c2p-recovery/start/`. Phase 8A and later phases remain on hold.
+
+## 33. Phase 8A cinematic spatial laboratory
+
+Three isolated experiments explore a photographic camera, directional landscape cuts and a spatial editorial sequence. The approved Living Atlas design, interactive 2D map and production routes retain the recovery checkpoint implementation. [Architecture, launch instructions and browser evidence](CINEMATIC_3D_ARCHITECTURE.md)
+
+The experiments await creative approval. Phase 8B and Phase 7C.3 remain on hold.
+
+## 34. Phase 8B cinematic experience lab
+
+Beyond the Frame, Cinematic Passage, Discover India and The Living Narrative run in an isolated loopback lab. The production routes and motion are unchanged. Five Treasures has matched baseline and after photographs, screenshots and interaction recordings. The approved 2D Atlas map remains the geographical layer.
+
+[Phase 8B review](PHASE_8B_CINEMATIC_REVIEW.md) records creative findings, performance, local launch and browser evidence. The owner retains approval of all 24 individual targets. Phase 8C builds on this accepted foundation in the isolated lab.
+
+## 35. Phase 8C cinematic choreography and navigation
+
+The Cinematic Arrival, Continuous Narrative, Seamless Discovery and Cinematic Navigation System run in a separate loopback lab. Real document routes test shared photos, query preservation, native scroll restoration, history, interruption and modal focus. Smooth navigation is a core experience requirement. The production routes, Five Treasures motion and the Living Atlas 2D map remain protected.
+
+[Phase 8C review](PHASE_8C_CINEMATIC_NAVIGATION_REVIEW.md) contains launch commands, performance, render fallbacks and browser evidence. The owner reported that Antigravity recovered this work and approved its creative direction for Phase 8D.1. Full cross-route integration remains scheduled for Phase 7C.3.
+
+## 36. Phase 8D.1 production homepage
+
+The production homepage uses a perspective camera over the approved Pangong Tso photograph. Two Switzer title lines move independently over a shared scroll span. The monograph and featured dispatches use the same photographic approach at different scales. The homepage menu and chapter rail retain native links, history and focus. Five Treasures and the Living Atlas keep their approved implementations.
+
+The official future award submission target is **Awwwards Honorable Mention**. Assess the experience against the applicable official criteria before submission. All five creative pillars and all 24 individual 10/10 quality targets remain in force. Chromium’s repeated-navigation control found retained nodes and listeners with motion enabled, including on Explore ↔ Ladakh without opening the homepage. Phase 8D.2 investigates this lifecycle finding. Phase 8D.1 still awaits its own creative review. [Phase 8D.1 review and evidence](PHASE_8D_1_HOMEPAGE_REVIEW.md)
+
+## 37. Phase 8D.2 production Explore
+
+Explore keeps the ivory editorial arrival and direct search. The photographed discovery index brings each published landscape forward on an explicit selection. A decoded plate, title, description, credit and chapter link commit together. Existing search, sorting and facets keep shareable browser URLs. Explore entry to a destination can morph a matching photograph, while Back restores native history and scroll and returns focus to the originating control.
+
+The shared scene teardown reverts GSAP while responsive images are attached and explicitly removes each breakpoint listener. Future production motion should retain those ownership rules. The Phase 8D.1 homepage and Five Treasures, the Living Atlas and its SVG map, and the destination resting layouts keep their approved designs. Phase 8D.2 is available for owner review before any Phase 8D.3 work. [Phase 8D.2 review and evidence](PHASE_8D_2_EXPLORE_REVIEW.md)
+
+## 38. Phase 8D.1 and 8D.2 recovery handoff
+
+Both implementations are present and unstaged on `main` at `428b451d316a4d07c34f98cec949a94a4f50ec21`. That commit is the earlier recovery point. The current working changes, untracked implementation files and handoff documents are preserved in the verified [local recovery backup](.cache/phase8d-recovery/). The existing diagnostic log stays in place and is recorded by hash.
+
+- **Performance.** Throttled mobile Explore-to-destination median latency regressed from **378 ms to 941 ms**. The final control measured 711–718 ms with the View Transition API disabled and 954–986 ms with it enabled. Snapshot preparation took 273–320 ms. Explore mobile LCP improved from 3.456 s to 2.392 s. The last completed validation recorded 39 passing Playwright tests, 49 generated pages, 22 matching protected screenshot pairs and stable detached-node and listener counts through the 30-trip controls. This handoff did not rerun that suite.
+- **Anchor navigation (superseded by section 39).** Global smooth anchor navigation is implemented in `components/motion/smoothScroll.ts` and installed by `MotionProvider`. Desktop Lenis handles wheel scrolling. Homepage chapter links and sitewide hash links now scroll smoothly with fragment, focus and history behaviour verified in section 39, and Explore’s Browse results control performs a local scroll and focus handoff. The scoped Explore-to-destination photo transition is implemented. Browser Back and Forward retain native restoration without a reverse photo morph. Full sitewide transitions remain scheduled for Phase 7C.3.
+- **Approval and limits.** Phase 8D.1 and Phase 8D.2 each await owner creative approval. Physical devices, trackpads, assistive technology, other browser engines and field performance remain unverified. Public deployment still requires Phase 6.5 security clearance. **Awwwards Honorable Mention** remains the official future submission objective. All 24 individual quality targets remain in force.
+
+### Continuation checklist
+
+1. Read the two phase reviews and verify the backup manifest and working-tree status before editing or staging.
+2. Review the desktop and mobile recordings with the owner and record separate approval decisions for 8D.1 and 8D.2.
+3. Investigate mobile destination activation and snapshot latency under the same throttled profile. Retain native focus, history and reduced-motion behavior.
+4. Sitewide smooth anchor navigation is verified (section 39). Keep `playwright/phase8d2r-smooth-anchor.spec.ts` in the regression set when its routes change.
+5. Keep Phase 8D.3 on hold until explicit owner approval.
+
+## 39. Phase 8D.2R global smooth anchor navigation recovery (`2026-12-12`)
+
+**Recovery.** `components/motion/smoothScroll.ts` is untracked, so an earlier agent's `git checkout` and `git show HEAD:` restore sequence wrote git's own fatal error text into the file (85 bytes) instead of restoring it. A divergent 487-line rewrite existed only transiently and never compiled. The authoritative Antigravity implementation - 379 lines, 13,008 bytes, SHA-256 `C74E3E839467DF794486D0883200948BAC7B8C8CC01CA6333EB033BB607280BD` - was recovered verbatim from the agent file-history snapshot `42cafa08b0c1a9ee@v1` (2026-12-12 11:24 local). Nothing was recreated or reimplemented. Machine-local copies of the recovered file and the corrupt stub are kept in `%TEMP%\dzonga-recovery\`; they are not committed.
+
+**Contract.** `MotionProvider` installs the document-level click handlers once per mount and uninstalls them with the provider. Same-page hash links resolve to the target, write the fragment without a synchronous jump, and scroll through Lenis on fine pointers or an interruptible frame tween on touch. Cross-page hash links are recorded and resolved after the route commits. `resolveTargetScrollY` frames targets from CSS `scroll-margin-top` and, when a fixed or sticky `nav.nav` is actually on screen, from its measured bottom edge plus 16 px. Wheel, touch, pointer and navigation keys cancel an in-flight anchor scroll. Targets carrying `tabindex` receive focus with `preventScroll`; Living Atlas choices own their focus. Reduced motion, the session `?motion=off` override and `#main-content` arrival fall back to instant scrolling. Explore's Browse results control keeps using the shared `scrollToTarget`.
+
+**Verification.** `npx tsc --noEmit` and ESLint on the motion files are clean. The new `playwright/phase8d2r-smooth-anchor.spec.ts` runs 8 tests against `http://localhost:3000` and all pass:
+
+- Desktop chapter link samples more than four distinct scroll positions before settling with the target at the 24 px CSS scroll margin and the URL on `#explore`.
+- Pointer input 140 ms into a long navigation freezes the page within 2 px and leaves the destination 3,906 px away, proving cancellation rather than completion.
+- Keyboard activation of Five Treasures focuses `#treasures-heading`; Back restores the top in three frames or fewer and Forward re-frames the section.
+- Reduced motion disables Lenis, sets `data-motion="off"` and lands in three frames or fewer.
+- A cold `/#atlas-heading` load frames the section at 24 px.
+- Pixel 7 touch samples more than four positions, settles at 24 px and cancels on `touchstart`.
+- Living Atlas "Find a place" and the Five Treasures tabs keep their approved behaviour.
+- Destination chapter anchors frame at 24 px, and the footer "Return to the atlas" crosses routes to `/#top` at scroll 0.
+
+The full Playwright suite records 44 passing and 2 pre-existing failures in `phase8d2-explore.spec.ts`, which still expects three published results while Explore now lists all 36 draft-inclusive records. That count mismatch belongs to the Phase 8D.2 owner review, not to anchor navigation.
+
+**Environment notes.** Next.js 16 development blocks client resources requested from `127.0.0.1`, so hydration never runs there; use `http://localhost:3000` for browser checks. Turbopack had cached the corrupt module graph, so `.next` was cleared before the successful run. The fixed/sticky header branch of `resolveTargetScrollY` is implemented but unexercised because every current route uses absolute or relative navigation. Physical devices, trackpads, assistive technology and non-Chromium engines remain unverified. Phase 8D.3 stays on hold.
+
+## 40. Phase 8D.2R cinematic performance implementation (`2026-12-12`)
+
+The owner required implementation beyond the earlier diagnostic-only report. Same-route fragments now use `history.pushState`, Lenis uses `lerp: 0.16` and `smoothWheel: true`, and the standalone altitude test has a test-only Next navigation shim so it can render `SiteHeader` without weakening production behavior. Explore tests detect the existing development draft catalogue versus production published-only visibility without changing publication rules. The Playwright config supports an isolated system Chrome executable through `DZONGA_CHROME_PATH`.
+
+The production build, all content audits, TypeScript, targeted ESLint, `git diff --check` and all four npm regression suites pass. The complete browser suite was attempted against a locally started `127.0.0.1:3070` server using system Chrome, but this execution environment's browser contexts timed out on loopback and recorded 47 infrastructure failures before assertions. Hero smoothing, trusted-anchor behavior, navigation latency, recordings and before/after browser evidence therefore remain unverified. See [Phase 8D.2R final review](PHASE_8D_2R_FINAL_REVIEW.md). Phase 8D.3 remains on hold and Awwwards Honorable Mention remains the official objective.
+
+The 3070 process was subsequently confirmed listening but hung without HTTP responses on either localhost or 127.0.0.1. A fresh production preview on 3071 returned HTTP 200 on both addresses; a minimal Playwright smoke passed. The full 47-test suite then produced 42 passes and 5 non-connectivity failures: two image-decode waits and three existing Living Atlas timing/focus expectations. All anchor-navigation tests passed. Focused post-change profiles measured desktop Home→Explore 64 ms, desktop Explore→Ladakh 121 ms, mobile Home→Explore 674 ms and mobile Explore→Ladakh 237 ms. Mobile still showed one long task and 83–133 ms maximum frame gaps. Hero profiling remained near 60 FPS but retained 37–46 scroll-without-zoom samples and 113–524 ms reversal response samples. Owner-facing motion recordings remain outstanding; see [Phase 8D.2R final review](PHASE_8D_2R_FINAL_REVIEW.md).
+
+The specific homepage reverse-scroll freeze was corrected in `useCinematicHero`. Native wheel and scroll events now schedule a single per-frame `ScrollTrigger.update()` so `home-hero-depth` cannot retain its final offscreen transform while the hero re-enters the viewport. Trusted wheel validation on the fresh 3072 production build recorded continuous return scales from 1.058 at y=602 through 1.0525 at y=440, 1.0474 at y=397, 1.0285 at y=239, 1.0135 at y=113 and 1.0000 at the top, including repeated reversals. No global Lenis change was made. Raw evidence is `.cache/phase8d2r-diagnosis/reverse-hero-validation.json`; Phase 8D.3 remains on hold.
+
+Owner video evidence then confirmed premature saturation across the hero-to-monograph boundary. The `home-hero-depth` end boundary was `bottom 46%`, so the transform reached 1.058 too early and held while the user returned from below. The boundary is now `bottom top` with `invalidateOnRefresh: true`, preserving the same linear scrub and zoom values while extending synchronization across the full hero exit/re-entry range. Trusted-wheel validation on fresh build 3073 recorded return scales 1.0499 at y=775, 1.0383 at y=595, 1.0268 at y=416, then continuous repeated reversals. Recording: `.cache/phase8d2r-diagnosis/recordings/page@ad688b4d968fb638b134ac2f55852f0a.webm`. No global Lenis change was made.
+
+The A/B pipeline inspection found a split transform owner: global `.hero-image img` CSS applied scale and hover transition while GSAP scrubbed `.hero-depth-layer`. The final correction sets the editorial hero image transform and transition to none at every breakpoint and preserves the effective crop endpoints through the GSAP parent cue (`1.02→1.078` desktop, `1.02→1.048` handheld). Fresh build 3074 trusted-wheel evidence recorded continuous full re-entry scales 1.0704 at y=782, 1.0600 at y=620 and 1.0476 at y=428, plus repeated reversal samples. Pre/post recordings are in `.cache/phase8d2r-diagnosis/recordings/`; they were captured without a visible browser window. A headed retry could not complete after the 3074 preview stopped responding; owner validation remains required.
+
+The remaining owner report is a near-top reverse-scroll scale snap. `useCinematicHero` now has a targeted `home-hero-depth` `onLeaveBack` callback that reasserts the authored start transform at the trigger boundary; no global Lenis or architecture change was made. `?heroDebug=1` exposes frame-level GSAP/ScrollTrigger, Lenis-adjacent DOM transform and style-mutation diagnostics. Browser validation against fresh preview 3076 was blocked by loopback timeouts in this environment, so the exact frame and owner acceptance remain outstanding.
+
+## 42. Phase 8D.3 Living Atlas cinematic experience
+
+The Living Atlas extension preserves the approved 2D SVG map, Places/Nature lenses, Switzer, original palette, licensed photography, anchors and accessibility. It adds scoped direction-aware transition state and sequential registration of the selected field record's locator, title, lens controls, story and actions after the existing plate cut. Active animations cancel on focus, history and replacement selections; reduced motion removes the new choreography. No terrain renderer, WebGL dependency, global Lenis change, homepage hero change, Five Treasures change or Explore redesign was introduced. Validation and owner creative approval remain pending. See [PHASE_8D_3_LIVING_ATLAS_REVIEW.md](PHASE_8D_3_LIVING_ATLAS_REVIEW.md).
+
+## Phase 8D.2C Explore creative elevation
+
+Phase 8D.2C adds a loopback-only Explore lab with Beyond the Horizon, The Moving Archive and The Expedition. The verified recovery, launch instructions, browser recordings and creative recommendation are in [the Explore creative review](PHASE_8D_2C_CREATIVE_REVIEW.md). Production integration requires explicit owner approval. The preceding hero correction and uncommitted States refinements are preserved.
+
+The owner subsequently selected The Expedition and authorized production integration. Explore now renders the filtered catalogue as alternating, credited landscape chapters with reversible scroll-linked photographic depth and a static motion opt-out. Existing filter URLs and destination return-state handling are retained. The linked review contains the production preview instructions and technical evidence. Owner creative approval is pending.
+
+## 43. Phase 8D.4 States cinematic experience
+
+### Current handover status · Phase 8D.5 approved
+
+Owner approval covers technical stabilization, Explore Expedition, Living Atlas, States, and the unified cinematic destinations. Antigravity's destination implementation uses the Kerala-inspired editorial layout, a shared arrival timeline and the existing photographic handoff. The Cherrapunji hero, interlude and attribution resolve through the registry and retained image-focus rules. The latest validation and recovery locations are in [the destination review](PHASE_8D_5_DESTINATION_REVIEW.md). Earlier pending-approval entries below are historical.
+
+Phase 8D.1R Homepage Creative Elevation is next after the local destination checkpoint. Preserve the protected Five Treasures composition and choreography. Knowledge, modern design, storytelling, motion and immersion remain equal individual 10/10 targets. Pending work follows the owner roadmap through website-wide creative excellence, seamless global navigation, advanced destination storytelling, performance and accessibility, final creative validation, encyclopedia expansion, culture and cuisine, documentary films, SEO and discoverability, and Awwwards submission readiness. Public deployment still requires security clearance.
+
+Phase 8D.4C replaces the rejected States experience with **A Continent of Cultures**. It uses a reversible three-plane photographic opening, a searchable reading room for 36 regions, and reusable photographed or text-led regional openings. The owner-approved Explore Expedition was checkpointed separately at `bbc9e4d` before implementation. States awaits owner creative approval. See the current [States review and local launch instructions](PHASE_8D_4_STATES_REVIEW.md).
+
+The owner subsequently approved States and its scoped checkpoint is `5216999`. Following owner rejection of the initial Phase 8D.5 per-destination opening, Phase 8D.5R unified Ladakh, Alleppey, and Cherrapunji around one Kerala-inspired destination template (`DestinationPage.tsx`, `destination.css`, `destination-template.css`) featuring a light Archival Cotton opening, 4 px forest-green top rule, 2-column Switzer display header, wide `2.05:1` / `1.42:1` hero plate, shared CSS `view-timeline` depth (`--dest-hero` / `--dest-interlude`), Explore `explore-passage` `<ViewTransition>` preservation, and a 3-column `.dest-continue` footer band. Recovery backup `.cache/phase8d5r-recovery-backup/` preserves all prior uncommitted state. Throttled mobile LCP improved from `2,620–2,720 ms` to `1,332–1,392 ms`; desktop Living Atlas Back restoration reached `0 px` delta across all cycles (`0 px` on 3 of 4 throttled mobile cycles, `140 px` on cycle 2 at `1,226 ms`); and all `51/51` Playwright checks pass (`playwright/phase8d5-destinations.spec.ts`). See [the destination review](PHASE_8D_5_DESTINATION_REVIEW.md) for local startup, matched evidence, and remaining open checks. Owner creative approval is pending; Phase 8D.1R and later phases remain on hold.
+
+Owner status on 2026-12-14: Homepage and Explore have no creative approval. The owner rejected the States refinement. Preserve the working changes and keep creative work paused during technical stabilization. The current evidence and recovery details are in [the Phase 8D.2R review](PHASE_8D_2R_FINAL_REVIEW.md).
+
+The 2026-12-14 stabilization build passed 48 browser tests including the nine responsive sweeps. The homepage camera now keeps a fixed perspective distance as depth approaches zero. Atlas record choices use native fragments to keep CSS selection and focus synchronized. The technical review records the recovery bundle, reproducible loopback runner, before/after evidence and outstanding physical-device and throttled performance checks.
+
+The States index and state routes now use the existing 36-region data model with numbered regional orientation, bounded CSS view-timeline photographic depth and reusable record registration. No missing content or substitute photography was introduced. Empty/draft publication behavior is preserved. Five Treasures, Homepage, Explore, Living Atlas and global Lenis remain protected. Browser evidence and owner creative approval remain pending. See [PHASE_8D_4_STATES_REVIEW.md](PHASE_8D_4_STATES_REVIEW.md).
+
+Phase 8D.4R refinement adds a verified “Three field notes” opening using published Ladakh, Kerala and Meghalaya photography, plus previous/index/next regional navigation on every state page. This addresses the unfinished opening and page-ending compositions without fabricating regional content or altering protected experiences. TypeScript, targeted ESLint, audits and production build pass; browser screenshots and recordings remain blocked by the established loopback limitation and require owner-local review.
+
+Phase 8D.5C-R also resolved the `Explore → Cherrapunji` shared-element cut: unlike Ladakh and Alleppey (`imgTransform: none`, `rect: 1282×625`), `DestinationPage.tsx` applied `destination-cover-right` (`scale(1.28)`) directly to the `<img />` inside `<ViewTransition>`, inflating the target rect to `{ x: -251, y: 457, w: 1640, h: 800 }` and causing a crop/overflow snap against `.dest-hero-frame`. Removing `destination-cover-right` preserves Cherrapunji's `88% 48%` focal point and aligns `imgTransform: none` / `1282×625` with Explore; recovery backup `.cache/phase8d5cr4-recovery-backup/` holds `63` files, `52/52` Playwright tests pass (`55.6 s`), and dedicated before/after Cherrapunji recordings are in `.cache/destination-8d5cr-cherrapunji-before/` and `.cache/destination-8d5cr-cherrapunji-after/`. Owner creative approval is pending.
+
+## 40. Phase 8D.2R cinematic performance implementation (`2026-12-12`)
+
+Owner feedback confirmed that technical pass results did not constitute creative approval: hero zoom, ordinary scrolling, anchor navigation, route transitions and Explore-to-destination responsiveness still require real-interaction review. The implementation remains scoped to performance mechanisms and preserves the approved DZÖNGA identity, Switzer, photography, Five Treasures, Living Atlas 2D map and editorial layouts.
+
+Same-route fragment commits now use `history.pushState` instead of `location.hash`, avoiding the browser's synchronous native jump while preserving fragment URLs and Back entries. Lenis now uses `lerp: 0.16` and `smoothWheel: true` to shorten the default interpolation tail while retaining desktop-only ownership, native mobile touch scrolling, interruption and cleanup. The production build, image/fact/publication audits, TypeScript, targeted ESLint and `git diff --check` pass after these changes.
+
+Fresh browser profiling, recordings, full Playwright validation and owner creative approval remain outstanding because no local production preview was running at the end of this turn. Do not claim the sub-500 ms mobile target, frame-pacing target or visual smoothness target until matched before/after browser evidence exists. Phase 8D.3 remains on hold; Awwwards Honorable Mention remains the official objective.

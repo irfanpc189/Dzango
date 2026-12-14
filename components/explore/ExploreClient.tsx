@@ -130,6 +130,12 @@ const ExploreResultCard = memo(function ExploreResultCard({
       onPointerDown={() => onWarm(d.id)}
       onNavigate={() => {
         linkRef.current?.setAttribute('data-navigating', 'true');
+        if (canMorph && typeof window !== 'undefined') {
+          (window as Window & { __dzongaPassageDest?: { id: string; at: number } }).__dzongaPassageDest = {
+            id: d.id,
+            at: Date.now(),
+          };
+        }
         onNavigate(d.id, plateRef.current);
       }}
     >

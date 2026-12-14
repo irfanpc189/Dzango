@@ -18,6 +18,16 @@ let motionEnabled = false;
 let activeTween: ActiveTween | undefined;
 let pendingCrossPage: CrossPagePending | null = null;
 let anchorSeq = 0;
+let lastPopStateAt = -Infinity;
+
+export function markHistoryPopState() {
+  lastPopStateAt = typeof performance !== 'undefined' ? performance.now() : 0;
+}
+
+export function getLastPopStateAgeMs(): number {
+  if (typeof performance === 'undefined' || !Number.isFinite(lastPopStateAt)) return Infinity;
+  return performance.now() - lastPopStateAt;
+}
 
 function clamp(min: number, value: number, max: number) {
   return Math.max(min, Math.min(value, max));
@@ -67,7 +77,12 @@ function isScrollLocked(): boolean {
 export function resolveTargetScrollY(target: HTMLElement): number {
   if (target.id === 'top') return 0;
   const rect = target.getBoundingClientRect();
-  const marginTop = Number.parseFloat(getComputedStyle(target).scrollMarginTop || '0') || 0;
+  const style = getComputedStyle(target);
+  const marginTop = Number.parseFloat(style.scrollMarginTop || '0') || 0;
+  // Exclude pending positive reveal translateY so resting layout coordinates align cleanly.
+  const pendingOffsetY = style.transform && style.transform !== 'none'
+    ? Math.max(0, Math.min(48, new DOMMatrixReadOnly(style.transform).m42))
+    : 0;
   let fixedHeaderBottom = 0;
   const nav = document.querySelector<HTMLElement>('nav.nav');
   if (nav) {
@@ -84,7 +99,7 @@ export function resolveTargetScrollY(target: HTMLElement): number {
   }
   const offset = Math.max(marginTop, fixedHeaderBottom);
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  return clamp(0, Math.round(rect.top + window.scrollY - offset), maxScroll);
+  return clamp(0, Math.round(rect.top - pendingOffsetY + window.scrollY - offset), maxScroll);
 }
 
 export function bindSmoothScrollEngine(engine: Lenis | undefined, wake?: () => void) {
