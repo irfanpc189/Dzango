@@ -1,5 +1,5 @@
 import EditorialIndex from '../layout/EditorialIndex';
-import React from 'react';
+import React, { ViewTransition } from 'react';
 import Link from 'next/link';
 import ImageCreditLine from '../images/ImageCreditLine';
 import RegistryImage from '../images/RegistryImage';
@@ -59,14 +59,16 @@ function Hero({ d }: { d: Destination }) {
   return (
     <header className="destination-hero destination-hero-image dark">
       {image ? (
-        <RegistryImage
-          src={image.file}
-          alt={image.alt}
-          fill
-          priority
-          sizes="100vw"
-          className={d.id === 'cherrapunji' ? 'destination-cover destination-cover-right' : 'destination-cover'}
-        />
+        <ViewTransition name={'explore-photo-' + d.id} default="none" share="explore-passage">
+          <RegistryImage
+            src={image.file}
+            alt={image.alt}
+            fill
+            priority
+            sizes="100vw"
+            className={d.id === 'cherrapunji' ? 'destination-cover destination-cover-right' : 'destination-cover'}
+          />
+        </ViewTransition>
       ) : (
         process.env.NODE_ENV !== 'production' && (
           <div className="image-pending" role="img" aria-label="Image pending">

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { getVisibleDestinations } from '../../data/destinations';
-import { getImage } from '../../data/images';
+import { formatLicense, getImage } from '../../data/images';
 import { getState, states } from '../../data/states';
 import ExploreClient, { type ExploreDestinationItem } from '../../components/explore/ExploreClient';
 import SiteHeader from '../../components/layout/SiteHeader';
@@ -26,14 +25,12 @@ export default function ExplorePage() {
     return {
       id: d.id,
       title: d.title,
-      name: d.name,
       state: d.state,
       stateName,
       region: d.region,
       status: d.status,
       tagline: d.tagline,
       treasureTags: d.treasureTags ?? [],
-      moods: d.moods ?? [],
       bestMonths: d.facts?.bestSeason?.value.months ?? [],
       searchText: [
         d.title,
@@ -49,16 +46,15 @@ export default function ExplorePage() {
         .filter(Boolean)
         .join(' ')
         .toLowerCase(),
-      heroImage: image ? { file: image.file, alt: image.alt } : null,
+      heroImage: image,
+      licenseText: image ? formatLicense(image.license, image.licenseUrl) : '',
     };
   });
 
   return (
     <>
       <SiteHeader variant="light" />
-      <Suspense fallback={<main id="main-content" className="explore-page"><p>Loading destinations…</p></main>}>
-        <ExploreClient destinations={items} visibleStates={visibleStates} />
-      </Suspense>
+      <ExploreClient destinations={items} visibleStates={visibleStates} />
       <SiteFooter />
     </>
   );
