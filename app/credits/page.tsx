@@ -27,12 +27,14 @@ export default function CreditsPage() {
     <>
       <SiteHeader variant="overlay" />
       <main id="main-content" tabIndex={-1}>
-        <header className="destination-hero dark credits-hero">
-          <p className="eyebrow">Image credits</p>
-          <h1>
-            Made with<br />
-            <em>care.</em>
-          </h1>
+        <header className="credits-hero dark">
+          <div className="credits-hero-inner">
+            <p className="eyebrow">Image credits</p>
+            <h1>
+              Made with<br />
+              <em>care.</em>
+            </h1>
+          </div>
         </header>
         <section className="credits-section" aria-label="Photography attributions">
           <div className="credits-grid">

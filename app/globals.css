@@ -1215,6 +1215,26 @@ select:focus-visible {
 }
 
 /* Credits Page Monograph Colophon */
+.credits-hero {
+  padding: clamp(112px, 14vw, 152px) var(--gutter-page) clamp(44px, 5vw, 72px);
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+.credits-hero-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+.credits-hero .eyebrow {
+  color: var(--sand);
+  margin: 0 0 14px;
+}
+.credits-hero h1 {
+  font: var(--type-title) clamp(40px, 6.4vw, 92px)/.95 var(--font-sans);
+  letter-spacing: -.045em;
+  color: var(--ivory);
+  margin: 0;
+}
 .credits-section {
   padding: var(--space-sec-compact) var(--gutter-page) var(--space-sec-major);
   background: var(--paper);
