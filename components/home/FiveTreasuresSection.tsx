@@ -95,7 +95,7 @@ export default function FiveTreasuresSection({
       <div className="treasures-header">
         <div>
           <p className="eyebrow">Chapter III — The five treasures</p>
-          <h2 id="treasures-heading">
+          <h2 id="treasures-heading" tabIndex={-1}>
             Five lenses for <em>one continent.</em>
           </h2>
         </div>

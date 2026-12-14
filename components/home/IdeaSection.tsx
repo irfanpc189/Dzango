@@ -25,11 +25,11 @@ export default function IdeaSection({
   useEditorialEntrance(sectionRef);
 
   return (
-    <section className="idea-chapter" ref={sectionRef}>
+    <section className="idea-chapter atlas-monograph" ref={sectionRef}>
       <div className="idea-topline">
         <div className="idea-label">
           <p className="eyebrow">Chapter I — The monograph</p>
-          <span className="idea-counter">Philosophy</span>
+          <span className="idea-counter">Nongriat, Meghalaya</span>
         </div>
       </div>
 
@@ -61,7 +61,8 @@ export default function IdeaSection({
                 src={featureImage.file}
                 alt={featureImage.alt}
                 fill
-                sizes="(max-width: 767px) 100vw, (max-width: 1200px) 42vw, 560px"
+                sizes="(max-width: 767px) 90vw, (max-width: 1200px) 42vw, 560px"
+                fetchPriority="low"
               />
             </div>
           </div>

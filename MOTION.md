@@ -147,7 +147,7 @@ The route uses the existing motion preference provider. Reduced motion and `?mot
 
 Keep semantic SVG geography and linked editorial routes as an accessibility foundation. Lazy mount future Three.js or React Three Fiber experiences after an explicit entry. Treat route-owned camera choreography and shader inputs as consumers of bounded progress. Use the renderer’s frame loop and avoid a second perpetual scroll loop. Pause offscreen and on document visibility changes, handle context loss and dispose of GPU resources and listeners on exit. Provide keyboard and touch input, a static view, quality selection and reset. Use a poster and ordinary atlas links where a renderer is unavailable. Establish texture, draw-call and frame budgets on representative devices before adding real-time effects.
 
-### Approved sequence after the recovery checkpoint
+### Historical sequence at the Phase 7C.2P checkpoint
 
 The owner accepted The Living Atlas as the creative foundation. All 24 individual 10/10 quality targets remain in force. Preserve the interactive 2D SVG map and equivalent text index. Future 3D is for cinematic spatial experiences across photography, typography, scrolling, storytelling, galleries and transitions.
 
@@ -162,3 +162,43 @@ The owner accepted The Living Atlas as the creative foundation. All 24 individua
 9. Phase 7C.6 — Final motion validation.
 
 Keep semantic text and native scrolling, with static fallbacks, on-demand rendering and disposal on exit. This checkpoint contains the validated homepage and atlas motion.
+
+## Phase 8B cinematic lab
+
+The isolated loopback lab uses a bounded native-scroll camera over independent documentary planes, directional CSS and WebGL photographic hinges, FLIP for Explore rearrangement, and shared progress for the three narrative chapters. Framebuffer handoff preserves the visible composite on rapid selection. Native scrolling and semantics retain input, with direct selection for reduced motion, two-plane CSS fallback on WebGL failure and resource disposal on page exit.
+
+Five Treasures keeps the existing typography, geometry, colours, interactions and choreography. The 2D Atlas keeps its production navigation and lens behavior. Phase 8C concerns kinetic type and connected scrolling. Approved integration proceeds through 8D.1 homepage, 8D.2 Explore, 8D.3 Living Atlas, 8D.4 States and 8D.5 destinations. Shared-route transitions remain Phase 7C.3. [Approved roadmap](DZONGA_PROJECT_CONTEXT.md#owner-approved-cinematic-and-editorial-execution-order) · [Phase 8B review](PHASE_8B_CINEMATIC_REVIEW.md)
+
+## Phase 8C typography, scroll and navigation lab
+
+The lab scores title and photo movement from native scroll with one intersection-aware RAF. The arrival has a short bounded hold, and the three water chapters have independent layouts, native anchors and a shared editorial throughline. Production Lenis, ScrollTrigger and the shared menu and gallery locks retain their existing ownership.
+
+The paired photo names in pageswap and pagereveal are attached only to matching cards and heroes. Native navigation restores history and scroll and handles supersession. An unready hero skips the shared-picture effect and uses a small attributed poster. Loading controls have immediate feedback, menus use a native dialog, and preference changes and page exit release effects. Cross-route rollout stays in Phase 7C.3. [Phase 8C browser evidence](PHASE_8C_CINEMATIC_NAVIGATION_REVIEW.md)
+
+## Phase 8D.1 production homepage
+
+The homepage adapts the Phase 8C arrival and continuous narrative to the production ScrollTrigger context. A single scrubbed score starts when the top of the hero reaches the top of the viewport and ends when its bottom reaches 46 percent of the viewport. The camera has a shorter translation and push on handheld screens. Separate spans own the arrival masks so first scroll or focus can finish the entrance without disturbing the scroll score. The monograph and lead dispatch ease into their frames with a shallow desktop yaw. Controls, credits and section geometry retain their layout boxes.
+
+Lenis, native handheld scrolling and the shared overlay lock retain ownership. The home menu uses a short CSS aperture and releases its lock on dismissal or browser history changes. Fragment anchors use the shared editorial anchor scroll described below. Responsive and motion-preference teardown revert inline transforms. Dispatch photo and destination attributes support a later transition experiment when Phase 7C.3 is approved. [Phase 8D.1 implementation and browser review](PHASE_8D_1_HOMEPAGE_REVIEW.md)
+
+## Phase 8D.2 production Explore
+
+The preview uses two bounded image planes during a selection. Only the incoming decoded photograph moves through the perspective aperture. The caption, credit and destination link advance when the cut commits. A cancelled choice restores the last committed plate. Explore’s results use keyed FLIP motions after real search and filter updates. CSS ties the preview frame’s final angle to native scroll. The browser owns the matched destination snapshot, and native history owns scroll restoration.
+
+On route exit, revert GSAP in layout-effect cleanup while responsive images are still attached. A native media query listener owns each breakpoint and is removed with its scene. Scope and cancel preview and result animations on rerender and exit. Use the committed image to warm one destination after decode, and preserve immediate ordinary links when a named snapshot is unavailable. [Phase 8D.2 implementation and browser review](PHASE_8D_2_EXPLORE_REVIEW.md)
+
+## Phase 8D.2R global smooth anchor navigation
+
+The 8D.2R performance follow-up uses the History API for same-route fragment commits so the controlled Lenis/native-tween scroll owns the movement without a competing synchronous browser jump. Lenis uses a restrained `lerp: 0.16` and `smoothWheel: true` configuration to keep wheel response connected to input while shortening the default interpolation tail. Fresh browser profiling and owner creative review remain required before claiming the performance targets.
+
+`components/motion/smoothScroll.ts` owns one anchor score for the whole site. `MotionProvider` installs capture and bubble document click listeners; capture handles ordinary hash links on the current route, bubble handles Living Atlas choices that opt out of the capture path. A link whose fragment is unknown is left to native behaviour. A link to another route's fragment is remembered and resolved by `resolveCrossPageHashArrival` after the route commits, with a ten-second expiry.
+
+Same-route activation writes the fragment through `syncHashWithoutJump`, so CSS `:target` updates without a second synchronous jump, then scrolls with `scrollToTarget`. Fine pointers delegate to the bound Lenis instance using `editorialEase` (cubic-bezier 0.32, 0.08, 0.16, 1) and a 0.42-1.12 s distance-scaled duration. Touch devices run the same curve as an interruptible frame tween over native scrolling. Reduced motion, `?motion=off`, distances under 3 px and the `#main-content` arrival use instant scrolling.
+
+Targets are framed by `resolveTargetScrollY`: `scroll-margin-top` is the floor and a measured fixed or sticky `nav.nav` bottom plus 16 px raises it when the header is actually on screen. The clamp never exceeds the document's maximum scroll. `tabindex` targets receive focus with `preventScroll`; Living Atlas choices keep their own focus ownership. Lenis `virtual-scroll`, wheel, touchstart, pointerdown and page navigation keys cancel the active tween, and history changes clear pending cross-page state and stop interpolation so the browser owns Back and Forward restoration.
+
+Verified through `playwright/phase8d2r-smooth-anchor.spec.ts` (8 tests, desktop and Pixel 7, interruption, header clearance, fragment, focus, history, reduced motion, destination chapters and cross-page `/#top`). Measurements, recovery context and environment caveats are recorded in section 39 of the project context.
+
+## Phase 8D.1R final homepage approval (2026-12-14)
+
+The owner approved the finalized Phase 8D.1R homepage (`HomeClient.tsx`, `IdeaSection.tsx`, `SiteHeader.tsx`, `useMotionEffects.ts`, `editorial-home.css`): full-bleed Pangong Tso arrival with finite reverse-safe ScrollTrigger depth, Nongriat monograph plate, field dispatches, unchanged Five Treasures choreography (`tabIndex={-1}` on `#treasures-heading` only), and a static 3/2/1-column Regional Atlas directory (`20 px` desktop / `18 px` mobile forest-green headings, zero interactive disclosure toggles). Repeated Pixel 7 throttled mobile LCP measured `2,296–2,488 ms` (median `2,312 ms`), and all 52 Playwright tests pass.

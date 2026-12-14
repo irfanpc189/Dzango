@@ -3,19 +3,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { TREASURE_LINKS } from '../../lib/site';
 import { lockPageScroll } from '../motion/scrollLock';
 
 type SiteHeaderProps = {
   variant?: 'overlay' | 'light';
+  homeCinema?: boolean;
 };
 
-export default function SiteHeader({ variant = 'overlay' }: SiteHeaderProps) {
+export default function SiteHeader({ variant = 'overlay', homeCinema = false }: SiteHeaderProps) {
+  const router = useRouter();
   const [menu, setMenu] = useState(false);
+  const warmed = useRef(new Set<string>());
   const wasOpenRef = useRef(false);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
+
+  const warmRoute = (href: string) => {
+    if (warmed.current.has(href)) return;
+    warmed.current.add(href);
+    router.prefetch(href);
+  };
 
   useEffect(() => {
     if (menu) {
@@ -58,9 +68,12 @@ export default function SiteHeader({ variant = 'overlay' }: SiteHeaderProps) {
         }
       };
 
+      const onHistory = () => setMenu(false);
       document.addEventListener('keydown', onKeyDown);
+      if (homeCinema) window.addEventListener('popstate', onHistory);
       return () => {
         document.removeEventListener('keydown', onKeyDown);
+        if (homeCinema) window.removeEventListener('popstate', onHistory);
         release();
       };
     } else if (wasOpenRef.current) {
@@ -70,17 +83,37 @@ export default function SiteHeader({ variant = 'overlay' }: SiteHeaderProps) {
       });
       return () => cancelAnimationFrame(frame);
     }
-  }, [menu]);
+  }, [menu, homeCinema]);
 
   return (
     <>
       <nav className={variant === 'light' ? 'nav nav-light' : 'nav'} aria-label="Primary navigation">
-        <Link className="wordmark" href="/">
+        <Link
+          className="wordmark"
+          href="/"
+          prefetch={false}
+          onPointerEnter={() => warmRoute('/')}
+          onFocus={() => warmRoute('/')}
+        >
           DZ<span>Ö</span>NGA <b />
         </Link>
         <div className="nav-right">
-          <Link href="/explore">Explore</Link>
-          <Link href="/states">States</Link>
+          <Link
+            href="/explore"
+            prefetch={false}
+            onPointerEnter={() => warmRoute('/explore')}
+            onFocus={() => warmRoute('/explore')}
+          >
+            Explore
+          </Link>
+          <Link
+            href="/states"
+            prefetch={false}
+            onPointerEnter={() => warmRoute('/states')}
+            onFocus={() => warmRoute('/states')}
+          >
+            States
+          </Link>
           <button
             ref={menuBtnRef}
             type="button"
@@ -100,7 +133,7 @@ export default function SiteHeader({ variant = 'overlay' }: SiteHeaderProps) {
           <div
             id="site-menu-overlay"
             ref={overlayRef}
-            className="menu-overlay"
+            className={homeCinema ? 'menu-overlay menu-overlay-home' : 'menu-overlay'}
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
