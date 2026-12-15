@@ -40,3 +40,114 @@ test('Kerala publishes sourced regional chapters and keeps the existing destinat
   await expect(page.getByRole('link', { name: 'Sneha G Gupta', exact: true })).toHaveAttribute('href', /Tea_plantation_at_Wayanad/);
   expect(errors).toEqual([]);
 });
+
+test('Tamil Nadu keeps the regional template, cited chapters and independent photograph credits', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const response = await page.goto('/states/tamil-nadu');
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: 'Tamil Nadu' })).toBeVisible();
+    const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
+    await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(8);
+    for (const claim of await chapterArea.locator('[data-regional-claim]').all()) {
+      await expect(claim.getByRole('link').first()).toHaveAttribute('href', /^https:/);
+      await expect(claim.locator('time')).toHaveAttribute('datetime', /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
+    }
+    const photos = chapterArea.getByRole('img');
+    await expect(photos).toHaveCount(4);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate((element: HTMLImageElement) => element.decode());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect((await page.request.get('/destinations/madurai')).status()).toBe(404);
+  await page.goto('/credits');
+  await expect(page.getByRole('link', { name: 'McKay Savage', exact: true }).and(page.locator('a[href*="Silk_Sari_Weaving"]'))).toBeVisible();
+});
+
+test('Karnataka renders sourced knowledge and cleared photography without exposing Hampi', async ({ page }) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const response = await page.goto('/states/karnataka');
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: 'Karnataka' })).toBeVisible();
+    const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
+    await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(7);
+    await expect(chapterArea.locator('#karnataka-mother-tongues')).toContainText('2011');
+    const photos = chapterArea.getByRole('img');
+    await expect(photos).toHaveCount(3);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate((element: HTMLImageElement) => element.decode());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect((await page.request.get('/destinations/hampi')).status()).toBe(404);
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="Channapatna_artist_making_toy"]')).toHaveText('KartikMistry');
+});
+
+test('Andhra Pradesh renders regional knowledge and leaves Araku Valley unpublished', async ({ page }) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect((await page.goto('/states/andhra-pradesh'))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: 'Andhra Pradesh' })).toBeVisible();
+    const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
+    await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(6);
+    await expect(chapterArea.locator('#andhra-census-geography')).toContainText(/2011.*Telangana/);
+    const photos = chapterArea.getByRole('img');
+    await expect(photos).toHaveCount(3);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate((element: HTMLImageElement) => element.decode());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect((await page.request.get('/destinations/araku-valley')).status()).toBe(404);
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="Coringa_wildlife_sanctuary"]')).toHaveText('Tejalee');
+});
+
+test('Telangana renders cited Kakatiya and regional stories with separate Credits', async ({ page }) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect((await page.goto('/states/telangana'))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: 'Telangana' })).toBeVisible();
+    const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
+    await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(6);
+    await expect(chapterArea.locator('#telangana-formation')).toContainText('2 June 2014');
+    const photos = chapterArea.getByRole('img');
+    await expect(photos).toHaveCount(3);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate((element: HTMLImageElement) => element.decode());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect((await page.request.get('/destinations/hyderabad')).status()).toBe(404);
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="Bathukamma_Celebrations_At_Ramalayam"]')).toHaveText('Chanduclicks');
+});
+
+test('Puducherry gives all four regions a sourced record and a credited photograph', async ({ page }) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect((await page.goto('/states/puducherry'))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: 'Puducherry' })).toBeVisible();
+    const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
+    await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(6);
+    await expect(chapterArea.locator('#puducherry-union-territory')).toContainText('Puducherry, Karaikal, Mahe and Yanam');
+    const photos = chapterArea.getByRole('img');
+    await expect(photos).toHaveCount(4);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate((element: HTMLImageElement) => element.decode());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect((await page.request.get('/destinations/puducherry')).status()).toBe(404);
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="Yanam_Godavari_Ghat"]')).toHaveText('Sudha1985');
+});

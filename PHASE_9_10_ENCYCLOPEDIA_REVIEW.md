@@ -95,3 +95,122 @@ npm run start -- -H 127.0.0.1 -p 3070
 ```
 
 Open [Kerala](http://127.0.0.1:3070/states/kerala) or [Credits](http://127.0.0.1:3070/credits). Review the nine chapters as a single entry, including how the sourced text and the photographic plates follow the approved regional arrival.
+
+## Tamil Nadu expansion
+
+Kerala’s accepted reference is checkpointed at `41b7af1`. Tamil Nadu uses the same approved server-rendered chapter and attribution components, with no new layout or motion. Its eight chapters cover all 14 substantive categories at introductory depth. The 2011 census is distinguished from present-day language usage, and Chettinad’s tentative status is distinguished from the inscribed World Heritage properties. Documentary leads include delta cultivation, loom work and the Nilgiri railway. They remain editorial research leads for Phase 11.
+
+| Coverage | Depth and review gaps |
+| --- | --- |
+| Identity, languages, climate and livelihoods | State renaming, Tamil learning resources, 2011 census context and rice seasons. District language figures, dryland crops and work beyond the delta remain thin. |
+| History, architecture and places | Pallava Mamallapuram, Chola temples and Chettinad courtyards. Coastal exchange, modern social history and living community perspectives need deeper treatment. |
+| Culture, arts, cuisine and festivals | Toda embroidery, Kancheepuram silk, Chennai performance training, Chettinad and Nanjil cuisines and Pongal. More community-authored sources and regional festivals remain priorities. |
+| Nature, experiences and practical access | Pichavaram, Gulf of Mannar, the Nilgiri railway and practical access guidance. Verify operator details independently. Missing regional image subjects include agriculture, food, ceremony and the Nilgiri uplands. |
+
+Contact sheets were reviewed in `.cache/tamil-nadu-commons-contact.jpg`. Four uncropped web copies appear with creator, original-file link and licence. Originals are held in `_originals/phase9-10/tamil-nadu/`.
+
+| Photograph | Credit and licence | Web size | Original SHA-256 |
+| --- | --- | --- | --- |
+| [Shore Temple](https://commons.wikimedia.org/wiki/File:Shore_Temple,_Mahabalipuram,_Tamil_Nadu.jpg) | I.mhr · CC BY-SA 4.0 | 2400 × 1596 | `8cd7d3e7f46ee335b1ede809e2333bddc54df00c73f47b72c2a4b5fdacb17e5c` |
+| [Brihadisvara Temple](https://commons.wikimedia.org/wiki/File:Brihadeeswara_Temple_-_Thanjavur.jpg) | Jayadev Sai Challa · CC BY-SA 4.0 | 1877 × 2400 | `4f43b4bf2d3dc52eacb5bea5964eca878b41899e0decf321e89b82687cbaadb4` |
+| [Sari loom](https://commons.wikimedia.org/wiki/File:Silk_Sari_Weaving_at_Kanchipuram,_Tamil_Nadu.jpg) | McKay Savage · CC BY 2.0 | 2400 × 1800 | `2cd8bc1482a870f1e0646ad5fc05710e75329e6fcb81196c1f5ecdda21f963c2` |
+| [Pichavaram](https://commons.wikimedia.org/wiki/File:Pichavaram_Mangrove_Forest.jpg) | Satdeep Gill · CC BY-SA 4.0 | 2400 × 1601 | `6dfd1813c450be241d57783015a5d2b9f572920c57721e1905a534ce0ed05f77` |
+
+The Madurai destination remains draft. The Tamil Nadu page describes regional places independently of the destination publication list.
+
+The Tamil Nadu boundary passed all 55 Playwright tests and the 49-page production build. Image and fact audits recorded 121 cleared photographs and 230 facts. The regional browser test checks widths of 1440, 390 and 320 px, source links and dates, all four decoded images, Credits and draft isolation. Logs are `.cache/tamil-nadu-build.log` and `.cache/tamil-nadu-e2e.log`.
+
+## Karnataka expansion
+
+Seven chapters cover the relationships among coast, coffee hills, the Deccan interior, temple precincts, workshop craft and regional kitchens. The 2011 mother-tongue table is treated as a historical record. The Hampi draft stays unpublished. Further depth should include district language data, Bengaluru and coastal livelihoods, additional communities, public access and wildlife guidance confirmed with local operators. Documentary leads about workshop processes, coffee cultivation and coastal theatre are for Phase 11.
+
+Three licensed regional photographs cover a coffee plant in Kodagu, Pattadakal’s Virupaksha temple and a craftsperson at work. Contact sheet `.cache/karnataka-commons-contact.jpg` and originals under `_originals/phase9-10/karnataka/` preserve the provenance. Photo gaps include food, live performance and differentiated Western Ghats habitats.
+
+| Photograph | Creator and licence | Web size | Original SHA-256 |
+| --- | --- | --- | --- |
+| [Coffee fruit in Kodagu](https://commons.wikimedia.org/wiki/File:COFFEE@COORG.jpg) | Dr.himshree · CC BY 4.0 | 2400 × 1582 | `756f19b09751c280ee58a9b5119a5134525910b76a302f405aaad493d2831f75` |
+| [Pattadakal Virupaksha Temple](https://commons.wikimedia.org/wiki/File:Pattadakal,_Virupaksa_Temple_(9842959473).jpg) | Arian Zwegers · CC BY 2.0 | 2400 × 1600 | `f467c3c5ccdba8bd646a9e6e887a20ddf55d88213c6927005d4165895523a5f7` |
+| [Channapatna wood-turning](https://commons.wikimedia.org/wiki/File:Channapatna_artist_making_toy.jpg) | KartikMistry · CC BY-SA 4.0 | 1800 × 2400 | `2ad92a45b21eeb35a86134af2717e323834ed9488e2ba7e7fd0b99cb88722fc4` |
+
+The Karnataka build generated 49/49 production pages and passed all 56 Playwright tests, including the regional geometry, photograph and draft checks at 1440, 390 and 320 CSS pixels. The site totals at this boundary were 245 facts and 124 cleared photographs. Logs are `.cache/karnataka-build.log` and `.cache/karnataka-e2e.log`.
+
+## Andhra Pradesh expansion
+
+Six chapters cover the 2014 administrative change, the 2011 Census boundary, the delta wetlands, Eastern Ghats coffee, Buddhist Amaravati, Vijayanagara Lepakshi, workshop craft, dance and regional kitchens. The text distinguishes tentative UNESCO status and the pre-reorganisation census geography. It keeps Araku Valley unpublished. Source gaps include district languages mapped to current boundaries, Rayalaseema histories and community-authored accounts of fishing and upland farming. Documentary leads include kalamkari workshops, coffee growing and mangrove habitats.
+
+The first Araku candidate was rejected in contact-sheet review because the photograph primarily shows a road. A separately verified plantation view was selected. Contact sheet `.cache/andhra-commons-contact.jpg` and originals in `_originals/phase9-10/andhra-pradesh/` record the batch:
+
+| Photograph | Creator and licence | Web size | Original SHA-256 |
+| --- | --- | --- | --- |
+| [Lepakshi temple entrance](https://commons.wikimedia.org/wiki/File:Front_side_of_Veerabhadra_Temple,_Lepakshi.jpg) | Bikashrd · CC BY-SA 4.0 | 2048 × 1363 | `5e1caf47a5053011e9eb6d45a3e27414e2a24732e5a62620ee46a6a984f0e093` |
+| [Araku coffee understory](https://commons.wikimedia.org/wiki/File:Coffee_plantation_in_Araku_Valley_02.jpg) | Pinakpani · CC BY-SA 4.0 | 2400 × 1800 | `5f48e4b97ad6502516723dd911782d229d9bbbcba30d972cf176489dbd9a6065` |
+| [Coringa mangrove canopy](https://commons.wikimedia.org/wiki/File:Coringa_wildlife_sanctuary.jpg) | Tejalee · CC BY-SA 4.0 | 2400 × 1800 | `bc346fa5a3aa4ef980e8737334e88c1a1a19e5178cfba1f45d2097f20724b0a5` |
+
+Andhra Pradesh passed its 49-page build and all 57 Playwright tests. The new test checks the regional reading sequence, decoded images at three viewport widths, the regional Credits entry and the unchanged Araku draft boundary. Site totals reached 260 facts and 127 cleared photographs. Logs are `.cache/andhra-build.log` and `.cache/andhra-e2e.log`.
+
+## Telangana expansion
+
+Six chapters connect the plateau river basins and 2014 state formation with Kakatiya Ramappa, Hyderabad’s market streets and cooking, Pochampally ikat, Bathukamma, Bonalu, Medaram and the tiger reserves. The Census of India source uses the undivided Andhra Pradesh boundaries of 2011. UNESCO, state and district sources support the period and place claims. Further research should add district language figures aligned with historical boundaries, more accounts from outside Hyderabad, community-authored festival and textile sources, and independent access verification. Photography gaps include working looms, Deccan ecology and everyday rural livelihoods.
+
+Visual contact sheet `.cache/telangana-commons-contact.jpg`. Originals are archived under `_originals/phase9-10/telangana/`.
+
+| Photograph | Creator and licence | Web size | Original SHA-256 |
+| --- | --- | --- | --- |
+| [Ramappa Temple complex](https://commons.wikimedia.org/wiki/File:Ramappa_Temple_complex,_UNESCO_World_Heritage_Site_at_Palampet_29.jpg) | Pinakpani · CC BY 4.0 | 2400 × 1600 | `8c017b76e735177957c8e2c255927be47e1e5eff11a91a7b66f7a7ca1ee0bccc` |
+| [Charminar from Laad Bazaar](https://commons.wikimedia.org/wiki/File:View_of_Charminar_from_Laad_Bazzar,_Hyderabad_(10320).jpg) | PJeganathan · CC BY-SA 3.0 | 1800 × 2400 | `baa09c26664fa4d47f2cf112a29d5ea226cbcf0e20fb398b21134bc32e9fff2e` |
+| [Bathukamma gathering](https://commons.wikimedia.org/wiki/File:Bathukamma_Celebrations_At_Ramalayam_Temple_Kukatpally.jpg) | Chanduclicks · CC BY-SA 4.0 | 2400 × 1349 | `2226042d78d747e30ea5fc67c93856e4c2c203dc227c04f933225cb46fbff247` |
+
+The Telangana boundary built 49/49 pages and passed all 58 Playwright tests. Its regression checks the three decoded photographs, credits, horizontal overflow at 1440, 390 and 320 px, and the Hyderabad draft route. Site totals reached 275 facts and 130 cleared photographs. Logs are `.cache/telangana-build.log` and `.cache/telangana-e2e.log`.
+
+## Puducherry expansion
+
+Six chapters treat the four separated regions on their own terms. Coverage includes the distinction between the 1954 administrative and 1962 legal transfers, the capital’s street plan and Arikamedu, the Cauvery at Karaikal, Mahe’s shrine and October gathering, Yanam’s river and cuisine, and Oussudu and Villianur’s terracotta. The gazetteer distinguishes the transfer dates more clearly than shorter official summaries. The Wildlife Institute of India supports the shared Oussudu geography. District and tourism sources help establish seasonal traditions and visitor context. The short dishes, language and craft entries need deeper accounts from practitioners. Coastal livelihoods, environmental trends and current access also need more research. Cleared photographs of Villianur craft, food and local habitats remain gaps.
+
+One image documents each region. Visual contact sheet `.cache/puducherry-commons-contact.jpg`. Originals are archived under `_originals/phase9-10/puducherry/`.
+
+| Photograph | Creator and licence | Web size | Original SHA-256 |
+| --- | --- | --- | --- |
+| [Street in the capital](https://commons.wikimedia.org/wiki/File:Pondicherry,_Street,_India.jpg) | Vyacheslav Argenberg · CC BY 4.0 | 2400 × 1600 | `6ea8412e83bfb01cb1df78d9f85d987dd2ae66733a39b0bcad92ba4ebbaa8de5` |
+| [Karaikal Beach](https://commons.wikimedia.org/wiki/File:Karaikal_beach.jpg) | Jassimjazz · CC BY-SA 3.0 | 2304 × 1728 | `ad49d8b8cf00b408d925eef38470653cfde86752459493521c8e3d4f4a1d8797` |
+| [St. Theresa Shrine, Mahe](https://commons.wikimedia.org/wiki/File:St._Theresa_Shrine,_Mahe.jpg) | Davidjose365 · CC BY-SA 4.0 | 2400 × 1800 | `75cf3e1b9c31224faba97ba8adcd3b5e4316b69ef3857dd73c175dc95334d541` |
+| [Godavari ghat, Yanam](https://commons.wikimedia.org/wiki/File:Yanam_Godavari_Ghat.jpg) | Sudha1985 · CC BY-SA 4.0 | 2400 × 1800 | `f6ac99a455b3a5e5be38338bf2441d433dcdcc41ec35041a956d11dc77b73784` |
+
+## South India owner review
+
+| Region | Chapters | Claim-level records | Regional photographs | Coverage at this pass |
+| --- | ---: | ---: | ---: | --- |
+| Kerala | 9 | 27 | 9 | Owner-approved reference. All 14 substantive categories represented |
+| Tamil Nadu | 8 | 18 | 4 | All 14 represented. Temple orders, crafts, delta, coast and uplands |
+| Karnataka | 7 | 15 | 3 | All 14 represented. Coffee, monument complexes, coastal traditions and workshops |
+| Andhra Pradesh | 6 | 15 | 3 | All 14 represented. Wetlands, upland farming, historic precincts and craft |
+| Telangana | 6 | 15 | 3 | All 14 represented. River basins, Kakatiya and Hyderabad histories, festivals and crafts |
+| Puducherry | 6 | 16 | 4 | All 14 represented. A four-region reading across the Bay of Bengal and Malabar coasts |
+
+The five pending entries add 33 chapters, 79 claim-level records and 17 cleared photographs. The site audits count 291 facts and 134 cleared photographs (100 CC BY-SA, 33 CC BY and one CC0). Claim links draw on census records, registries, conservation authorities, UNESCO, district documentation and cultural institutions. Tourism pages support only the subjects they describe. The 14 tags establish breadth at introductory depth. Climate, district languages, community authorship, food and craft processes, and current access remain uneven. The selected images document specific claims and places. Culinary, performance, livelihood and landscape photography remain priorities in the regions indicated above.
+
+### South India performance & accessibility evidence
+
+Three cold Chrome runs per region and device (`1440×900` desktop; throttled Pixel 7 with 4× CPU slowdown, `1.6 Mbps` down / `0.75 Mbps` up, `100 ms` latency) against `.next` (`DZONGA_BASE_URL` loopback) recorded `status: 200`, `overflow: 0`, `pageErrors: []`, and `0` axe violations across `heading-order`, `image-alt`, `link-name`, `duplicate-id-aria`, and `region` for all five expansion regions (`metrics.json`, 36 runs total):
+
+| Region | Desktop median LCP (ms) | Mobile median LCP (ms) | Max CLS (desktop / mobile) | Max mobile long task (ms) | Initial new photo reqs (desktop / mobile) | JS transfer (desktop / mobile, bytes) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kerala | 148 | 1,700 | 0.000023 / 0.000131 | 229 | 0 / 0 | 220,919 / 218,844 |
+| Tamil Nadu | 140 | 1,008 | 0.000202 / 0.000152 | 302 | 0 / 0 | 228,522 / 223,574 |
+| Karnataka | 132 | 992 | 0.000128 / 0.000150 | 221 | 1 / 1 | 228,522 / 223,574 |
+| Andhra Pradesh | 116 | 984 | 0.000136 / 0.000183 | 237 | 1 / 0 | 228,522 / 223,574 |
+| Telangana | 128 | 960 | 0.000128 / 0.000152 | 211 | 1 / 0 | 228,522 / 223,574 |
+| Puducherry | 136 | 976 | 0.000132 / 0.000160 | 206 | 0 / 0 | 228,522 / 223,574 |
+
+Decoded regional screenshots (`.cache/phase9-10-south-owner-review/*-desktop.png` and `*-mobile.png`) and `.cache/phase9-10-south-final-e2e.log` (`59/59` passed) confirm the final state.
+
+The three published destination routes and 33 drafts remain in their existing states. Madurai, Hampi, Araku Valley, Hyderabad and Puducherry were checked as unavailable destination routes where applicable. Draft readiness and approval require separate source, practical access, photography and publication review. The approved regional layout, motion and other production experiences require no changes for the batch.
+
+### Final production validation
+
+The build generated 49/49 pages and passed TypeScript. Image, fact and publication audits reported zero errors. Registry sync reported 134 unchanged assets and zero missing references. The unit suite passed. Repository-wide ESLint exited successfully with one inherited warning for a native image in the private hero lab. The production Playwright suite passed all 59 tests and includes the nine established viewport sweeps. The five new regional regressions check widths of 1440, 390 and 320 px, actual scrolling and decoding of every new regional photograph, chapter geometry, attribution and draft boundaries. The final logs are `.cache/puducherry-build.log` and `.cache/puducherry-e2e.log`.
+
+For local review, use the preview command above and open [Tamil Nadu](http://127.0.0.1:3070/states/tamil-nadu), [Karnataka](http://127.0.0.1:3070/states/karnataka), [Andhra Pradesh](http://127.0.0.1:3070/states/andhra-pradesh), [Telangana](http://127.0.0.1:3070/states/telangana) and [Puducherry](http://127.0.0.1:3070/states/puducherry).
+
+### Remaining limitations
+
+Field performance, physical-device testing, manual screen-reader testing and an independent clean installation remain open. The local run uses the owner-provisioned Switzer font. Originals, diagnostics and evidence stay in ignored local directories. The new southern batch is uncommitted pending owner review. Public deployment remains blocked pending security clearance. Documentary production and rights clearance remain for Phase 11.

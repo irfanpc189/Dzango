@@ -1,16 +1,20 @@
 # Phase 9 + 10 · Regional research progress
 
-Baseline `438381f4e29d6b2f3cbddc3155c51b75996ab7ef` on `main`. Recovery bundle, binary diff and hash-verified copies of 30 inherited untracked files are under `.cache/phase9-10-recovery-20261214-173821/`.
+Kerala’s owner-approved reference is checkpointed at `41b7af1a1b256b7601bb663446b94c34ff01836d` on `main`. The initial baseline was `438381f4e29d6b2f3cbddc3155c51b75996ab7ef`. The recovery bundle, binary diff and hash-verified copies of 30 inherited untracked files are under `.cache/phase9-10-recovery-20261214-173821/`.
 
 | Batch | Regions | Status |
 | --- | --- | --- |
 | Reference | Kerala | Owner approved after the image and editorial quality review. Nine chapters, 27 sourced records and nine photographs |
-| Southern states | Andhra Pradesh, Karnataka, Tamil Nadu, Telangana | Existing records only; encyclopedia research pending |
+| Southern expansion 1 | Tamil Nadu | Ready for owner review. Eight chapters, 18 sourced records and four cleared photographs. All 55 Playwright tests passed |
+| Southern expansion 2 | Karnataka | Ready for owner review. Seven chapters, 15 sourced records and three cleared photographs. All 56 Playwright tests passed |
+| Southern expansion 3 | Andhra Pradesh | Ready for owner review. Six chapters, 15 sourced records and three cleared photographs. All 57 Playwright tests passed |
+| Southern expansion 4 | Telangana | Ready for owner review. Six chapters, 15 sourced records and three cleared photographs. All 58 Playwright tests passed |
+| Southern expansion 5 | Puducherry | Ready for owner review. Six chapters, 16 sourced records and four cleared photographs. All 59 Playwright tests passed |
 | Western and central states | Chhattisgarh, Goa, Gujarat, Madhya Pradesh, Maharashtra, Rajasthan | Existing records only; encyclopedia research pending |
 | Northern states | Haryana, Himachal Pradesh, Punjab, Uttar Pradesh, Uttarakhand | Existing records only; encyclopedia research pending |
 | Eastern states | Bihar, Jharkhand, Odisha, West Bengal | Existing records only; encyclopedia research pending |
 | Northeastern states | Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura | Existing records only; encyclopedia research pending |
-| Union territories | Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Delhi, Jammu and Kashmir, Ladakh, Lakshadweep, Puducherry | Existing records only; encyclopedia research pending |
+| Other union territories | Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Delhi, Jammu and Kashmir, Ladakh, Lakshadweep | Existing records only; encyclopedia research pending |
 
 **Owner-approved regions for Phase 9 + 10: 1 of 36.** Kerala is the reference. “Existing records only” refers to the encyclopedia rollout. It includes regions that already have destination storytelling and verified material.
 
@@ -39,4 +43,4 @@ The six-photo reference uses one reused photograph and five newly cleared images
 
 The coastal fishing pass added the 2016 census, the Chellanam dried-fish case and a credited Kovalam photograph. The batch follow-up recovered and verified the full-resolution original, retaining the disclosed derivative used on the website. It also added photographs of the Pattanam Excavation Museum and Wayanad tea growing. [Owner-review evidence](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#kerala-owner-review-candidate)
 
-Continue with Tamil Nadu, Karnataka, Andhra Pradesh, Telangana and Puducherry in that order. Kerala’s accepted reference remains open to deeper community-authored research and access verification. Manual screen-reader, physical-device and field performance checks remain open. Audit each draft candidate independently before requesting publication approval. No draft has been promoted.
+The five southern expansion entries are in the working tree. The [southern batch review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#south-india-owner-review) lists the regional sources, cleared originals, review gaps, performance/accessibility metrics (`.cache/phase9-10-south-owner-review/metrics.json`, 36 runs, 10 screenshots, `0` targeted axe violations) and final `59/59` Playwright validation. **Exact next action:** Owner review of the South India batch (Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry) before creating a batch checkpoint; do not start Himalayan North yet. Further community-authored research and current access verification remain open across the six entries. Manual screen-reader, physical-device and field performance checks remain open. The catalogue has three published destinations and 33 drafts. Assess draft publication separately from regional encyclopedia coverage.
