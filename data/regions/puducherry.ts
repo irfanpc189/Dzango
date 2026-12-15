@@ -5,6 +5,7 @@ const sources = {
   territory: { label: 'Government of Puducherry · About the union territory', url: 'https://py.gov.in/about-puducherry' },
   transfer: { label: 'Puducherry Gazetteer · The transition from 1954 to 1963', url: 'https://statistics.py.gov.in/sites/default/files/x-the-period-of-transition-1954-1963.pdf' },
   town: { label: 'Government of Puducherry · History of the port and town', url: 'https://py.gov.in/history' },
+  tourism: { label: 'Government of Puducherry · Tourist places and coastal promenade', url: 'https://py.gov.in/' },
   arikamedu: { label: 'Ministry of Tourism · Arikamedu archaeological site', url: 'https://www.incredibleindia.gov.in/en/puducherry/puducherry/arikamedu' },
   terracotta: { label: 'Puducherry District Industries Centre · Terracotta', url: 'https://dic.py.gov.in/terracotta' },
   craftRegistry: { label: 'Intellectual Property India · Villianur Terracotta Works', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/201' },
@@ -32,6 +33,11 @@ export const puducherry: RegionalEntry = {
         fact('puducherry-transfer-dates', 'history', 'India took over the administration of the former French establishments on 1 November 1954. The treaty ratifications were exchanged on 16 August 1962. The two dates distinguish the practical transfer of administration from the legal transfer of sovereignty.', sources.transfer),
         fact('puducherry-language-landscape', 'languages', 'The government profile lists Tamil, Telugu, Malayalam, English and French among the territory’s main languages. That list describes the union territory as a whole. To understand language use in context, read district accounts from both coasts alongside the capital’s records.', sources.territory),
       ],
+      photograph: {
+        imageId: 'puducherry-aayi-mandapam-pondicherry-117217632',
+        caption: 'Aayi Mandapam at the centre of Bharathi Park in Puducherry. Web copy resized and recompressed.',
+        width: 2400, height: 1800,
+      },
     },
     {
       id: 'puducherry-two-ages-of-port',
@@ -48,16 +54,51 @@ export const puducherry: RegionalEntry = {
       },
     },
     {
+      id: 'puducherry-promenade-coast',
+      title: 'Along the stone Promenade',
+      claims: [
+        fact('puducherry-promenade-seafront', 'destinations', 'Running parallel to White Town beside the Bay of Bengal, the boulder-lined Promenade seafront links civic landmarks, former administrative halls and the morning pedestrian walk.', sources.tourism, sources.town),
+      ],
+      photograph: {
+        imageId: 'puducherry-beach-promenade-in-pondicherry-17701569',
+        caption: 'Boulder seawall along Promenade Beach in Puducherry. Web copy resized and recompressed.',
+        width: 2400, height: 1607,
+      },
+    },
+    {
+      id: 'puducherry-ashram-neighbourhood',
+      title: 'Courtyards in White Town',
+      claims: [
+        fact('puducherry-ashram-heritage', 'culture', 'Founded in 1926 in White Town, Sri Aurobindo Ashram occupies interconnected courtyard houses whose plastered facades, libraries and workshops remain part of central Puducherry’s daily rhythm.', sources.tourism, sources.territory),
+      ],
+      photograph: {
+        imageId: 'puducherry-sri-aurobindo-ashram-35063486',
+        caption: 'Entrance courtyard facade of Sri Aurobindo Ashram in Puducherry. Web copy resized and recompressed.',
+        width: 2400, height: 1800,
+      },
+    },
+    {
       id: 'karaikal-cauvery-coast',
       title: 'Karaikal, where the delta meets the sea',
       claims: [
         fact('karaikal-cauvery-livelihoods', 'livelihoods', 'The district links cultivated land around Karaikal to water from the Cauvery and its tributaries. The delta and the coast belong to the same regional landscape. Read the district’s agricultural account alongside its guide to the shore.', sources.karaikal, sources.places),
-        fact('karaikal-town-and-shore', 'destinations', 'Karaikal district’s visitor guide includes both Karaikal Beach and the Karaikal Ammaiyar Temple. They offer distinct stops within the same region: the Bay of Bengal shore and a religious site in the town.', sources.places),
       ],
       photograph: {
         imageId: 'puducherry-karaikal-beach-17461503',
         caption: 'A breakwater at Karaikal Beach. Web copy recompressed.',
         width: 2304, height: 1728,
+      },
+    },
+    {
+      id: 'karaikal-temple-heritage',
+      title: 'Town shrines of Karaikal',
+      claims: [
+        fact('karaikal-town-and-shore', 'destinations', 'Karaikal district’s visitor guide includes both Karaikal Beach and the Karaikal Ammaiyar Temple, anchoring distinct devotional and coastal stops in the same delta town.', sources.places),
+      ],
+      photograph: {
+        imageId: 'puducherry-karaikal-ammaiyar-temple-karaikkal-jeg2490-64854991',
+        caption: 'Stucco rajagopuram of the Karaikal Ammaiyar Temple in Karaikal. Web copy resized and recompressed.',
+        width: 2400, height: 1590,
       },
     },
     {
@@ -94,6 +135,11 @@ export const puducherry: RegionalEntry = {
         fact('villianur-terracotta', 'arts', 'The District Industries Centre describes Puducherry’s modelling of terracotta toys from prepared earth and clay. The geographical indications registry records Villianur Terracotta Works. Together the sources connect a named place, a material and a local craft practice.', sources.terracotta, sources.craftRegistry),
         fact('puducherry-travel-between-regions', 'practical', 'Check which region a listing refers to before booking transport. A route to Karaikal, Mahe or Yanam needs its own connections from neighbouring states. Confirm museum entrances, worship times and wetland access with the relevant local authority before setting out.', sources.territory, sources.town, sources.shrine, sources.wetlands),
       ],
+      photograph: {
+        imageId: 'puducherry-usteri-lake-pondicherry-india-21013490160-86731526',
+        caption: 'Tree-lined shallows of Oussudu Lake on the Puducherry–Tamil Nadu boundary. Web copy resized and recompressed.',
+        width: 2400, height: 1594,
+      },
     },
   ],
 };

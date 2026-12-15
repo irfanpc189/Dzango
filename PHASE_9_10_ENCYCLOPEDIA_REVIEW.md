@@ -180,13 +180,19 @@ One image documents each region. Visual contact sheet `.cache/puducherry-commons
 | Region | Chapters | Claim-level records | Regional photographs | Coverage at this pass |
 | --- | ---: | ---: | ---: | --- |
 | Kerala | 9 | 27 | 9 | Owner-approved reference. All 14 substantive categories represented |
-| Tamil Nadu | 8 | 18 | 4 | All 14 represented. Temple orders, crafts, delta, coast and uplands |
-| Karnataka | 7 | 15 | 3 | All 14 represented. Coffee, monument complexes, coastal traditions and workshops |
-| Andhra Pradesh | 6 | 15 | 3 | All 14 represented. Wetlands, upland farming, historic precincts and craft |
-| Telangana | 6 | 15 | 3 | All 14 represented. River basins, Kakatiya and Hyderabad histories, festivals and crafts |
-| Puducherry | 6 | 16 | 4 | All 14 represented. A four-region reading across the Bay of Bengal and Malabar coasts |
+| Tamil Nadu | 9 | 19 | 9 | All 14 represented (+5 photos: Kanyakumari, Cauvery delta, Chettinad, Tamil meal, Nilgiri rail) |
+| Karnataka | 10 | 16 | 9 | All 14 represented (+6 photos: Jog Falls, Somanathapura, Halebidu, Yakshagana, Masala Dosa, Nagarahole) |
+| Andhra Pradesh | 10 | 18 | 9 | All 14 represented (+6 photos: Kolleru, Borra Caves, Amaravati, Undavalli, Gandikota, Kalamkari) |
+| Telangana | 10 | 18 | 10 | All 14 represented (+7 photos: Pakhal Lake, Thousand Pillar Temple, Golconda, Qutb Shahi Tombs, Hyderabadi Biryani, Pochampally silk & loom) |
+| Puducherry | 9 | 18 | 9 | All 14 represented (+5 photos: Aayi Mandapam, Promenade coast, Sri Aurobindo Ashram, Karaikal Ammaiyar, Oussudu wetland) |
 
-The five pending entries add 33 chapters, 79 claim-level records and 17 cleared photographs. The site audits count 291 facts and 134 cleared photographs (100 CC BY-SA, 33 CC BY and one CC0). Claim links draw on census records, registries, conservation authorities, UNESCO, district documentation and cultural institutions. Tourism pages support only the subjects they describe. The 14 tags establish breadth at introductory depth. Climate, district languages, community authorship, food and craft processes, and current access remain uneven. The selected images document specific claims and places. Culinary, performance, livelihood and landscape photography remain priorities in the regions indicated above.
+The South India photography enrichment adds **29 newly cleared regional photographs** across the five expansion entries (bringing every South India region to **9–10 cleared photographs** alongside Kerala's 9), archived under `_originals/phase9-10/` and visually reviewed on `.cache/south-enrich-contact.jpg`. Across site-wide audits: **363 facts** (`0` errors) and **179 cleared photographs** (`139` CC BY-SA, `39` CC BY, `1` CC0).
+
+**Documented availability & licensing gaps identified during acquisition:**
+- Tamil Nadu: `File:Bharatnatyam.jpg` and `File:Pongal Dish.JPG` were rejected (`width < 1600px`); `File:South Indian Filter Coffee.jpg` (bubble macro) and `File:South Indian Deluxe Thali.jpg` (`< 1600px`) were replaced with `File:South Indian Organic Thali.jpg`. High-res Bharatanatyam, Toda embroidery, and Pongal food stills remain open.
+- Karnataka: `File:Mysore palace illuminated.jpg` failed licensing verification and was rejected; Kondapalli wood toy close-ups (`File:Kondapalli toys.jpg`), Kuchipudi stage stills (`File:Ajay Kumar Kuchipudi...`), Kolleru bird wildlife (`File:Purple Heron...`), and `File:Bonalu festival.jpg` / `File:Kuntala-waterfalls1.jpg` / `File:Bogatha Waterfall.jpg` / `File:Arikamedu.jpg` / Villianur terracotta craft photos failed `< 1600px` resolution gates.
+
+**South India photography validation:** `npx tsc --noEmit`, `npm run lint` (`0` errors, `1` pre-existing warning), `npm test`, `npm run audit:images` (`179/179` cleared), `npm run audit:facts` (`363/363` ok), `npm run audit:publish` (`3` published), `npm run credits:sync -- --dry-run` (`179` unchanged), `npm run build` (`49/49` pages), `git diff --check`, and **`60/60` Playwright tests** (`.cache/phase9-10-south-enrich-e2e.log`) all pass with zero commit created.
 
 ### South India performance & accessibility evidence
 
@@ -201,7 +207,65 @@ Three cold Chrome runs per region and device (`1440×900` desktop; throttled Pix
 | Telangana | 128 | 960 | 0.000128 / 0.000152 | 211 | 1 / 0 | 228,522 / 223,574 |
 | Puducherry | 136 | 976 | 0.000132 / 0.000160 | 206 | 0 / 0 | 228,522 / 223,574 |
 
-Decoded regional screenshots (`.cache/phase9-10-south-owner-review/*-desktop.png` and `*-mobile.png`) and `.cache/phase9-10-south-final-e2e.log` (`59/59` passed) confirm the final state.
+Decoded regional screenshots (`.cache/phase9-10-south-owner-review/*-desktop.png` and `*-mobile.png`) and `.cache/phase9-10-south-final-e2e.log` (`59/59` passed) confirm the final state prior to the scoped South India checkpoint (`0536313426579fa17861dbda79875328b7452c64`).
+
+## Himalayan North owner review
+
+The Himalayan North batch adds regional encyclopedia entries for **Ladakh**, **Jammu and Kashmir**, **Himachal Pradesh** and **Uttarakhand**, leaving **Punjab** and **Chandigarh** (grouped alongside them under `"Himalayan North"` in the homepage Regional Atlas) queued for the northern plains/UT research pass without modifying any UI component. Each entry uses the existing server-rendered `StatePage` layout, covers all 14 substantive categories, distinguishes pre-reorganisation 2011 Census C-16 tables from post-2019 Union Territory boundaries cleanly, and preserves `ladakh` (`published`) while keeping `srinagar`, `spiti-valley`, and `rishikesh` (`draft`) isolated.
+
+| Region | Chapters | Claim-level records | Regional photographs | Coverage at this pass |
+| --- | ---: | ---: | ---: | --- |
+| Ladakh | 11 | 18 | 9 | All 14 represented (+5 photos: Nimmu Zanskar–Indus confluence, Hunder Nubra dunes, Leh Palace, Thiksey Monastery, Lamayuru) |
+| Jammu and Kashmir | 12 | 16 | 10 | All 14 represented (+6 photos: Dal Lake shikara, Dachigam forest, Shalimar Bagh, Jamia Masjid, Bahu Fort Jammu, Kashmiri Kahwa) |
+| Himachal Pradesh | 11 | 17 | 9 | All 14 represented (+5 photos: Kinnaur Kailash, Tabo Monastery, Hadimba Devi Temple, Baijnath Temple, Kullu Dussehra) |
+| Uttarakhand | 11 | 17 | 9 | All 14 represented (+5 photos: Devprayag confluence, Jim Corbett, Naini Lake, Jageshwar, Tungnath) |
+
+The four Himalayan North entries now span **45 chapters**, **68 claim-level records**, and **37 cleared photographs** (`16` initial + `21` photography enrichment additions). Across the entire repository (South India + Himalayan North), site-wide audits reach **377 audited facts** (`0` errors) and **200 cleared photographs** (`155` CC BY-SA, `41` CC BY, `3` CC0, `1` Public Domain).
+
+### Photography, rejected candidates and enrichment backlog
+
+Contact-sheet inspection (`.cache/north-commons-contact.jpg`) rejected two candidates before clearance—`File:Adarsh Smarak, Leh Palace, Leh.jpg` (ASI signboard rather than palace architecture) and `File:Aipan work.jpg` (phone watermark)—and filtered out two secondary duplicates cleanly (`File:Hemis Monastery, Ladakh (2563965489).jpg` and `File:Jageshwar Dham Temple, Almora 44.jpg`). On initial fetch, `File:Wazwan.jpg` was rejected automatically (`width < 1600px`). The subsequent Himalayan North photography enrichment pass inspected 24 candidates on `.cache/north-enrich-contact.jpg`, kept **21** strong editorial images (recompressing Devprayag to keep web payload trimmed while crisp), and removed 3 weak candidates before clearance (`File:Thukpa_ladakhi.jpg` disposable plastic bowls, `File:Renuka_Lake_in_Sirmour_01.jpg` obstructive boat bows in foreground, `File:Har-ki-Pauri.JPG` crowded snapshot). All 37 Himalayan North originals remain archived under `_originals/phase9-10/{ladakh,jammu-and-kashmir,himachal-pradesh,uttarakhand}/` with EXIF-oriented, uncropped web masters (`<= 2400px` long side) disclosed in captions:
+
+- **Enrichment photography additions (+21 cleared):** Ladakh (`RPSkokie` Zanskar–Indus Nimmu 1600×2400, `Rupak Sarkar` Hunder Nubra Valley 2400×1480, `Sumit Das` Leh Palace 2400×1600, `Bernard Gagnon` Thiksey Monastery 2400×1101, `Bernard Gagnon` Lamayuru Monastery 2400×1600); Jammu & Kashmir (`Jyoti Chiring` CC0 Dal Lake shikara 2400×1351, `Jyoti Chaurasia` Dachigam National Park 1515×2400, `Deepank Ranka` Shalimar Bagh 2400×1603, `Kamran0999` Jamia Masjid Srinagar 1800×2400, `Nvvchar` Bahu Fort Jammu 2272×1704, `Sayantan Sarkar` Kashmiri Kahwa 2400×1597); Himachal Pradesh (`snotch` Public Domain Kinnaur Kailash 2400×1596, `Schwiki` Tabo Monastery 2400×1504, `Wordsmith86` Hadimba Devi Temple 1600×1090, `Sankhyan kumar` Baijnath Temple 2400×1452, `Hehe.lifesucks` Kullu Dussehra 1800×2400); Uttarakhand (`Ms Sarah Welch` CC0 Devprayag confluence 2400×1800, `Deepti Dhamal` Jim Corbett National Park 2400×1800, `Praveen Singh Bisht` Naini Lake 2400×1600, `FarEnd2018` Jageshwar Dham 2400×1600, `Varun Shiv Kapur` Tungnath 2048×1536).
+
+| Region | Photograph | Creator & licence | Web size (px) | Original SHA-256 |
+| --- | --- | --- | --- | --- |
+| Ladakh | [Tso Kar shoreline](https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Trekking_-_010_-_Salty_Tso_Kar_(3891942095).jpg) | McKay Savage · CC BY 2.0 | 2400 × 1800 | `27a162d3be182146d185d129cd1a459ebeb8f93310a029d1d4c48c12e83b78fe` |
+| Ladakh | [Changthangi pashmina goat](https://commons.wikimedia.org/wiki/File:Pashmina_Goat_and_kid.jpg) | Rahul Ajmera · CC BY-SA 4.0 | 2400 × 1601 | `15291d79a92aaca80c80aca887f9eca1aa20070b9c45009f112b30758f101817` |
+| Ladakh | [Pashmina wool workshop, Leh](https://commons.wikimedia.org/wiki/File:Processing_of_pashmina_wool,_Leh.jpg) | Yann Forget · CC BY-SA 3.0 | 1800 × 2400 | `c3b210ef762f74fc36106de4e3f9982a604dfac02da21cac184520585e3f4947` |
+| Ladakh | [Hemis Monastery](https://commons.wikimedia.org/wiki/File:Hemis_Monastery_02.jpg) | Bernard Gagnon · CC BY-SA 4.0 | 2400 × 1600 | `eabb81ea355ad83f06cc0c53281a72e00f45a2f0a08dc9759eeeaf5a6bfe9874` |
+| Jammu and Kashmir | [Wular Lake basin](https://commons.wikimedia.org/wiki/File:Wular_scenic.jpg) | Mohit.vaishnav1 · CC BY-SA 4.0 | 2400 × 1800 | `b339ba21d7293f311155c6e4317f82f685302d96df2ae13093786b08d23233aa` |
+| Jammu and Kashmir | [Martand Sun Temple](https://commons.wikimedia.org/wiki/File:Martand_Sun_Temple,_J&K_01.jpg) | Deepank Ranka · CC BY-SA 4.0 | 2400 × 1603 | `9898d5ddf85016c8f4cfc1bb0bc791bcf81a7f4f54ba44768c0887a1a0886592` |
+| Jammu and Kashmir | [Pampore saffron blossoms](https://commons.wikimedia.org/wiki/File:Saffron_From_Pampore.jpg) | Umarsami · CC BY-SA 4.0 | 2400 × 1596 | `8386bf7e86b3ff5e578b0b0849e9f525849f64b5c76eaa6c7b7109b1fb1286e0` |
+| Jammu and Kashmir | [Srinagar pashmina weaver](https://commons.wikimedia.org/wiki/File:Kashmiri_pashmina_weaver_in_Srinagar.jpg) | AG · CC BY-SA 4.0 | 1594 × 2400 | `481a757dd41de5935b35d149757b6a715968ccc9cd2e2702e415831e7546d9e0` |
+| Himachal Pradesh | [Great Himalayan National Park](https://commons.wikimedia.org/wiki/File:Great_Himalayan_National_Park,_Kullu,_Himachal.jpg) | Samir Azad · CC BY-SA 4.0 | 2400 × 1600 | `bbfffde28507b9e0e56c14b3e84479ad3727e893f406e30be1e5a901fc62e14c` |
+| Himachal Pradesh | [Naggar Castle](https://commons.wikimedia.org/wiki/File:NaggarCastleRainyDay.jpg) | Akshat Sharma · CC BY-SA 4.0 | 2400 × 1800 | `5f9bcba4157fb9df03b9a93a1bfdbda4340ca458ce5ec580390e9ca93aa69ec4` |
+| Himachal Pradesh | [Kalka–Shimla Railway](https://commons.wikimedia.org/wiki/File:Kalka–Shimla_railway.jpg) | Harvinder Chandigarh · CC BY-SA 4.0 | 2400 × 1800 | `e649524768ef2618bb20eff8ff1b41a089348b335dc8b806d512c2c288b12192` |
+| Himachal Pradesh | [Kangra Valley tea garden](https://commons.wikimedia.org/wiki/File:Tea_garden_at_Nagri_in_the_Kangra_Valley_of_Himachal_Pradesh,_India.jpg) | UnpetitproleX · CC BY-SA 4.0 | 2400 × 1600 | `907884ceda1f1b57b5da8a135b5f7930400b555433016f21c8c2e1f610e9f837` |
+| Uttarakhand | [Nanda Devi massif](https://commons.wikimedia.org/wiki/File:Nanda_Devi.jpg) | Michael Scalet · CC BY-SA 2.0 | 2400 × 1600 | `4c3c6ff0255bf1002bb9f7c8430b5d83b67b77d7540755399b87f267f4b43e09` |
+| Uttarakhand | [Valley of Flowers](https://commons.wikimedia.org/wiki/File:Valley_of_flowers_national_park,_Uttarakhand,_India_01.jpg) | Rohit Sharma · CC BY-SA 4.0 | 2400 × 1600 | `1ad20108a118c5c2b86da2a3c03d2795f11368e8dbb2db783360177ca09ff8e7` |
+| Uttarakhand | [Katarmal Sun Temple](https://commons.wikimedia.org/wiki/File:Sun_Temple,_Katarmal.jpg) | Aeroshanks2016 · CC BY-SA 4.0 | 2400 × 1600 | `f816e98aa4cd52997f11f103255dd5272aa50f950e52888797c3850569d0ae15` |
+| Uttarakhand | [Kumaon agricultural terraces](https://commons.wikimedia.org/wiki/File:Terraced_farming,_paddy_cultivation_in_Kumaon,_Uttarakhand_-_2.jpeg) | Ramwik · CC BY-SA 3.0 | 2400 × 1800 | `fd2e8765e5acb16821a113237b7837d26570a476e901fd43ef48e5bcc2623f3d` |
+
+**Regional enrichment & photography backlog:**
+- High-resolution culinary documentation (*skyu*, Kashmiri *wazwan*, Himachali *dham*, Kumaoni millet kitchens) remains missing; watermark-free Aipan folk art, Chamba rumal artisan embroidery, Garhwal/Spiti village architecture, and trans-Himalayan wildlife (snow leopard/hangul habitats) remain priority photographic additions for later enrichment passes alongside district-level C-16 tables aligned to current borders.
+
+### Mobile CLS resolution & Himalayan North performance evidence
+
+Root-cause diagnosis (`.cache/diag-north-cls.cjs`) confirmed the `~0.192` mobile CLS on `jammu-and-kashmir` (`0.180059` shift on `.state-hero`) and `himachal-pradesh` (`0.180047`) was triggered solely when `.breadcrumb` (`Home / States & territories / <State>`) rendered slightly wider in fallback sans (`Arial` with `size-adjust: 101.38%`), wrapped the state label onto a second line on initial paint, and unwrapped back to one line upon `Switzer-Variable.woff2` swap (~`26 px` upward shift). Updating `.breadcrumb` in `app/states.css` (`flex-wrap: nowrap; white-space: nowrap`, `.breadcrumb > * { flex-shrink: 0; }`, `.breadcrumb > span:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }`) keeps desktop, tablet, and `412 px` loaded layouts identical while eliminating the font-swap height flip (`maxCLS` dropped from `0.192617` / `0.192544` to **`0.000189`**).
+
+Three cold Chrome runs per region and device (`1440×900` desktop; throttled Pixel 7 with 4× CPU slowdown, `1.6 Mbps` down / `0.75 Mbps` up, `100 ms` latency) against `.next` (`127.0.0.1:3298` loopback, `.cache/phase9-10-north-owner-review/metrics.json`, 24 runs total) recorded `status: 200`, `overflow: 0`, `pageErrors: []`, and `0` axe violations (`heading-order`, `image-alt`, `link-name`, `duplicate-id-aria`, `region`). Desktop/mobile screenshot evidence is saved in `.cache/phase9-10-north-owner-review/{ladakh,jammu-and-kashmir,himachal-pradesh,uttarakhand}-{desktop,mobile}.png`.
+
+| Region | Desktop median LCP (ms) | Mobile median LCP (ms) | Max CLS (desktop / mobile) | Max mobile long task (ms) | Initial new photo reqs (desktop / mobile) | JS transfer (desktop / mobile, bytes) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ladakh | 160 | 2,348 | 0.000023 / 0.000131 | 325 | 0 / 0 | 220,919 / 218,844 |
+| Jammu and Kashmir | 152 | 1,108 | 0.000219 / 0.000189 | 293 | 1 / 1 | 228,522 / 223,574 |
+| Himachal Pradesh | 140 | 1,092 | 0.000138 / 0.000189 | 313 | 1 / 1 | 228,522 / 223,574 |
+| Uttarakhand | 156 | 1,116 | 0.000131 / 0.000165 | 294 | 1 / 1 | 228,522 / 223,574 |
+
+### Final validation (`pending owner review` — uncommitted)
+- `npx tsc --noEmit`, `npm run lint` (`0` errors, `1` pre-existing lab `<img>` warning), `npm test`, `npm run audit:images` (`200` cleared), `npm run audit:facts` (`377` facts, `0` errors), `npm run audit:publish` (`3` published, `0` errors), `npm run credits:sync -- --dry-run` (`200` unchanged), `npm run build` (`49/49` static pages), and `git diff --check` all pass.
+- Complete Playwright production suite: **`60/60` passed** (`1.3m`, `.cache/phase9-10-north-enrich-e2e.log`).
 
 The three published destination routes and 33 drafts remain in their existing states. Madurai, Hampi, Araku Valley, Hyderabad and Puducherry were checked as unavailable destination routes where applicable. Draft readiness and approval require separate source, practical access, photography and publication review. The approved regional layout, motion and other production experiences require no changes for the batch.
 

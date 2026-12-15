@@ -19,6 +19,7 @@ const sources = {
   mannar: { label: 'UNESCO Man and the Biosphere Programme · Gulf of Mannar', url: 'https://www.unesco.org/en/mab/gulf-mannar' },
   mangrove: { label: 'Tamil Nadu State Wetlands Authority · Pichavaram Mangrove', url: 'https://www.tnswa.tn.gov.in/ramsar-site-information.php?token=Pichavaram-Mangrove' },
   rail: { label: 'UNESCO World Heritage Centre · Mountain Railways of India', url: 'https://whc.unesco.org/en/list/944/' },
+  kanyakumari: { label: 'Kanniyakumari District Administration · Tourism and cape heritage', url: 'https://kanniyakumari.nic.in/' },
 } satisfies Record<string, FactSource>;
 
 function fact(id: string, category: RegionalCategory, value: string, ...references: FactSource[]): RegionalClaim {
@@ -33,7 +34,13 @@ export const tamilNadu: RegionalEntry = {
       claims: [
         fact('tamil-nadu-name', 'identity', 'The name Tamil Nadu replaced Madras State in 1969. Older sources can still use Madras to mean the state rather than the city. The date and context matter when reading records about either place.', sources.renaming),
         fact('tamil-learning-and-diversity', 'languages', 'The Tamil Virtual Academy makes Tamil learning resources available to readers beyond the state. For the language geography within Tamil Nadu, the 2011 Census mother-tongue table is a separate source. Its district entries describe reported mother tongues in 2011 and do not measure everyone who could speak each language.', sources.tamil, sources.census),
+        fact('kanyakumari-southern-cape', 'destinations', 'At the southern tip of the peninsula, Kanniyakumari marks where the Arabian Sea, the Indian Ocean and the Bay of Bengal meet off coastal settlements and ferry channels to offshore memorials.', sources.kanyakumari),
       ],
+      photograph: {
+        imageId: 'tamil-nadu-kanyakumari-as-seen-from-tiruvalluvar-statue-22765995',
+        caption: 'Coastline and coastal ferries at Kanyakumari. Web copy resized and recompressed.',
+        width: 2400, height: 1800,
+      },
     },
     {
       id: 'river-and-rice',
@@ -42,6 +49,11 @@ export const tamilNadu: RegionalEntry = {
         fact('delta-and-monsoon', 'geography', 'Tamil Nadu’s farm calendars follow the shape of the land and the timing of water. In the Cauvery delta, the agricultural university publishes separate cropping patterns for irrigated and rainfed conditions. The northeast monsoon is an important seasonal source of rain, while an irrigated field also depends on water arriving through its supply system.', sources.delta, sources.climate),
         fact('kuruvai-and-samba', 'livelihoods', 'Kuruvai and samba are different rice seasons in the Tamil Nadu Agricultural University calendar. The season matters when a farmer chooses a variety and plans the next crop. The calendar lists timing by area rather than treating the delta as a single planting date.', sources.rice, sources.delta),
       ],
+      photograph: {
+        imageId: 'tamil-nadu-cauvery-river-12046756',
+        caption: 'The Cauvery channel near Tiruchirappalli feeding the delta downstream. Web copy resized and recompressed.',
+        width: 2400, height: 1594,
+      },
     },
     {
       id: 'granite-on-the-coast',
@@ -70,13 +82,29 @@ export const tamilNadu: RegionalEntry = {
       },
     },
     {
-      id: 'courtyards-and-harvest-tables',
-      title: 'Courtyards, kitchens and harvest tables',
+      id: 'chettinad-courtyard-clusters',
+      title: 'Merchant courtyards of Chettinad',
       claims: [
         fact('chettinad-courtyards', 'architecture', 'The Chettinad village-cluster nomination describes merchant houses set around courtyards that admit light and air. Their rooms and courts accommodated both routine household use and family ceremonies. Chettinad is on India’s World Heritage Tentative List. The villages have not been inscribed as a World Heritage property.', sources.chettinad),
+      ],
+      photograph: {
+        imageId: 'tamil-nadu-chettinad-palace-in-karaikudi-17671057',
+        caption: 'Teak colonnades and patterned tilework in a Chettinad courtyard house at Kanadukathan. Web copy resized and recompressed.',
+        width: 2400, height: 1578,
+      },
+    },
+    {
+      id: 'courtyards-and-harvest-tables',
+      title: 'Kitchens, rice staples and harvest tables',
+      claims: [
         fact('chettinad-and-nanjil', 'cuisine', 'Chettinad cookery includes freshly ground spice mixtures and both meat and vegetable dishes. Examples include country-chicken kuzhambu and okra cooked with tamarind. In Nanjil Nadu near Kanyakumari, coconut and fish are prominent in a different coastal repertoire associated with exchange across the Kerala border.', sources.food),
         fact('pongal-harvest', 'festivals', 'Pongal is a Tamil harvest festival. Cooking rice is one of its ways of marking the harvest. The festival and the food share a name, but everyday ven pongal and the sweet forms served on special occasions belong to different kitchen traditions.', sources.pongal, sources.food),
       ],
+      photograph: {
+        imageId: 'tamil-nadu-south-indian-organic-thali-113889607',
+        caption: 'South Indian meal pairing red rice, sambar, rasam, millet adai and sautéed greens. Web copy resized and recompressed.',
+        width: 1800, height: 2400,
+      },
     },
     {
       id: 'shops-looms-and-performance',
@@ -112,6 +140,11 @@ export const tamilNadu: RegionalEntry = {
         fact('nilgiri-rack-railway', 'experiences', 'The Nilgiri Mountain Railway is part of UNESCO’s Mountain Railways of India property. Its rack-and-pinion system helps trains handle steep gradients. The railway offers a way to read changes in slope and settlement from the foothills toward the Nilgiri uplands.', sources.rail),
         fact('tamil-nadu-visit-practical', 'practical', 'Check rail operations and site access before setting out. Allow time for visits to active temples and wetland areas. Follow locally posted access and photography rules, and leave shore habitats and rooted vegetation undisturbed.', sources.rail, sources.chola, sources.mangrove),
       ],
+      photograph: {
+        imageId: 'tamil-nadu-the-nilgiri-mountain-railway-4302876',
+        caption: 'The Nilgiri Mountain Railway climbing across wooded slopes. Web copy resized and recompressed.',
+        width: 2400, height: 1800,
+      },
     },
   ],
 };

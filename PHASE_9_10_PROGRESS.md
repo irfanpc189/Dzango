@@ -1,22 +1,23 @@
 # Phase 9 + 10 · Regional research progress
 
-Kerala’s owner-approved reference is checkpointed at `41b7af1a1b256b7601bb663446b94c34ff01836d` on `main`. The initial baseline was `438381f4e29d6b2f3cbddc3155c51b75996ab7ef`. The recovery bundle, binary diff and hash-verified copies of 30 inherited untracked files are under `.cache/phase9-10-recovery-20261214-173821/`.
+South India (Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry) is secured on `main` at `0536313426579fa17861dbda79875328b7452c64` (`0536313`). Kerala’s owner-approved reference is checkpointed at `41b7af1a1b256b7601bb663446b94c34ff01836d`. The initial baseline was `438381f4e29d6b2f3cbddc3155c51b75996ab7ef`. The recovery bundle, binary diff and hash-verified copies of 30 inherited untracked files are under `.cache/phase9-10-recovery-20261214-173821/`.
 
 | Batch | Regions | Status |
 | --- | --- | --- |
-| Reference | Kerala | Owner approved after the image and editorial quality review. Nine chapters, 27 sourced records and nine photographs |
-| Southern expansion 1 | Tamil Nadu | Ready for owner review. Eight chapters, 18 sourced records and four cleared photographs. All 55 Playwright tests passed |
-| Southern expansion 2 | Karnataka | Ready for owner review. Seven chapters, 15 sourced records and three cleared photographs. All 56 Playwright tests passed |
-| Southern expansion 3 | Andhra Pradesh | Ready for owner review. Six chapters, 15 sourced records and three cleared photographs. All 57 Playwright tests passed |
-| Southern expansion 4 | Telangana | Ready for owner review. Six chapters, 15 sourced records and three cleared photographs. All 58 Playwright tests passed |
-| Southern expansion 5 | Puducherry | Ready for owner review. Six chapters, 16 sourced records and four cleared photographs. All 59 Playwright tests passed |
+| Reference | Kerala | Owner approved. Nine chapters, 27 sourced records and nine photographs (`41b7af1`) |
+| South India expansion + photography enrichment | Tamil Nadu (9 photos), Karnataka (9), Andhra Pradesh (9), Telangana (10), Puducherry (9) | Ready for owner review (`0536313` base + uncommitted +29 photography enrichment). All 60 Playwright tests passed |
+| Himalayan North 1 | Ladakh | Ready for owner review. Eleven chapters, 18 sourced records and nine cleared photographs (`+5` photos). All 60 Playwright tests passed |
+| Himalayan North 2 | Jammu and Kashmir | Ready for owner review. Twelve chapters, 16 sourced records and ten cleared photographs (`+6` photos; mobile CLS `0.000189`). All 60 Playwright tests passed |
+| Himalayan North 3 | Himachal Pradesh | Ready for owner review. Eleven chapters, 17 sourced records and nine cleared photographs (`+5` photos; mobile CLS `0.000189`). All 60 Playwright tests passed |
+| Himalayan North 4 | Uttarakhand | Ready for owner review. Eleven chapters, 17 sourced records and nine cleared photographs (`+5` photos). All 60 Playwright tests passed |
+| Himalayan North (Atlas plains/UT remaining) | Punjab, Chandigarh | Paired with mountain states in homepage Regional Atlas `"Himalayan North"` group; encyclopedia research pending |
 | Western and central states | Chhattisgarh, Goa, Gujarat, Madhya Pradesh, Maharashtra, Rajasthan | Existing records only; encyclopedia research pending |
-| Northern states | Haryana, Himachal Pradesh, Punjab, Uttar Pradesh, Uttarakhand | Existing records only; encyclopedia research pending |
-| Eastern states | Bihar, Jharkhand, Odisha, West Bengal | Existing records only; encyclopedia research pending |
+| Plains & Northern states | Haryana, Uttar Pradesh, Bihar, Jharkhand | Existing records only; encyclopedia research pending |
+| Eastern states | Odisha, West Bengal | Existing records only; encyclopedia research pending |
 | Northeastern states | Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura | Existing records only; encyclopedia research pending |
-| Other union territories | Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Delhi, Jammu and Kashmir, Ladakh, Lakshadweep | Existing records only; encyclopedia research pending |
+| Remaining union territories | Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, Delhi, Lakshadweep | Existing records only; encyclopedia research pending |
 
-**Owner-approved regions for Phase 9 + 10: 1 of 36.** Kerala is the reference. “Existing records only” refers to the encyclopedia rollout. It includes regions that already have destination storytelling and verified material.
+**Owner-approved regions for Phase 9 + 10: 6 of 36** (10 of 36 integrated including 4 Himalayan North entries awaiting review). “Existing records only” refers to the encyclopedia rollout and includes regions that already have destination storytelling and verified material. Note: In the homepage Regional Atlas UI (`app/page.tsx`), `"Himalayan North"` displays Ladakh, Jammu and Kashmir, Himachal Pradesh, Uttarakhand, Punjab and Chandigarh together; `Punjab` and `Chandigarh` remain queued with the northern plains/UT research pass without altering UI grouping.
 
 The [Kerala quality review](PHASE_9_10_KERALA_QUALITY_REVIEW.md) replaces the incomplete review screenshots with fully decoded captures. It records the Pattanam capture-timing diagnosis, scroll verification, editorial observations and remaining gaps across all 14 substantive categories.
 
@@ -43,4 +44,4 @@ The six-photo reference uses one reused photograph and five newly cleared images
 
 The coastal fishing pass added the 2016 census, the Chellanam dried-fish case and a credited Kovalam photograph. The batch follow-up recovered and verified the full-resolution original, retaining the disclosed derivative used on the website. It also added photographs of the Pattanam Excavation Museum and Wayanad tea growing. [Owner-review evidence](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#kerala-owner-review-candidate)
 
-The five southern expansion entries are in the working tree. The [southern batch review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#south-india-owner-review) lists the regional sources, cleared originals, review gaps, performance/accessibility metrics (`.cache/phase9-10-south-owner-review/metrics.json`, 36 runs, 10 screenshots, `0` targeted axe violations) and final `59/59` Playwright validation. **Exact next action:** Owner review of the South India batch (Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry) before creating a batch checkpoint; do not start Himalayan North yet. Further community-authored research and current access verification remain open across the six entries. Manual screen-reader, physical-device and field performance checks remain open. The catalogue has three published destinations and 33 drafts. Assess draft publication separately from regional encyclopedia coverage.
+The South India photography enrichment and the Himalayan North batch (`ladakh` 9 photos, `jammu-and-kashmir` 10, `himachal-pradesh` 9, `uttarakhand` 9) are in the working tree awaiting owner review. The [Himalayan North review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#himalayan-north-owner-review) lists sources, cleared originals under `_originals/phase9-10/`, resolved mobile CLS metrics (`.cache/phase9-10-north-owner-review/metrics.json`, 24 runs, 8 screenshots, `0` targeted axe violations), and final `60/60` Playwright validation (`.cache/phase9-10-north-enrich-e2e.log`). Site audits hold **377 audited facts** and **200 cleared photographs** (`0` errors). **Exact next action:** Owner review of both photography enrichment passes and mobile CLS fix before creating batch checkpoints; do not push or start the subsequent regional batch yet. Manual screen-reader, physical-device, field performance checks and Next.js security clearance remain open. The catalogue preserves three published destinations and 33 drafts.
