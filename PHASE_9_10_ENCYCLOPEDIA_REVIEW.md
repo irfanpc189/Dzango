@@ -317,6 +317,52 @@ All navigation responses were HTTP 200. The samples recorded zero horizontal ove
 
 Throttled Chrome is a local lab measurement. Field performance, physical devices, manual screen-reader testing, extended memory soak and an independent clean installation remain open. The local preview uses the owner-provisioned Switzer font. Public deployment remains blocked pending Next.js security clearance. The owner approved the Northern Plains results and authorized a scoped local checkpoint.
 
+Northern Plains was checkpointed on `main` at `5e8e2769fa9f16531ec6017baedc776e37bd2867`. The scope includes its seven entries, 67 cleared web photographs, registry, fact and publication checks, Switzer fallback correction and browser coverage. Private diagnostics and the unrelated working tree remain outside the checkpoint.
+
+## Western and Central India owner review
+
+The six entries follow the existing regional page structure and preserve the Atlas groupings. Each entry covers the 14 substantive categories. The geography and claims follow local conditions across the dry northwest, the Konkan and Western Ghats, the Narmada and central plateau, the Bastar region and the three separated districts of the merged union territory.
+
+| Region | Chapters | Sourced records | Cleared photographs | Editorial emphasis |
+| --- | ---: | ---: | ---: | --- |
+| Gujarat | 9 | 14 | 9 | Dholavira water engineering, Patan, pol houses, patola, Garba, thali and protected landscapes |
+| Maharashtra | 11 | 16 | 9 | Cave and railway architecture, hill forts, Kaas, orchard work, Warli practice, vada pav and Ganesh celebrations |
+| Goa | 12 | 16 | 10 | Old Goa, Panaji, estuary ecology, fishing and rice work, feni, food and Shigmo |
+| Madhya Pradesh | 11 | 14 | 10 | Bhimbetka, Sanchi, temple and palace architecture, textile work, Indore, forest and river |
+| Chhattisgarh | 11 | 14 | 10 | The Indravati and Kanger Valley, Sirpur and Bhoramdeo, Bastar Dussehra, markets, craft and rice |
+| Dadra and Nagar Haveli and Daman and Diu | 12 | 16 | 10 | The 2020 merger, district geography, river and coast, fort precincts, Silvassa collections and harbour livelihoods |
+
+Claim-level links include legislation, census records, UNESCO heritage descriptions, the Anthropological Survey of India, ICAR, geographic and craft registries, NCERT, district administrations and specialist or tourism sources. The 2011 census is historical, and the union territory’s 2020 merger is stated separately. The institutional sources are strongest for dated legal and heritage claims. Cuisine, gathering practices, workshop livelihoods and current travel access need more community-authored or field sources. The photos illustrate distinct topics, including working textiles and boats, rice and fruit cultivation, built heritage, food, performance and habitats. Goa’s Tambdi Surla original failed strict decoding and was omitted. The chapter remains cited and the Goa entry still exceeds the nine-photo minimum.
+
+The existing cleared-asset inventory was checked before acquisition. Candidates from these regions with a destination association belonged to drafts. Reuse would bypass the regional image audit’s publication gate, so chapter plates were acquired independently. The source URL, creator, licence, alt text and derivative disclosure belong to each image in the credits ledger. The full original files and SHA-256 provenance remain local outside Git. Remaining coverage gaps include regional language profiles at district scale, firsthand accounts of craft and celebration, current access at forests and working sites, regional cuisines beyond the examples in the articles, and more lived cultural photography in the merged territory.
+
+The six entries add 66 chapters, 90 verified records and 58 cleared photographs. Original-file hashes were rechecked against all 58 files in `_originals/phase9-10/<region>/`. The final provenance index `.cache/west-cleared-plates.json` maps each chapter to the original path and hash, source, creator, licence and responsive dimensions. The 58 new photographs comprise 50 CC BY-SA, four CC BY, three CC0 and one public-domain file. Site totals are 23 encyclopedia entries, 589 audited facts, 325 cleared photographs, three published destinations and 33 drafts.
+
+### Production lab measurements
+
+Measured the source-verified production build in three fresh Chrome contexts per region and device, 36 runs total. Desktop used a 1440 × 900 viewport. Mobile used Pixel 7 emulation, fourfold CPU slowdown, 100 ms added latency, 1.6 Mbps download and 0.75 Mbps upload. The table reports median LCP and maximum observed CLS sum during the initial navigation window.
+
+| Region | Desktop median LCP | Mobile median LCP | Desktop max CLS | Mobile max CLS | Mobile max long task |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gujarat | 140 ms | 1,016 ms | 0.000171 | 0.000126 | 252 ms |
+| Maharashtra | 136 ms | 960 ms | 0.000242 | 0.000392 | 220 ms |
+| Goa | 132 ms | 1,052 ms | 0.000167 | 0.000107 | 272 ms |
+| Madhya Pradesh | 136 ms | 1,020 ms | 0.000178 | 0.000162 | 272 ms |
+| Chhattisgarh | 120 ms | 960 ms | 0.000244 | 0.000151 | 252 ms |
+| Dadra and Nagar Haveli and Daman and Diu | 132 ms | 988 ms | 0.000096 | 0.000169 | 251 ms |
+
+All six met the mobile median LCP target of 2.5 seconds and the maximum CLS target of 0.1. All samples returned HTTP 200 with zero measured horizontal overflow or uncaught page errors. The 12 axe scans of the regional chapter area found zero violations in the selected heading-order, image-alt, link-name, duplicate-ID-ARIA and landmark rules. One new chapter-photo request was observed per region during the initial window. Twelve fully decoded desktop and mobile chapter captures and the raw metrics are in `.cache/phase9-10-west-central-owner-review/`.
+
+### Production release checks
+
+TypeScript and all four automated unit suites passed. ESLint passed with the inherited native-image warning in the private hero lab. The production build generated 49/49 pages and ran the image, fact and publication audits with zero errors. Credits synchronization in dry-run mode reported all 325 images cleared and unchanged, with no missing references. `git diff --check` passed.
+
+The final production build passed all 63 Playwright tests, including the nine established viewport sweeps and the six new regional entries at 1440, 390 and 320 CSS px. The regional regression scrolled to and decoded all 58 distinct plates at each width, checked source dates and sample credits, and kept six matched draft destinations inaccessible. The existing homepage, Five Treasures, Living Atlas, Explore, destination and navigation checks also passed. Final logs are `.cache/west-central-final-build.log` and `.cache/west-central-final-e2e.log`. The new batch remains unstaged on `main` with unrelated working-tree changes preserved.
+
+### Outstanding review limitations
+
+The timing is local Chromium lab evidence. Field performance, physical devices, manual screen readers, extended memory testing and an independent clean installation remain open. The local production build uses the owner-provisioned Switzer font. The 33 draft destinations remain isolated. The owner approved the six entries and authorized their scoped local checkpoint. Next.js security clearance is still required for public deployment.
+
 The three published destination routes and 33 drafts remain in their existing states. Madurai, Hampi, Araku Valley, Hyderabad and Puducherry were checked as unavailable destination routes where applicable. Draft readiness and approval require separate source, practical access, photography and publication review. The approved regional layout, motion and other production experiences require no changes for the batch.
 
 ### Final production validation

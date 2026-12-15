@@ -281,3 +281,45 @@ test('Northern Plains entries render cited chapters, decoded photos, Credits and
     await expect(page.getByRole('link', { name: photographer, exact: true }).first()).toBeVisible();
   }
 });
+
+test('Western and Central entries preserve distinct decoded regional images and draft isolation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const cases = [
+    { slug: 'gujarat', chapters: 9, photos: 9, claimId: 'gujarat-bombay-reorganisation', draft: 'kutch' },
+    { slug: 'maharashtra', chapters: 11, photos: 9, claimId: 'maharashtra-state-formation', draft: 'ajanta-ellora' },
+    { slug: 'goa', chapters: 12, photos: 10, claimId: 'goa-1987-statehood', draft: 'old-goa' },
+    { slug: 'madhya-pradesh', chapters: 11, photos: 10, claimId: 'mp-1956-2000-borders', draft: 'khajuraho' },
+    { slug: 'chhattisgarh', chapters: 11, photos: 10, claimId: 'cg-statehood', draft: 'chitrakote-falls' },
+    { slug: 'dadra-and-nagar-haveli-and-daman-and-diu', chapters: 12, photos: 10, claimId: 'ddd-2020-merger', draft: 'diu' },
+  ];
+
+  for (const entry of cases) {
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await page.goto(`/states/${entry.slug}`))?.status()).toBe(200);
+      const knowledge = page.getByRole('region', { name: 'Regional knowledge' });
+      await expect(knowledge.getByRole('heading', { level: 3 })).toHaveCount(entry.chapters);
+      const identity = knowledge.locator(`#${entry.claimId}`).locator('..');
+      await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
+      await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+      const photos = knowledge.getByRole('img');
+      await expect(photos).toHaveCount(entry.photos);
+      const sources = new Set<string>();
+      for (const photo of await photos.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        sources.add(await photo.evaluate(async (element: HTMLImageElement) => {
+          await element.decode();
+          const request = new URL(element.currentSrc);
+          return request.searchParams.get('url') ?? request.pathname;
+        }));
+      }
+      expect(sources.size).toBe(entry.photos);
+      expect(sources.size).toBeGreaterThanOrEqual(9);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    }
+    expect((await page.request.get(`/destinations/${entry.draft}`)).status()).toBe(404);
+  }
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="System_of_reservoirs_and_canals_found_at_Dholavira"]')).toHaveText('Bhajish Bharathan');
+  await expect(page.locator('a[href*="Vanakbara_Port"]')).toHaveText('SMarndi');
+});

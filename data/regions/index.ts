@@ -1,13 +1,19 @@
 import { andhraPradesh } from './andhra-pradesh';
 import { bihar } from './bihar';
 import { chandigarh } from './chandigarh';
+import { chhattisgarh } from './chhattisgarh';
+import { dadraAndNagarHaveliAndDamanAndDiu } from './dadra-and-nagar-haveli-and-daman-and-diu';
 import { delhi } from './delhi';
+import { goa } from './goa';
+import { gujarat } from './gujarat';
 import { haryana } from './haryana';
 import { himachalPradesh } from './himachal-pradesh';
 import { jammuAndKashmir } from './jammu-and-kashmir';
 import { kerala } from './kerala';
 import { karnataka } from './karnataka';
 import { ladakh } from './ladakh';
+import { madhyaPradesh } from './madhya-pradesh';
+import { maharashtra } from './maharashtra';
 import { puducherry } from './puducherry';
 import { punjab } from './punjab';
 import { rajasthan } from './rajasthan';
@@ -35,4 +41,10 @@ export const regionalEntries: Partial<Record<string, RegionalEntry>> = {
   'uttar-pradesh': uttarPradesh,
   bihar,
   rajasthan,
+  gujarat,
+  maharashtra,
+  goa,
+  'madhya-pradesh': madhyaPradesh,
+  chhattisgarh,
+  'dadra-and-nagar-haveli-and-daman-and-diu': dadraAndNagarHaveliAndDamanAndDiu,
 };

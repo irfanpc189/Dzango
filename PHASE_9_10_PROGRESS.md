@@ -10,14 +10,14 @@ South India (Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry) is se
 | Himalayan North 2 | Jammu and Kashmir | Ready for owner review. Twelve chapters, 16 sourced records and ten cleared photographs (`+6` photos; mobile CLS `0.000189`). All 60 Playwright tests passed |
 | Himalayan North 3 | Himachal Pradesh | Ready for owner review. Eleven chapters, 17 sourced records and nine cleared photographs (`+5` photos; mobile CLS `0.000189`). All 60 Playwright tests passed |
 | Himalayan North 4 | Uttarakhand | Ready for owner review. Eleven chapters, 17 sourced records and nine cleared photographs (`+5` photos). All 60 Playwright tests passed |
-| Northern Plains | Punjab, Chandigarh, Haryana, Delhi, Uttar Pradesh, Bihar, Rajasthan | Owner approved. 122 sourced records, 67 cleared photographs, 62/62 Playwright and 49/49 production pages. Punjab mobile CLS dropped to 0.000121 |
-| Western and central states | Chhattisgarh, Goa, Gujarat, Madhya Pradesh, Maharashtra | Existing records only; encyclopedia research pending |
+| Northern Plains | Punjab, Chandigarh, Haryana, Delhi, Uttar Pradesh, Bihar, Rajasthan | Owner approved and checkpointed at `5e8e276`. 122 sourced records, 67 cleared photographs, 62/62 Playwright and 49/49 production pages. Punjab mobile CLS dropped to 0.000121 |
+| Western and Central India | Gujarat, Maharashtra, Goa, Madhya Pradesh, Chhattisgarh, Dadra and Nagar Haveli and Daman and Diu | Owner approved. 66 chapters, 90 sourced records, 58 cleared photographs, 63/63 Playwright and 49/49 production pages. All six met both lab performance targets |
 | Plains & Northern states | Jharkhand | Existing records only; encyclopedia research pending |
 | Eastern states | Odisha, West Bengal | Existing records only; encyclopedia research pending |
 | Northeastern states | Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura | Existing records only; encyclopedia research pending |
-| Remaining union territories | Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, Lakshadweep | Existing records only; encyclopedia research pending |
+| Remaining union territories | Andaman and Nicobar Islands, Lakshadweep | Existing records only; encyclopedia research pending |
 
-**Thirteen regions have explicit owner approval and 17 of 36 are integrated.** “Existing records only” refers to encyclopedia coverage. The homepage retains its existing Atlas grouping, which includes Punjab and Chandigarh with the Himalayan North.
+**Nineteen regions have explicit owner approval and 23 of 36 are integrated.** “Existing records only” refers to encyclopedia coverage. The homepage retains its existing Atlas grouping, which includes Punjab and Chandigarh with the Himalayan North.
 
 The [Kerala quality review](PHASE_9_10_KERALA_QUALITY_REVIEW.md) replaces the incomplete review screenshots with fully decoded captures. It records the Pattanam capture-timing diagnosis, scroll verification, editorial observations and remaining gaps across all 14 substantive categories.
 
@@ -46,4 +46,6 @@ The coastal fishing pass added the 2016 census, the Chellanam dried-fish case an
 
 The South India photography enrichment and Himalayan North entries are secured at `2b72f1134eaef0665abdf188345b634a2a78327c`. The [Himalayan North review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#himalayan-north-owner-review) records the 377-fact, 200-photo checkpoint and its 60 passing browser tests.
 
-The owner approved the Northern Plains content, attribution, fallback correction and regression coverage. Its scoped checkpoint on `main` is titled `feat: expand Northern Plains encyclopedia coverage`. Current audits count 499 facts and 267 cleared photographs. The catalogue remains at three published destinations and 33 drafts. See the [Northern Plains review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#northern-plains-owner-review) for counts, photographic provenance and evidence. Manual screen-reader, physical-device and field performance checks and Next.js security clearance remain open. The approved continuation is the Western and Central India batch.
+The owner approved the Northern Plains content, attribution, fallback correction and regression coverage. The scoped checkpoint on `main` is `5e8e2769fa9f16531ec6017baedc776e37bd2867`. That baseline contains 499 facts and 267 cleared photographs. The catalogue remains at three published destinations and 33 drafts. See the [Northern Plains review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#northern-plains-owner-review) for counts, photographic provenance and evidence.
+
+The owner approved Western and Central India and authorized its scoped checkpoint on `main`. The [batch review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#western-and-central-india-owner-review) records scope, source limits, production validation and the desktop and mobile evidence. Eastern India is the approved continuation. Manual screen-reader, physical-device, field performance and Next.js security clearance remain open.
