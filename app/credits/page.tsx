@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getDestination, getVisibleDestinations } from '../../data/destinations';
 import { formatLicense, images } from '../../data/images';
+import { regionalEntries } from '../../data/regions';
+import { getState } from '../../data/states';
 import SiteHeader from '../../components/layout/SiteHeader';
 import SiteFooter from '../../components/layout/SiteFooter';
 import RegistryImage from '../../components/images/RegistryImage';
@@ -18,6 +20,15 @@ export default function CreditsPage() {
   for (const d of visibleDestinations) {
     for (const id of d.images ?? []) visibleImageIds.add(id);
     for (const id of d.gallery ?? []) visibleImageIds.add(id);
+  }
+  const regionalLabels = new Map<string, string>();
+  for (const [slug, entry] of Object.entries(regionalEntries)) {
+    for (const { photograph } of entry?.sections ?? []) {
+      if (photograph && images[photograph.imageId]?.status === 'cleared') {
+        visibleImageIds.add(photograph.imageId);
+        regionalLabels.set(photograph.imageId, getState(slug)?.name ?? slug);
+      }
+    }
   }
   const visibleEntries = Object.entries(images).filter(
     ([id]) => !isProd || visibleImageIds.has(id)
@@ -40,7 +51,7 @@ export default function CreditsPage() {
           <div className="credits-grid">
             {visibleEntries.map(([id, image]) => {
               const dest = image.destinationId ? getDestination(image.destinationId) : undefined;
-              const heading = dest ? dest.title : id.replace(/-/g, ' ');
+              const heading = dest?.title ?? regionalLabels.get(id) ?? id.replace(/-/g, ' ');
               return (
                 <article className="credit-card" key={id}>
                   <div className="credit-image">

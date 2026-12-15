@@ -653,6 +653,36 @@ async function main() {
       assert.equal(dryFetch.rejected.length, 5);
       assert.equal(readImageRegistry(dir).localFiles.length, 0);
 
+      const exactQuery = 'File:Spiti field plate.png';
+      let exactRequests = 0;
+      const exactOptions = {
+        rootDir: dir,
+        contactEmail: 'test@example.invalid',
+        requestsOverride: [{ destinationId: 'spiti-valley', query: exactQuery, count: 1 }],
+        getDestinationFn: () => mockDest,
+        fetchFn: (async (input: string | URL) => {
+          const params = new URL(input).searchParams;
+          assert.equal(params.get('titles'), exactQuery);
+          assert.equal(params.has('generator'), false);
+          exactRequests += 1;
+          return new Response(JSON.stringify({ error: { code: 'cirrussearch-too-busy-error' } }));
+        }) as typeof fetch,
+        skipRateLimitDelay: true,
+        dryRun: true,
+      };
+      const failedExact = await fetchCommonsImages(exactOptions);
+      assert.equal(failedExact.rejected[0]?.rule, 'Commons API error: cirrussearch-too-busy-error');
+      await fetchCommonsImages(exactOptions);
+      assert.equal(exactRequests, 2, 'An HTTP 200 API error must not be cached');
+
+      const regionalFetch = await fetchCommonsImages({
+        ...exactOptions,
+        requestsOverride: [{ regionSlug: 'kerala', query: 'File:Kerala field plate.png', count: 1 }],
+        fetchFn: mockFetch,
+      });
+      assert.equal(regionalFetch.fetched.length, 1);
+      assert.match(regionalFetch.fetched[0], /^kerala-/);
+
       // Clear cache before real run and test real fetch commit
       fs.rmSync(path.join(dir, '.cache'), { recursive: true, force: true });
       const realFetch = await fetchCommonsImages({

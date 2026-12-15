@@ -134,7 +134,8 @@
   padding-top: 28px;
   border-top: 1px solid var(--line);
 }
-.state-empty p:not(.eyebrow) {
+.state-empty p:not(.eyebrow),
+.state-facts [data-regional-claim] p {
   max-width: 54ch;
   font-size: 16px;
   line-height: 1.6;

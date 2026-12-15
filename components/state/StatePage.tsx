@@ -4,6 +4,7 @@ import { type Destination, getDestination } from '../../data/destinations';
 import RegistryImage from '../images/RegistryImage';
 import ImageCreditLine from '../images/ImageCreditLine';
 import { formatLicense, getImage } from '../../data/images';
+import { regionalEntries } from '../../data/regions';
 import SiteHeader from '../layout/SiteHeader';
 import SiteFooter from '../layout/SiteFooter';
 
@@ -17,6 +18,7 @@ export default function StatePage({ state }: { state: StateRecord }) {
   const explicitHero = candidate?.status === 'cleared' ? candidate : null;
   const fallbackHeroDest = destinations.find((d) => d.images?.[0] && getImage(d.images[0])?.status === 'cleared');
   const heroPhoto = explicitHero ?? (fallbackHeroDest?.images?.[0] ? getImage(fallbackHeroDest.images[0]) : null);
+  const regionalEntry = regionalEntries[state.slug];
   const stateIndex = states.findIndex((candidate) => candidate.slug === state.slug);
   const previousState = states[(stateIndex - 1 + states.length) % states.length];
   const nextState = states[(stateIndex + 1) % states.length];
@@ -109,6 +111,55 @@ export default function StatePage({ state }: { state: StateRecord }) {
             <p>{state.facts.bestSeason?.value}</p>
           </section>
         ) : null}
+        {regionalEntry && (
+          <section className="state-facts" aria-labelledby="regional-knowledge">
+            <h2 id="regional-knowledge">Regional knowledge</h2>
+            {regionalEntry.sections.map(({ id, title, claims, photograph }) => {
+              const image = photograph ? getImage(photograph.imageId) : undefined;
+              const displayWidth = photograph && photograph.width < photograph.height ? 420 : 640;
+              return (
+                <section className="state-facts" key={id} aria-labelledby={id}>
+                  <h3 id={id}>{title}</h3>
+                  {claims.map(claim => (
+                    <div data-regional-claim key={claim.id}>
+                      <p id={claim.id}>{claim.value}</p>
+                      <p>
+                        <small>Sources: {claim.sources.map((source, index) => (
+                          <span key={source.url}>
+                            {index > 0 && ' · '}
+                            <a href={source.url}><u>{source.label}</u></a>
+                          </span>
+                        ))}{' · Verified '}
+                          <time dateTime={claim.lastVerified}>
+                            {new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' })
+                              .format(new Date(claim.lastVerified))}
+                          </time>
+                        </small>
+                      </p>
+                    </div>
+                  ))}
+                  {photograph && image?.status === 'cleared' && (
+                    <figure className="state-hero-figure">
+                      <RegistryImage
+                        src={image.file}
+                        alt={image.alt}
+                        width={photograph.width}
+                        height={photograph.height}
+                        loading="lazy"
+                        sizes={`(max-width: ${Math.ceil(displayWidth / 0.9)}px) 90vw, ${displayWidth}px`}
+                        style={{ width: `min(100%, ${displayWidth}px)`, height: 'auto' }}
+                      />
+                      <figcaption>
+                        {photograph.caption}{' '}
+                        <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
+                      </figcaption>
+                    </figure>
+                  )}
+                </section>
+              );
+            })}
+          </section>
+        )}
         <nav className="state-continue" aria-label="Continue regional discovery">
           <Link href={`/states/${previousState.slug}`}><span>Previous region</span><strong>{previousState.name}</strong><i aria-hidden="true">←</i></Link>
           <Link href="/states" className="state-continue-index"><span>Regional index</span><strong>All 36 records</strong><i aria-hidden="true">↗</i></Link>

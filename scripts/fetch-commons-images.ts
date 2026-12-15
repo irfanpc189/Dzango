@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { type Destination, getDestination } from '../data/destinations';
+import { getState } from '../data/states';
 import { parseCsvTable, serializeCsv } from './lib/csv';
 import { atomicWriteFileSync, type Eol } from './lib/fs-safe';
 import {
@@ -20,7 +21,10 @@ import {
 } from './lib/image-registry';
 import { formatToExtension, validateImageBuffer } from './lib/image-validation';
 
-export type FetchRequest = { destinationId: string; query: string; count: number };
+export type FetchRequest = { query: string; count: number } & (
+  | { destinationId: string; regionSlug?: never }
+  | { regionSlug: string; destinationId?: never }
+);
 type Page = { title: string; pageid: number; index?: number; imageinfo?: Array<Record<string, unknown>> };
 export type RejectedFetch = { query: string; title: string; rule: string };
 
@@ -72,6 +76,8 @@ export function formatFetchCommonsHelp(): string {
     '      --max-requests <n>     Maximum Wikimedia HTTP requests allowed (1-200, default: 30)',
     '',
     'Notes:',
+    '  Use either destinationId or regionSlug in each JSON request.',
+    '  Prefix a request query with File: to resolve one exact Commons file title.',
     '  COMMONS_CONTACT_EMAIL must be configured in the environment or .env.local before fetching.',
     '',
   ].join('\n');
@@ -374,7 +380,7 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
           if (contentLength !== undefined && buf.length !== contentLength) {
             lastError = `Incomplete response: expected ${contentLength} bytes, got ${buf.length}`;
           } else {
-            if (kind === 'json') {
+            if (kind === 'json' && !JSON.parse(buf.toString('utf8')).error) {
               atomicWriteFileSync(cachePath, buf);
             }
             return { bytes: buf, contentLength, cachePath };
@@ -404,19 +410,31 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
     for (const request of requests.filter(
       (item) => (!only || item.query === only) && (!destinationFilter || item.destinationId === destinationFilter)
     )) {
-      const destination = resolveDestination(request.destinationId);
-      if (!destination) {
+      if (Boolean(request.destinationId) === Boolean(request.regionSlug)) {
+        throw new Error('An image request must have exactly one destinationId or regionSlug');
+      }
+      const destination = request.destinationId ? resolveDestination(request.destinationId) : undefined;
+      if (request.destinationId && !destination) {
         throw new Error(`Unknown destinationId "${request.destinationId}" in image requests`);
       }
+      const region = request.regionSlug ? getState(request.regionSlug) : undefined;
+      const stateSlug = destination?.state ?? region?.slug;
+      if (!stateSlug) throw new Error(`Unknown regionSlug "${request.regionSlug}" in image requests`);
 
       const api = new URL('https://commons.wikimedia.org/w/api.php');
+      const exactTitle = /^File:.+/i.test(request.query);
+      if (exactTitle && request.count !== 1) {
+        throw new Error('A File: request must have count 1');
+      }
       api.search = new URLSearchParams({
         action: 'query',
         format: 'json',
-        generator: 'search',
-        gsrsearch: request.query,
-        gsrnamespace: '6',
-        gsrlimit: String(Math.max(request.count * 4, 12)),
+        ...(exactTitle ? { titles: request.query } : {
+          generator: 'search',
+          gsrsearch: request.query,
+          gsrnamespace: '6',
+          gsrlimit: String(Math.max(request.count * 4, 12)),
+        }),
         prop: 'imageinfo',
         iiprop: 'url|extmetadata|size|mime',
         iiurlwidth: '2400',
@@ -426,7 +444,12 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
       if (!apiResult) continue;
       const data = JSON.parse(apiResult.bytes.toString('utf8')) as {
         query?: { pages?: Record<string, Page> };
+        error?: { code?: string };
       };
+      if (data.error) {
+        rejected.push({ query: request.query, title: request.query, rule: `Commons API error: ${data.error.code ?? 'unknown'}` });
+        continue;
+      }
       let accepted = 0;
 
       const orderedPages = Object.values(data.query?.pages ?? {}).sort(
@@ -525,10 +548,10 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
 
         const fileSlug = slug(page.title.replace(/^File:/i, ''));
         const fileName =
-          destination.state === destination.id
+          !destination || stateSlug === destination.id
             ? `${fileSlug}-${page.pageid}${validatedDownload.ext}`
             : `${destination.id}-${fileSlug}-${page.pageid}${validatedDownload.ext}`;
-        const relative = `${destination.state}/${fileName}`;
+        const relative = `${stateSlug}/${fileName}`;
         const id = slugImageFile(relative);
 
         if (!id || nextSlugs.has(id)) {
@@ -549,7 +572,7 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
         nextSlugs.add(id);
         existingSources.add(source);
         nextOverrides.set(id, {
-          destinationId: destination.id,
+          ...(destination ? { destinationId: destination.id } : {}),
           alt: description.slice(0, 240),
           creator,
           license: lic[0],
@@ -563,7 +586,7 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
           csvRows.push({
             id,
             file: `/destination/${relative}`,
-            destinationId: destination.id,
+            destinationId: destination?.id ?? '',
             guessed_source: '',
             guessed_creator: '',
             guessed_source_url: '',
@@ -590,6 +613,8 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
       }
     }
 
+    if (fetched.length === 0) return { fetched, rejected, dryRun, writtenFiles, requestsMade };
+
     const nextRegistryContent = renderImageRegistrySource(parsedRegistry, nextLocalFiles, nextOverrides);
     validateImageRegistryCandidate(nextRegistryContent, registryPath);
 
@@ -600,7 +625,7 @@ export async function fetchCommonsImages(options?: FetchCommonsOptions): Promise
       trailingNewline: true,
     });
 
-    if (!dryRun && fetched.length > 0) {
+    if (!dryRun) {
       writeRegistry(nextRegistryContent, root);
       if (originalCsvExists || sortedCsvRows.length > 0) {
         writeCsv(csvPath, nextCsvContent);

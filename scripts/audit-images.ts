@@ -4,6 +4,7 @@ import ts from 'typescript';
 import { type Destination, destinations } from '../data/destinations';
 import { imageLicenses, type ImageRecord, images, localFiles } from '../data/images';
 import { type StateRecord, states } from '../data/states';
+import { regionalEntries } from '../data/regions';
 import { parseCsvTable } from './lib/csv';
 import {
   isLicenseUrlMatchingType,
@@ -353,6 +354,19 @@ export function runImageAudit(options?: ImageAuditOptions): ImageAuditResult {
   }
 
   for (const state of activeStates) {
+    for (const { photograph } of regionalEntries[state.slug]?.sections ?? []) {
+      if (!photograph) continue;
+      referenced.add(photograph.imageId);
+      const record = activeImages[photograph.imageId];
+      const linkedDestination = record?.destinationId ? destinationById.get(record.destinationId) : undefined;
+      if (!record || record.status !== 'cleared' || record.illustrative || record.license === 'ai-generated'
+        || !record.file.startsWith(`/destination/${state.slug}/`)
+        || (record.destinationId && (!linkedDestination || linkedDestination.state !== state.slug || linkedDestination.status !== 'published'))
+        || ![photograph.width, photograph.height].every(size => Number.isInteger(size) && size > 0)
+        || !photograph.caption.trim()) {
+        errors.push(`state ${state.slug}: invalid regional photograph "${photograph.imageId}"`);
+      }
+    }
     if (!state.heroImage) continue;
     referenced.add(state.heroImage);
     const record = activeImages[state.heroImage];
