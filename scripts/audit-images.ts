@@ -76,6 +76,7 @@ export type ImageAuditOptions = {
   localFilesOverride?: readonly string[];
   destinationsOverride?: Destination[];
   statesOverride?: StateRecord[];
+  regionalEntriesOverride?: typeof regionalEntries;
   checkCsv?: boolean;
 };
 
@@ -93,6 +94,7 @@ export function runImageAudit(options?: ImageAuditOptions): ImageAuditResult {
   const activeLocalFiles = options?.localFilesOverride ?? localFiles;
   const activeDestinations = options?.destinationsOverride ?? destinations;
   const activeStates = options?.statesOverride ?? states;
+  const activeRegionalEntries = options?.regionalEntriesOverride ?? (options?.statesOverride ? {} : regionalEntries);
   const shouldCheckCsv = options?.checkCsv ?? true;
 
   const errors: string[] = [];
@@ -354,7 +356,7 @@ export function runImageAudit(options?: ImageAuditOptions): ImageAuditResult {
   }
 
   for (const state of activeStates) {
-    for (const { photograph } of regionalEntries[state.slug]?.sections ?? []) {
+    for (const { photograph } of activeRegionalEntries[state.slug]?.sections ?? []) {
       if (!photograph) continue;
       referenced.add(photograph.imageId);
       const record = activeImages[photograph.imageId];

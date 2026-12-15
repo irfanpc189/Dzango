@@ -5,19 +5,19 @@ South India (Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry) is se
 | Batch | Regions | Status |
 | --- | --- | --- |
 | Reference | Kerala | Owner approved. Nine chapters, 27 sourced records and nine photographs (`41b7af1`) |
-| South India expansion + photography enrichment | Tamil Nadu (9 photos), Karnataka (9), Andhra Pradesh (9), Telangana (10), Puducherry (9) | Ready for owner review (`0536313` base + uncommitted +29 photography enrichment). All 60 Playwright tests passed |
+| South India expansion + photography enrichment | Tamil Nadu (9 photos), Karnataka (9), Andhra Pradesh (9), Telangana (10), Puducherry (9) | Base checkpoint `0536313`, photography enrichment in `2b72f11`. All 60 Playwright tests passed at the enrichment boundary |
 | Himalayan North 1 | Ladakh | Ready for owner review. Eleven chapters, 18 sourced records and nine cleared photographs (`+5` photos). All 60 Playwright tests passed |
 | Himalayan North 2 | Jammu and Kashmir | Ready for owner review. Twelve chapters, 16 sourced records and ten cleared photographs (`+6` photos; mobile CLS `0.000189`). All 60 Playwright tests passed |
 | Himalayan North 3 | Himachal Pradesh | Ready for owner review. Eleven chapters, 17 sourced records and nine cleared photographs (`+5` photos; mobile CLS `0.000189`). All 60 Playwright tests passed |
 | Himalayan North 4 | Uttarakhand | Ready for owner review. Eleven chapters, 17 sourced records and nine cleared photographs (`+5` photos). All 60 Playwright tests passed |
-| Himalayan North (Atlas plains/UT remaining) | Punjab, Chandigarh | Paired with mountain states in homepage Regional Atlas `"Himalayan North"` group; encyclopedia research pending |
-| Western and central states | Chhattisgarh, Goa, Gujarat, Madhya Pradesh, Maharashtra, Rajasthan | Existing records only; encyclopedia research pending |
-| Plains & Northern states | Haryana, Uttar Pradesh, Bihar, Jharkhand | Existing records only; encyclopedia research pending |
+| Northern Plains | Punjab, Chandigarh, Haryana, Delhi, Uttar Pradesh, Bihar, Rajasthan | Owner approved. 122 sourced records, 67 cleared photographs, 62/62 Playwright and 49/49 production pages. Punjab mobile CLS dropped to 0.000121 |
+| Western and central states | Chhattisgarh, Goa, Gujarat, Madhya Pradesh, Maharashtra | Existing records only; encyclopedia research pending |
+| Plains & Northern states | Jharkhand | Existing records only; encyclopedia research pending |
 | Eastern states | Odisha, West Bengal | Existing records only; encyclopedia research pending |
 | Northeastern states | Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura | Existing records only; encyclopedia research pending |
-| Remaining union territories | Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, Delhi, Lakshadweep | Existing records only; encyclopedia research pending |
+| Remaining union territories | Andaman and Nicobar Islands, Dadra and Nagar Haveli and Daman and Diu, Lakshadweep | Existing records only; encyclopedia research pending |
 
-**Owner-approved regions for Phase 9 + 10: 6 of 36** (10 of 36 integrated including 4 Himalayan North entries awaiting review). “Existing records only” refers to the encyclopedia rollout and includes regions that already have destination storytelling and verified material. Note: In the homepage Regional Atlas UI (`app/page.tsx`), `"Himalayan North"` displays Ladakh, Jammu and Kashmir, Himachal Pradesh, Uttarakhand, Punjab and Chandigarh together; `Punjab` and `Chandigarh` remain queued with the northern plains/UT research pass without altering UI grouping.
+**Thirteen regions have explicit owner approval and 17 of 36 are integrated.** “Existing records only” refers to encyclopedia coverage. The homepage retains its existing Atlas grouping, which includes Punjab and Chandigarh with the Himalayan North.
 
 The [Kerala quality review](PHASE_9_10_KERALA_QUALITY_REVIEW.md) replaces the incomplete review screenshots with fully decoded captures. It records the Pattanam capture-timing diagnosis, scroll verification, editorial observations and remaining gaps across all 14 substantive categories.
 
@@ -44,4 +44,6 @@ The six-photo reference uses one reused photograph and five newly cleared images
 
 The coastal fishing pass added the 2016 census, the Chellanam dried-fish case and a credited Kovalam photograph. The batch follow-up recovered and verified the full-resolution original, retaining the disclosed derivative used on the website. It also added photographs of the Pattanam Excavation Museum and Wayanad tea growing. [Owner-review evidence](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#kerala-owner-review-candidate)
 
-The South India photography enrichment and the Himalayan North batch (`ladakh` 9 photos, `jammu-and-kashmir` 10, `himachal-pradesh` 9, `uttarakhand` 9) are in the working tree awaiting owner review. The [Himalayan North review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#himalayan-north-owner-review) lists sources, cleared originals under `_originals/phase9-10/`, resolved mobile CLS metrics (`.cache/phase9-10-north-owner-review/metrics.json`, 24 runs, 8 screenshots, `0` targeted axe violations), and final `60/60` Playwright validation (`.cache/phase9-10-north-enrich-e2e.log`). Site audits hold **377 audited facts** and **200 cleared photographs** (`0` errors). **Exact next action:** Owner review of both photography enrichment passes and mobile CLS fix before creating batch checkpoints; do not push or start the subsequent regional batch yet. Manual screen-reader, physical-device, field performance checks and Next.js security clearance remain open. The catalogue preserves three published destinations and 33 drafts.
+The South India photography enrichment and Himalayan North entries are secured at `2b72f1134eaef0665abdf188345b634a2a78327c`. The [Himalayan North review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#himalayan-north-owner-review) records the 377-fact, 200-photo checkpoint and its 60 passing browser tests.
+
+The owner approved the Northern Plains content, attribution, fallback correction and regression coverage. Its scoped checkpoint on `main` is titled `feat: expand Northern Plains encyclopedia coverage`. Current audits count 499 facts and 267 cleared photographs. The catalogue remains at three published destinations and 33 drafts. See the [Northern Plains review](PHASE_9_10_ENCYCLOPEDIA_REVIEW.md#northern-plains-owner-review) for counts, photographic provenance and evidence. Manual screen-reader, physical-device and field performance checks and Next.js security clearance remain open. The approved continuation is the Western and Central India batch.

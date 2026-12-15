@@ -267,6 +267,56 @@ Three cold Chrome runs per region and device (`1440×900` desktop; throttled Pix
 - `npx tsc --noEmit`, `npm run lint` (`0` errors, `1` pre-existing lab `<img>` warning), `npm test`, `npm run audit:images` (`200` cleared), `npm run audit:facts` (`377` facts, `0` errors), `npm run audit:publish` (`3` published, `0` errors), `npm run credits:sync -- --dry-run` (`200` unchanged), `npm run build` (`49/49` static pages), and `git diff --check` all pass.
 - Complete Playwright production suite: **`60/60` passed** (`1.3m`, `.cache/phase9-10-north-enrich-e2e.log`).
 
+The Himalayan North and southern photography enrichment subsequently became checkpoint `2b72f1134eaef0665abdf188345b634a2a78327c` on `main`.
+
+## Northern Plains owner review
+
+The existing seven regional entries were preserved. They add 74 chapters, 122 claim-level records and 67 distinct cleared photographs to the 377-fact, 200-photo checkpoint. All 14 substantive categories are represented in each entry. Source links and verification dates belong to individual claims. Historic census references are identified as 2011 data. The expanded encyclopedia now has 17 entries, 499 audited facts and 267 cleared photographs site-wide.
+
+| Region | Chapters | Sourced records | Cleared photos | Examples from the regional entry |
+| --- | ---: | ---: | ---: | --- |
+| Punjab | 11 | 15 | 10 | Sutlej wetlands, canal agriculture, Patiala, Phulkari and Punjabi kitchens |
+| Chandigarh | 10 | 16 | 9 | Capitol Complex, modernist public institutions, civic spaces and Sukhna |
+| Haryana | 10 | 18 | 9 | Shivalik hills, Sultanpur, Rakhigarhi, water architecture and agriculture |
+| Delhi | 10 | 18 | 9 | Ridge and Yamuna, Mehrauli, fortifications, gardens, stepwells and city kitchens |
+| Uttar Pradesh | 11 | 18 | 10 | Awadh, Braj, Bundelkhand and Purvanchal through architecture, crafts and river landscapes |
+| Bihar | 11 | 18 | 10 | Vaishali, Barabar, Nalanda, Vikramshila, river traditions, painting and wetlands |
+| Rajasthan | 11 | 19 | 10 | Thar, Aravalli, Keoladeo, stepwells, hill forts, Kalbelia and regional kitchens |
+
+Each displayed count includes only regional chapter photographs. All 67 original files are present under `_originals/phase9-10/`, with unique original hashes within each region. The web assets and credits ledger retain creator, licence, source, geographic association, dimensions, alt text and derivative disclosure. The new batch includes 54 CC BY-SA, nine CC BY, three public-domain and one CC0 record. Site-wide distribution is 209 CC BY-SA, 50 CC BY, four public-domain and four CC0. The contact sheets `.cache/plains-contact-1.jpg` and `.cache/plains-contact-2.jpg` preserve the acquisition review evidence. The Northern Plains browser regression checks the exact number of different images, with a floor of nine for each region, and requires decoding after scrolling.
+
+Editorial depth still varies. Historical district language tables, community-authored accounts, everyday work and cuisine, and current access details merit further coverage. The batch keeps three destination routes published and 33 drafts isolated. Naming a place in an encyclopedia chapter leaves its destination publication status unchanged.
+
+### Punjab CLS diagnosis and correction
+
+The pre-edit production build recorded Punjab CLS of 0.129661 in all three throttled mobile samples. A separate trace showed that the default next/font Arial fallback widened glyphs by 1.38%. The Punjab destination-coverage sentence wrapped onto two lines until Switzer loaded. The coverage panel then shrank by 25.60 CSS px and moved the action controls and regional knowledge section up. The dominant shift contributed 0.129583. The hero and overview retained their measured dimensions. Delaying the font requests postponed the same shift. Blocking them kept the panel at its two-line height throughout the observation. The wordmark swap contributed a separate 0.000078.
+
+Temporary CSS response experiments compared four fallback width scales. Unscaled Arial gave Punjab the same 219.03 px panel height before and after Switzer loaded and used the smallest change from the original width scale among the four tested values. The final source keeps one fallback declaration with Switzer’s vertical metrics and removes the duplicate declarations at tablet and mobile sizes. Switzer’s font file, loaded typography, display policy and preload remain unchanged. The new font-delay regression releases web fonts only after capturing fallback geometry. The original font edits are hash-verified in `.cache/northern-plains-interrupted-font/`, and the causal traces are in `.cache/northern-cls-baseline.json` and `.cache/northern-cls-fallbacks.json`.
+
+### Production validation
+
+The final production build type-checked and generated 49/49 pages. All 62 Playwright tests passed, including the nine-viewport responsive sweep, the delayed-font regression, all seven regional entries at 1440, 390 and 320 CSS px, and the existing homepage, Five Treasures, Explore, Living Atlas, destination and navigation checks. The unit suite passed. ESLint had zero errors and one inherited native image warning in the private hero lab. The image, fact and publication audits reported zero errors, and the credits sync found 267 cleared, unchanged records and zero missing references. The separately reported 55 unreferenced quarantine candidates are outside this batch and were left in place. `git diff --check` passed. Build and browser logs are `.cache/northern-plains-final-build.log` and `.cache/northern-plains-final-e2e.log`.
+
+### Matched performance and owner evidence
+
+The final production profile uses three fresh Chrome contexts per region and device, for 42 runs. Desktop is 1440 × 900. Mobile emulates Pixel 7 with fourfold CPU throttling, 1.6 Mbps down, 0.75 Mbps up and 100 ms added latency. Navigation and initial paint were observed through 950 ms after the load event. The table gives medians for LCP and maximum observed layout-shift sums. Full results and 14 desktop and mobile screenshots are in `.cache/phase9-10-plains-final-owner-review/`. The comparison uses the retained pre-edit profile in `.cache/phase9-10-plains-owner-review/metrics.json`.
+
+| Region | Desktop median LCP | Mobile median LCP before → after | Mobile max CLS before → after | Max mobile long task after |
+| --- | ---: | ---: | ---: | ---: |
+| Punjab | 168 ms | 1,104 → 956 ms | 0.129661 → 0.000121 | 227 ms |
+| Chandigarh | 132 ms | 1,104 → 992 ms | 0.013558 → 0.016183 | 239 ms |
+| Haryana | 128 ms | 1,112 → 1,084 ms | 0.000139 → 0.000127 | 301 ms |
+| Delhi | 132 ms | 972 → 1,096 ms | 0.000122 → 0.000113 | 294 ms |
+| Uttar Pradesh | 120 ms | 992 → 984 ms | 0.000174 → 0.000155 | 259 ms |
+| Bihar | 104 ms | 992 → 972 ms | 0.001455 → 0.001455 | 240 ms |
+| Rajasthan | 128 ms | 976 → 984 ms | 0.000151 → 0.000136 | 250 ms |
+
+All navigation responses were HTTP 200. The samples recorded zero horizontal overflow and zero uncaught page errors. The regional chapter-area axe checks reported zero violations in the selected rules for heading order, image alt, link names, duplicate ARIA IDs and landmarks. The initial observation saw one new chapter photograph requested per route. All 14 fully loaded chapter screenshots were pixel-identical to their pre-edit counterparts. Chandigarh’s remaining mobile shift was below 0.02. Delhi’s three-sample median was 124 ms higher than the prior run and remained within the batch’s observed mobile range.
+
+### Review limitations
+
+Throttled Chrome is a local lab measurement. Field performance, physical devices, manual screen-reader testing, extended memory soak and an independent clean installation remain open. The local preview uses the owner-provisioned Switzer font. Public deployment remains blocked pending Next.js security clearance. The owner approved the Northern Plains results and authorized a scoped local checkpoint.
+
 The three published destination routes and 33 drafts remain in their existing states. Madurai, Hampi, Araku Valley, Hyderabad and Puducherry were checked as unavailable destination routes where applicable. Draft readiness and approval require separate source, practical access, photography and publication review. The approved regional layout, motion and other production experiences require no changes for the batch.
 
 ### Final production validation

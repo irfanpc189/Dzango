@@ -198,3 +198,86 @@ test('Himalayan North entries render cited chapters, decoded photos, Credits and
     await expect(page.getByRole('link', { name: photographer, exact: true }).first()).toBeVisible();
   }
 });
+
+test('Punjab coverage keeps its geometry when delayed web fonts replace the fallback', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 839 });
+  let releaseFonts!: () => void;
+  const fontGate = new Promise<void>(resolve => { releaseFonts = resolve; });
+  await page.route(/\.woff2(?:\?|$)/, async route => {
+    await fontGate;
+    await route.continue();
+  });
+
+  const coverage = page.locator('.state-empty');
+  try {
+    expect((await page.goto('/states/punjab', { waitUntil: 'domcontentloaded' }))?.status()).toBe(200);
+    await expect(coverage).toBeVisible();
+    const before = await coverage.boundingBox();
+    expect(before).not.toBeNull();
+    releaseFonts();
+    expect(await page.evaluate(async () => {
+      await document.fonts.ready;
+      return Array.from(document.fonts).some(font => font.family.toLowerCase() === 'switzer' && font.status === 'loaded');
+    })).toBe(true);
+    const after = await coverage.boundingBox();
+    expect(after).not.toBeNull();
+    expect(Math.abs(after!.height - before!.height)).toBeLessThanOrEqual(1);
+  } finally {
+    releaseFonts();
+  }
+});
+
+test('Northern Plains entries render cited chapters, decoded photos, Credits and draft boundaries', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const cases = [
+    { slug: 'punjab', name: 'Punjab', chapters: 11, photos: 10, claimId: '#punjab-1966-reorganisation', expected: '1 November 1966', draftCheck: '/destinations/amritsar' },
+    { slug: 'chandigarh', name: 'Chandigarh', chapters: 10, photos: 9, claimId: '#chandigarh-ut-1966-status', expected: '1 November 1966', draftCheck: '/destinations/rock-garden' },
+    { slug: 'haryana', name: 'Haryana', chapters: 10, photos: 9, claimId: '#haryana-statehood-1966', expected: '1 November 1966', draftCheck: '/destinations/kurukshetra' },
+    { slug: 'delhi', name: 'Delhi', chapters: 10, photos: 9, claimId: '#delhi-nct-constitutional-frame', expected: 'Article 239AA', draftCheck: '/destinations/old-delhi' },
+    { slug: 'uttar-pradesh', name: 'Uttar Pradesh', chapters: 11, photos: 10, claimId: '#up-1950-state-reorganisation', expected: '24 January 1950', draftCheck: '/destinations/varanasi' },
+    { slug: 'bihar', name: 'Bihar', chapters: 11, photos: 10, claimId: '#bihar-1912-to-2000-identity', expected: '22 March 1912', draftCheck: '/destinations/bodh-gaya' },
+    { slug: 'rajasthan', name: 'Rajasthan', chapters: 11, photos: 10, claimId: '#rajasthan-1949-state-formation', expected: '30 March 1949', draftCheck: '/destinations/jaipur' },
+  ];
+
+  for (const entry of cases) {
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await page.goto(`/states/${entry.slug}`))?.status()).toBe(200);
+      await expect(page.getByRole('heading', { level: 1, name: entry.name })).toBeVisible();
+      const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
+      await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(entry.chapters);
+      await expect(chapterArea.locator(entry.claimId)).toContainText(entry.expected);
+      for (const claim of await chapterArea.locator('[data-regional-claim]').all()) {
+        await expect(claim.getByRole('link').first()).toHaveAttribute('href', /^https:/);
+        await expect(claim.locator('time')).toHaveAttribute('datetime', /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
+      }
+      const photos = chapterArea.getByRole('img');
+      await expect(photos).toHaveCount(entry.photos);
+      const sources = new Set<string>();
+      for (const photo of await photos.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        sources.add(await photo.evaluate(async (element: HTMLImageElement) => {
+          await element.decode();
+          const request = new URL(element.currentSrc);
+          return request.searchParams.get('url') ?? request.pathname;
+        }));
+      }
+      expect(sources.size).toBe(entry.photos);
+      expect(sources.size).toBeGreaterThanOrEqual(9);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    }
+    expect((await page.request.get(entry.draftCheck)).status()).toBe(404);
+  }
+
+  await page.goto('/credits');
+  for (const photographer of [
+    'Journojp',
+    'Lian Chang',
+    'Slyronit',
+    'Alessio',
+    'Yann',
+    'Ajay Parikh 103',
+  ]) {
+    await expect(page.getByRole('link', { name: photographer, exact: true }).first()).toBeVisible();
+  }
+});

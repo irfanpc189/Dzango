@@ -1,3 +1,12 @@
+@font-face {
+  font-family: 'Switzer Fallback';
+  src: local('Arial');
+  /* Keep Switzer's vertical metrics without widening Arial before the font swap. */
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 9%;
+}
+
 :root {
   /* Direction 1: Living Monograph & Archival Cotton */
   --paper: #FAF7F0;
@@ -23,7 +32,7 @@
   --treasure-stories: var(--charcoal);
 
   /* Font bindings (wired from next/font/local variables on html) */
-  --font-sans: var(--font-switzer), Arial, sans-serif;
+  --font-sans: var(--font-switzer), 'Switzer Fallback', Arial, sans-serif;
   --font-display: var(--font-unbounded), 'Unbounded', sans-serif;
   --type-hero: 760;
   --type-title: 700;

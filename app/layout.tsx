@@ -18,6 +18,8 @@ const switzer = localFont({
   style: 'normal',
   variable: '--font-switzer',
   display: 'swap',
+  // globals.css supplies a fallback with unscaled glyph widths.
+  adjustFontFallback: false,
 });
 
 const unbounded = localFont({
