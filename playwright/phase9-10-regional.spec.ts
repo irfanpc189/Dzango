@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { destinations } from '../data/destinations';
 
 test('Kerala publishes sourced regional chapters and keeps the existing destination boundary', async ({ page }) => {
   const errors: string[] = [];
@@ -322,4 +323,53 @@ test('Western and Central entries preserve distinct decoded regional images and 
   await page.goto('/credits');
   await expect(page.locator('a[href*="System_of_reservoirs_and_canals_found_at_Dholavira"]')).toHaveText('Bhajish Bharathan');
   await expect(page.locator('a[href*="Vanakbara_Port"]')).toHaveText('SMarndi');
+});
+
+test('Eastern India entries show distinct cleared chapter photographs and citations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const regions = [
+    { slug: 'odisha', chapters: 14, photos: 13, identity: 'odisha-province-1936' },
+    { slug: 'west-bengal', chapters: 13, photos: 12, identity: 'wb-state-and-partition' },
+    { slug: 'jharkhand', chapters: 13, photos: 10, identity: 'jharkhand-statehood' },
+  ];
+
+  for (const region of regions) {
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await page.goto(`/states/${region.slug}`))?.status()).toBe(200);
+      const knowledge = page.getByRole('region', { name: 'Regional knowledge' });
+      await expect(knowledge.getByRole('heading', { level: 3 })).toHaveCount(region.chapters);
+      const identity = knowledge.locator(`#${region.identity}`).locator('..');
+      await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
+      await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+      const images = knowledge.getByRole('img');
+      await expect(images).toHaveCount(region.photos);
+      const sources = new Set<string>();
+      for (const photo of await images.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        sources.add(await photo.evaluate(async (element: HTMLImageElement) => {
+          await element.decode();
+          const url = new URL(element.currentSrc);
+          return url.searchParams.get('url') ?? url.pathname;
+        }));
+      }
+      expect(sources.size).toBe(region.photos);
+      expect(sources.size).toBeGreaterThanOrEqual(9);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    }
+  }
+
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="Weaving_of_Sambalpuri_sari"]')).toHaveText('Saileshpat');
+  await expect(page.locator('a[href*="Baul_Artists_of_West_Bengal"]')).toHaveText('Contact Base (WB)');
+  await expect(page.locator('a[href*="Palamu_Fort,_Palamu,_Jharkhand_01"]')).toHaveText('Paramanu Sarkar');
+});
+
+test('all 33 destination drafts remain isolated in production', async ({ request }) => {
+  const drafts = destinations.filter(destination => destination.status === 'draft');
+  expect(drafts).toHaveLength(33);
+  for (const draft of drafts) {
+    const path = `/destinations/${draft.id}`;
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
 });

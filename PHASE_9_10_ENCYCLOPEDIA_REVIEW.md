@@ -363,6 +363,46 @@ The final production build passed all 63 Playwright tests, including the nine es
 
 The timing is local Chromium lab evidence. Field performance, physical devices, manual screen readers, extended memory testing and an independent clean installation remain open. The local production build uses the owner-provisioned Switzer font. The 33 draft destinations remain isolated. The owner approved the six entries and authorized their scoped local checkpoint. Next.js security clearance is still required for public deployment.
 
+Western and Central India is secured on `main` at `09d4dc3634468f17726beb579b8c43e8e9ec0994`. The checkpoint includes the six entries, 58 cleared web photographs, attribution, browser coverage and the associated documentation. Inherited local edits remained outside the checkpoint.
+
+## Eastern India owner review
+
+The existing regional architecture and homepage Atlas grouping serve the three entries. All 14 substantive categories are represented in each through a combination of legislation, 2011 Census state tables, institutional records, academic studies, archives and local documentation.
+
+| Region | Chapters | Sourced records | Cleared photographs | Coverage examples |
+| --- | ---: | ---: | ---: | --- |
+| Odisha | 14 | 18 | 13 | The 1936 province and language education, Khandagiri and Dhauli, Konark, Puri’s chariots, painting and textiles, Doraguda, regional food, Chilika, Bhitarkanika and Similipal |
+| West Bengal | 13 | 16 | 12 | The river port, Murshidabad and Bishnupur, Bankura clay, festival workshops and pandals, Baul performance, cooking, Darjeeling tea and rail, mangroves and foothill wildlife |
+| Jharkhand | 13 | 15 | 10 | The 2000 state boundary, plateau rivers, Palamu and Maluti, Deoghar, painted homes, Sarhul and Chhau, paddy work, dhuska and civic space in Jamshedpur |
+
+Sources include the [Anthropological Survey of India’s Doraguda field account](https://ansi.gov.in/download?id=22#page=33), the [1971 Panchmura craft monograph](https://censusindia.gov.in/nada/index.php/catalog/30937), [Bengal Folklibrary’s Baul documentation](https://folklibrary.com/uploads/download/1699341746.pdf#page=4) and the [Tribal Women Artists Cooperative’s Hazaribagh collection](https://www.buluimam.com/rare-collection). The entries distinguish the 2011 language records from present-day usage. Regional religion, food and performances are presented through named places and practices.
+
+The existing cleared records for Konark, Darjeeling and Netarhat are tied to draft destinations. The independent chapter photographs use different source records to preserve the publication gate. The 35 additions comprise 29 CC BY-SA, five CC BY and one CC0 photograph. All source links and original SHA-256 hashes are distinct. The original files are held in `_originals/phase9-10/<region>/`. Their checked hashes, credit, licence, source and web dimensions are recorded in `.cache/east-cleared-plates.json`. The full original files for the Betla and Godda photographs were recovered and decoded before making the web copies. Candidates rejected during review included a Bangladesh Sundarbans photograph, a paddy photograph without a verified Jharkhand location and Chhau imagery without a verifiable Seraikella connection.
+
+The site totals are 26 encyclopedia entries, 638 registered facts and 360 cleared photographs. Publication remains at three destinations and 33 drafts.
+
+### Production performance and accessibility
+
+The final production preview was sampled three times per region and device, with 18 fresh Chrome contexts. Desktop used 1440 × 900. Pixel 7 emulation used a fourfold CPU slowdown, 100 ms added latency and 1.6 Mbps download with 0.75 Mbps upload. LCP values are medians, and CLS values are the maximum observed layout-shift sums in the initial navigation window.
+
+| Region | Desktop LCP | Mobile LCP | Desktop max CLS | Mobile max CLS | Mobile max long task |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Odisha | 164 ms | 1,068 ms | 0.000168 | 0.000120 | 216 ms |
+| West Bengal | 152 ms | 960 ms | 0.000173 | 0.000146 | 248 ms |
+| Jharkhand | 116 ms | 988 ms | 0.000241 | 0.000137 | 204 ms |
+
+All three regions met the mobile median LCP target of 2.5 seconds and the maximum CLS target of 0.1. The profiles recorded HTTP 200 responses, zero observed horizontal overflow and zero uncaught page errors. Six axe scans of the regional chapter area reported zero violations for the selected heading, alternative text, link-name, duplicate-ARIA-ID and landmark rules. One new chapter-photo request was observed per page in the initial window. The six fully decoded desktop and mobile captures and raw measurements are in `.cache/phase9-10-eastern-owner-review/`.
+
+### Final validation
+
+The owner approved the Eastern India batch and authorized its scoped local checkpoint. TypeScript, the unit test suite, image, fact and publication audits, credits synchronization dry-run and `git diff --check` passed. ESLint exited successfully with its inherited native-image warning in the private hero lab. The fact audit caught one shared chapter and claim anchor in the Jharkhand draft. The claim now has its own anchor and the final audit reports zero errors.
+
+The production build generated 49/49 pages and the full Playwright suite passed 65/65. The regional test decoded all 35 photographs at 1440, 390 and 320 CSS px, checked claim citations and photographic credits, and measured horizontal overflow. A separate production test requested every one of the 33 draft destination URLs and confirmed HTTP 404 for each. The existing nine-viewport sweep and protected homepage, Five Treasures, Explore, Living Atlas, States and destination tests also passed. Final logs are `.cache/eastern-final-build.log` and `.cache/eastern-final-e2e.log`. Eastern India remains unstaged pending owner review.
+
+### Research limitations
+
+Odisha still needs fuller hill-community and coastal fisheries perspectives, district-level language treatment and current access checks for protected areas. West Bengal needs broader coverage of tea workers’ own accounts, southern delta communities and regional cooking away from Kolkata. Jharkhand needs more community-authored records across districts, a broader account of industrial and forest livelihoods, and securely attributed photography specifically of Seraikella Chhau. Field performance and physical-device and manual screen-reader checks remain open. Public deployment requires security clearance.
+
 The three published destination routes and 33 drafts remain in their existing states. Madurai, Hampi, Araku Valley, Hyderabad and Puducherry were checked as unavailable destination routes where applicable. Draft readiness and approval require separate source, practical access, photography and publication review. The approved regional layout, motion and other production experiences require no changes for the batch.
 
 ### Final production validation

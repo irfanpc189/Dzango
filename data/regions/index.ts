@@ -9,11 +9,13 @@ import { gujarat } from './gujarat';
 import { haryana } from './haryana';
 import { himachalPradesh } from './himachal-pradesh';
 import { jammuAndKashmir } from './jammu-and-kashmir';
+import { jharkhand } from './jharkhand';
 import { kerala } from './kerala';
 import { karnataka } from './karnataka';
 import { ladakh } from './ladakh';
 import { madhyaPradesh } from './madhya-pradesh';
 import { maharashtra } from './maharashtra';
+import { odisha } from './odisha';
 import { puducherry } from './puducherry';
 import { punjab } from './punjab';
 import { rajasthan } from './rajasthan';
@@ -21,6 +23,7 @@ import { tamilNadu } from './tamil-nadu';
 import { telangana } from './telangana';
 import { uttarPradesh } from './uttar-pradesh';
 import { uttarakhand } from './uttarakhand';
+import { westBengal } from './west-bengal';
 import type { RegionalEntry } from './types';
 
 export const regionalEntries: Partial<Record<string, RegionalEntry>> = {
@@ -47,4 +50,7 @@ export const regionalEntries: Partial<Record<string, RegionalEntry>> = {
   'madhya-pradesh': madhyaPradesh,
   chhattisgarh,
   'dadra-and-nagar-haveli-and-daman-and-diu': dadraAndNagarHaveliAndDamanAndDiu,
+  odisha,
+  'west-bengal': westBengal,
+  jharkhand,
 };
