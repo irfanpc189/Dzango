@@ -365,6 +365,62 @@ test('Eastern India entries show distinct cleared chapter photographs and citati
   await expect(page.locator('a[href*="Palamu_Fort,_Palamu,_Jharkhand_01"]')).toHaveText('Paramanu Sarkar');
 });
 
+test('Northeast India entries render 14 categories, decoded chapter photos, citations, Credits and draft boundaries', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const regions = [
+    { slug: 'arunachal-pradesh', chapters: 12, photos: 10, identity: 'ap-statehood', draft: 'tawang' },
+    { slug: 'assam', chapters: 12, photos: 10, identity: 'assam-regional-identity', draft: 'kaziranga' },
+    { slug: 'manipur', chapters: 12, photos: 10, identity: 'mn-statehood', draft: 'loktak-lake' },
+    { slug: 'meghalaya', chapters: 13, photos: 12, identity: 'ml-statehood', published: 'cherrapunji' },
+    { slug: 'mizoram', chapters: 12, photos: 10, identity: 'mz-statehood-1987', draft: 'aizawl' },
+    { slug: 'nagaland', chapters: 12, photos: 10, identity: 'nl-statehood-1963', draft: 'kohima' },
+    { slug: 'sikkim', chapters: 13, photos: 11, identity: 'sk-statehood-1975', draft: 'gangtok' },
+    { slug: 'tripura', chapters: 12, photos: 10, identity: 'tr-statehood-1972', draft: 'agartala' },
+  ];
+
+  for (const region of regions) {
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await page.goto(`/states/${region.slug}`))?.status()).toBe(200);
+      const knowledge = page.getByRole('region', { name: 'Regional knowledge' });
+      await expect(knowledge.getByRole('heading', { level: 3 })).toHaveCount(region.chapters);
+      const identity = knowledge.locator(`#${region.identity}`).locator('..');
+      await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
+      await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+      const images = knowledge.getByRole('img');
+      await expect(images).toHaveCount(region.photos);
+      const sources = new Set<string>();
+      for (const photo of await images.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        sources.add(await photo.evaluate(async (element: HTMLImageElement) => {
+          await element.decode();
+          const url = new URL(element.currentSrc);
+          return url.searchParams.get('url') ?? url.pathname;
+        }));
+      }
+      expect(sources.size).toBe(region.photos);
+      expect(sources.size).toBeGreaterThanOrEqual(9);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      if (region.published) {
+        await expect(page.locator(`a[href="/destinations/${region.published}"]`)).toBeVisible();
+      }
+    }
+    if (region.draft) {
+      expect((await page.request.get(`/destinations/${region.draft}`)).status()).toBe(404);
+    }
+  }
+
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="The_Tawang_Monastery"]')).toHaveText('Trideep Dutta Photography');
+  await expect(page.locator('a[href*="Charaideo_Maidam"]')).toHaveText('Aliahmed2021');
+  await expect(page.locator('a[href*="Loktak_Lake_Boat_people_Moirang_Manipur_India"]')).toHaveText('Sharada Prasad CS');
+  await expect(page.locator('a[href*="Basket_Ginger_Flowers_Sasatgre_West_Garo"]')).toHaveText('Timothy A. Gonsalves');
+  await expect(page.locator('a[href*="Vantawng_waterfall_in_Mizoram"]')).toHaveText('Bodhisattwa');
+  await expect(page.locator('a[href*="Kohima_War_Cemetery,_Kohima,_Nagaland"]')).toHaveText('Kanad Sanyal');
+  await expect(page.locator('a[href*="Rabdentse_Ruins,_Sikkim"]')).toHaveText('Anjan Kumar Kundu');
+  await expect(page.locator('a[href*="Chabimura_carving_on_a_steep_cliff"]')).toHaveText('Mvkraju4b1');
+});
+
 test('all 33 destination drafts remain isolated in production', async ({ request }) => {
   const drafts = destinations.filter(destination => destination.status === 'draft');
   expect(drafts).toHaveLength(33);

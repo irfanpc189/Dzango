@@ -1,4 +1,6 @@
 import { andhraPradesh } from './andhra-pradesh';
+import { arunachalPradesh } from './arunachal-pradesh';
+import { assam } from './assam';
 import { bihar } from './bihar';
 import { chandigarh } from './chandigarh';
 import { chhattisgarh } from './chhattisgarh';
@@ -15,12 +17,18 @@ import { karnataka } from './karnataka';
 import { ladakh } from './ladakh';
 import { madhyaPradesh } from './madhya-pradesh';
 import { maharashtra } from './maharashtra';
+import { manipur } from './manipur';
+import { meghalaya } from './meghalaya';
+import { mizoram } from './mizoram';
+import { nagaland } from './nagaland';
 import { odisha } from './odisha';
 import { puducherry } from './puducherry';
 import { punjab } from './punjab';
 import { rajasthan } from './rajasthan';
+import { sikkim } from './sikkim';
 import { tamilNadu } from './tamil-nadu';
 import { telangana } from './telangana';
+import { tripura } from './tripura';
 import { uttarPradesh } from './uttar-pradesh';
 import { uttarakhand } from './uttarakhand';
 import { westBengal } from './west-bengal';
@@ -53,4 +61,12 @@ export const regionalEntries: Partial<Record<string, RegionalEntry>> = {
   odisha,
   'west-bengal': westBengal,
   jharkhand,
+  'arunachal-pradesh': arunachalPradesh,
+  assam,
+  manipur,
+  meghalaya,
+  mizoram,
+  nagaland,
+  sikkim,
+  tripura,
 };

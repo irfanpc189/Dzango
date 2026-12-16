@@ -397,7 +397,7 @@ All three regions met the mobile median LCP target of 2.5 seconds and the maximu
 
 The owner approved the Eastern India batch and authorized its scoped local checkpoint. TypeScript, the unit test suite, image, fact and publication audits, credits synchronization dry-run and `git diff --check` passed. ESLint exited successfully with its inherited native-image warning in the private hero lab. The fact audit caught one shared chapter and claim anchor in the Jharkhand draft. The claim now has its own anchor and the final audit reports zero errors.
 
-The production build generated 49/49 pages and the full Playwright suite passed 65/65. The regional test decoded all 35 photographs at 1440, 390 and 320 CSS px, checked claim citations and photographic credits, and measured horizontal overflow. A separate production test requested every one of the 33 draft destination URLs and confirmed HTTP 404 for each. The existing nine-viewport sweep and protected homepage, Five Treasures, Explore, Living Atlas, States and destination tests also passed. Final logs are `.cache/eastern-final-build.log` and `.cache/eastern-final-e2e.log`. Eastern India remains unstaged pending owner review.
+The production build generated 49/49 pages and the full Playwright suite passed 65/65. The regional test decoded all 35 photographs at 1440, 390 and 320 CSS px, checked claim citations and photographic credits, and measured horizontal overflow. A separate production test requested every one of the 33 draft destination URLs and confirmed HTTP 404 for each. The existing nine-viewport sweep and protected homepage, Five Treasures, Explore, Living Atlas, States and destination tests also passed. Final logs are `.cache/eastern-final-build.log` and `.cache/eastern-final-e2e.log`. Eastern India is secured on `main` at `a59eda1dc580ccd45180ca3d12e61c7451036f0a` (no duplicate checkpoint created).
 
 ### Research limitations
 
@@ -405,12 +405,62 @@ Odisha still needs fuller hill-community and coastal fisheries perspectives, dis
 
 The three published destination routes and 33 drafts remain in their existing states. Madurai, Hampi, Araku Valley, Hyderabad and Puducherry were checked as unavailable destination routes where applicable. Draft readiness and approval require separate source, practical access, photography and publication review. The approved regional layout, motion and other production experiences require no changes for the batch.
 
-### Final production validation
+## Northeast India owner review
 
-The build generated 49/49 pages and passed TypeScript. Image, fact and publication audits reported zero errors. Registry sync reported 134 unchanged assets and zero missing references. The unit suite passed. Repository-wide ESLint exited successfully with one inherited warning for a native image in the private hero lab. The production Playwright suite passed all 59 tests and includes the nine established viewport sweeps. The five new regional regressions check widths of 1440, 390 and 320 px, actual scrolling and decoding of every new regional photograph, chapter geometry, attribution and draft boundaries. The final logs are `.cache/puducherry-build.log` and `.cache/puducherry-e2e.log`.
+Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura are implemented using the existing `StatePage` template and homepage Regional Atlas groupings, bringing integrated coverage to 34 of 36 Indian states and union territories. Each state covers all 14 substantive knowledge categories (`identity`, `geography`, `history`, `culture`, `cuisine`, `festivals`, `languages`, `livelihoods`, `arts`, `architecture`, `nature`, `destinations`, `experiences`, `practical`) with original, claim-level researched editorial writing dated `2026-12-15` (recovery backup stored at `.cache/dzonga-backup-a59eda1-pre-ne.bundle`).
 
-For local review, use the preview command above and open [Tamil Nadu](http://127.0.0.1:3070/states/tamil-nadu), [Karnataka](http://127.0.0.1:3070/states/karnataka), [Andhra Pradesh](http://127.0.0.1:3070/states/andhra-pradesh), [Telangana](http://127.0.0.1:3070/states/telangana) and [Puducherry](http://127.0.0.1:3070/states/puducherry).
+| Region | Chapters | Sourced records | Cleared plates (new / reused) | Coverage highlights |
+| --- | ---: | ---: | --- | --- |
+| Arunachal Pradesh | 12 | 16 | 10 (10 / 0) | Art. 371H & 1987 statehood, 2011 C-16 languages, Ita Fort, Tawang Monastery, Namsai Golden Pagoda, Ziro Apatani paddy-pisciculture (Tentative 5893), Idu Mishmi textile weave, Namdapha & Pakke hornbills, Sela & Bomdila ILP/PAP notes |
+| Assam | 12 | 15 | 10 (10 / 0) | Statehood & Sixth Schedule councils, Charaideo Moidams (UNESCO 1711), Rang Ghar, Sualkuchi muga silk (GI 55), Brahmaputra & tea estates, Majuli satra mask craft, Magh/Bohag Bihu & pitha kitchens, Deepor Beel (Ramsar 1207), Kaziranga (UNESCO 337) & Manas (UNESCO 338) |
+| Manipur | 12 | 15 | 10 (10 / 0) | 1971 Reorganisation Act & Art. 371C, Loktak & Keibul Lamjao phumdis (Ramsar 463), Kangla Fort, INA Memorial Moirang, Ima Keithel women’s market, Lai Haraoba, Shaphee Lanphee (GI 374) & Chak-Hao black rice (GI 602), Bishnupur, Shirui hills, active PAP & FCDO advisories |
+| Meghalaya | 13 | 16 | 12 (10 / 2) | Sixth Schedule Garo–Khasi–Jaintia councils, 2011 C-16 Khasi/Garo/Pnar records, Sohra–Mawsynram monsoon escarpment, Nongriat double-decker Ficus root bridges (Tentative 6606), Nohkalikai Falls, Wangala & Nongkrem dances, Nartiang monoliths, Lakadong turmeric (GI 808) & Khasi Sohra kitchen, Mawphlang sacred grove, Balpakram, Umngot & Laitlum |
+| Mizoram | 12 | 16 | 10 (10 / 0) | Art. 371G & 1986 Mizo Accord, Reiek village & Zawlbuk institution, Sikpui Lung monolith, Cheraw & Chapchar Kut, Puanchei / Pawndum weave (GI 583/585), sanpiau & Mizo bamboo-shoot cuisine, Vantawng Falls, Pala Wetland (Ramsar 2484), Phawngpui Blue Mountain, Aizawl & Solomon’s Temple civic ridge |
+| Nagaland | 12 | 15 | 10 (10 / 0) | Art. 371A & 1962 Act, Dimapur Kachari Ruins, April 1944 Battle of Kohima War Cemetery, Kisama Morung, Hornbill Festival, Chakhesang/Naga textiles (GI 377), Khonoma alder-terraced village & community conservation, smoked pork / axone kitchen, Doyang Amur Falcon roost, Dzükou Valley & Mokokchung |
+| Sikkim | 13 | 15 | 11 (11 / 0) | 36th Amendment (1975) & Art. 371F, Lepcha/Bhutia/Limbu languages, Teesta canyon, Dzongu Lepcha reserve & Large Cardamom (GI 376), Rabdentse ruins, Pemayangtse Sanctuary, Tashiding Bhumchu & Pang Lhabsol, Rumtek Monastery, Namgyal Institute of Tibetology, Khachoedpalri (Ramsar 2560), Khangchendzonga Mixed Heritage (UNESCO 1513), Dzumsa in Lachung–Yumthang, MG Marg & fermented cuisine, Nathula/Dzongu permit ID rules |
+| Tripura | 12 | 17 | 10 (10 / 0) | 1949 Merger, 1971 Act & Sixth Schedule TTAADC, Bengali & Kokborok official languages, Unakoti rock-cut reliefs, Pilak Buddhist-Brahmanical site, Chabimura riverside panels, Ujjayanta Palace State Museum, Neermahal & Rudrasagar (Ramsar 1572), Garia/Kharchi/Hojagiri dances, cane & rignai-risa handloom, Mui Borok & Queen Pineapple (GI 436), Trishna Wildlife Sanctuary gaur & Dumboor Lake |
+| **Total (Northeast India)** | **98** | **125** | **83 (81 / 2)** | **14/14 categories per state** |
 
-### Remaining limitations
+Sources combine India Code statutory acts (`indiacode.nic.in`), 2011 Census C-16 language catalogues (`10191`, `42368`, `42410`, `42398`, `42360`), UNESCO World Heritage & Tentative Lists (`1711`, `337`, `338`, `1513`, `5893`, `6086`, `6606`), Ramsar RIS records (`463`, `1207`, `2484`, `2560`, `1572`), Intellectual Property India GI registrations (`808`, `55`, `602`, `583`, `377`, `109`, `374`, `585`, `376`, `436`), IGNCA Northeast division monographs, Archaeological Survey of India & district administration records, MHA e-FRRO Protected/Restricted Area Permit portals (reflecting the 17 December 2024 reimposition across Manipur, Mizoram and Nagaland), state ILP portals, Sikkim Tourism permit advisories and UK FCDO regional travel risk updates checked `2026-12-15`.
 
-Field performance, physical-device testing, manual screen-reader testing and an independent clean installation remain open. The local run uses the owner-provisioned Switzer font. Originals, diagnostics and evidence stay in ignored local directories. The new southern batch is uncommitted pending owner review. Public deployment remains blocked pending security clearance. Documentary production and rights clearance remain for Phase 11.
+### Photography provenance and licensing
+
+The batch introduces 81 newly cleared Wikimedia Commons photographs (`54` CC BY-SA 4.0, `9` CC BY-SA 3.0, `8` CC BY 4.0, `2` CC BY 2.0, `8` CC0 1.0) plus 2 existing cleared gallery photographs reused from published `cherrapunji` on `meghalaya` (`Living root bridges of Nongriat`, `NohKaLikai Falls V2 Wiki` — both CC BY-SA 4.0 and distinct from the Cherrapunji hero used in `StateHero`). Site-wide cleared image totals increase from 360 to 441 (`16` CC0, `5` Public Domain, `69` CC BY, `351` CC BY-SA; `0` Unsplash/Pexels/Pixabay/AI-generated), and `audit:images` and `credits:sync -- --dry-run` confirm 0 errors, 0 warnings and exact creator/license fidelity (including normalizing `Timothy A. Gonsalves` from verbose Wikimedia EXIF text on image `154068379`). Full-resolution SHA-256-checked originals are archived in `_originals/phase9-10/<state>/`, web masters are uncropped `<= 2400px` `mozjpeg` copies in `public/destination/<state>/`, and manifest metadata is tracked in `.cache/ne-cleared-plates.json` and `.cache/ne-ingest.log`. Candidates with signboards, airplane wings, watermarks, zoo/diorama subjects or off-state locations (e.g., Bangladesh Garia, West Bengal loom, Nepal Cham, Arunachal cardamom in Sikkim) were rejected during visual screening.
+
+### Mobile LCP fix, validation and performance metrics
+
+Initial Pixel 7 throttled measurements recorded `2,508 ms` median LCP on `/states/meghalaya` because the published `cherrapunji` state hero loaded at `sizes="(max-width: 767px) 100vw, 90vw"` (`w=1200&q=75`, `68.5 KB`) on a 1.6 Mbps pipe. Matching `DestinationPage.tsx` and `HomeClient.tsx`, `components/state/StatePage.tsx` was updated to serve a media-prefixed handheld `<picture>` hero (`sizes="(max-width: 767px) calc(100vw - 40px), 90vw"`, `quality: 45`, candidates `<= 1080w`, preserving `getImageFocalPosition` and desktop `quality: 75` unchanged) paired with matching `<link rel="preload">` tags. Literal markdown `*` and `**` syntax present in earlier Sikkim and Tripura prose drafts was also removed.
+
+Post-edit validation on the clean production build passed completely:
+- `npm run audit:images`: `441 total, 441 cleared, 0 errors, 0 warnings`
+- `npm run audit:facts`: `763 facts, 0 errors` (`638 + 125`)
+- `npm run audit:publish`: `3 published destinations, 0 errors`
+- `npm run credits:sync -- --dry-run`: `Unchanged: 441, Cleared: 441, Changed: no`
+- `npx tsc --noEmit`: passed (0 errors)
+- `npm run lint`: passed (`0` errors, only 1 inherited warning in `app/_hero-lab/HeroMotionLab.tsx`)
+- `npm test`: all 4 unit suites passed (`audit-facts`, `altitude`, `image-pipeline`, `phase5b`)
+- `npm run build`: `49/49` static/SSG routes built cleanly (`git diff --check` exited `0`)
+- `node .cache/run-e2e-with-server.cjs`: **`66 passed (2.3m)`** across all Chromium specs including `Northeast India entries render 14 categories, decoded chapter photos, citations, Credits and draft boundaries` and `all 33 destination drafts remain isolated in production` (all 33 draft URLs returning HTTP 404)
+
+Final 48-run production browser telemetry (`.cache/phase9-10-northeast-owner-review/metrics.json`; 3 runs per state/device; Desktop `1440 × 900`; Mobile Pixel 7 with 4× CPU slowdown, `100 ms` latency, `1.6 Mbps` down / `0.75 Mbps` up):
+
+| Region | Desktop LCP (med) | Mobile LCP (med, runs) | Desktop max CLS | Mobile max CLS | Mobile max LT | Overflow | Page errors | Targeted axe |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Arunachal Pradesh | 204 ms | 992 ms (`1096, 984, 992`) | 0.001554 | 0.013622 | 286 ms | 0 | 0 | `[]` |
+| Assam | 208 ms | 1,064 ms (`1092, 1064, 1060`) | 0.000169 | 0.000117 | 235 ms | 0 | 0 | `[]` |
+| Manipur | 152 ms | 1,068 ms (`960, 1068, 1096`) | 0.000239 | 0.000497 | 282 ms | 0 | 0 | `[]` |
+| Meghalaya | 196 ms | 1,292 ms (`1216, 1336, 1292`) | 0.000073 | 0.000319 | 284 ms | 0 | 0 | `[]` |
+| Mizoram | 164 ms | 1,108 ms (`1232, 1072, 1108`) | 0.008385 | 0.000126 | 288 ms | 0 | 0 | `[]` |
+| Nagaland | 136 ms | 976 ms (`1008, 976, 960`) | 0.000171 | 0.000132 | 219 ms | 0 | 0 | `[]` |
+| Sikkim | 148 ms | 1,008 ms (`972, 1008, 1024`) | 0.000167 | 0.000117 | 240 ms | 0 | 0 | `[]` |
+| Tripura | 160 ms | 984 ms (`984, 976, 1020`) | 0.000238 | 0.000367 | 252 ms | 0 | 0 | `[]` |
+
+Initial lazy chapter photo requests (`initialNewPhotoRequests`) measured `0` across all 48 runs, and all 16 desktop/mobile screenshots are stored under `.cache/phase9-10-northeast-owner-review/`.
+
+For local owner review after starting production (`npx next build` and `npx next start -H 127.0.0.1 -p 3070`), inspect `/states/arunachal-pradesh`, `/states/assam`, `/states/manipur`, `/states/meghalaya`, `/states/mizoram`, `/states/nagaland`, `/states/sikkim`, `/states/tripura`, and `/credits`.
+
+### Research limitations and photography backlog
+
+- **Editorial depth:** Community-authored primary oral and local-language historiography remains thin for Arunachal’s eastern hill districts, Assam’s Barak Valley & Autonomous Councils (Karbi Anglong/Dima Hasao), Manipur’s inter-community perspectives, Mizoram’s Mara/Lai/Chakma areas, eastern Nagaland (`Tuensang`, `Mon`, `Longleng`, `Kiphire`), Lepcha/Bhutia highland communities in `Dzongu`/`Dzumsa`, and interior Tripura hill tracts (`Jampui`, `Bru`, `Jamatia`). Permit and security advisories (MHA Protected Area Regime, state ILPs, UK FCDO Manipur guidance) are point-in-time checks (`2026-12-15`) requiring pre-trip verification.
+- **Photography backlog:** High-resolution (`> 1600px`) cleared Commons photographs remain needed for Manipur `Wangkeiphei` / `Moirang Phee` throw-shuttle looms, Nartiang monoliths in Meghalaya, Mizoram `Puanchei` backstrap loom processes, genuine Sikkimese `kinema`/`gundruk` home tables and Sikkim large cardamom terraces, and artisan bamboo/rignai weaving workshops in Tripura.
+- **System / governance:** Physical-device testing, manual screen-reader verification, field RUM telemetry, Next.js security clearance and Phase 11 documentary rights selection remain open. Northeast India remains uncommitted pending owner approval before starting Andaman & Nicobar Islands and Lakshadweep.
