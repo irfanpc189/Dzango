@@ -1,3 +1,4 @@
+import { andamanAndNicobarIslands } from './andaman-and-nicobar-islands';
 import { andhraPradesh } from './andhra-pradesh';
 import { arunachalPradesh } from './arunachal-pradesh';
 import { assam } from './assam';
@@ -15,6 +16,7 @@ import { jharkhand } from './jharkhand';
 import { kerala } from './kerala';
 import { karnataka } from './karnataka';
 import { ladakh } from './ladakh';
+import { lakshadweep } from './lakshadweep';
 import { madhyaPradesh } from './madhya-pradesh';
 import { maharashtra } from './maharashtra';
 import { manipur } from './manipur';
@@ -69,4 +71,6 @@ export const regionalEntries: Partial<Record<string, RegionalEntry>> = {
   nagaland,
   sikkim,
   tripura,
+  'andaman-and-nicobar-islands': andamanAndNicobarIslands,
+  lakshadweep,
 };

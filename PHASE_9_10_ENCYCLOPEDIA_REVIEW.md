@@ -463,4 +463,97 @@ For local owner review after starting production (`npx next build` and `npx next
 
 - **Editorial depth:** Community-authored primary oral and local-language historiography remains thin for Arunachal’s eastern hill districts, Assam’s Barak Valley & Autonomous Councils (Karbi Anglong/Dima Hasao), Manipur’s inter-community perspectives, Mizoram’s Mara/Lai/Chakma areas, eastern Nagaland (`Tuensang`, `Mon`, `Longleng`, `Kiphire`), Lepcha/Bhutia highland communities in `Dzongu`/`Dzumsa`, and interior Tripura hill tracts (`Jampui`, `Bru`, `Jamatia`). Permit and security advisories (MHA Protected Area Regime, state ILPs, UK FCDO Manipur guidance) are point-in-time checks (`2026-12-15`) requiring pre-trip verification.
 - **Photography backlog:** High-resolution (`> 1600px`) cleared Commons photographs remain needed for Manipur `Wangkeiphei` / `Moirang Phee` throw-shuttle looms, Nartiang monoliths in Meghalaya, Mizoram `Puanchei` backstrap loom processes, genuine Sikkimese `kinema`/`gundruk` home tables and Sikkim large cardamom terraces, and artisan bamboo/rignai weaving workshops in Tripura.
-- **System / governance:** Physical-device testing, manual screen-reader verification, field RUM telemetry, Next.js security clearance and Phase 11 documentary rights selection remain open. Northeast India remains uncommitted pending owner approval before starting Andaman & Nicobar Islands and Lakshadweep.
+- **System / governance:** Physical-device testing, manual screen-reader verification, field RUM telemetry, Next.js security clearance and Phase 11 documentary rights selection remain open. The Northeast India batch was subsequently approved and checkpointed on `main` at `daf2028c4e7d466fa5b94056bbebde6fe9f9570e` (with recovery bundle `.cache/dzonga-backup-pre-islands.bundle`).
+
+## Island territories and nationwide review
+
+Andaman and Nicobar Islands and Lakshadweep complete the regional encyclopedia entries across all 28 states and 8 union territories (36/36), continuing from checkpoint `daf2028c4e7d466fa5b94056bbebde6fe9f9570e` without modifying layouts, typography, spacing, navigation, animations, interactions or Atlas groupings. Both territories cover all 14 substantive knowledge categories with claim-level primary/institutional citations verified `2026-12-16`.
+
+| Region | Chapters | Sourced records | Cleared plates (new / reused) | Coverage highlights |
+| --- | ---: | ---: | --- | --- |
+| Andaman and Nicobar Islands | 12 | 18 | 11 (11 / 0) | 1956 UT & Sept 2024 Sri Vijaya Puram renaming, ANPATR 1956 Aboriginal Tribes exclusion rules, 2011 Census C-16 (`10192`), Cellular Jail (Tentative `5888` / `7023`), Ross Island & Chatham Saw Mill, Barren Island volcano, Baratang karst caves, Mahatma Gandhi Marine National Park, Narcondam Hornbill (`5914`), Great Nicobar MAB Reserve, Diglipur Ross & Smith sandbar, spices/coconut/fisheries & RAP extensions through 31 Dec 2027 |
+| Lakshadweep | 12 | 16 | 12 (12 / 0) | 1956 UT & Nov 1973 Alteration of Name Act (`Act 34 of 1973`), 36 islands / 12 atolls / 32 sq km across Eight & Nine Degree Channels, 1885 Minicoy Lighthouse & Kavaratti Lighthouse, Jeseri Malayalam & Minicoy Mahl (`10210`), Ujra Mosque driftwood architecture, pole-and-line tuna fishery, odam/dhoni craft & N. K. P. Muthukoya, Kolkali/Parichakali/Lava dances, Dweep Halva & cured seafood, green sea turtles & Tridacna clams, Kalpeni lagoons & `lak.e-permit.utl.gov.in` tourist ePermit updates |
+| **Total (Island territories)** | **24** | **34** | **23 (23 / 0)** | **14/14 categories per territory** |
+
+Authoritative references combine India Code statutory acts (`indiacode.gov.in` / `indiacode.nic.in`), 2011 Census C-16 language catalogues (`catalog/10192`, `catalog/10210`), Andaman & Nicobar UT Administration (`andamannicobar.gov.in`), South Andaman District (`southandaman.nic.in`), UNESCO World Heritage Tentative Lists (`5888` / `7023`, `5914`) & UNESCO MAB (`unesco.org/en/mab/great-nicobar`), MHA e-FRRO (`indianfrro.gov.in`), UK FCDO India Regional Travel Advice, Administration of Lakshadweep (`lakshadweep.gov.in`), Lakshadweep ePermit (`lak.e-permit.utl.gov.in`), SPORTS Lakshadweep (`lakshadweeptourism.com`) and Directorate General of Lighthouses and Lightships (`dgll.nic.in`).
+
+### Photography reuse check, acquisition and attribution
+
+All six existing cleared images in `andaman-and-nicobar-islands` (`havelock-island`) and `lakshadweep` (`agatti-island`) are bound to draft destinations (`destinationId`), so `scripts/audit-images.ts` forbids exposing them on public regional pages to preserve the draft boundary. Consequently, 23 distinct Wikimedia Commons originals were acquired, visually screened on contact sheets (`.cache/islands-discovery/`), verified with strict `sharp` decode and JPEG EOI checks (including recovering the full `4160×3120` Kalpeni Island boat original), archived in `_originals/phase9-10/{andaman-and-nicobar-islands,lakshadweep}/` and converted to uncropped `<= 2400px` `mozjpeg` masters (`14` CC BY-SA 4.0, `4` CC BY-SA 3.0, `3` CC BY 2.0, `1` CC BY 4.0, `1` Public Domain). Zero photographs depict restricted tribal communities (`Sentinelese`, `Jarawa`, `Onge`, `Great Andamanese`, `Shompen`). Mainland Kerala High Court/metro/language photos mixed into Wikimedia's Lakshadweep category tree and Nevada desert Saddle Peak results were excluded during screening.
+
+Site-wide image totals reach **464 cleared photographs** (`16` CC0, `6` Public Domain, `73` CC BY, `369` CC BY-SA; `0` Unsplash/Pexels/Pixabay/AI-generated), and site-wide facts reach **797 audited records** (`0` errors).
+
+### Shared StatePage hero verification and final island telemetry
+
+Measured across 30 cold Chrome contexts (`.cache/phase9-10-final-islands-review/metrics.json`; 3 runs per route/device; Desktop `1440×900`; Mobile Pixel 7 with 4× CPU throttling, `100 ms` latency, `1.6 Mbps` down / `0.75 Mbps` up), verifying both new island territories alongside all three existing published-destination regional routes affected by the shared `StatePage` mobile hero optimization (`kerala`, `ladakh`, `meghalaya`):
+
+| Region | Desktop LCP (med) | Mobile LCP (med, runs) | Desktop max CLS | Mobile max CLS | Mobile max LT | Handheld hero asset | Overflow | Errors / axe |
+| --- | ---: | --- | ---: | ---: | ---: | --- | ---: | --- |
+| Andaman and Nicobar Islands | 136 ms | 976 ms (`1020, 956, 976`) | 0.026638 | 0.000169 | 218 ms | Text hero (draft bound) | 0 | 0 / `[]` |
+| Lakshadweep | 140 ms | 928 ms (`928, 920, 956`) | 0.000243 | 0.000392 | 214 ms | Text hero (draft bound) | 0 | 0 / `[]` |
+| Kerala | 140 ms | 1,040 ms (`1040, 1036, 1040`) | 0.000070 | 0.000121 | 233 ms | `w=1080&q=45` | 0 | 0 / `[]` |
+| Ladakh | 140 ms | 1,072 ms (`1092, 1072, 1060`) | 0.000070 | 0.000121 | 244 ms | `w=1080&q=45` | 0 | 0 / `[]` |
+| Meghalaya | 160 ms | 1,120 ms (`1108, 1172, 1120`) | 0.000073 | 0.000319 | 219 ms | `w=1080&q=45` | 0 | 0 / `[]` |
+
+Initial lazy chapter photo requests (`initialNewPhotoRequests`) were `0` across every run, mobile script transfer sizes measured `214–218 KB`, and all 10 desktop/mobile captures are saved under `.cache/phase9-10-final-islands-review/`.
+
+### Consolidated nationwide coverage matrix (36 of 36 regions)
+
+Verified directly from `data/regions/index.ts`, `data/states.ts`, `data/images.ts` and `data/destinations.ts` via `.cache/verify-nationwide-36.cjs` (`404` regional chapters, `612` regional claims + `185` destination facts = `797` total audited facts, `358` distinct regional chapter plates across `464` total cleared site photographs; `14/14` categories per region):
+
+| # | Region | Kind | Chapters | Sourced records | Regional photos | Categories | Outstanding research & photography gaps |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 1 | Andhra Pradesh | State | 10 | 18 | 9 | 14/14 | Coastal/upland local community voices; Kondapalli toy close-up, Kuchipudi & Kolleru bird photos `>1600px` |
+| 2 | Arunachal Pradesh | State | 12 | 16 | 10 | 14/14 | Indigenous Nyishi/Adi/Apatani/Monpa/Mishmi primary accounts; eastern hills; dedicated thukpa/zan food still |
+| 3 | Assam | State | 12 | 15 | 10 | 14/14 | Barak Valley & Karbi Anglong/Dima Hasao autonomous council voices; primary weaver/tea-worker records |
+| 4 | Bihar | State | 11 | 18 | 10 | 14/14 | District language profiles outside Magadh/Mithila; everyday craft & rural kitchen primary documentation |
+| 5 | Chhattisgarh | State | 11 | 14 | 10 | 14/14 | Deeper northern plateau & non-Bastar districts; firsthand craft/gathering accounts & seasonal access |
+| 6 | Goa | State | 12 | 16 | 10 | 14/14 | Tambdi Surla failed original decode (omitted); Konkani community oral accounts & inland taluka livelihoods |
+| 7 | Gujarat | State | 9 | 14 | 9 | 14/14 | Eastern tribal belt & Saurashtra coastal village accounts beyond desert/heritage anchors |
+| 8 | Haryana | State | 10 | 18 | 9 | 14/14 | Regional dialect nuances & rural artisan/agrarian community voices away from NCR corridors |
+| 9 | Himachal Pradesh | State | 11 | 17 | 9 | 14/14 | Kinnauri/Spitian/Gaddi pastoralist primary sources & winter road-pass field verification |
+| 10 | Jharkhand | State | 13 | 15 | 10 | 14/14 | Community-authored district records, forest/industrial livelihoods & confirmed Seraikella Chhau frame |
+| 11 | Karnataka | State | 10 | 16 | 9 | 14/14 | North Karnataka/Kalyana Karnataka breadth; licensed illuminated Mysuru/local craft workshop photography |
+| 12 | Kerala | State | 9 | 27 | 9 | 14/14 | Pre-modern social history, upland smallholder accounts, active loom weaving photo & ecological operator checks |
+| 13 | Madhya Pradesh | State | 11 | 14 | 10 | 14/14 | Baghelkhand/Bundelkhand/Malwa local cuisines & community crafts; park permit seasonal verification |
+| 14 | Maharashtra | State | 11 | 16 | 9 | 14/14 | Marathwada/Vidarbha cultural depth; Varli/artisan workshop fieldwork beyond Konkan/Sahyadri highlights |
+| 15 | Manipur | State | 12 | 15 | 10 | 14/14 | Balanced inter-community perspectives; `Wangkeiphei`/`Moirang Phee` throw-shuttle loom >1600px photo; pre-travel PAP/FCDO checks |
+| 16 | Meghalaya | State | 13 | 16 | 12 | 14/14 | Reuses 2 Cherrapunji gallery photos (`10` new); Jaintia/Nartiang `>1600px` monolith photo & coal-to-ecotourism voices |
+| 17 | Mizoram | State | 12 | 16 | 10 | 14/14 | Mara/Lai/Chakma autonomous district accounts; `jhum` transition stories; `Puanchei` backstrap loom process photo |
+| 18 | Nagaland | State | 12 | 15 | 10 | 14/14 | Eastern districts (`Tuensang`, `Mon`, `Longleng`, `Kiphire`) coverage; artisan woodworking/blacksmithing plates |
+| 19 | Odisha | State | 14 | 18 | 13 | 14/14 | Inland KBK hill communities, coastal fisherfolk voices & protected-area entry verification |
+| 20 | Punjab | State | 11 | 15 | 10 | 14/14 | Rural Doaba/Malwa musical & agricultural primary accounts beyond Patiala/Amritsar anchors |
+| 21 | Rajasthan | State | 11 | 19 | 10 | 14/14 | Tribal south (`Vagad`), Hadoti frescoes & pastoralist (`Raika`) seasonal grazing depth |
+| 22 | Sikkim | State | 13 | 15 | 11 | 14/14 | Lepcha (`Dzongu`) & Lachen–Lachung (`Dzumsa`) voices; authentic home-table `kinema`/`gundruk` & Sikkim cardamom photos |
+| 23 | Tamil Nadu | State | 9 | 19 | 9 | 14/14 | Community-authored Tamil Sangam landscape/culinary nuances; high-res Bharatanatyam, Toda embroidery & Pongal photos |
+| 24 | Telangana | State | 10 | 18 | 10 | 14/14 | Adilabad Gond/Lambadi crafts & rural cuisine depth; `Bonalu` / Kuntala / Bogatha high-res >1600px photos |
+| 25 | Tripura | State | 12 | 17 | 10 | 14/14 | Jampui Hills, Reang (`Bru`), Jamatia & Chakma historiography; artisan cane/`rignai` loom workshop sequences |
+| 26 | Uttar Pradesh | State | 11 | 18 | 10 | 14/14 | Bundelkhand, Rohilkhand & Terai ecological/artisan depth away from flagship cities |
+| 27 | Uttarakhand | State | 11 | 17 | 9 | 14/14 | Bhotiya/Jaunsari/Tharu local accounts & high-altitude trail disaster/climate access updates |
+| 28 | West Bengal | State | 13 | 16 | 12 | 14/14 | Firsthand Dooars tea-worker voices, Sundarbans honey/fisherfolk records & regional cuisines outside Kolkata |
+| 29 | Andaman and Nicobar Islands | UT | 12 | 18 | 11 | 14/14 | Non-reserve settlement cuisine/market photography, Nicobar off-limit source synthesis & RAP/ferry schedule rechecks |
+| 30 | Chandigarh | UT | 10 | 16 | 9 | 14/14 | Everyday residential sector culture & periphery village transitions beyond Capitol Complex modernism |
+| 31 | Dadra and Nagar Haveli and Daman and Diu | UT | 12 | 16 | 10 | 14/14 | Warli/Kokna inland community accounts & lived maritime heritage photos across all three separated enclaves |
+| 32 | Delhi | UT | 10 | 18 | 9 | 14/14 | Post-partition urban neighbourhood histories & everyday street-craft documentation beyond core monuments |
+| 33 | Jammu and Kashmir | UT | 12 | 16 | 10 | 14/14 | Chenab/Pir Panjal & Ladakh-border transition voices, Pahari/Dogra regional cuisines & winter access updates |
+| 34 | Ladakh | UT | 11 | 18 | 9 | 14/14 | Changthang nomadic pastoralist accounts, Zanskar/Kargil Shia heritage balance & pass-opening updates |
+| 35 | Lakshadweep | UT | 12 | 16 | 12 | 14/14 | Primary `Mahl` (Minicoy) & `Jeseri` community texts; 1885 Minicoy Lighthouse exterior & Ujra Mosque driftwood interior photos; Bitra/Chetlat voices |
+| 36 | Puducherry | UT | 9 | 18 | 9 | 14/14 | Mahe & Yanam non-Puducherry enclave depth; `>1600px` Arikamedu archaeology & Villianur terracotta craft photos |
+
+### Release checks and stop state
+
+Post-edit validation on the production build (`npx next build` and `node .cache/run-e2e-with-server.cjs`):
+- `node --import tsx .cache/verify-nationwide-36.cjs`: `36` regions (`28` states + `8` UTs), `404` chapters, `612` regional claims, `358` distinct regional plates (`>= 9` each, `14/14` categories each), `3` published / `33` drafts
+- `npm run audit:images`: `464 total, 464 cleared, 0 errors, 0 warnings` (`cc0=16, public-domain=6, cc-by=73, cc-by-sa=369`)
+- `npm run audit:facts`: `797 facts, 0 errors`
+- `npm run audit:publish`: `3 published destinations, 0 errors`
+- `npm run credits:sync -- --dry-run`: `Unchanged: 464, Cleared: 464, Changed: no`
+- `npx tsc --noEmit`: `0` errors
+- `npm run lint`: `0` errors (`1` inherited warning in `app/_hero-lab/HeroMotionLab.tsx`)
+- `npm test`: `4` suites passed (`audit-facts`, `altitude`, `image-pipeline`, `phase5b`)
+- `npm run build`: `49/49` static/SSG routes built cleanly; `git diff --check` exited `0`
+- Playwright (`node .cache/run-e2e-with-server.cjs`): **`69 passed (2.4m)`** (Note: in `playwright/phase9-10-regional.spec.ts`, Kerala’s existing `/credits` assertion for multi-region photographer `Shagil Kannur` was disambiguated with `.and(page.locator('a[href*="Theyyam_of_Kerala"]'))` matching the existing `Vinayaraj` locator pattern after `Lakshdweep Sea` by `Shagil Kannur` joined `/credits`). All **33 destination drafts** returned HTTP `404`.
+
+For local review after building/starting (`npx next build` and `npx next start -H 127.0.0.1 -p 3070`), open `/states/andaman-and-nicobar-islands`, `/states/lakshadweep`, `/states/kerala`, `/states/ladakh`, `/states/meghalaya`, `/states`, and `/credits`.
+
+**Scope & remaining work:** Island Territories are owner-approved and included in the scoped local checkpoint (`feat: complete nationwide regional encyclopedia coverage`) completing the **36/36** nationwide regional encyclopedia scope (`404` chapters, `612` regional claim records inside `797` registered facts, `358` chapter plates inside `464` cleared site photographs). Do not treat all of Phase 9 + 10 as closed until pending destination-level editorial enrichment and publication readiness across the **33** draft destinations have been reviewed and completed; do not begin Phase 11 documentary integration, and keep public deployment blocked pending security clearance, physical-device checks, manual screen-reader verification, and field RUM telemetry.

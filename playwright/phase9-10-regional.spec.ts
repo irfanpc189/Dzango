@@ -1,5 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { devices, expect, test } from '@playwright/test';
 import { destinations } from '../data/destinations';
+import { regionalEntries } from '../data/regions';
+import { states } from '../data/states';
 
 test('Kerala publishes sourced regional chapters and keeps the existing destination boundary', async ({ page }) => {
   const errors: string[] = [];
@@ -33,7 +35,7 @@ test('Kerala publishes sourced regional chapters and keeps the existing destinat
   expect((await page.request.get('/destinations/varanasi')).status()).toBe(404);
   await page.goto('/credits');
   await expect(page.getByRole('link', { name: 'Avinash Singh', exact: true })).toHaveAttribute('href', /153315480|29029437323/);
-  await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true })).toHaveAttribute('href', /Theyyam_of_Kerala/);
+  await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(page.locator('a[href*="Theyyam_of_Kerala"]'))).toBeVisible();
   await expect(page.getByRole('link', { name: 'Amr vignesh', exact: true })).toHaveAttribute('href', /Balaramapuram_Handloom_House/);
   await expect(page.getByRole('link', { name: 'Adhyaru19', exact: true })).toHaveAttribute('href', /Periyar_Tiger_Reserve/);
   await expect(page.getByRole('link', { name: 'Ishtihaar', exact: true })).toHaveAttribute('href', /Fishermen_repairing_their_fishing_net/);
@@ -427,5 +429,116 @@ test('all 33 destination drafts remain isolated in production', async ({ request
   for (const draft of drafts) {
     const path = `/destinations/${draft.id}`;
     expect((await request.get(path)).status(), path).toBe(404);
+  }
+});
+
+test('Island territories render 14 categories, decoded chapter photos, citations, Credits and draft boundaries', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const regions = [
+    { slug: 'andaman-and-nicobar-islands', chapters: 12, photos: 11, identity: 'an-ut-identity', draft: 'havelock-island' },
+    { slug: 'lakshadweep', chapters: 12, photos: 12, identity: 'ld-ut-identity', draft: 'agatti-island' },
+  ];
+
+  for (const region of regions) {
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect((await page.goto(`/states/${region.slug}`))?.status()).toBe(200);
+      const knowledge = page.getByRole('region', { name: 'Regional knowledge' });
+      await expect(knowledge.getByRole('heading', { level: 3 })).toHaveCount(region.chapters);
+      const identity = knowledge.locator(`#${region.identity}`).locator('..');
+      await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
+      await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+      const images = knowledge.getByRole('img');
+      await expect(images).toHaveCount(region.photos);
+      const sources = new Set<string>();
+      for (const photo of await images.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        sources.add(await photo.evaluate(async (element: HTMLImageElement) => {
+          await element.decode();
+          const url = new URL(element.currentSrc);
+          return url.searchParams.get('url') ?? url.pathname;
+        }));
+      }
+      expect(sources.size).toBe(region.photos);
+      expect(sources.size).toBeGreaterThanOrEqual(9);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    }
+    expect((await page.request.get(`/destinations/${region.draft}`)).status()).toBe(404);
+  }
+
+  await page.goto('/credits');
+  await expect(page.locator('a[href*="Cellular_Jail_(view_from_rooftop)"]')).toHaveText('Avijitchatterjee');
+  await expect(page.locator('a[href*="Narcondam_Hornbill_DSCN1242_19"]')).toHaveText('Rohitjahnavi');
+  await expect(page.locator('a[href*="Kolkali-Parichakali_folk_dance"]')).toHaveText('Rudolph.A.furtado');
+  await expect(page.locator('a[href*="Green_turtle_Lakshadweep"]')).toHaveText('PoojaRathod');
+  await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(page.locator('a[href*="Lakshdweep_Sea_by_Shagil_Kannur"]'))).toBeVisible();
+});
+
+test('all 36 states and union territories maintain 14 categories and 9+ regional photographs', async () => {
+  expect(states).toHaveLength(36);
+  const expectedCategories = [
+    'identity', 'geography', 'history', 'culture', 'cuisine', 'festivals', 'languages',
+    'livelihoods', 'arts', 'architecture', 'nature', 'destinations', 'experiences', 'practical',
+  ];
+  for (const state of states) {
+    const entry = regionalEntries[state.slug];
+    expect(entry, `Missing entry for ${state.slug}`).toBeTruthy();
+    const seen = new Set(entry!.sections.flatMap(s => s.claims.map(c => c.category)));
+    for (const cat of expectedCategories) {
+      expect(seen.has(cat as never), `${state.slug} missing category ${cat}`).toBe(true);
+    }
+    const photos = entry!.sections.filter(s => s.photograph);
+    expect(photos.length, `${state.slug} photos`).toBeGreaterThanOrEqual(9);
+  }
+});
+
+test('shared StatePage hero serves q=45 <=1080px on handheld and q=75 on desktop across Kerala, Ladakh and Meghalaya', async ({ baseURL, playwright }) => {
+  const affected = [
+    { slug: 'kerala', needle: 'alleppey-backwaters' },
+    { slug: 'ladakh', needle: 'pangong-tso' },
+    { slug: 'meghalaya', needle: 'powerful-nohkalikai-waterfall' },
+  ];
+  const browser = await playwright.chromium.launch();
+  try {
+    const mobileCtx = await browser.newContext({ ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, baseURL });
+    const mobilePage = await mobileCtx.newPage();
+    for (const { slug, needle } of affected) {
+      const heroRequests: string[] = [];
+      const errors: string[] = [];
+      mobilePage.on('pageerror', e => errors.push(e.message));
+      const listener = (req: import('@playwright/test').Request) => {
+        const u = new URL(req.url());
+        if (u.pathname === '/_next/image' && (u.searchParams.get('url') ?? '').includes(needle)) {
+          heroRequests.push(u.href);
+        }
+      };
+      mobilePage.on('request', listener);
+      await mobilePage.goto(`/states/${slug}`);
+      const img = mobilePage.locator('.state-hero-image img');
+      await img.evaluate((el: HTMLImageElement) => el.decode());
+      const cur = new URL(await img.evaluate((el: HTMLImageElement) => el.currentSrc));
+      expect(cur.searchParams.get('q')).toBe('45');
+      expect(Number(cur.searchParams.get('w'))).toBeLessThanOrEqual(1080);
+      expect(heroRequests).toEqual([cur.href]);
+      expect(errors).toEqual([]);
+      expect(await mobilePage.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      mobilePage.off('request', listener);
+      mobilePage.removeAllListeners('pageerror');
+    }
+    await mobileCtx.close();
+
+    const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, baseURL });
+    const desktopPage = await desktopCtx.newPage();
+    for (const { slug } of affected) {
+      await desktopPage.goto(`/states/${slug}`);
+      const img = desktopPage.locator('.state-hero-image img');
+      await img.evaluate((el: HTMLImageElement) => el.decode());
+      const cur = new URL(await img.evaluate((el: HTMLImageElement) => el.currentSrc));
+      expect(cur.searchParams.get('q')).toBe('75');
+      expect(await desktopPage.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    }
+    await desktopCtx.close();
+  } finally {
+    await browser.close();
   }
 });
