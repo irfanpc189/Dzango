@@ -1,0 +1,192 @@
+/* A chapter cut names only the title and any verified matching photograph. */
+::view-transition-group(.chapter-plate) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(.22, .72, .24, 1);
+}
+::view-transition-image-pair(.chapter-plate) { overflow: clip; }
+::view-transition-old(.chapter-plate),
+::view-transition-new(.chapter-plate) { width: 100%; height: 100%; object-fit: cover; }
+
+:active-view-transition-type(chapter-forward, chapter-back)::view-transition { pointer-events: none; }
+:active-view-transition-type(chapter-forward, chapter-back)::view-transition-old(root),
+:active-view-transition-type(chapter-forward, chapter-back)::view-transition-new(root) {
+  animation-duration: 140ms;
+}
+::view-transition-old(.chapter-forward) { animation: 135ms ease-out both chapter-close; }
+::view-transition-new(.chapter-forward) { animation: 260ms cubic-bezier(.22,.72,.24,1) both chapter-open; }
+::view-transition-old(.chapter-back) { --chapter-direction: -1; animation: 135ms ease-out both chapter-close; }
+::view-transition-new(.chapter-back) { --chapter-direction: -1; animation: 260ms cubic-bezier(.22,.72,.24,1) both chapter-open; }
+
+@keyframes chapter-close {
+  to { transform: translateX(calc(-12px * var(--chapter-direction, 1))); opacity: 0; }
+}
+@keyframes chapter-open {
+  from { transform: translateX(calc(18px * var(--chapter-direction, 1))); clip-path: inset(0 0 30%); opacity: .35; }
+}
+
+/* A directional edge turns between editorial pages. Leave the home arrival to its own sequence. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on']:not(:has(.editorial-home)):active-view-transition-type(chapter-forward, chapter-back)::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html[data-motion='on']:not(:has(.editorial-home)):active-view-transition-type(chapter-forward, chapter-back)::view-transition-new(root) {
+    animation: 275ms cubic-bezier(.24,.68,.24,1) both turn-chapter-edge;
+    mix-blend-mode: normal;
+  }
+  html[data-motion='on']:not(:has(.editorial-home)):active-view-transition-type(chapter-back)::view-transition-new(root) {
+    animation-name: return-chapter-edge;
+  }
+}
+
+@keyframes turn-chapter-edge {
+  from { clip-path: polygon(44% 0, 100% 0, 100% 100%, 24% 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes return-chapter-edge {
+  from { clip-path: polygon(0 0, 56% 0, 76% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* The new page opens in three registers. The photograph and the title travel above it. */
+:active-view-transition-type(field-forward, field-plate)::view-transition { pointer-events: none; }
+:active-view-transition-type(field-forward)::view-transition-old(root),
+:active-view-transition-type(explore-passage):active-view-transition-type(field-plate)::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:active-view-transition-type(field-forward)::view-transition-new(root),
+:active-view-transition-type(explore-passage):active-view-transition-type(field-plate)::view-transition-new(root) {
+  animation: 465ms cubic-bezier(.36,.08,.28,1) both open-field-sheet;
+  mix-blend-mode: normal;
+}
+@keyframes open-field-sheet {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 33%, 0 33%, 0 67%, 0 67%, 0 100%, 0 100%);
+  }
+  45% {
+    clip-path: polygon(0 0, 72% 0, 72% 33%, 49% 33%, 49% 67%, 26% 67%, 26% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 33%, 100% 33%, 100% 67%, 100% 67%, 100% 100%, 0 100%);
+  }
+}
+:active-view-transition-type(explore-passage):active-view-transition-type(field-plate)::view-transition-group(.explore-passage) {
+  animation-duration: 465ms;
+}
+
+::view-transition-group(.field-title) {
+  animation-duration: 465ms;
+  animation-timing-function: cubic-bezier(.22,.72,.24,1);
+}
+::view-transition-old(.field-title) { animation: 160ms ease-in both field-title-out; }
+::view-transition-new(.field-title) { animation: 420ms 55ms cubic-bezier(.22,.72,.24,1) both field-title-in; }
+
+@keyframes field-title-out {
+  to { transform: translateY(-55%); clip-path: inset(100% 0 0); }
+}
+@keyframes field-title-in {
+  from { transform: translateY(70%); clip-path: inset(0 0 100%); }
+  to { transform: none; clip-path: inset(-14% 0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] .editorial-home #explore .explore-lead-row h2 {
+      animation: set-field-type linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 92%;
+    }
+    html[data-motion='on'] .editorial-ladakh[data-field-journey] .dest-interlude-caption blockquote {
+      animation: set-field-type linear both;
+      animation-timeline: --dest-interlude;
+      animation-range: entry 30% entry 100%;
+    }
+    html[data-motion='on'] .editorial-ladakh[data-field-journey] .dest-interlude-media {
+      animation: develop-field-plate linear both;
+      animation-timeline: --dest-interlude;
+      animation-range: entry 0% entry 92%;
+    }
+  }
+}
+@keyframes set-field-type {
+  from { transform: translateY(42%); clip-path: inset(0 0 100%); }
+  to { transform: none; clip-path: inset(-12% 0); }
+}
+@keyframes develop-field-plate {
+  from {
+    clip-path: polygon(0 0, 34% 0, 34% 0, 66% 0, 66% 0, 100% 0, 100% 0, 66% 0, 66% 0, 34% 0, 34% 0, 0 0);
+  }
+  50% {
+    clip-path: polygon(0 0, 34% 0, 34% 0, 66% 0, 66% 0, 100% 0, 100% 36%, 66% 36%, 66% 63%, 34% 63%, 34% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 34% 0, 34% 0, 66% 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 100%, 34% 100%, 34% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] #region-preview article h3 {
+    animation: set-field-type 340ms cubic-bezier(.22,.72,.24,1) both;
+  }
+  html[data-motion='on'] #region-preview .region-portrait {
+    animation: open-folio 420ms cubic-bezier(.24,.68,.24,1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    html[data-motion='on'] .atlas-preview-header h2,
+    html[data-motion='on'] .region-reader > header h2,
+    html[data-motion='on'] .atlas-field-lead h2,
+    html[data-motion='on'] .regional-container :is(.chapter-bar, .regional-aside) h3 {
+      animation: set-field-type linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 98%;
+    }
+    html[data-motion='on'] .expedition-chapter .expedition-ledger h2 {
+      animation-name: register-field-type;
+    }
+    html[data-motion='on'] .regional-interlude-hero .dest-interlude-media,
+    html[data-motion='on'] .interlude-waterline .dest-interlude-media,
+    html[data-motion='on'] .interlude-canopy .dest-interlude-media {
+      animation: open-folio linear both;
+      animation-timeline: --dest-interlude;
+      animation-range: entry 0% entry 91%;
+    }
+    html[data-motion='on'] .interlude-waterline .dest-interlude-media { animation-name: open-waterline; }
+    html[data-motion='on'] .interlude-canopy .dest-interlude-media { animation-name: open-canopy; }
+    html[data-motion='on'] .regional-interlude-heading,
+    html[data-motion='on'] :is(.interlude-canopy, .interlude-waterline) blockquote {
+      animation: set-field-type linear both;
+      animation-timeline: --dest-interlude;
+      animation-range: entry 30% entry 98%;
+    }
+  }
+}
+
+@keyframes register-field-type {
+  from { transform: translateX(calc(var(--bank, 1) * .18em)); clip-path: inset(0 0 100%); }
+  to { transform: none; clip-path: inset(-14% 0); }
+}
+@keyframes open-folio {
+  from { clip-path: polygon(0 0, 45% 0, 61% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes open-waterline {
+  from { clip-path: polygon(0 34%, 100% 49%, 100% 70%, 0 56%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes open-canopy {
+  from { clip-path: polygon(0 0, 100% 0, 100% 37%, 0 22%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :active-view-transition-type(chapter-forward, chapter-back, field-forward, field-plate)::view-transition-group(*),
+  :active-view-transition-type(chapter-forward, chapter-back, field-forward, field-plate)::view-transition-old(*),
+  :active-view-transition-type(chapter-forward, chapter-back, field-forward, field-plate)::view-transition-new(*),
+  :active-view-transition-type(explore-passage):active-view-transition-type(field-plate)::view-transition-group(.explore-passage),
+  :active-view-transition-type(explore-passage):active-view-transition-type(field-plate)::view-transition-new(root) {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

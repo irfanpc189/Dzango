@@ -74,45 +74,325 @@ export function useCinematicHero(ref: RefObject<HTMLElement | null>) {
     const handheld = hero.querySelector<HTMLElement>('.hero-handheld-track');
     const entry = hero.querySelector<HTMLElement>('.hero-entry-layer');
     const aperture = hero.querySelector<HTMLElement>('.arrival-aperture');
+    const panes = Array.from(hero.querySelectorAll<SVGRectElement>('[data-prism-pane]'));
+    const floatMark = hero.querySelector<HTMLElement>('.atlas-prism-wordmark');
+    const glyphs = Array.from(hero.querySelectorAll<HTMLElement>('.atlas-prism-glyph'));
+    const thesisLines = Array.from(hero.querySelectorAll<HTMLElement>('.atlas-prism-line'));
+    const skipBtn = hero.querySelector<HTMLButtonElement>('[data-intro-skip]');
+    const nav = document.querySelector<HTMLElement>('nav.nav');
+    const navMark = nav?.querySelector<HTMLElement>('.wordmark') ?? null;
+    const navRight = nav?.querySelector<HTMLElement>('.nav-right') ?? null;
+    const kicker = hero.querySelector<HTMLElement>('.hero-kicker');
+    const arrivalIndex = hero.querySelector<HTMLElement>('.arrival-index');
+    const metaBar = hero.querySelector<HTMLElement>('.hero-meta-bar');
     const image = entry?.querySelector('img');
+    const surveyLine = document.querySelector<HTMLElement>('[data-shoreline-mark] b');
     const lines = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-line]'));
     const ink = hero.querySelectorAll<HTMLElement>('[data-hero-ink]');
     if (!depth || !handheld || !entry || !image || lines.length !== 2 || ink.length !== 2) return;
     return bindScene(hero, (desktop, context) => {
       let intro: gsap.core.Timeline | undefined;
-      const finish = () => intro?.progress(1);
+      let disposed = false;
+      let fontsTimer = 0;
+      let bailTimer = 0;
+      const cleanupStage = () => {
+        delete document.documentElement.dataset.atlasOpening;
+        delete hero.dataset.atlasStage;
+        panes.forEach((pane) => {
+          pane.setAttribute('x', '0');
+          pane.setAttribute('y', '0');
+          pane.setAttribute('width', '1');
+          pane.setAttribute('height', '1');
+        });
+        gsap.set(
+          [
+            entry,
+            aperture,
+            surveyLine,
+            kicker,
+            ink[0],
+            ink[1],
+            arrivalIndex,
+            metaBar,
+            nav,
+            navMark,
+            navRight,
+            floatMark,
+            skipBtn,
+            ...glyphs,
+            ...thesisLines,
+          ].filter((el): el is HTMLElement => Boolean(el)),
+          { clearProps: 'transform,opacity,visibility,clipPath,transformOrigin,color,zIndex' },
+        );
+      };
+      const finish = () => {
+        introduced.current = true;
+        window.clearTimeout(bailTimer);
+        window.clearTimeout(fontsTimer);
+        if (intro && intro.progress() < 1) {
+          intro.progress(1);
+        }
+        cleanupStage();
+      };
       const open = context.add('open', () => {
-        if (introduced.current || location.hash || scrollY > 24 ||
+        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        if (document.documentElement.dataset.atlasOpening !== 'pending' ||
+          introduced.current || location.hash || scrollY > 24 ||
           performance.now() > motion.cinematic.maxIntroDelayMs ||
-          hero.contains(document.activeElement)) return;
+          (navigation && (navigation.type !== 'navigate' || new URL(navigation.name).pathname !== '/')) ||
+          hero.contains(document.activeElement) || nav?.contains(document.activeElement)) {
+          delete document.documentElement.dataset.atlasOpening;
+          return;
+        }
 
         introduced.current = true;
-        const tempo = desktop ? 1 : .82;
-        intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        if (aperture) intro.fromTo(aperture, {
-          opacity: .58, clipPath: 'inset(0 0 0 0)',
+        try {
+          if (sessionStorage.getItem('dzonga:shoreline-intro')) {
+            delete document.documentElement.dataset.atlasOpening;
+            return;
+          }
+          sessionStorage.setItem('dzonga:shoreline-intro', 'seen');
+        } catch {
+          // The mounted scene still remembers the introduction if storage is blocked.
+        }
+
+        const hasPrism = Boolean(panes.length === 5 && floatMark && glyphs.length === 6);
+        if (hasPrism) hero.dataset.atlasStage = 'active';
+        delete document.documentElement.dataset.atlasOpening;
+
+        const tempo = desktop ? 1 : .78;
+        const heroRect = hero.getBoundingClientRect();
+        const navMarkRect = navMark?.getBoundingClientRect();
+        const markW = floatMark?.offsetWidth || 640;
+        const dockScale = navMarkRect ? navMarkRect.width / markW : 18 / 108;
+        const dockX = navMarkRect ? navMarkRect.left - heroRect.left : (desktop ? 64 : 20);
+        const dockY = navMarkRect ? navMarkRect.top - heroRect.top : 22;
+        const startScale = desktop
+          ? Math.min(1.06, Math.max(.68, (heroRect.width * .52) / markW))
+          : Math.min(.46, Math.max(.28, (heroRect.width - 40) / markW));
+        const startX = desktop ? Math.max(48, heroRect.width * .055) : 20;
+        const startY = desktop ? Math.round(heroRect.height * .69) : Math.round(heroRect.height * .67);
+
+        const initialPanes = desktop
+          ? [
+              { x: .04, y: .24, width: .13, height: .39 },
+              { x: .20, y: .11, width: .18, height: .58 },
+              { x: .41, y: .05, width: .22, height: .72 },
+              { x: .66, y: .14, width: .16, height: .50 },
+              { x: .85, y: .25, width: .11, height: .34 },
+            ]
+          : [
+              { x: .04, y: .22, width: .14, height: .36 },
+              { x: .21, y: .12, width: .20, height: .50 },
+              { x: .44, y: .06, width: .24, height: .58 },
+              { x: .71, y: .16, width: .16, height: .42 },
+              { x: .90, y: .26, width: .07, height: .28 },
+            ];
+        const staggerOrder = [2, 1, 3, 0, 4];
+
+        intro = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          onComplete: cleanupStage,
+        });
+
+        intro.fromTo(entry, { scale: desktop ? 1.052 : 1.032, yPercent: -.6 }, {
+          scale: 1, yPercent: 0, duration: 1.90 * tempo, ease: 'power2.out', clearProps: 'transform',
+        }, 0);
+
+        if (aperture) {
+          intro.fromTo(aperture, {
+            opacity: .06,
+          }, {
+            opacity: 0, duration: 2.28 * tempo, ease: 'power2.out', clearProps: 'opacity',
+          }, 0);
+        }
+
+        if (hasPrism && floatMark) {
+          if (nav) {
+            intro.fromTo(nav, { opacity: 0 }, {
+              opacity: 1, duration: .46 * tempo, ease: 'power2.out', clearProps: 'opacity',
+            }, 1.38 * tempo);
+          }
+          if (skipBtn) {
+            intro.fromTo(skipBtn, { autoAlpha: 0 }, {
+              autoAlpha: 1, duration: .24 * tempo,
+            }, 0);
+            intro.to(skipBtn, {
+              autoAlpha: 0, duration: .22 * tempo, ease: 'power2.in',
+            }, 1.00 * tempo);
+          }
+
+          staggerOrder.forEach((idx, rank) => {
+            const p = initialPanes[idx];
+            intro!.to(
+              panes[idx],
+              {
+                attr: { x: p.x, y: p.y, width: p.width, height: p.height },
+                duration: .54 * tempo,
+                ease: 'power3.out',
+              },
+              rank * .045 * tempo,
+            );
+
+            intro!.to(
+              panes[idx],
+              {
+                attr: {
+                  x: idx * .2,
+                  y: 0,
+                  width: idx < 4 ? .208 : .21,
+                  height: 1,
+                },
+                duration: .76 * tempo,
+                ease: 'power4.inOut',
+              },
+              (.68 + rank * .035) * tempo,
+            );
+          });
+
+          gsap.set(floatMark, {
+            x: startX,
+            y: startY,
+            scale: startScale,
+            color: '#181B1A',
+            zIndex: 6,
+            opacity: 1,
+          });
+          intro.fromTo(glyphs, { yPercent: 118 }, {
+            yPercent: 0,
+            duration: .54 * tempo,
+            stagger: .042 * tempo,
+            ease: 'power4.out',
+            clearProps: 'transform',
+          }, .04 * tempo);
+
+          if (thesisLines.length) {
+            intro.fromTo(thesisLines, { yPercent: 112, autoAlpha: 0 }, {
+              yPercent: 0, autoAlpha: 1, duration: .50 * tempo, stagger: .07 * tempo, ease: 'power3.out',
+            }, .14 * tempo);
+            intro.to(thesisLines, {
+              yPercent: -112, autoAlpha: 0, duration: .32 * tempo, stagger: .04 * tempo, ease: 'power2.in',
+            }, .68 * tempo);
+          }
+
+          intro.set(floatMark, { zIndex: 9 }, .74 * tempo);
+          intro.to(floatMark, {
+            x: dockX,
+            y: dockY,
+            scale: dockScale,
+            color: '#F5EFE4',
+            duration: .76 * tempo,
+            ease: 'power4.inOut',
+          }, .72 * tempo);
+          intro.to(floatMark, {
+            autoAlpha: 0,
+            duration: .16 * tempo,
+            ease: 'none',
+          }, 1.44 * tempo);
+
+          intro.call(() => {
+            if (hero.dataset.atlasStage === 'active') {
+              hero.dataset.atlasStage = 'settling';
+            }
+          }, [], 1.24 * tempo);
+        }
+
+        if (surveyLine) {
+          intro.fromTo(surveyLine, { scaleX: .18, transformOrigin: 'left center' }, {
+            scaleX: 1, duration: .56 * tempo, ease: 'power3.out', clearProps: 'transform,transformOrigin',
+          }, hasPrism ? 1.42 * tempo : 0);
+        }
+
+        const heroLead = hasPrism ? 1.46 * tempo : .04;
+        if (kicker) {
+          intro.fromTo(kicker, { y: 12, opacity: 0 }, {
+            y: 0, opacity: 1, duration: .52 * tempo, ease: 'power3.out', clearProps: 'transform,opacity',
+          }, heroLead);
+        }
+        intro.fromTo(ink[0], {
+          y: desktop ? 18 : 10,
+          autoAlpha: 0,
+          clipPath: 'inset(-6% -6% 102% -6%)',
         }, {
-          opacity: 0, clipPath: 'inset(0 0 100% 0)', duration: .84 * tempo,
-          ease: 'power2.inOut', clearProps: 'opacity,clipPath',
-        }, 0);
-        intro.fromTo(entry, { scale: desktop ? 1.035 : 1.022, yPercent: -.65 }, {
-          scale: 1, yPercent: 0, duration: .84 * tempo, clearProps: 'transform',
-        }, 0);
-        intro.fromTo(ink[0], { x: desktop ? -15 : -8, clipPath: 'inset(-30% 6% -30% -6%)' }, {
-          x: 0, clipPath: 'inset(-30% -6% -30% -6%)', duration: .56 * tempo,
-          clearProps: 'transform,clipPath',
-        }, .04);
-        intro.fromTo(ink[1], { y: desktop ? 14 : 8, clipPath: 'inset(-23% -6% 12% -6%)' }, {
-          y: 0, clipPath: 'inset(-23% -6% -32% -6%)', duration: .62 * tempo,
-          clearProps: 'transform,clipPath',
-        }, .19 * tempo);
+          y: 0,
+          autoAlpha: 1,
+          clipPath: 'inset(-30% -6% -30% -6%)',
+          duration: .62 * tempo,
+          clearProps: 'transform,opacity,visibility,clipPath',
+        }, heroLead + .04 * tempo);
+        intro.fromTo(ink[1], {
+          y: desktop ? 22 : 12,
+          autoAlpha: 0,
+          clipPath: 'inset(-6% -6% 102% -6%)',
+        }, {
+          y: 0,
+          autoAlpha: 1,
+          clipPath: 'inset(-23% -6% -32% -6%)',
+          duration: .66 * tempo,
+          clearProps: 'transform,opacity,visibility,clipPath',
+        }, heroLead + .12 * tempo);
+
+        const secondaryBlocks = [arrivalIndex, metaBar].filter((el): el is HTMLElement => Boolean(el));
+        if (secondaryBlocks.length) {
+          intro.fromTo(secondaryBlocks, { y: 14, opacity: 0 }, {
+            y: 0, opacity: 1, duration: .54 * tempo, stagger: .07 * tempo, clearProps: 'transform,opacity',
+          }, heroLead + .18 * tempo);
+        }
       });
 
-      const onPhotoReady = () => open();
+      const remainingMs = Math.max(0, motion.cinematic.maxIntroDelayMs - performance.now());
+      if (remainingMs <= 0) {
+        delete document.documentElement.dataset.atlasOpening;
+      } else {
+        bailTimer = window.setTimeout(() => {
+          if (!introduced.current && document.documentElement.dataset.atlasOpening === 'pending') {
+            delete document.documentElement.dataset.atlasOpening;
+          }
+        }, remainingMs);
+      }
+
+      const onPhotoReady = () => {
+        window.clearTimeout(bailTimer);
+        if (disposed) return;
+        if (performance.now() > motion.cinematic.maxIntroDelayMs) {
+          delete document.documentElement.dataset.atlasOpening;
+          return;
+        }
+        const fontBudget = Math.min(280, Math.max(0, motion.cinematic.maxIntroDelayMs - performance.now()));
+        const start = () => {
+          if (!disposed) open();
+        };
+        if (!document.fonts || document.fonts.status === 'loaded' || fontBudget <= 16) {
+          start();
+        } else {
+          let started = false;
+          const go = () => {
+            if (started) return;
+            started = true;
+            window.clearTimeout(fontsTimer);
+            start();
+          };
+          fontsTimer = window.setTimeout(go, fontBudget);
+          document.fonts.ready.then(go, go);
+        }
+      };
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') finish();
+      };
+      const onFocusIn = (event: FocusEvent) => {
+        const target = event.target as Node | null;
+        if (skipBtn && target && skipBtn.contains(target)) return;
+        if (hero.contains(target) || nav?.contains(target)) finish();
+      };
       if (image.complete && image.naturalWidth) onPhotoReady();
       else image.addEventListener('load', onPhotoReady, { once: true });
-      hero.addEventListener('focusin', finish);
+      skipBtn?.addEventListener('click', finish);
+      document.addEventListener('focusin', onFocusIn);
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('pagehide', finish);
       window.addEventListener('scroll', finish, { passive: true, once: true });
+      window.addEventListener('wheel', finish, { passive: true, once: true });
+      window.addEventListener('touchmove', finish, { passive: true, once: true });
 
       // Lenis normally drives ScrollTrigger through its scroll event. When the
       // hero has been completely left and the user reverses native wheel input,
@@ -171,10 +451,19 @@ export function useCinematicHero(ref: RefObject<HTMLElement | null>) {
       }
 
       return () => {
+        disposed = true;
+        window.clearTimeout(bailTimer);
+        window.clearTimeout(fontsTimer);
         cancelAnimationFrame(syncFrame);
+        cleanupStage();
         image.removeEventListener('load', onPhotoReady);
-        hero.removeEventListener('focusin', finish);
+        skipBtn?.removeEventListener('click', finish);
+        document.removeEventListener('focusin', onFocusIn);
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('pagehide', finish);
         window.removeEventListener('scroll', finish);
+        window.removeEventListener('wheel', finish);
+        window.removeEventListener('touchmove', finish);
         window.removeEventListener('scroll', syncDepthToScroll);
         window.removeEventListener('wheel', syncDepthToScroll);
         window.__dzongaHeroDebug?.observer?.disconnect();

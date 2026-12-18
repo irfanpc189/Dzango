@@ -84,12 +84,53 @@ const stateIntros: Record<string, string> = {
   'puducherry': 'Facing the Bay of Bengal along a granite promenade, Puducherry blends ochre French Quarter bougainvillea lanes and Auroville’s tranquil groves with vibrant Tamil markets.',
 };
 
+// Cleared encyclopedia plates and the three existing public regional heroes.
+const regionalHeroes: Record<string, ImageId> = {
+  "andaman-and-nicobar-islands": "andaman-and-nicobar-islands-barren-island-active-volcano-87318387",
+  "andhra-pradesh": "andhra-pradesh-panorama-of-kolleru-lake-59247204",
+  "arunachal-pradesh": "arunachal-pradesh-the-tawang-monastery-60530195",
+  "assam": "assam-dipor-bil-also-spelled-deepor-beel-203511563",
+  "bihar": "bihar-temple-no-3-nalanda-archaeological-site-121816476",
+  "chandigarh": "chandigarh-assembly-building-chandigarh-50720275",
+  "chhattisgarh": "chhattisgarh-chitrakot-waterfall-bastar-178839167",
+  "dadra-and-nagar-haveli-and-daman-and-diu": "dadra-and-nagar-haveli-and-daman-and-diu-diu-fortress-and-lighthouse-aug-2012-21195580",
+  "delhi": "delhi-a-look-of-lodi-garden-delhi-51097187",
+  "goa": "goa-basilica-of-bom-jesus-from-the-main-road-old-goa-152249535",
+  "gujarat": "gujarat-sun-temple-modhera-28545269",
+  "haryana": "haryana-sultanpur-bird-sanctuary-haryana-24734398",
+  "himachal-pradesh": "himachal-pradesh-kinnaur-kailash-7797433",
+  "jammu-and-kashmir": "jammu-and-kashmir-a-traditional-kashmiri-shikara-dal-lake-in-srinagar-jammu-and-kashmir-in-204633564",
+  "jharkhand": "jharkhand-forest-in-betla-national-park-2025-178027333",
+  "karnataka": "karnataka-jog-falls-karnataka-49394216",
+  "kerala": "kerala-alleppey-backwaters",
+  "ladakh": "ladakh-pangong-tso-ladakh",
+  "lakshadweep": "lakshadweep-minicoy-island-lakshadweep-60506816",
+  "madhya-pradesh": "madhya-pradesh-great-stupa-of-sanchi-madhya-pradesh-199204221",
+  "maharashtra": "maharashtra-kailasha-temple-ellora-94171410",
+  "manipur": "manipur-loktak-lake-boat-people-moirang-manipur-india-33485197",
+  "meghalaya": "meghalaya-cherrapunji-powerful-nohkalikai-waterfall-106143241",
+  "mizoram": "mizoram-vantawng-waterfall-in-mizoram-64143094",
+  "nagaland": "nagaland-dzukou-valley-in-the-nagaland-manipur-border-49636892",
+  "odisha": "odisha-barehipani-waterfall-in-simlipal-biosphere-reserve-49346782",
+  "puducherry": "puducherry-beach-promenade-in-pondicherry-17701569",
+  "punjab": "punjab-chhotta-makruana-punjab-140102-india-panoramio-1-56734266",
+  "rajasthan": "rajasthan-aerial-view-of-kumbhalgarh-21263645",
+  "sikkim": "sikkim-teesta-river-valley-sikkim-49169538",
+  "tamil-nadu": "tamil-nadu-shore-temple-mahabalipuram-tamil-nadu-59623974",
+  "telangana": "telangana-ramappa-temple-complex-unesco-world-heritage-site-at-palampet-29-154801480",
+  "tripura": "tripura-neermahal-palace-on-rudrasagar-01-153047829",
+  "uttar-pradesh": "uttar-pradesh-taj-mahal-agra-india-11204972",
+  "uttarakhand": "uttarakhand-nanda-devi-4548055",
+  "west-bengal": "west-bengal-hooghly-river-and-the-howrah-bridge-kolkata-india-101410844",
+};
+
 export const states: StateRecord[] = stateNames.map(([slug, name]) => ({
   slug,
   name,
   kind: slug === 'ladakh' || ['andaman-and-nicobar-islands','chandigarh','dadra-and-nagar-haveli-and-daman-and-diu','delhi','jammu-and-kashmir','lakshadweep','puducherry'].includes(slug) ? 'union-territory' : 'state',
   tier: 'standard',
   intro: stateIntros[slug],
+  heroImage: regionalHeroes[slug],
   destinations: stateDestinations[slug] ?? [],
 }));
 export const getState = (slug: string) => states.find((state) => state.slug === slug);

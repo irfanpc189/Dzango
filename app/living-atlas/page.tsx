@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image, { getImageProps } from 'next/image';
-import Link from 'next/link';
+import ChapterLink from '../../components/motion/ChapterLink';
+import { ChapterPlate, ChapterTitle } from '../../components/motion/ChapterCut';
 import { notFound } from 'next/navigation';
 import ImageCreditLine from '../../components/images/ImageCreditLine';
 import SiteFooter from '../../components/layout/SiteFooter';
@@ -60,13 +61,15 @@ export default function LivingAtlas() {
         <section className="atlas-arrival" aria-labelledby="living-atlas-title">
           <picture className="atlas-arrival-photo">
             <source media="(max-width: 520px)" sizes="100vw" srcSet={handheldSources?.join(', ')} />
-            {/* getImageProps provides the Next.js optimizer sources for the art-directed picture. */}
-            <img {...hero} alt={cover.alt} src={handheldFallback ?? hero.src} />
+            <ChapterPlate name="explore-photo-ladakh">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img {...hero} alt={cover.alt} src={handheldFallback ?? hero.src} />
+            </ChapterPlate>
           </picture>
           <div className="atlas-arrival-frame">
             <div className="atlas-intro">
               <p className="atlas-kicker">The Living Atlas <span> / </span> India</p>
-              <h1 id="living-atlas-title">India,<br />in place.</h1>
+              <ChapterTitle><h1 id="living-atlas-title">India,<br />in place.</h1></ChapterTitle>
               <p className="atlas-intro-copy">From a Himalayan ridge to Kerala’s backwaters. Follow the geography into three field records.</p>
               <a className="atlas-entry" href="#field-index">Find a place <span aria-hidden="true">↓</span></a>
             </div>
@@ -134,7 +137,7 @@ export default function LivingAtlas() {
                       <h4>{observation.title}</h4><p>{observation.note}</p>
                     </div>
                     <div className="atlas-record-actions">
-                      <Link href={`/destinations/${site.id}`} prefetch={false}>Read the {site.title} story <span aria-hidden="true">↗</span></Link>
+                      <ChapterLink href={`/destinations/${site.id}`} prefetch={false}>Read the {site.title} story <span aria-hidden="true">↗</span></ChapterLink>
                       <a href={`#${mapId(site.id, lens)}`} data-atlas-choice="return"><span aria-hidden="true">↑</span> Back to the map</a>
                     </div>
                   </article>

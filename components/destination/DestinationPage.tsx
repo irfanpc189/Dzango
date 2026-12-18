@@ -1,7 +1,8 @@
 import EditorialIndex from '../layout/EditorialIndex';
 import React, { ViewTransition } from 'react';
 import { getImageProps } from 'next/image';
-import Link from 'next/link';
+import ChapterLink from '../motion/ChapterLink';
+import { FieldTitle } from '../motion/ChapterCut';
 import ImageCreditLine from '../images/ImageCreditLine';
 import RegistryImage from '../images/RegistryImage';
 import { type AltitudeMetric, type Destination, getDestination, getVisibleDestinations, type VerifiedFact } from '../../data/destinations';
@@ -95,9 +96,9 @@ function Hero({ d }: { d: Destination }) {
   return (
     <div className="dest-arrival">
       <nav className="dest-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/" prefetch={false}>Home</Link>
+        <ChapterLink href="/" prefetch={false}>Home</ChapterLink>
         <span aria-hidden="true">/</span>
-        <Link href={`/states/${d.state}`} prefetch={false}>{stateName}</Link>
+        <ChapterLink href={`/states/${d.state}`} prefetch={false}>{stateName}</ChapterLink>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{d.title}</span>
       </nav>
@@ -108,14 +109,14 @@ function Hero({ d }: { d: Destination }) {
               {d.region === 'Islands' ? 'Islands' : `${d.region} India`} · {d.tier}{d.altName ? ` · ${d.altName}` : ''}
             </p>
           ) : null}
-          <h1>
+          <FieldTitle><h1>
             <span className="destination-title-line">{d.title}</span>
-          </h1>
+          </h1></FieldTitle>
         </div>
         <div className="dest-hero-meta">
           {d.tagline ? <p className="dest-hero-tagline">{d.tagline}</p> : null}
           <p className="destination-state">
-            <Link href={`/states/${d.state}`} prefetch={false}>{stateName}</Link>
+            <ChapterLink href={`/states/${d.state}`} prefetch={false}>{stateName}</ChapterLink>
             {tags.length ? ` · ${tags.join(' · ')}` : ''}
             {d.status === 'draft' && (
               <span className="draft-badge draft-badge-inline">Draft</span>
@@ -150,7 +151,7 @@ function Hero({ d }: { d: Destination }) {
                 <div className="destination-camera">
                   <picture>
                     <source media="(min-width: 1024px)" sizes="100vw" srcSet={heroDesktop.srcSet} />
-                    <ViewTransition name={'explore-photo-' + d.id} default="none" share="explore-passage">
+                    <ViewTransition name={'explore-photo-' + d.id} default="none" share={{ 'explore-passage': 'explore-passage', 'chapter-forward': 'chapter-plate', 'chapter-back': 'chapter-plate', default: 'none' }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         {...heroHandheld}
@@ -250,7 +251,7 @@ function DestinationInterlude({ d }: { d: Destination }) {
   const interludeFocus = getImageFocalPosition(image.file);
 
   return (
-    <Reveal className="dest-interlude dark">
+    <Reveal className={`dest-interlude dark ${d.id === 'cherrapunji' ? 'interlude-canopy' : d.id === 'alleppey' ? 'interlude-waterline' : ''}`.trim()}>
       <div className="dest-interlude-media">
         <RegistryImage
           src={image.file}
@@ -594,7 +595,7 @@ function NearbyPlaces({ d }: { d: Destination }) {
             </article>
           );
           return isLinked ? (
-            <Link href={`/destinations/${id}`} key={id} prefetch={false}>{content}</Link>
+            <ChapterLink href={`/destinations/${id}`} key={id} prefetch={false}>{content}</ChapterLink>
           ) : (
             <div key={id}>{content}</div>
           );
@@ -615,28 +616,28 @@ function DestinationContinue({ d }: { d: Destination }) {
   return (
     <div className="dest-continue-wrap">
       <nav className="dest-continue" aria-label="Continue destination discovery">
-        <Link href={`/states/${d.state}`} prefetch={false}>
+        <ChapterLink field href={`/states/${d.state}`} prefetch={d.id === 'ladakh' ? undefined : false}>
           <span>Regional context</span>
-          <strong>{stateName}</strong>
+          <FieldTitle context><strong>{stateName}</strong></FieldTitle>
           <i aria-hidden="true">←</i>
-        </Link>
-        <Link href="/explore" className="dest-continue-index" prefetch={false}>
+        </ChapterLink>
+        <ChapterLink back href="/explore" className="dest-continue-index" prefetch={false}>
           <span>All destinations</span>
           <strong>Explore archive</strong>
           <i aria-hidden="true">↗</i>
-        </Link>
+        </ChapterLink>
         {nextDestination ? (
-          <Link href={`/destinations/${nextDestination.id}`} prefetch={false}>
+          <ChapterLink href={`/destinations/${nextDestination.id}`} prefetch={false}>
             <span>Next chapter</span>
             <strong>{nextDestination.title}</strong>
             <i aria-hidden="true">→</i>
-          </Link>
+          </ChapterLink>
         ) : (
-          <Link href="/states" prefetch={false}>
+          <ChapterLink href="/states" prefetch={false}>
             <span>Regional index</span>
             <strong>States &amp; territories</strong>
             <i aria-hidden="true">→</i>
-          </Link>
+          </ChapterLink>
         )}
       </nav>
     </div>
@@ -647,7 +648,8 @@ export default function DestinationPage({ destination }: { destination: Destinat
   return (
     <>
       <SiteHeader variant="light" />
-      <main id="main-content" tabIndex={-1} className={destination.id === 'ladakh' ? 'destination-page culture-destination editorial-ladakh' : 'destination-page culture-destination'}>
+      <main id="main-content" tabIndex={-1} data-field-journey={destination.id === 'ladakh' || undefined}
+        className={destination.id === 'ladakh' ? 'destination-page culture-destination editorial-ladakh' : 'destination-page culture-destination'}>
         <Hero d={destination} />
         {destination.id === 'ladakh' && (
           <div className="ladakh-index">

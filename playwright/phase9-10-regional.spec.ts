@@ -231,6 +231,8 @@ test('Punjab coverage keeps its geometry when delayed web fonts replace the fall
 });
 
 test('Northern Plains entries render cited chapters, decoded photos, Credits and draft boundaries', async ({ page }) => {
+  // A cold build serves and decodes hundreds of responsive plates across this sweep.
+  test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const cases = [
     { slug: 'punjab', name: 'Punjab', chapters: 11, photos: 10, claimId: '#punjab-1966-reorganisation', expected: '1 November 1966', draftCheck: '/destinations/amritsar' },
@@ -368,6 +370,8 @@ test('Eastern India entries show distinct cleared chapter photographs and citati
 });
 
 test('Northeast India entries render 14 categories, decoded chapter photos, citations, Credits and draft boundaries', async ({ page }) => {
+  // Eight regions at three widths can exceed the default during image optimization.
+  test.setTimeout(90_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const regions = [
     { slug: 'arunachal-pradesh', chapters: 12, photos: 10, identity: 'ap-statehood', draft: 'tawang' },
@@ -489,6 +493,27 @@ test('all 36 states and union territories maintain 14 categories and 9+ regional
     }
     const photos = entry!.sections.filter(s => s.photograph);
     expect(photos.length, `${state.slug} photos`).toBeGreaterThanOrEqual(9);
+  }
+});
+
+test('every region serves a decoded and attributed hero without JavaScript', async ({ browser, baseURL }) => {
+  test.setTimeout(120_000);
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    for (const state of states) {
+      expect(state.heroImage, state.slug).toBeTruthy();
+      expect((await page.goto(`/states/${state.slug}`))?.status(), state.slug).toBe(200);
+      const hero = page.locator('.state-hero-figure');
+      const image = hero.locator('img');
+      await expect(image).toHaveAttribute('alt', /\S/);
+      await image.evaluate((element: HTMLImageElement) => element.decode());
+      const source = new URL(await image.evaluate((element: HTMLImageElement) => element.currentSrc));
+      expect(source.searchParams.get('url')).toMatch(`/destination/${state.slug}/`);
+      await expect(hero.locator('figcaption a').first()).toHaveAttribute('href', /^https:\/\//);
+    }
+  } finally {
+    await context.close();
   }
 });
 

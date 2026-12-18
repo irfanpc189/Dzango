@@ -7,22 +7,26 @@ import { getLastPopStateAgeMs } from '../motion/smoothScroll';
 
 type Props = {
   destinationId: string;
+  selector?: string;
 };
 
 /**
- * Coordinates Stages 2–4 of the destination arrival sequence:
- * - Stage 1 (Shared-element departure): handled by Explore's `explore-passage` <ViewTransition>.
+ * Coordinates Stages 2–4 of the monograph arrival sequence:
+ * - Stage 1 (Shared-element departure): handled by Explore's `explore-passage` <ViewTransition> when present.
  * - Stage 2 (Cinematic photographic transition): masked aperture unveil (direct/internal entry)
  *   or subtle framing settle + veil lift (continuing from `explore-passage`).
  * - Stage 3 (Kinetic typography reveal): synchronized masked headline + staggered metadata reveal.
  * - Stage 4 (Seamless editorial arrival): clears inline GSAP properties so CSS `--dest-hero`
  *   scroll-linked depth owns scrolling cleanly without transform conflict.
  */
-export default function DestinationArrivalStage({ destinationId }: Props) {
+export default function DestinationArrivalStage({
+  destinationId,
+  selector = '.destination-hero[data-cinematic-arrival="monograph"]',
+}: Props) {
   const motion = useMotionEnabled();
 
   useLayoutEffect(() => {
-    const hero = document.querySelector<HTMLElement>('.destination-hero[data-cinematic-arrival="monograph"]');
+    const hero = document.querySelector<HTMLElement>(selector);
     if (!hero) return;
 
     const frame = hero.querySelector<HTMLElement>('.dest-hero-frame');
@@ -38,7 +42,7 @@ export default function DestinationArrivalStage({ destinationId }: Props) {
     const isBackReturn = getLastPopStateAgeMs() < 2500;
     const isAnchorEntry = Boolean(window.location.hash);
 
-    if (!motion || reduced || isBackReturn || isAnchorEntry || !frame || !camera || !titleLine) {
+    if (!motion || reduced || isBackReturn || isAnchorEntry || !titleLine) {
       hero.setAttribute('data-arrival-stage', 'settled');
       return;
     }
@@ -89,7 +93,7 @@ export default function DestinationArrivalStage({ destinationId }: Props) {
       // When arriving via Explore (`explore-passage`), Stage 1's ViewTransition already morphs
       // the photograph into the hero frame continuously over 420ms — never alter camera scale
       // or veil opacity mid-transition so there is zero cut, jump, or reset at handoff.
-      if (!activePassage) {
+      if (!activePassage && frame && camera) {
         // Direct / internal entry: controlled horizon aperture unveil preserving natural aspect ratio.
         timeline.fromTo(
           frame,
@@ -184,7 +188,7 @@ export default function DestinationArrivalStage({ destinationId }: Props) {
       clearStageProps();
       hero.removeAttribute('data-arrival-stage');
     };
-  }, [destinationId, motion]);
+  }, [destinationId, motion, selector]);
 
   return null;
 }

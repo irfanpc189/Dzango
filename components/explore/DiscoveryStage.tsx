@@ -171,7 +171,9 @@ function DiscoveryStage({ places, selected, select, handoff, onNavigate, motion 
           ref={enterLink}
           className="discovery-enter"
           href={'/destinations/' + plate.id}
-          transitionTypes={motion && !isSnapshotBudgetConstrained() ? ['explore-passage'] : undefined}
+          transitionTypes={motion && !isSnapshotBudgetConstrained()
+            ? plate.id === 'ladakh' ? ['explore-passage', 'field-plate'] : ['explore-passage']
+            : undefined}
           prefetch={false}
           aria-label={'Read the ' + plate.title + ' chapter'}
           onPointerEnter={() => warmDestinationRoute(router, plate.id, warmed.current)}

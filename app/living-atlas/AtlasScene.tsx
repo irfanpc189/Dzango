@@ -160,11 +160,18 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
         const revision = cutRevision;
         void photograph.decode().then(() => {
           if (cutRevision !== revision || window.location.hash !== link.hash) return;
-          scene.dataset.atlasTransition = link.dataset.atlasChoice === 'lens' ? 'lens' : 'place';
+          const lens = link.dataset.atlasChoice === 'lens';
+          const nature = target.dataset.atlasLens === 'nature';
+          const tilt = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches;
+          const lensEdge = nature ? 'polygon(0 0, 100% 0, 100% 40%, 0 69%)' : 'polygon(0 46%, 100% 20%, 100% 100%, 0 100%)';
+          scene.dataset.atlasTransition = lens ? 'lens' : 'place';
           cut = plate.animate([
-            { clipPath: 'inset(7% 0 9% 0)', transform: 'scale(1.03)' },
-            { clipPath: 'inset(0% 0 0% 0)', transform: 'scale(1)' },
-          ], { duration: 520, easing: 'cubic-bezier(.22, .65, .3, 1)' });
+            {
+              clipPath: lens ? lensEdge : 'polygon(0 0, 58% 0, 79% 100%, 0 100%)',
+              transform: tilt && !lens ? 'perspective(1100px) rotateY(-7deg) translateZ(-18px)' : 'none',
+            },
+            { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', transform: 'none' },
+          ], { duration: lens ? 380 : 440, easing: 'cubic-bezier(.22, .65, .3, 1)' });
           cut.finished.then(() => {
             if (cutRevision === revision) {
               scene.removeAttribute('data-atlas-transition');

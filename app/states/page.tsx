@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import ChapterLink from '../../components/motion/ChapterLink';
+import { ChapterPlate, ChapterTitle, statePlateName } from '../../components/motion/ChapterCut';
 import { states } from '../../data/states';
 import { formatLicense, getImage } from '../../data/images';
 import SiteHeader from '../../components/layout/SiteHeader';
@@ -34,18 +35,20 @@ export default function StatesIndex() {
         <section className="culture-arrival" aria-labelledby="culture-title">
           <div className="culture-heading">
             <p className="eyebrow">28 states · 8 union territories</p>
-            <h1 id="culture-title">A Continent<br />of Cultures</h1>
+            <ChapterTitle><h1 id="culture-title">A Continent<br />of Cultures</h1></ChapterTitle>
             <p>One country, from the high desert of Ladakh to the backwaters of Kerala and the living root bridges of Meghalaya.</p>
             <a className="region-open" href="#region-reader">Find a region <span aria-hidden="true">↓</span></a>
           </div>
           <div className="culture-planes">
             {plates.map((plate, index) => (
               <figure className={'culture-plane culture-plane-' + index} key={plate.slug}>
-                <Link href={'/states/' + plate.slug} aria-label={'Explore ' + plate.label} className="culture-image">
+                <ChapterLink href={'/states/' + plate.slug} aria-label={'Explore ' + plate.label} className="culture-image">
+                  <ChapterPlate name={statePlateName(plate.slug, plate.id === 'ladakh-pangong-tso-ladakh' ? 'ladakh' : undefined)}>
                   <RegistryImage src={plate.image.file} alt={plate.image.alt} fill
                     sizes={index === 0 ? '(max-width: 760px) 89vw, 55vw' : '(max-width: 760px) 42vw, 23vw'}
                     priority={index === 0} />
-                </Link>
+                  </ChapterPlate>
+                </ChapterLink>
                 <figcaption><span>{plate.label}</span><ImageCreditLine image={plate.image} licenseText={plate.license} /></figcaption>
               </figure>
             ))}

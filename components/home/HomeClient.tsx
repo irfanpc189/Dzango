@@ -2,6 +2,8 @@
 
 import { type CSSProperties, useRef } from 'react';
 import Link from 'next/link';
+import ChapterLink from '../motion/ChapterLink';
+import { ChapterPlate, ChapterTitle, FieldTitle } from '../motion/ChapterCut';
 import { getImageProps } from 'next/image';
 import type { ImageRecord } from '../../data/images';
 import { useCinematicHero, useDispatchScene } from '../motion/useMotionEffects';
@@ -96,22 +98,36 @@ export default function HomeClient({
                 <div className="hero-handheld-track">
                   <picture>
                     <source media="(min-width: 1024px)" sizes={heroSizes} srcSet={heroPicture.srcSet} />
-                    <img {...handheldPicture} alt={heroImage.alt}
-                      srcSet={handheldSrcSet} src={handheldFallback ?? handheldPicture.src} />
+                    <ChapterPlate name="explore-photo-ladakh">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img {...handheldPicture} alt={heroImage.alt}
+                        srcSet={handheldSrcSet} src={handheldFallback ?? handheldPicture.src} />
+                    </ChapterPlate>
                   </picture>
                 </div>
               </div>
             </div>
             <div className="arrival-aperture" aria-hidden="true" />
+            <svg className="atlas-prism-svg" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="dzonga-prism-clip" clipPathUnits="objectBoundingBox">
+                  <rect data-prism-pane="0" x="0.04" y="0.24" width="0.13" height="0.37" />
+                  <rect data-prism-pane="1" x="0.20" y="0.11" width="0.18" height="0.54" />
+                  <rect data-prism-pane="2" x="0.41" y="0.05" width="0.22" height="0.64" />
+                  <rect data-prism-pane="3" x="0.66" y="0.14" width="0.16" height="0.46" />
+                  <rect data-prism-pane="4" x="0.85" y="0.25" width="0.11" height="0.31" />
+                </clipPath>
+              </defs>
+            </svg>
           </div>
           <div className="hero-inner">
             <div className="hero-kicker">
               India’s digital atlas <span>—</span> 28 states · 8 union territories
             </div>
-            <h1>
+            <ChapterTitle><h1>
               <span data-hero-line><span data-hero-ink>Five treasures.</span></span><br />
               <em data-hero-line><span data-hero-ink>Infinite India.</span></em>
-            </h1>
+            </h1></ChapterTitle>
             <div className="arrival-index">
               <p className="hero-intro">
                 Start at the shore of Pangong Tso. Follow the field dispatches, choose a lens, or trace a region through the atlas.
@@ -131,6 +147,18 @@ export default function HomeClient({
               </div>
             </div>
           </div>
+          <div className="atlas-prism-stage" role="region" aria-label="DZÖNGA signature opening">
+            <div className="atlas-prism-wordmark" aria-hidden="true">
+              <span className="atlas-prism-glyph-wrap"><span className="atlas-prism-glyph">D</span></span><span className="atlas-prism-glyph-wrap"><span className="atlas-prism-glyph">Z</span></span><span className="atlas-prism-glyph-wrap atlas-prism-o"><span className="atlas-prism-glyph">Ö</span></span><span className="atlas-prism-glyph-wrap"><span className="atlas-prism-glyph">N</span></span><span className="atlas-prism-glyph-wrap"><span className="atlas-prism-glyph">G</span></span><span className="atlas-prism-glyph-wrap"><span className="atlas-prism-glyph">A</span></span>
+            </div>
+            <div className="atlas-prism-thesis" aria-hidden="true">
+              <span className="atlas-prism-line-clip"><span className="atlas-prism-line">Five treasures.</span></span>
+              <span className="atlas-prism-line-clip"><span className="atlas-prism-line">Infinite India.</span></span>
+            </div>
+            <button type="button" className="atlas-prism-skip" data-intro-skip>
+              Skip <span aria-hidden="true">↗</span>
+            </button>
+          </div>
         </section>
 
         <IdeaSection featureImage={ideaImage} licenseText={ideaLicenseText} />
@@ -138,12 +166,12 @@ export default function HomeClient({
         <section id="explore" className="explore" tabIndex={-1} ref={dispatchRef}>
           <div className="section-top">
             <p className="eyebrow">Chapter II — Featured dispatches</p>
-            <Link href="/explore">View all places ↗</Link>
+            <ChapterLink field href="/explore">View all places ↗</ChapterLink>
           </div>
           <div className="explore-lead-row">
-            <h2>
+            <FieldTitle><h2>
               Three places.<br /><em>Three ways in.</em>
-            </h2>
+            </h2></FieldTitle>
             <p className="explore-lead-note">
               Read the high desert from a valley floor, Kerala from its backwaters and Meghalaya from its rain-fed plateaus.
             </p>
@@ -156,7 +184,7 @@ export default function HomeClient({
             >
               {featured.map((d, i) => (
                 <article className={`place-card card-${i}${i === 0 ? ' place-card-lead' : ''}`} key={d.id}>
-                  <Link href={`/destinations/${d.id}`} data-dispatch-destination={d.id}>
+                  <ChapterLink href={`/destinations/${d.id}`} data-dispatch-destination={d.id}>
                     <div className="place-image">
                       {d.image && (
                         <div className="dispatch-depth-layer" data-dispatch-photograph={d.image.file}>
@@ -192,7 +220,7 @@ export default function HomeClient({
                         {d.moodTag && <span>{d.moodTag}</span>}
                       </div>
                     </div>
-                  </Link>
+                  </ChapterLink>
                   {d.image && (
                     <p className="editorial-dispatch-credit">
                       <ImageCreditLine image={d.image} licenseText={d.licenseText} />
@@ -213,8 +241,8 @@ export default function HomeClient({
               <h2 id="atlas-heading" tabIndex={-1}>Read India<br /><em>region by region.</em></h2>
             </div>
             <div className="atlas-preview-links">
-              <Link className="atlas-all-link" href="/living-atlas" prefetch={false}>Open the Living Atlas ↗</Link>
-              <Link className="atlas-all-link" href="/states">Browse all 36 regions ↗</Link>
+              <ChapterLink className="atlas-all-link" href="/living-atlas" prefetch={false}>Open the Living Atlas ↗</ChapterLink>
+              <ChapterLink className="atlas-all-link" href="/states">Browse all 36 regions ↗</ChapterLink>
             </div>
           </div>
           <div className="atlas-region-grid">
@@ -223,14 +251,14 @@ export default function HomeClient({
                   <h3 className="atlas-region-heading"><span>{group.region}</span><span className="atlas-region-count" aria-label={`${group.items.length} states and union territories`}>{group.items.length}</span></h3>
                 <div className="atlas-region-links">
                   {group.items.map((item) => (
-                    <Link href={`/states/${item.slug}`} key={item.slug}>
+                    <ChapterLink href={`/states/${item.slug}`} key={item.slug}>
                       {item.name}
                       {item.visibleCount > 0 && (
                         <small aria-label={`${item.visibleCount} published destination`}>
                           ({item.visibleCount})
                         </small>
                       )}
-                    </Link>
+                    </ChapterLink>
                   ))}
                   </div>
                 </div>

@@ -197,3 +197,25 @@ test('Phase 8D.5C-R four-stage arrival coordinates Explore passage, masked photo
   await expect(reducedPage.locator('.destination-title-line')).toHaveCSS('transform', 'none');
   await reducedCtx.close();
 });
+test('a field plate opens from its visible frame and keeps controls available during the cut', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/destinations/ladakh');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'on');
+  const opener = page.locator('.gallery-trigger').first();
+  await opener.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const state = await opener.evaluate(async element => {
+    (element as HTMLButtonElement).click();
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    const plate = document.querySelector('.gallery-lightbox-image');
+    return plate?.getAnimations().length;
+  });
+  expect(state).toBe(1);
+  await expect(page.getByRole('button', { name: 'Close image viewer' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+  await opener.press('Enter');
+  expect(await page.locator('.gallery-lightbox-image').evaluate(element => element.getAnimations().length)).toBe(0);
+});

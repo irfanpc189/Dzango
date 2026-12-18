@@ -5,19 +5,19 @@ export default function SiteFooter({ editorial = false }: { editorial?: boolean 
     <footer className={editorial ? "footer dark editorial-footer" : "footer dark"}>
       <div className="footer-inner">
         <div>
-          <Link className="wordmark" href="/">
+          <Link className="wordmark" href="/" prefetch={false}>
             DZ<span>Ö</span>NGA <b />
           </Link>
         </div>
         <p>
           Five treasures. Infinite India. Researched and photographed with verified public-domain and Creative Commons provenance.
         </p>
-        {editorial && <Link className="editorial-footer-return" href="/#top">Return to the atlas <span aria-hidden="true">↑</span></Link>}
+        {editorial && <Link className="editorial-footer-return" href="/#top" prefetch={false}>Return to the atlas <span aria-hidden="true">↑</span></Link>}
         <nav className="footer-links" aria-label="Footer navigation">
-          <Link href="/explore">Explore</Link>
-          <Link href="/states">States</Link>
-          <Link href="/credits">Credits</Link>
-          <Link href="/">Home</Link>
+          <Link href="/explore" prefetch={false}>Explore</Link>
+          <Link href="/states" prefetch={false}>States</Link>
+          <Link href="/credits" prefetch={false}>Credits</Link>
+          <Link href="/" prefetch={false}>Home</Link>
         </nav>
       </div>
     </footer>

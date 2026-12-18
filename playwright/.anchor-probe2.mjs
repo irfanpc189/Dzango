@@ -1,0 +1,25 @@
+import { chromium } from '@playwright/test';
+const base = process.argv[2] || 'http://localhost:3001';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(base + '/');
+await page.waitForTimeout(2500);
+const cdp = await page.context().newCDPSession(page);
+await cdp.send('Input.synthesizeScrollGesture', { x: 700, y: 450, xDistance: 0, yDistance: -2400, speed: 1600, gestureSourceType: 'mouse' });
+await page.waitForTimeout(1600);
+await page.evaluate(() => { window.__lenis?.scrollTo(0, { immediate: true, force: true }); window.scrollTo({ top: 0, behavior: 'instant' }); });
+await page.waitForTimeout(500);
+console.log('pre-click', await page.evaluate(() => ({ y: scrollY, stopped: window.__lenis?.isStopped, scrolling: window.__lenis?.isScrolling, motion: document.documentElement.dataset.motion })));
+const handle = await page.$('a[href="#explore"]');
+await page.evaluate(() => {
+  window.__samples = [];
+  const t0 = performance.now();
+  const tick = () => { window.__samples.push([Math.round(performance.now() - t0), Math.round(scrollY)]); if (performance.now() - t0 < 1500) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+});
+await handle.click({ force: true });
+await page.waitForTimeout(300);
+console.log('early', await page.evaluate(() => window.__samples.slice(0, 6)));
+await page.waitForTimeout(1400);
+console.log('all', await page.evaluate(() => ({ y: scrollY, samples: window.__samples.filter((_, i) => i % 6 === 0) })));
+await browser.close();

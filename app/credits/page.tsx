@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
+import { getImageProps } from 'next/image';
 import { getDestination, getVisibleDestinations } from '../../data/destinations';
 import { formatLicense, images } from '../../data/images';
 import { regionalEntries } from '../../data/regions';
 import { getState } from '../../data/states';
 import SiteHeader from '../../components/layout/SiteHeader';
 import SiteFooter from '../../components/layout/SiteFooter';
+import { ChapterTitle } from '../../components/motion/ChapterCut';
 import RegistryImage from '../../components/images/RegistryImage';
+import { getImageFocalPosition } from '../../lib/image-focus';
 
 export const metadata: Metadata = {
   title: 'Image Credits — DZÖNGA',
@@ -41,26 +44,36 @@ export default function CreditsPage() {
         <header className="credits-hero dark">
           <div className="credits-hero-inner">
             <p className="eyebrow">Image credits</p>
-            <h1>
+            <ChapterTitle><h1>
               Made with<br />
               <em>care.</em>
-            </h1>
+            </h1></ChapterTitle>
           </div>
         </header>
         <section className="credits-section" aria-label="Photography attributions">
           <div className="credits-grid">
-            {visibleEntries.map(([id, image]) => {
+            {visibleEntries.map(([id, image], index) => {
               const dest = image.destinationId ? getDestination(image.destinationId) : undefined;
               const heading = dest?.title ?? regionalLabels.get(id) ?? id.replace(/-/g, ' ');
+              const imageOptions = {
+                src: image.file,
+                alt: image.alt,
+                fill: true,
+                sizes: '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw',
+              } as const;
+              const { props } = getImageProps({
+                ...imageOptions,
+                style: { objectPosition: getImageFocalPosition(image.file) },
+                ...(index === 0 && { loading: 'eager', fetchPriority: 'high' }),
+              });
               return (
                 <article className="credit-card" key={id}>
                   <div className="credit-image">
-                    <RegistryImage
-                      src={image.file}
-                      alt={image.alt}
-                      fill
-                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    />
+                    {isProd ? (
+                      // getImageProps supplies the responsive optimizer URLs without a client image boundary.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img {...props} alt={image.alt} />
+                    ) : <RegistryImage {...imageOptions} />}
                   </div>
                   <h2>{heading}</h2>
                   <p>{image.alt}</p>

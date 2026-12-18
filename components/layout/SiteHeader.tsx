@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Link from 'next/link';
+import ChapterLink from '../motion/ChapterLink';
 import { useRouter } from 'next/navigation';
 import { TREASURE_LINKS } from '../../lib/site';
 import { lockPageScroll } from '../motion/scrollLock';
@@ -88,32 +88,34 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
   return (
     <>
       <nav className={variant === 'light' ? 'nav nav-light' : 'nav'} aria-label="Primary navigation">
-        <Link
+        <ChapterLink
           className="wordmark"
+          data-shoreline-mark={homeCinema ? "" : undefined}
+          back
           href="/"
           prefetch={false}
           onPointerEnter={() => warmRoute('/')}
           onFocus={() => warmRoute('/')}
         >
           DZ<span>Ö</span>NGA <b />
-        </Link>
+        </ChapterLink>
         <div className="nav-right">
-          <Link
+          <ChapterLink
             href="/explore"
             prefetch={false}
             onPointerEnter={() => warmRoute('/explore')}
             onFocus={() => warmRoute('/explore')}
           >
             Explore
-          </Link>
-          <Link
+          </ChapterLink>
+          <ChapterLink
             href="/states"
             prefetch={false}
             onPointerEnter={() => warmRoute('/states')}
             onFocus={() => warmRoute('/states')}
           >
             States
-          </Link>
+          </ChapterLink>
           <button
             ref={menuBtnRef}
             type="button"
@@ -140,10 +142,10 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
           >
             <div className="menu-top">
               <div className="menu-routes">
-                <Link href="/" onClick={() => setMenu(false)}>Home</Link>
-                <Link href="/explore" onClick={() => setMenu(false)}>Explore</Link>
-                <Link href="/states" onClick={() => setMenu(false)}>States</Link>
-                <Link href="/credits" onClick={() => setMenu(false)}>Credits</Link>
+                <ChapterLink href="/" onClick={() => setMenu(false)}>Home</ChapterLink>
+                <ChapterLink href="/explore" onClick={() => setMenu(false)}>Explore</ChapterLink>
+                <ChapterLink href="/states" onClick={() => setMenu(false)}>States</ChapterLink>
+                <ChapterLink href="/credits" onClick={() => setMenu(false)}>Credits</ChapterLink>
               </div>
               <button
                 ref={closeBtnRef}
@@ -158,14 +160,14 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
               <p className="eyebrow">Five treasures</p>
               <div className="menu-links">
                 {TREASURE_LINKS.map((item, i) => (
-                  <Link
+                  <ChapterLink
                     href={`/explore?treasure=${item.slug}`}
                     onClick={() => setMenu(false)}
                     key={item.slug}
                   >
                     <small>0{i + 1}</small>
                     {item.label}
-                  </Link>
+                  </ChapterLink>
                 ))}
               </div>
             </div>

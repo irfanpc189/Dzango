@@ -13,7 +13,7 @@ export default function ErrorBoundary({
   return (
     <>
       <SiteHeader variant="light" />
-      <main id="main-content" className="status-boundary">
+      <main id="main-content" tabIndex={-1} className="status-boundary">
         <p className="eyebrow">Unexpected error</p>
         <h1>Something interrupted the journey.</h1>
         <p className="status-copy">

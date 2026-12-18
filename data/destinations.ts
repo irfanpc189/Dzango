@@ -227,25 +227,41 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Hampi',
+    altName: 'Vijayanagara',
     name: 'Hampi',
     state: 'karnataka',
+    region: 'South',
+    treasures: ['places', 'culture', 'stories'],
     treasureTags: ['places', 'culture', 'stories'],
+    moods: ['Temple Ruins', 'Granite Hills', 'River Valley'],
+    tagline: 'Boulder-strewn Vijayanagara ruins beside emerald Tungabhadra canals.',
+    lastVerified: '2026-12-16',
+    quickFacts: {
+      idealDuration: '2 to 4 days',
+      bestSeason: 'October to February',
+      nearestAirport: 'Jindal Vijayanagar (VDY) / Hubballi (HBX)',
+      nearestRailway: 'Hosapete Junction (HPT)',
+      languages: ['Kannada', 'Telugu', 'Hindi', 'English'],
+      budget: { budget: '1300', mid: '3000', comfort: '7000' },
+    },
     images: ['karnataka-hampi-hampi-hemakuta-hill-virupaksha-temple-130632953'],
     gallery: [
+      'karnataka-hampi-hampi-tungabhadra-river-india-122687260',
       'karnataka-hampi-vittala-temple-garuda-stone-chariot-rupesh-sarkar-24-123136690',
       'karnataka-hampi-hampi-india-lotus-mahal-95960667',
+      'karnataka-hampi-hampi-india-view-of-hampi-bazaar-from-matanga-hill-106322434',
     ],
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to February is the usual recommendation, and some guides extend it from September to March. Summers are hot.',
+          summary: 'October to February brings dry mornings and manageable midday stone heat (16°C to 30°C) ideal for cycling and hill climbs. March to June grows starkly hot across open granite boulders (36°C to 41°C), while June to September monsoons green the Tungabhadra plains and swell river currents.',
           months: [10, 11, 12, 1, 2],
         },
         sources: [
-          { label: 'Tusk Travel - Hampi', url: 'https://www.tusktravel.com/blog/?p=52853' },
-          { label: 'TravelTriangle - Hampi', url: 'https://traveltriangle.com/karnataka-tourism/hampi/how-to-reach' },
+          { label: 'Karnataka Tourism · Hampi', url: 'https://karnatakatourism.org/en/destinations/hampi/' },
+          { label: 'Vijayanagara District Administration · Tourism', url: 'https://vijayanagara.nic.in/en/tourism/' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
       },
       nearestAirport: {
         value: {
@@ -253,46 +269,136 @@ destinations.push(
           city: 'Toranagallu',
           iata: 'VDY',
           alternative: { name: 'Hubballi Airport', iata: 'HBX' },
-          summary: 'The closest airport, roughly 32 to 40 km away, with limited flights. Hubballi is about 145 km away and has more connections.',
+          summary: 'Located ~37 km southeast of Hampi with select regional flights; Hubballi Airport (HBX, ~160 km west) offers broader domestic frequency, while Bengaluru (BLR) sits ~350 km south.',
         },
-        note: 'Confirm flight availability before booking.',
+        note: 'Confirm direct regional flight schedules into Toranagallu before booking.',
         sources: [
-          { label: 'Karnataka Tourism - Hampi Utsav', url: 'https://www.karnatakatourism.org/destinations/hampi-utsav/' },
-          { label: 'Incredible India - Hampi', url: 'https://www.incredibleindia.gov.in/en/destinations/karnataka/hampi' },
-          { label: 'HappyFares - Nearest airport to Hampi', url: 'https://www.happyfares.in/flights/flights-to-hampi' },
+          { label: 'Vijayanagara District Administration · How to Reach', url: 'https://vijayanagara.nic.in/en/how-to-reach/' },
+          { label: 'Karnataka Tourism · Hampi', url: 'https://karnatakatourism.org/en/destinations/hampi/' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
       },
       nearestRailway: {
         value: {
-          station: 'Hosapete (Hospet) Junction (HPT)',
-          summary: 'About 13 km from Hampi, with local buses and autos to the ruins.',
+          station: 'Hosapete Junction (HPT)',
+          summary: 'Situated 13 km southwest of Hampi Bazaar on South Western Railway with overnight express connections from Bengaluru, Hyderabad, Goa, and Hubballi; KKRTC buses and autos link Hosapete to Kamalapur and Hampi.',
         },
         sources: [
-          { label: 'Karnataka Tourism - Hampi Utsav', url: 'https://www.karnatakatourism.org/destinations/hampi-utsav/' },
-          { label: 'Holidify - How to reach Hampi', url: 'https://www.holidify.com/places/hampi/how-to-reach.html' },
+          { label: 'Vijayanagara District Administration · How to Reach', url: 'https://vijayanagara.nic.in/en/how-to-reach/' },
+          { label: 'Karnataka Tourism · Hampi', url: 'https://karnatakatourism.org/en/destinations/hampi/' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
+      },
+      roads: {
+        value: {
+          summary: 'Linked via NH 50 (from Chitradurga and Bengaluru, ~350 km) and NH 67 (from Hubballi and Ballari). Private motor vehicles are restricted beyond designated parking hubs inside the core monument circuit; use bicycles, walking trails, or e-carts between Vijaya Vitthala and the Royal Enclosure.',
+        },
+        sources: [
+          { label: 'Vijayanagara District Administration · How to Reach', url: 'https://vijayanagara.nic.in/en/how-to-reach/' },
+          { label: 'Karnataka Tourism · Hampi', url: 'https://karnatakatourism.org/en/destinations/hampi/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      permits: {
+        value: {
+          summary: 'No inner-area travel permit is required. Most outer monuments and Virupaksha Bazaar remain open without barriers, while the Vijaya Vitthala Temple Complex and Zenana Enclosure (Lotus Mahal) require Archaeological Survey of India (ASI) entrance tickets.',
+        },
+        note: 'Respect footwear and sanctum photography rules inside active shrines such as Virupaksha Temple.',
+        sources: [
+          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+          { label: 'UNESCO World Heritage Centre · Hampi', url: 'https://whc.unesco.org/en/list/241/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      heritage: {
+        value: {
+          summary: 'Inscribed as a UNESCO World Heritage property in 1986, the Group of Monuments at Hampi preserves over 1,600 surviving structures from the Vijayanagara Empire (founded 1336 CE)—from Dravidian Virupaksha and musical-pillared Vitthala complexes to Indo-Islamic arched pavilions in the Zenana Enclosure.',
+        },
+        sources: [
+          { label: 'UNESCO World Heritage Centre · Group of Monuments at Hampi', url: 'https://whc.unesco.org/en/list/241/' },
+          { label: 'Vijayanagara District Administration · Tourist Places', url: 'https://vijayanagara.nic.in/en/tourist-places/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      agriculture: {
+        value: {
+          summary: 'Historic Vijayanagara-era river anicuts and irrigation channels off the Tungabhadra continue to sustain green banana groves, sugarcane fields, and paddy plots tucked right inside the arid granite boulder valley.',
+        },
+        sources: [
+          { label: 'UNESCO World Heritage Centre · Hampi', url: 'https://whc.unesco.org/en/list/241/' },
+          { label: 'Karnataka Tourism · Hampi', url: 'https://karnatakatourism.org/en/destinations/hampi/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      culture: {
+        value: {
+          summary: 'Sacred associations along the Tungabhadra connect Hampi with saint-composer Purandara Dasa at the 16th-century Purandara Mandapam and ongoing pujas inside Virupaksha Temple.',
+        },
+        sources: [
+          { label: 'Vijayanagara District Administration · Tourist Places', url: 'https://vijayanagara.nic.in/en/tourist-places/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      ecology: {
+        value: {
+          summary: 'Daroji Sloth Bear Sanctuary lies ~15 km southeast of Hampi near Kamalapura, conserving dry deciduous Deccan scrub boulders inhabited by Indian sloth bears, leopards, star tortoises, and resident plateau birds.',
+        },
+        sources: [
+          { label: 'Karnataka Tourism · Daroji Sloth Bear Sanctuary', url: 'https://karnatakatourism.org/en/destinations/daroji-sloth-bear-sanctuary/' },
+          { label: 'Vijayanagara District Administration · Tourist Places', url: 'https://vijayanagara.nic.in/en/tourist-places/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      cuisine: {
+        value: {
+          summary: 'North Karnataka daily tables pair unleavened jolada rotti (sorghum flatbread) with roasted peanut chutney powder, stuffed brinjal curry (yennegai), bisi bele bath, and sweet jaggery obbattu, alongside banana-grove fruit stalls in Virupapur Gadde.',
+        },
+        sources: [
+          { label: 'Karnataka State Tourism Development Corporation · Karnataka Cuisine', url: 'https://kstdc.co/wp-content/uploads/2024/09/Food_Hi_RES_compressed.pdf#page=6' },
+        ],
+        lastVerified: '2026-12-16',
       },
     },
     whyVisit: [
-      'Hampi is a landscape first: huge boulders piled along the Tungabhadra, banana fields, and the stone ruins of the Vijayanagara city scattered between them. Temples, bazaar streets and royal enclosures sit within easy reach of each other, so a day on foot or by bicycle can cover a surprising amount. Come early, when the stone is cool and the light is low, and leave time to simply sit on a hilltop.',
+      'Hampi reads as geology before it reads as empire. Golden-grey granite boulders tumbled like monoliths by ancient weathering frame the bending Tungabhadra River, where irrigation canals carved five hundred years ago still feed bright ribbons of banana and sugarcane between temple precincts. Founded in 1336 CE by Harihara and Bukka Raya, Vijayanagara’s final royal capital unfolded across fortified ridges, colonnaded bazaar streets, bathing tanks, and more than 1,600 stone structures—Dravidian gopurams at Virupaksha and Vijaya Vitthala standing alongside pointed Indo-Islamic arches in the Lotus Mahal and Elephant Stables.',
+      'Unlike fenced archeological parks cut off from daily life, Hampi remains an active sacred town and river valley. Walk up Hemakuta or Matanga Hill before sunrise while cool air settles over the plains, pause by Purandara Mandapam along the riverbanks where Bhakti saint-composer Purandara Dasa taught, and cross toward Kamalapura and Daroji’s dry scrub hills by late afternoon when sloth bears emerge across the boulders.',
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Explore the ruins early', body: 'Start at sunrise, before the heat, and let the temples and enclosures unfold.' },
-        { title: 'Climb a hill for sunset', body: 'Choose a rocky hilltop and settle in as the light turns gold.' },
-        { title: 'Cross the river', body: 'Take a coracle or boat across the Tungabhadra for a different view of the site.' },
-        { title: 'Cycle between sites', body: 'Rent a bicycle and follow the lanes between temples, fields and boulders.' },
-        { title: 'Walk the temple street', body: 'Stroll the old market street that leads to the main temple.' },
+        { title: 'Walk Hemakuta Hill at first light', body: 'Move along granite sheet-rock scattered with open pillared mandapas and stepped shrines overlooking Virupaksha Temple before daytime sun warms the stone.' },
+        { title: 'Trace Vitthala’s stone chariot & river path', body: 'Walk the Tungabhadra footpath past Purandara Mandapam to Vijaya Vitthala Temple to study its carved stone chariot and resonant granite colonnades.' },
+        { title: 'Cycle the Royal Enclosure & Zenana axis', body: 'Follow quiet shaded lanes connecting Mahanavami Dibba, Queen’s Bath, octagonal water channels, the ribbed dome of Lotus Mahal, and the symmetrical Elephant Stables.' },
+        { title: 'Climb Matanga Hill over Hampi Bazaar', body: 'Take the stone staircase above Achyutaraya’s colonnade for a full topographic reading of how boulder fortifications, temples, and river fields interlock.' },
+        { title: 'Spend an afternoon above Daroji scrub', body: 'Visit the watchtower at Daroji Sloth Bear Sanctuary (~15 km southeast, afternoon entry windows) to observe wild sloth bears in Deccan boulder habitat.' },
       ],
       nearby: [
-        { id: 'hosapete', blurb: 'The nearest town and railhead, with buses to the ruins.' },
-        { id: 'daroji-sloth-bear-sanctuary', blurb: 'A wildlife sanctuary a short drive from the site.' },
-        { id: 'vitthala-temple', blurb: 'A temple complex within the Hampi site.' },
+        { id: 'anegundi', blurb: 'Pre-Vijayanagara village on the northern Tungabhadra bank with banana estates, coracle ghats, and quiet granite lanes.' },
+        { id: 'daroji-sloth-bear-sanctuary', blurb: 'Protected Deccan scrub sanctuary ~15 km from Kamalapura safeguarding Indian sloth bears and boulder-hill wildlife.' },
+        { id: 'hosapete', blurb: 'Administrative hub and main railhead 13 km southwest, anchoring Tungabhadra Dam evenings and intercity buses.' },
+      ],
+      practicalGuide: {
+        houseboatAccess: 'Hiring bicycles or hiring local auto-rickshaws works best inside the scattered 41 sq km core zone, where shuttle e-carts run the 1 km pedestrian lane to Vijaya Vitthala Temple.',
+        ferryRoutes: 'Hosapete Junction (13 km) links Hampi overnight to Bengaluru and Hyderabad by rail, while Toranagallu/Ballari and Koppal corridors connect eastward and northward across the Kalyana Karnataka plateau.',
+        acclimatisation: 'Recommended pace: Plan 3 full days so mornings and late afternoons remain unhurried on foot and bicycle while midday heat (12–3 PM) is kept for shaded museum halls or rest.',
+      },
+      stayAndEat: {
+        stay: [
+          { title: 'Kamalapura & Hosapete heritage retreats', body: 'Garden lodges and stone bungalows on the edge of Daroji or near Kamalapura Tank offering shady verandas, museum proximity, and easy cycle access to the ruins.' },
+          { title: 'Guesthouses around Hampi & Sanapur', body: 'Small family-run rooms in Kamalapur or along agrarian village lanes beyond the northern river crossing for quiet dawn starts on foot.' },
+        ],
+        eat: [
+          { title: 'Jolada Rotti & Yennegai', body: 'Crisp hand-patted North Karnataka sorghum rotis served with smoky stuffed-brinjal curry, spicy peanut chutney powder, and cooling buttermilk.' },
+          { title: 'Bisi Bele Bath & Udupi tiffins', body: 'Hot lentil-rice simmered in tamarind and Byadgi chillies alongside crisp dosas, idlis, and filter coffee in Hospet and Bazaar kitchens.' },
+          { title: 'Banana-grove thalis & temple prasad', body: 'Simple vegetarian banana-leaf lunches near Virupaksha Bazaar featuring locally irrigated valley plantains, jaggery sweets, and kosambari salads.' },
+        ],
+      },
+      travellerNotes: [
+        { title: 'No climbing or carving on stone masonry', body: 'Many Vijayanagara structures remain unbarricaded across rough boulders. Keep strictly to pathways, never climb carved parapets, and carry all wrappers out of ruins.' },
+        { title: 'Active shrine & river safety rules', body: 'Cover shoulders and remove shoes before entering Virupaksha courtyard; confirm current water levels before crossing river channels or boarding traditional coracles in monsoon months.' },
+        { title: 'Dry heat & rock grip gear', body: 'Carry at least 2 litres of water, sun hat, thick socks for scorching temple stone floors, and high-grip footwear for smooth, rounded granite boulders on Matanga and Hemakuta hills.' },
       ],
     },
-    nearby: ['hosapete', 'daroji-sloth-bear-sanctuary', 'vitthala-temple'],
+    nearby: ['anegundi', 'daroji-sloth-bear-sanctuary', 'hosapete'],
   },
   {
     id: 'amritsar',
@@ -453,160 +559,200 @@ destinations.push(
     treasureTags: ['places', 'nature'],
     moods: ['Hills', 'Nature'],
     tagline: 'Mist-shrouded coffee hills and quiet tribal rhythms in the Eastern Ghats.',
-    lastVerified: '2026-11-27',
+    lastVerified: '2026-12-16',
     quickFacts: {
       idealDuration: '2 to 3 days',
       bestSeason: 'October to March',
       nearestAirport: 'Visakhapatnam (VTZ)',
       nearestRailway: 'Araku (ARK)',
-      languages: ['Telugu', 'Hindi', 'English'],
+      languages: ['Telugu', 'Kuvi', 'Oriya', 'Hindi', 'English'],
       budget: { budget: '1200', mid: '2800', comfort: '6000' },
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the prime season, offering cool mornings, comfortable daytime temperatures (15°C to 25°C), and lush post-monsoon greenery across the coffee estates. December and January bring crisp winter chills (dropping to 10°C or lower) with morning valley fog. April to June is warmer (28°C to 35°C), while July to September brings heavy monsoon rains across the Eastern Ghats.',
+          summary: 'October to March is the prime season, offering crisp valley mornings (10°C to 24°C), winter mist over Ananthagiri ridges, and harvest-time blooms across shade-grown coffee plots. April to June warms gently by day, while July to September monsoon rains swell Eastern Ghats waterfalls.',
           months: [10, 11, 12, 1, 2, 3],
         },
         sources: [
-          { label: 'Alluri Sitharama Raju District Administration - Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
-          { label: 'Incredible India - Araku Valley', url: 'https://www.incredibleindia.gov.in/en/andhra-pradesh/araku-valley' },
+          { label: 'Alluri Sitharama Raju District Administration · Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+          { label: 'Incredible India · Araku Valley', url: 'https://www.incredibleindia.gov.in/en/andhra-pradesh/araku-valley' },
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: '2026-12-16',
       },
       nearestAirport: {
         value: {
           name: 'Visakhapatnam International Airport',
           iata: 'VTZ',
           city: 'Visakhapatnam',
-          summary: 'Located approximately 115 km southeast of Araku Valley via the SH 39 / NH 516E ghat road (about 3.5 to 4 hours drive). The airport connects with direct domestic flights to New Delhi, Hyderabad, Bengaluru, Chennai, Mumbai, and Kolkata.',
+          summary: 'Located ~115 km southeast of Araku Valley via SH 39 / Ananthagiri ghat curves (about 3.5 to 4 hours by road) with direct flights from Delhi, Hyderabad, Bengaluru, Chennai, Mumbai, and Kolkata.',
         },
         sources: [
-          { label: 'Alluri Sitharama Raju District - Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
-          { label: 'Incredible India - Araku Valley', url: 'https://www.incredibleindia.gov.in/en/andhra-pradesh/araku-valley' },
+          { label: 'Alluri Sitharama Raju District · Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
+          { label: 'Incredible India · Araku Valley', url: 'https://www.incredibleindia.gov.in/en/andhra-pradesh/araku-valley' },
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: '2026-12-16',
       },
       nearestRailway: {
         value: {
           station: 'Araku Railway Station (ARK)',
-          summary: 'Araku has its own railhead on the scenic Kothavalasa–Kirandul (KK) line of East Coast Railway. Daily passenger and express trains, including the glass-domed Vistadome tourist train from Visakhapatnam Junction (VSKP), pass through 58 tunnels and over 80 bridges along the Ananthagiri hills.',
+          summary: 'Situated right in the valley on the scenic Kothavalasa–Kirandul line of East Coast Railway; daily express and Vistadome tourist trains climb from Visakhapatnam (VSKP) through 58 tunnels and over 80 bridges.',
         },
         sources: [
-          { label: 'Alluri Sitharama Raju District Administration - Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+          { label: 'Alluri Sitharama Raju District Administration · Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: '2026-12-16',
       },
       roads: {
         value: {
-          summary: 'Well-connected by the Visakhapatnam–Araku ghat road (via Simhachalam, Srungavarapukota, and Ananthagiri) covering roughly 115 km. The mountain route features scenic hairpin bends and mist-covered forest stretches. Regular state transport (APSRTC) buses and private taxis ply daily from Visakhapatnam.',
+          summary: 'Connected cleanly from Visakhapatnam via the ~115 km Ananthagiri ghat highway and northward toward Padwa and Koraput in Odisha. Regular APSRTC buses and taxis run daily from Dwaraka Bus Station, Visakhapatnam.',
         },
         sources: [
-          { label: 'Alluri Sitharama Raju District - Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
+          { label: 'Alluri Sitharama Raju District · Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: '2026-12-16',
       },
       permits: {
         value: {
-          summary: 'Indian and international travellers do not require special permits to visit Araku Valley or its scenic viewpoints. Standard ticketed entry applies at Borra Caves, the Coffee Museum, and the Tribal Museum via official counters.',
+          summary: 'No inner-area travel permits are required for Indian or international visitors to Araku Valley or Ananthagiri viewpoints. Standard conservation and museum tickets apply at Borra Caves, the Tribal Museum, and the Coffee Museum.',
         },
         sources: [
-          { label: 'Alluri Sitharama Raju District Administration - Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+          { label: 'Alluri Sitharama Raju District Administration · Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: '2026-12-16',
+      },
+      agriculture: {
+        value: {
+          summary: 'Araku Valley Arabica Coffee holds a registered Geographical Indication (Application No. 607), cultivated organically by indigenous Adivasi smallholders beneath silver-oak and native shade canopies at roughly 900 to 1,100 metres across the Eastern Ghats.',
+        },
+        sources: [
+          { label: 'Intellectual Property India · Araku Valley Arabica Coffee (GI 607)', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/607' },
+          { label: 'Coffee Board of India · Coffee-Growing Regions', url: 'https://coffeeboard.gov.in/coffee-regions-india.html' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      ecology: {
+        value: {
+          summary: 'Seated at ~705 metres inside the Ananthagiri hills, Borra Caves open up ancient karstic limestone chambers carved to ~80 m depths by Gosthani River percolation amid Eastern Ghats deciduous forest corridors.',
+        },
+        sources: [
+          { label: 'Visakhapatnam District Administration · Borra Caves', url: 'https://visakhapatnam.ap.gov.in/' },
+          { label: 'Alluri Sitharama Raju District Administration · Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      culture: {
+        value: {
+          summary: 'Indigenous Adivasi communities of Alluri Sitharama Raju district maintain Dhimsa circular folk dance traditions, terracotta and bamboo livelihoods, and seasonal weekly haats (shandies) showcased in the Araku Tribal Museum.',
+        },
+        sources: [
+          { label: 'Alluri Sitharama Raju District Administration · Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
+          { label: 'Andhra Pradesh Tourism · Araku Valley', url: 'https://tourism.ap.gov.in/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      cuisine: {
+        value: {
+          summary: 'Highland specialties centre on bongu chicken roasted inside hollow green bamboo sections over embers without added oil, ragi sangati millet balls with natu kodi stew, and freshly brewed GI Araku Arabica coffee.',
+        },
+        sources: [
+          { label: 'Alluri Sitharama Raju District · Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
+          { label: 'Coffee Board of India · Araku Valley', url: 'https://coffeeboard.gov.in/coffee-regions-india.html' },
+        ],
+        lastVerified: '2026-12-16',
       },
     },
     images: ['andhra-pradesh-araku-valley-araku-agricultural-fields-49752177'],
     gallery: [
-      'andhra-pradesh-araku-valley-araku-valley-coffee-plantations-in-ananthagiri-hills-in-andhra-pradesh-0-147183739',
       'andhra-pradesh-araku-valley-katiki-waterfall-49237260',
+      'andhra-pradesh-araku-valley-the-borra-caves-or-borra-guhalu-at-ananthagiri-hills-of-the-araku-valley-147129165',
+      'andhra-pradesh-araku-valley-araku-valley-coffee-plantations-in-ananthagiri-hills-in-andhra-pradesh-0-147183739',
+      'andhra-pradesh-araku-valley-tribal-museum-at-araku-24891136',
     ],
     whyVisit: [
-      'Araku Valley is a serene highland sanctuary in the Eastern Ghats where rolling hills, silver-oak shade trees, and organic coffee plantations meet ancient tribal traditions. Far from congested hill resorts, the valley invites travellers to slow down—winding through forested ghats, exploring cavernous limestone chambers at Borra, and tasting single-origin Arabica coffee brewed from beans cultivated by indigenous farmers. Come for the misty morning rail journey through mountain tunnels, and stay for the warm rhythm of tribal villages.',
+      'Sitting roughly 900 metres above the Bay of Bengal in the Eastern Ghats of Alluri Sitharama Raju district, Araku Valley unfolds as terraced red-earth fields, silver-oak shade groves, and wooded ridge lines leading toward the Odisha border. Unlike plantation towns shaped by large estates, Araku’s Geographical Indication Arabica coffee is grown predominantly by tribal smallholders across organic forest slopes where shade canopy, monsoon rain, and cool altitude yield clean floral beans.',
+      'Reaching Araku through Ananthagiri’s curves or aboard the Visakhapatnam–Kirandul rail climb sets an unhurried tempo. Descend into Gosthani-carved limestone caverns at Borra (~705 m), walk beside misted jungle streams at Katiki, browse terracotta crafts and tribal heritage dioramas at the Araku Tribal Museum, and taste oil-free bamboo-roasted chicken alongside single-origin estate brews.',
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Ride the Vistadome train through the Eastern Ghats',
-          body: 'Board the morning train from Visakhapatnam Junction to Araku in a glass-domed Vistadome coach, taking in panoramic views of waterfalls, Ananthagiri peaks, and dozens of mountain tunnels.',
+          title: 'Ride the Vistadome climb from Visakhapatnam',
+          body: 'Board the morning train on the Kothavalasa–Kirandul engineering route through 58 mountain tunnels, valleys, and stone railway bridges climbing across Ananthagiri to Araku Station.',
         },
         {
-          title: 'Explore the prehistoric Borra Caves',
-          body: 'Descend into deep limestone karstic caverns illuminated by colorful lighting, admiring natural stalactite and stalagmite formations sculpted over millions of years by the Gosthani River.',
+          title: 'Enter the karst caverns of Borra Caves',
+          body: 'Step ~80 metres down into the sunlit limestone mouth and sculpted stalactite formations hollowed out by the Gosthani River beneath Ananthagiri hills.',
         },
         {
-          title: 'Sample tribal-cultivated Araku Arabica coffee',
-          body: 'Visit the Coffee Museum and local plantation estates to learn how indigenous communities cultivate shade-grown, organic coffee, accompanied by fresh brews and coffee chocolates.',
+          title: 'Walk shade-grown GI coffee slopes & Coffee Museum',
+          body: 'Study how Bagata and Khond smallholder growers tend organic Arabica bushes beneath taller forest canopy trees before tasting freshly roasted valley brews.',
         },
         {
-          title: 'Experience Dhimsa dance at the Tribal Museum',
-          body: 'Explore authentic tribal huts, traditional hunting implements, and handicrafts at the Araku Tribal Museum, often complemented by weekend Dhimsa circular dance performances.',
+          title: 'Visit the Araku Tribal Museum & weekly haats',
+          body: 'Explore traditional hut architecture, earthen pottery, bamboo implements, and Dhimsa dance heritage showcasing communities across the Eastern Ghats.',
         },
         {
-          title: 'Relax by the cascading waters of Chaparai',
-          body: 'Spend a tranquil afternoon at Dumbriguda (Chaparai) water cascade, where natural streams glide over broad, polished rock beds framed by lush forest canopy.',
+          title: 'Hike gently to Katiki Waterfall & Chaparai cascades',
+          body: 'Follow forest streams and broad water-polished rock sheets framed by evergreen woods around Katiki and Dumbriguda (Chaparai).',
         },
       ],
       nearby: [
         {
           id: 'borra-caves',
-          blurb: 'Massive limestone caves nestled in the Ananthagiri hills, about 30 km before Araku, featuring dramatic natural stalactite formations.',
+          blurb: 'Karstic limestone caverns at ~705 m elevation inside the Ananthagiri range 30 km before Araku Valley.',
         },
         {
           id: 'katiki-waterfalls',
-          blurb: 'A 50-foot natural waterfall near Borra Caves reached by a short forest trek and 4x4 jeep ride.',
+          blurb: 'Forested 50-foot plunge waterfall near Borra Caves reached by 4×4 jeep track and a short woodland trail.',
         },
         {
           id: 'ananthagiri-hills',
-          blurb: 'A quiet coffee-growing hill tract with mist-clad viewpoints, waterfalls, and eco-resort trails.',
+          blurb: 'Misty ridgeline viewpoints and silver-oak coffee slopes linking Vizag plains to the Araku plateau.',
         },
       ],
+      practicalGuide: {
+        houseboatAccess: 'Hiring local station cabs or hiring a jeep for half-day loops works smoothly between Araku town, Padmapuram Gardens, Tribal Museum, and Borra/Katiki trailheads.',
+        ferryRoutes: 'Pair one direction on the East Coast Railway Visakhapatnam–Kirandul train (best scenery uphill in the morning) with an APSRTC or hired-car descent over the Ananthagiri ghat road.',
+        acclimatisation: 'Recommended pace: Spend 2 to 3 relaxed nights so the mountain rail ascent, Borra Caves loop, coffee plantation walk, and tribal museum visit never rush.',
+      },
       stayAndEat: {
         stay: [
           {
-            title: 'Haritha Resorts (APTDC)',
-            body: 'State-run tourism properties including Haritha Valley Resort, Haritha Hill Resort, and Mayuri Resort offer comfortable cottages, landscaped gardens, and central valley locations.',
+            title: 'Haritha Valley & Hill Resorts (APTDC)',
+            body: 'State-run APTDC landscaped cottages in Araku and Ananthagiri offering easy rail-station access and tranquil hill lawns.',
           },
           {
-            title: 'Eco-resorts & Jungle Camps',
-            body: 'Nature camps and eco-cottages situated in Ananthagiri and Tyda (Jungle Bells) provide rustic log huts, night campfires, and guided birdwatching walks.',
-          },
-          {
-            title: 'Coffee Estate Stays & Guesthouses',
-            body: 'Private homestays and boutique cottages nestled alongside coffee estates offering home-cooked Andhra meals and quiet plantation mornings.',
+            title: 'Ananthagiri forest & coffee estate cottages',
+            body: 'Timber and stone lodges near Tyda and coffee estates surrounded by shaded silver-oak trees and crisp dawn birdcall.',
           },
         ],
         eat: [
           {
             title: 'Bongu Chicken (Bamboo Chicken)',
-            body: 'The valleys signature tribal specialty: country chicken marinated in native spices and green chilies, stuffed inside fresh bamboo stalks, and slow-roasted over wood coals without oil.',
+            body: 'The valley’s signature tribal dish: spiced country chicken packed into fresh green bamboo hollows and slow-roasted directly over glowing wood embers without oil.',
           },
           {
-            title: 'Araku Arabica Coffee',
-            body: 'Locally grown, GI-tagged, shade-grown Arabica coffee known for its mild acidity, sweet aroma, and citrus notes, served hot at plantation cafés and roadside kiosks.',
+            title: 'Single-Origin GI Araku Arabica',
+            body: 'Mild, citrus-bright estate filter brews poured fresh at local smallholder coffee houses alongside dark coffee-nib truffles.',
           },
           {
-            title: 'Madugula Halwa',
-            body: 'A traditional confection from nearby Madugula crafted from boiled wheat milk, jaggery, pure ghee, and roasted cashews, famous throughout the region.',
-          },
-          {
-            title: 'Local Andhra & Ragi Cuisine',
-            body: 'Steaming plates of ragi sangati (finger millet balls) served with tangy spicy country-chicken curry (natu kodi kura), hot rice, and spicy podi with ghee.',
+            title: 'Ragi Sangati & Madugula Halwa',
+            body: 'Warm finger-millet rounds paired with fiery country-chicken gravy, followed on the ghat descent by slow-cooked Madugula wheat-milk jaggery halwa.',
           },
         ],
       },
       travellerNotes: [
         {
-          title: 'Tribal culture & market etiquette',
-          body: 'Araku is home to diverse indigenous tribal communities. Always ask for permission before photographing individuals, especially elderly villagers and artisans. Weekly tribal haats (shandies) offer organic forest produce and local crafts; bargain respectfully and avoid loud intrusive behaviour.',
+          title: 'Tribal community respect & haat etiquette',
+          body: 'Araku is home to diverse indigenous Adivasi communities. Always seek consent before photographing residents or weekly tribal haats (shandies), and purchase local honey, spices, and coffee at fair prices.',
         },
         {
-          title: 'Ghat road navigation & train bookings',
-          body: 'The 115 km journey from Visakhapatnam involves steep hairpin curves and dense morning mist between November and February. Drive carefully or hire experienced local drivers. The Vistadome coach on the Visakhapatnam–Kirandul passenger train books out weeks in advance; reserve early via IRCTC.',
+          title: 'Book Vistadome seats ahead & drive ghats cautiously',
+          body: 'Ananthagiri curves experience dense early-morning fog in winter and heavy rainfall in monsoon; book glass-roof IRCTC Vistadome seats weeks ahead in peak months.',
         },
         {
-          title: 'What to pack for the Eastern Ghats',
-          body: 'Winter temperatures can drop significantly during early mornings and nights (below 12°C). Carry light sweaters or a fleece jacket, sturdy walking shoes for rocky cave trails at Borra and waterfalls, and insect repellent for outdoor forest walks.',
+          title: 'Caverns & forest trail preparedness',
+          body: 'Borra Caves limestone stairs stay damp year-round and winter plateau mornings dip toward 10°C. Carry high-grip walking shoes, a fleece layer, and zero single-use plastics.',
         },
       ],
     },
@@ -2733,7 +2879,7 @@ destinations.push(
     treasureTags: ['culture', 'food', 'stories'],
     moods: ['Heritage', 'Spiritual', 'Culinary'],
     tagline: 'The temple city that never sleeps, carved in living devotion.',
-    lastVerified: '2026-11-24',
+    lastVerified: '2026-12-16',
     quickFacts: {
       idealDuration: '2 to 3 days',
       bestSeason: 'October to March',
@@ -2745,205 +2891,195 @@ destinations.push(
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the most pleasant travel season with temperatures ranging between 20°C and 29°C, suitable for visiting temples and exploring heritage street markets. April to June brings intense summer heat exceeding 38°C with high humidity, while July to September receives moderate monsoon rains.',
+          summary: 'October to March is the most pleasant travel season with daytime temperatures between 20°C and 30°C, ideal for walking temple streets, Thirumalai Nayakkar Mahal, and Keeladi; April to June reaches intense summer heat (38°C+), while northeast monsoon showers arrive October to December.',
           months: [10, 11, 12, 1, 2, 3],
         },
         sources: [
-          { label: 'Tamil Nadu Tourism - Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
-          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+          { label: 'Tamil Nadu Tourism · Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
+          { label: 'District Administration Madurai · How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
       },
       nearestAirport: {
         value: {
           name: 'Madurai Airport',
           iata: 'IXM',
           city: 'Madurai',
-          summary: 'Situated at Avaniyapuram, approximately 10 to 12 km south of the city centre and Meenakshi Temple. Operates domestic flights to Chennai, Bengaluru, Mumbai, Delhi, and Hyderabad, as well as select international routes to Colombo, Dubai, and Singapore. Pre-paid taxis and app cabs are available outside the arrival gate.',
+          summary: 'Situated at Avaniyapuram (~12 km south of the Meenakshi Temple precinct) with direct domestic flights to Chennai, Bengaluru, Mumbai, Delhi, and Hyderabad plus regional links to Colombo, Dubai, and Singapore.',
         },
         sources: [
-          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
-          { label: 'Incredible India - Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
+          { label: 'District Administration Madurai · How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+          { label: 'Incredible India · Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
       },
       nearestRailway: {
         value: {
           station: 'Madurai Junction (MDU)',
-          summary: 'Located in the city centre roughly 1 to 2 km west of the Meenakshi Amman Temple complex. Serves as a major divisional headquarters on Southern Railway with extensive daily express and superfast train connections across India, including Chennai (Tejas Express, Pandian Express), Bengaluru, Mumbai, and New Delhi.',
+          summary: 'Centrally positioned ~1.5 km west of the Meenakshi Temple complex on Southern Railway, linking Madurai via daily superfast trains and Vande Bharat/Tejas expresses to Chennai Egmore, Bengaluru, Kochi, and northern hubs.',
         },
         sources: [
-          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
-          { label: 'Tamil Nadu Tourism - Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
+          { label: 'District Administration Madurai · How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+          { label: 'Tamil Nadu Tourism · Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
       },
       roads: {
         value: {
-          summary: 'Centrally connected across South India via National Highways including NH 44 (linking to Kanyakumari, Bengaluru, and Kashmir), NH 85 (towards Kochi), and NH 38. Frequent state transport buses (TNSTC, SETC) and private coaches run 24/7 out of Mattuthavani Integrated Bus Terminus (MGR Bus Stand) and Arappalayam Bus Stand.',
+          summary: 'Junction point along NH 44, NH 38, and NH 85 linking Tamil Nadu to Kerala’s Cardamom Hills and Kanyakumari. Round-the-clock TNSTC and SETC express coaches operate from Mattuthavani (MGR) and Arappalayam terminals.',
         },
         sources: [
-          { label: 'District Administration Madurai - How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
-          { label: 'Tamil Nadu Tourism - Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
+          { label: 'District Administration Madurai · How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
+          { label: 'Tamil Nadu Tourism · Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
       },
       permits: {
         value: {
-          summary: 'No special regional entry permits are required for Indian or international travellers. At Sri Meenakshi Sundareswarar Temple, entry to the outer temple complex is unticketed, while the Thousand Pillar Hall (Art Museum) requires ticketed entry; check the official temple or district site for current guidelines. Mobile phones, digital cameras, and recording devices are strictly prohibited within temple premises and must be deposited at cloakrooms outside the gopurams. Strict traditional dress codes apply.',
+          summary: 'No travel permits are required. Outer Meenakshi Amman Temple courtyards permit unticketed entry while the Aayiram Kaal Mandapam (Thousand Pillar Hall museum) issues a nominal ticket; phones, cameras, and electronics must be stored at exterior cloakrooms, and conservative traditional dress applies.',
         },
         sources: [
-          { label: 'District Administration Madurai - Tourist Places', url: 'https://madurai.nic.in/tourist-places/' },
-          { label: 'Incredible India - Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
+          { label: 'District Administration Madurai · Tourist Places', url: 'https://madurai.nic.in/tourist-places/' },
+          { label: 'Incredible India · Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: '2026-12-16',
+      },
+      heritage: {
+        value: {
+          summary: 'Constructed in 1636 CE under King Thirumalai Nayak (~2 km southeast of Meenakshi Temple), Thirumalai Nayakkar Mahal pairs monumental 20-metre brick-and-stucco pillars around the Sorgavilasam courtyard in a regional Nayak synthesis protected by the Tamil Nadu State Department of Archaeology.',
+        },
+        sources: [
+          { label: 'District Administration Madurai · Thirumalai Nayakkar Mahal', url: 'https://madurai.nic.in/tourist-places/' },
+          { label: 'Tamil Nadu State Department of Archaeology', url: 'https://www.tnarch.gov.in/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      culture: {
+        value: {
+          summary: 'Excavations led by ASI and Tamil Nadu State Archaeology at Keezhadi (~12 km southeast along the Vaigai River) uncover brick urban structures and Tamil-Brahmi pottery sherds dated back to around the 6th century BCE alongside Sangam-era settlement continuity.',
+        },
+        sources: [
+          { label: 'Tamil Nadu State Department of Archaeology · Keezhadi', url: 'https://www.tnarch.gov.in/' },
+          { label: 'Tamil Virtual Academy', url: 'https://www.tamilvu.org/en/about-tva' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      agriculture: {
+        value: {
+          summary: 'Madurai Malli (Jasminum sambac) holds Geographical Indication registration (Application No. 238) across Madurai and adjoining Vaigai tracts for thick fragrant petals harvested pre-dawn for temple garlands and flower auctions.',
+        },
+        sources: [
+          { label: 'Intellectual Property India · Madurai Malli (GI 238)', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/238' },
+          { label: 'District Administration Madurai · Tourist Places', url: 'https://madurai.nic.in/tourist-places/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      cuisine: {
+        value: {
+          summary: 'Late-night Madurai street kitchens pair flaky iron-griddle bun parotta and layered kari dosa with cold almond-gum Jigarthanda made from reduced milk, badam pisin, sarsaparilla root syrup, and local ice cream.',
+        },
+        sources: [
+          { label: 'Incredible India · Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
+          { label: 'Tamil Nadu Tourism · Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
+        ],
+        lastVerified: '2026-12-16',
       },
     },
     images: ['tamil-nadu-madurai-meenakshi-temple-gopuram-madurai-india-194228255'],
     gallery: [
+      'tamil-nadu-madurai-nayakkar-mahal-madurai-79962764',
       'tamil-nadu-madurai-meenakshi-temple-pillars-madurai-india-194228263',
+      'tamil-nadu-madurai-a-panoramic-view-of-vandiyur-mariamman-teppakulam-48107972',
       'tamil-nadu-madurai-s-tn-34-meenakshi-amman-temple-south-gopuram-enriched-with-delicate-stuc-51779947',
     ],
     whyVisit: [
-      'Madurai is one of the world\'s great living temple cities, where life has turned in concentric squares around the Meenakshi Sundareswarar Temple for more than two millennia. The town wakes before dawn to the scent of freshly strung Madurai Malli jasmine, the chime of bells, and the rhythmic beat of parotta makers on street corners. Four soaring gopurams, swarming with thousands of polychrome stone sculptures of gods, demons, and celestial guardians, command the skyline from every angle. Yet Madurai is never merely a monument; it is a throbbing, nocturnal southern capital celebrated as Thoonga Nagaram—the city that never sleeps. Come for the staggering Dravidian stonework of the Thousand Pillar Hall, linger in midnight food messes over bun parotta and chilled Jigarthanda, and feel the sacred pulse of Tamil civilisation in full voice.',
+      'Madurai turns in concentric avenues around the twin sanctums of the Meenakshi Sundareswarar Temple, anchored along the Vaigai River for more than two millennia. Excavations downstream at Keezhadi reveal sixth-century BCE Sangam-era brick settlements and Tamil-Brahmi sherds, placing the living temple city inside an unbroken urban corridor of Tamil literacy, poetry, and stonework. Four polychrome gopurams and the 985-columned Aayiram Kaal Mandapam anchor the skyline alongside the 1636 CE Thirumalai Nayakkar Mahal and the quiet island tank of Vandiyur Mariamman Teppakulam.',
+      'Beyond stone architecture, Madurai wakes before dawn to fragrance and food. Whole wholesale stalls near Mattuthavani sort GI-tagged Madurai Malli jasmine garlands before first light, weavers in adjoining towns spin Madurai Sungudi resist-dyed cottons, and late-night street kitchens keep glowing well past midnight as Thoonga Nagaram—the city that never sleeps—pouring almond-gum Jigarthanda beside iron-tava bun parotta.',
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Wander the Meenakshi Amman Temple complex',
-          body: 'Enter through the soaring South Gopuram (52 metres high) into 15 acres of pillared halls, sacred tanks, and shrines swarming with painted mythological figures and active morning worship.',
+          title: 'Walk the Golden Lotus Tank & Thousand Pillar Hall',
+          body: 'Enter Meenakshi Amman Temple without electronics to wander Potramarai Kulam reflections and the 16th-century Aayiram Kaal Mandapam musical granite pillars.',
         },
         {
-          title: 'Explore the Thousand Pillar Hall',
-          body: 'Walk through the 16th-century Aayiram Kaal Mandapam to study 985 exquisitely sculpted stone columns, musical granite pillars, and ancient bronze icons in the temple art museum.',
+          title: 'Step beneath Thirumalai Nayakkar Mahal’s stucco arches',
+          body: 'Built in 1636 CE by King Thirumalai Nayak, the grand Sorgavilasam colonnade lifts towering shell-lime plastered columns and pointed arcades in warm late-afternoon light.',
         },
         {
-          title: 'Marvel at Thirumalai Nayakkar Mahal',
-          body: 'Visit the 1636 CE royal palace to gaze at colossal stucco-work pillars, grand arches blending Dravidian and Islamic design, and attend the evening light and sound show.',
+          title: 'Trace Sangam urban history at the Keezhadi Museum',
+          body: 'Drive ~12 km southeast along the Vaigai plain to examine ancient brick wells, terracotta crafts, and Tamil-Brahmi pottery unearthed beside Keezhadi’s excavation trenches.',
         },
         {
-          title: 'Savor Jigarthanda and night street food',
-          body: 'Join locals at heritage stalls around East Marret Street for a tall glass of icy, almond-gum Jigarthanda, followed by flaky hot bun parotta and fiery curries.',
+          title: 'Pause by Vandiyur Mariamman Teppakulam & Alagar Hills',
+          body: 'Spend a quiet dusk walking the stone embankment around the vast sacred float tank centered on Maiya Mandapam before heading toward Alagar Kovil hills.',
         },
         {
-          title: 'Experience the morning flower market',
-          body: 'Head to the vibrant wholesale jasmine market near Mattuthavani before sunrise to see mounds of GI-tagged Madurai Malligai traded amid intense, fragrant hustle.',
+          title: 'Taste midnight bun parotta & cold Jigarthanda',
+          body: 'Join late-evening crowds around East Marret Street and Town Hall lanes for caramelised milk Jigarthanda chilled with badam pisin almond gum alongside sizzling parotta.',
         },
       ],
       nearby: [
         {
+          id: 'keeladi',
+          blurb: 'Sangam-era archaeological complex and state museum 12 km southeast displaying ancient Vaigai-valley urban artifacts.',
+        },
+        {
           id: 'alagar-kovil',
-          blurb: 'A scenic Vishnu temple nestled at the foot of Alagar Hills, 21 km northeast, known for delicate stone carvings and forested surroundings.',
+          blurb: 'Sculpted foothill Vishnu temple set beside the scrub slopes of Alagar Hills 21 km northeast of Madurai.',
         },
         {
           id: 'thirupparankundram',
-          blurb: 'One of the six holy abodes of Lord Murugan, carved into a solid rock hill 8 km southwest of the city.',
-        },
-        {
-          id: 'rameswaram',
-          blurb: 'A sacred island pilgrimage destination with vast sculpted temple corridors and ocean vistas, 170 km southeast by road or rail.',
+          blurb: 'One of the six rock-cut Arupadaiveedu abodes of Murugan carved directly into granite 8 km southwest of town.',
         },
       ],
       practicalGuide: {
-        houseboatAccess: 'Auto-rickshaws, cycle rickshaws, and local city buses connect all major sights around the central Masi and Veli concentric streets surrounding the temple.',
-        ferryRoutes: 'Round-the-clock express bus routes link Madurai with Chennai, Trichy, Thanjavur, Rameswaram, and Kanyakumari from Mattuthavani and Arappalayam bus terminals.',
-        acclimatisation: 'Pacing advisory: Spend at least 2 full days to experience Meenakshi Temple across both morning and night rituals, explore royal palaces, and sample the rich nocturnal street food culture.',
+        houseboatAccess: 'Compact concentric Masi, Avani, and Chithirai bazaar streets make walking or quick auto-rickshaw hops ideal around Meenakshi Temple and Thirumalai Nayakkar Mahal.',
+        ferryRoutes: 'Round-the-clock TNSTC and SETC services connect Mattuthavani Bus Terminus to Rameswaram, Chettinad (Karaikudi), Thanjavur, Kanyakumari, and Kodaikanal.',
+        acclimatisation: 'Recommended pace: Allow 2 to 3 full days so morning jasmine markets, unhurried museum hours at Keezhadi and Nayakkar Mahal, and night street food trails stay distinct from temple queues.',
       },
       stayAndEat: {
         stay: [
           {
-            title: 'TTDC Hotel Tamil Nadu & city retreats',
-            body: 'Government-operated Tamil Nadu Tourism properties on West Veli Street and Alagar Kovil Road offering dependable comfort, parking, and helpful travel desks.',
+            title: 'West Veli & Temple Quarter inns',
+            body: 'Heritage courtyard lodges and mid-range hotels standing minutes on foot from West and South Gopuram gates, easing pre-dawn darshan walks.',
           },
           {
-            title: 'Temple precinct hotels & lodges',
-            body: 'Convenient guesthouses and mid-range hotels clustered around the central West Perumal Maistry and Veli streets, steps away from the temple gopurams.',
-          },
-          {
-            title: 'Heritage resorts & hilltop escapes',
-            body: 'Atmospheric properties set on Pasumalai Hill offering expansive garden courtyards, colonial heritage charm, and bird\'s-eye panoramas of the city temple towers.',
+            title: 'Pasumalai hilltop & Alagar Road retreats',
+            body: 'Bungalow-style garden hotels set across low rocky slopes outside old town noise, overlooking Madurai’s distant gopuram skyline.',
           },
         ],
         eat: [
           {
             title: 'Madurai Jigarthanda',
-            body: 'The iconic cooling royal beverage made of condensed milk, almond gum (badam pisin), nannari sarsaparilla syrup, and rich local ice cream, perfected by generational street vendors.',
+            body: 'Chilled beverage built from slow-reduced milk, soaked badam pisin (almond tree gum), earthy nannari sarsaparilla syrup, and hand-churned local kulfi-style cream.',
           },
           {
             title: 'Bun Parotta & Kari Dosa',
-            body: 'Flaky, buttery, round pan-tossed parottas kneaded light and crisp, paired with layered kari dosa topped with egg and richly seasoned minced meat or spicy salna.',
+            body: 'Round layered wheat parottas crisped soft inside on a hot iron tava, served alongside spiced egg-and-mutton kari dosa and tangy pepper-fennel salna.',
           },
           {
-            title: 'Steaming Idlis & Pongal',
-            body: 'Pillowy-soft fermented rice idlis and ghee-laced ven pongal served on banana leaves with four varieties of fresh coconut and coriander chutneys and piping hot sambar.',
+            title: 'Vaigai Banana-Leaf Meals & Mallipu Idli',
+            body: 'Cloud-soft fermented rice idlis named after jasmine buds, served from sunrise messes with four stone-ground chutneys and hot sambar.',
           },
         ],
       },
       travellerNotes: [
         {
           title: 'Strict temple dress code',
-          body: 'Traditional conservative attire is mandatory at Meenakshi Amman Temple. Men must wear dhotis (veshti) with shirt or formal trousers; women must wear sarees, half-sarees, or churidars with dupatta. Shorts, lungis, and sleeveless attire are not permitted.',
+          body: 'Traditional conservative attire covering shoulders and ankles (dhoti/veshti, saree, salwar-kameez, or formal trousers) is enforced at Meenakshi Amman Temple gates.',
         },
         {
-          title: 'Mobile phone & electronics ban',
-          body: 'Mobile phones, cameras, and recording devices are strictly prohibited inside Meenakshi Temple premises. Secure cloakrooms are provided at the temple entrance gates to deposit electronics and footwear before queueing.',
+          title: 'Zero electronics & cloakroom storage',
+          body: 'Mobile phones, smartwatches with cameras, and DSLRs are prohibited inside Meenakshi Temple; deposit bags and devices at official gate cloakrooms before entering queues.',
         },
         {
-          title: 'Sanctum entry & temple etiquette',
-          body: 'While the outer courtyards and Thousand Pillar Hall are open to all visitors, the innermost sanctums (garbhagrihas) of Meenakshi and Sundareswarar are reserved for practicing Hindus. Walk clockwise around shrines and respect worship quietude.',
+          title: 'Inner sanctum access & quietude',
+          body: 'While outer courtyards and the Thousand Pillar Hall Art Museum welcome all visitors, inner sanctums (garbhagrihas) are restricted to practicing Hindus; move clockwise in respectful quiet.',
         },
       ],
     },
-    practicalGuide: {
-      houseboatAccess: 'Auto-rickshaws, cycle rickshaws, and local city buses connect all major sights around the central Masi and Veli concentric streets surrounding the temple.',
-      ferryRoutes: 'Round-the-clock express bus routes link Madurai with Chennai, Trichy, Thanjavur, Rameswaram, and Kanyakumari from Mattuthavani and Arappalayam bus terminals.',
-      acclimatisation: 'Pacing advisory: Spend at least 2 full days to experience Meenakshi Temple across both morning and night rituals, explore royal palaces, and sample the rich nocturnal street food culture.',
-    },
-    stayAndEat: {
-      stay: [
-        {
-          title: 'TTDC Hotel Tamil Nadu & city retreats',
-          body: 'Government-operated Tamil Nadu Tourism properties on West Veli Street and Alagar Kovil Road offering dependable comfort, parking, and helpful travel desks.',
-        },
-        {
-          title: 'Temple precinct hotels & lodges',
-          body: 'Convenient guesthouses and mid-range hotels clustered around the central West Perumal Maistry and Veli streets, steps away from the temple gopurams.',
-        },
-        {
-          title: 'Heritage resorts & hilltop escapes',
-          body: 'Atmospheric properties set on Pasumalai Hill offering expansive garden courtyards, colonial heritage charm, and bird\'s-eye panoramas of the city temple towers.',
-        },
-      ],
-      eat: [
-        {
-          title: 'Madurai Jigarthanda',
-          body: 'The iconic cooling royal beverage made of condensed milk, almond gum (badam pisin), nannari sarsaparilla syrup, and rich local ice cream, perfected by generational street vendors.',
-        },
-        {
-          title: 'Bun Parotta & Kari Dosa',
-          body: 'Flaky, buttery, round pan-tossed parottas kneaded light and crisp, paired with layered kari dosa topped with egg and richly seasoned minced meat or spicy salna.',
-        },
-        {
-          title: 'Steaming Idlis & Pongal',
-          body: 'Pillowy-soft fermented rice idlis and ghee-laced ven pongal served on banana leaves with four varieties of fresh coconut and coriander chutneys and piping hot sambar.',
-        },
-      ],
-    },
-    travellerNotes: [
-      {
-        title: 'Strict temple dress code',
-        body: 'Traditional conservative attire is mandatory at Meenakshi Amman Temple. Men must wear dhotis (veshti) with shirt or formal trousers; women must wear sarees, half-sarees, or churidars with dupatta. Shorts, lungis, and sleeveless attire are not permitted.',
-      },
-      {
-        title: 'Mobile phone & electronics ban',
-        body: 'Mobile phones, cameras, and recording devices are strictly prohibited inside Meenakshi Temple premises. Secure cloakrooms are provided at the temple entrance gates to deposit electronics and footwear before queueing.',
-      },
-      {
-        title: 'Sanctum entry & temple etiquette',
-        body: 'While the outer courtyards and Thousand Pillar Hall are open to all visitors, the innermost sanctums (garbhagrihas) of Meenakshi and Sundareswarar are reserved for practicing Hindus. Walk clockwise around shrines and respect worship quietude.',
-      },
-    ],
-    nearby: ['alagar-kovil', 'thirupparankundram', 'rameswaram'],
+    nearby: ['keeladi', 'alagar-kovil', 'thirupparankundram'],
   },
   {
     id: 'hyderabad',
@@ -2956,102 +3092,157 @@ destinations.push(
     treasures: ['food', 'culture', 'stories'],
     treasureTags: ['food', 'culture', 'stories'],
     moods: ['Heritage', 'Food', 'City'],
-    tagline: 'Granite citadels, Qutb Shahi domes, and nocturnal Irani chai.',
-    lastVerified: '2026-12-08',
+    tagline: 'Granite citadels, Qutb Shahi domes, and slow Deccan kitchens.',
+    lastVerified: '2026-12-16',
     quickFacts: {
-      idealDuration: '2 to 3 days',
+      idealDuration: '2 to 4 days',
       bestSeason: 'October to February',
       nearestAirport: 'Rajiv Gandhi International Airport (HYD)',
       nearestRailway: 'Secunderabad (SC) / Hyderabad Deccan (HYB)',
-      languages: ['Telugu', 'Urdu', 'Hindi', 'English'],
+      languages: ['Telugu', 'Dakhini Urdu', 'Hindi', 'English'],
       budget: { budget: '1400', mid: '3200', comfort: '7500' },
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to February brings dry, comfortable weather (13°C to 28°C) suited to climbing Golconda Fort’s granite steps and walking the Old City around Charminar. July to September brings monsoon showers that cool the Deccan plateau, while March to June gets very hot with afternoon highs around 40°C.',
+          summary: 'October to February brings dry, clear Deccan evenings (13°C to 28°C) well suited to climbing Golconda Fort steps and walking Charminar’s market streets. March to June climbs near 40°C by midday, while July to September rains cool granite tanks across Ibrahim Bagh.',
           months: [10, 11, 12, 1, 2],
         },
         sources: [
-          { label: 'Telangana Tourism - Hyderabad', url: 'https://tourism.telangana.gov.in/' },
+          { label: 'Telangana Tourism · Hyderabad', url: 'https://tourism.telangana.gov.in/' },
           { label: 'Hyderabad District Administration', url: 'https://hyderabad.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       nearestAirport: {
         value: {
-          name: 'Rajiv Gandhi International Airport (Shamshabad)',
+          name: 'Rajiv Gandhi International Airport',
           iata: 'HYD',
           city: 'Hyderabad',
-          summary: 'Located ~25 km south of Charminar and central Hyderabad via the PVNR Expressway and Outer Ring Road (40 to 60 minutes by taxi or Pushpak Airport Liner bus), offering extensive domestic and international connections.',
+          summary: 'Located at Shamshabad ~25 km south of the Old City via the PVNR Expressway and Outer Ring Road (40 to 60 minutes by Pushpak Airport Liner or taxi) with broad international and domestic routes.',
         },
         sources: [
-          { label: 'Hyderabad District Administration - How to Reach', url: 'https://hyderabad.telangana.gov.in/' },
+          { label: 'Hyderabad District Administration · How to Reach', url: 'https://hyderabad.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       nearestRailway: {
         value: {
-          station: 'Secunderabad Junction (SC) / Hyderabad Deccan (HYB)',
-          summary: 'Well-served by three major railheads: Secunderabad Junction (SC, principal express and Vande Bharat hub), Hyderabad Deccan / Nampally (HYB, closest to Charminar and Old City), and Kacheguda (KCG).',
+          station: 'Hyderabad Deccan / Nampally (HYB) & Secunderabad Junction (SC)',
+          summary: 'Hyderabad Deccan (HYB) sits closest to Charminar and Old City quarters, complemented by Secunderabad Junction (SC) and Kacheguda (KCG) linking Delhi, Mumbai, Bengaluru, Chennai, and Warangal.',
         },
         sources: [
-          { label: 'Hyderabad District Administration - How to Reach', url: 'https://hyderabad.telangana.gov.in/' },
+          { label: 'Hyderabad District Administration · How to Reach', url: 'https://hyderabad.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       roads: {
         value: {
-          summary: 'Connected nationwide via NH 44, NH 65, and NH 163, with the Hyderabad Metro Rail linking major corridors alongside TSRTC buses and city cabs.',
+          summary: 'Connected nationwide via NH 44 and NH 65; inside the city, Hyderabad Metro Rail serves core corridors while auto-rickshaws and cabs cover the last stretch to Golconda Fort, Qutb Shahi Tombs, and Laad Bazaar.',
         },
         sources: [
-          { label: 'Telangana Tourism', url: 'https://tourism.telangana.gov.in/' },
+          { label: 'Telangana Tourism · Hyderabad', url: 'https://tourism.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. ASI-protected monuments such as Charminar and Golconda Fort charge standard entry tickets (typically ₹25 for Indian/SAARC visitors and ₹300 for foreign nationals); Qutb Shahi Tombs and Salar Jung Museum issue separate heritage tickets.',
+          summary: 'No travel permits are required. ASI-protected monuments including Charminar and Golconda Fort charge standard entrance tickets, while Qutb Shahi Tombs, Chowmahalla Palace, and Salar Jung Museum operate separate ticket counters.',
         },
+        note: 'Confirm Friday prayer closures (Chowmahalla Palace closes Fridays; Salar Jung Museum closes Fridays) before planning Old City loops.',
         sources: [
           { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
-          { label: 'Telangana Tourism', url: 'https://tourism.telangana.gov.in/' },
+          { label: 'Telangana Tourism · Hyderabad', url: 'https://tourism.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
+      },
+      heritage: {
+        value: {
+          summary: 'Founded in 1591 CE under Muhammad Quli Qutb Shah around the four-minaret Charminar, Hyderabad preserves Qutb Shahi fortifications at Golconda Fort (acoustic Fateh Darwaza and summit pavilions), vaulted granite mausolea in Ibrahim Bagh, and the Asaf Jahi courtyard complex at Chowmahalla Palace.',
+        },
+        sources: [
+          { label: 'Hyderabad District · History', url: 'https://hyderabad.telangana.gov.in/history/' },
+          { label: 'Hyderabad District · Culture and Heritage', url: 'https://hyderabad.telangana.gov.in/culture-heritage/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      culture: {
+        value: {
+          summary: 'Artisan quarters around Laad Bazaar continue craft traditions in lac bangles, Attar perfumery, and Deccani Dakhini linguistic and culinary exchange alongside Bonalu summer city processions.',
+        },
+        sources: [
+          { label: 'Hyderabad District · Bonalu', url: 'https://hyderabad.telangana.gov.in/festival/bonalu/' },
+          { label: 'Hyderabad District · Culture and Heritage', url: 'https://hyderabad.telangana.gov.in/culture-heritage/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      ecology: {
+        value: {
+          summary: 'Scattered Deccan granite tors and historic irrigation lakes across the Golconda–KBR urban plateau preserve weathered boulder formations, parkland canopy, and urban wetland habitats.',
+        },
+        sources: [
+          { label: 'Telangana State Portal · State Profile', url: 'https://www.telangana.gov.in/About/State-Profile/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      cuisine: {
+        value: {
+          summary: 'Dakhini-Deccan kitchens centre on saffron-steamed kachchi dum biryani and GI-registered Hyderabad Haleem (GI Application No. 193) slow-cooked with wheat, lentils, spices, and meat, alongside sweet khubani ka meetha and Irani chai with crisp Osmania biscuits.',
+        },
+        sources: [
+          { label: 'Hyderabad District · Culinary Traditions', url: 'https://hyderabad.telangana.gov.in/culinary-delight/culinary-delight/' },
+          { label: 'Intellectual Property India · Hyderabad Haleem (GI 193)', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/193' },
+        ],
+        lastVerified: '2026-12-16',
       },
     },
-    images: ['telangana-hyderabad-iconic-charminar-in-hyderabad-india-133713140'],
+    images: ['telangana-hyderabad-charminar-at-sunset-21814592'],
     gallery: [
-      'telangana-hyderabad-golconda-fort-and-hyderabad-city-82262744',
-      'telangana-hyderabad-qutb-shahi-tombs-sultan-muhammad-qutb-shah-tomb-from-hayat-bakshi-begum-138351825',
+      'telangana-hyderabad-view-of-hyderabad-from-golconda-fort-02-201228960',
+      'telangana-hyderabad-qutb-shahi-tomb-5-51470189',
+      'telangana-hyderabad-chowmahalla-palace-01-35096072',
+      'telangana-hyderabad-hyderabadi-biryani-with-raita-mirchi-ka-salan-and-salad-39875216',
     ],
     whyVisit: [
-      'Founded in 1591 around the four-arched Charminar, Hyderabad layers Deccani Sultanate grandeur onto ancient granite boulders. Spend mornings exploring the acoustic citadel of Golconda Fort and the serene, manicured domes of the Qutb Shahi Tombs; spend evenings wandering Laad Bazaar’s bangle lanes and sharing slow-cooked dum biryani, haleem, and Irani chai beneath glowing minarets.',
+      'Founded in 1591 CE around the four-arched Charminar by Muhammad Quli Qutb Shah, Hyderabad builds a multi-layered metropolis directly onto the granite tors of the Deccan plateau. Eight kilometres west of the old walled axis, the fortified granite ridges of Golconda Fort climb past massive clap-echo gates and ancient terracotta water conduits; directly beneath its northern ramparts, the Qutb Shahi Tombs set arcaded Persian-Deccan domes across serene cypress and neem lawns in Ibrahim Bagh.',
+      'Between stone citadels, Hyderabad moves on craftsmanship and table culture. Early mornings reveal quiet palace reflection pools inside Asaf Jahi Chowmahalla Palace and wood-fired bakeries sliding trays of salted-sweet Osmania biscuits beside simmering Irani chai; by nightfall, Laad Bazaar glows with lac-bangle ateliers and Old City dining halls seal slow-cooked saffron kachchi dum biryani in heavy copper handis.',
     ],
     editorial: {
       thingsToDo: [
-        { title: 'See Charminar & Laad Bazaar at dawn or twilight', body: 'Walk the four-road intersection before traffic builds, then browse traditional lac bangles and pearl markets nearby.' },
-        { title: 'Climb Golconda Fort to the Bala Hissar pavilion', body: 'Test the historic clap-echo acoustics at Fateh Darwaza and climb past granite battlements for sunset views.' },
-        { title: 'Wander the Qutb Shahi Tombs complex', body: 'Stroll quiet gardens among grand stucco-trimmed basalt mausoleums just north of Golconda.' },
-        { title: 'Visit Chowmahalla Palace & Salar Jung Museum', body: 'Explore Nizami courtyard halls, vintage carriages, and one of India’s largest curated decorative art collections.' },
+        { title: 'Walk Charminar & Laad Bazaar early, return at twilight', body: 'Observe the four 48.7-metre stucco minarets at dawn before wholesale stalls crowd the square, then return at sunset for street life and lac-bangle craft.' },
+        { title: 'Climb Golconda Fort’s acoustic granite ramparts', body: 'Test the hand-clap echo beneath Fateh Darwaza’s vault and ascend past earthen aqueducts to the summit Bala Hissar pavilion.' },
+        { title: 'Wander the Qutb Shahi Tombs at dusk', body: 'Stroll restored grey-granite mausolea in Ibrahim Bagh—built in Persian, Pashtun, and Deccan stone proportions—just north of Golconda.' },
+        { title: 'Enter Chowmahalla Palace & Salar Jung Museum', body: 'Pause beside Chowmahalla’s crystal Khilwat Mubarak chandeliers and white reflecting pools before crossing the Musi to the Salar Jung decorative collections.' },
+        { title: 'Spend a morning in an Old City Irani café', body: 'Pull up a marble table for milky cinnamon-cardamom Irani chai paired warm out of the oven with crisp Osmania biscuits and lukhmi pastry.' },
       ],
       nearby: [
-        { id: 'warangal', blurb: 'Kakatiya-era capital 145 km northeast, home to the Thousand Pillar Temple and Warangal Fort.' },
-        { id: 'bidar', blurb: 'Bahmani fortress town 140 km northwest, famed for bidriware metalwork and tiled madrasa.' },
+        { id: 'golconda-fort', blurb: '16th-century granite hill fortress complex 9 km west of Old City famed for hilltop bastions and aqueduct engineering.' },
+        { id: 'qutb-shahi-tombs', blurb: 'Restored royal Qutb Shahi necropolis in Ibrahim Bagh 1 km north of Golconda’s Banjara Darwaza.' },
+        { id: 'warangal', blurb: 'Older Kakatiya capital 145 km northeast anchoring granite star-plan temples and Ramappa UNESCO brick stonework.' },
       ],
+      practicalGuide: {
+        houseboatAccess: 'Pair morning Metro or cab hops out to Golconda and Qutb Shahi Tombs in the cooler western precinct with an Old City walking circuit between Chowmahalla, Charminar, and Salar Jung Museum.',
+        ferryRoutes: 'Secunderabad, Nampally (HYB), and Shamshabad Airport link Hyderabad smoothly into the Kakatiya corridor (Warangal/Ramappa) eastward and coastal Andhra southward.',
+        acclimatisation: 'Recommended pace: Dedicate 3 days so Golconda and Ibrahim Bagh take a full unhurried half-day while Old City palaces, markets, and late dining spread out across relaxed evenings.',
+      },
       stayAndEat: {
         stay: [
-          { title: 'Banjara Hills, Jubilee Hills & Old City heritage', body: 'Stay near Banjara Hills or Abids for quick access to both Old City monuments and Golconda.' },
+          { title: 'Abids, Saifabad & heritage quarter stays', body: 'Central properties sitting between Nampally station, Chowmahalla, and Hussain Sagar for brisk morning transit into the Old City.' },
+          { title: 'Banjara Hills & Jubilee Hills retreats', body: 'Granite-hill residential neighbourhoods preserving leafy cafes, craft boutiques, and quick expressway links toward Golconda Fort.' },
         ],
         eat: [
-          { title: 'Hyderabadi Dum Biryani & Irani Chai', body: 'Seek out saffron-layered kachchi dum biryani, Osmania biscuits, and spiced Irani chai in historic Old City cafés.' },
+          { title: 'Hyderabadi Kachchi Dum Biryani', body: 'Long-grain basmati rice layered over raw saffron-and-yogurt marinated meat in wheat-dough-sealed handis with mirchi ka salan and burani raita.' },
+          { title: 'GI-Tagged Hyderabad Haleem & Marag', body: 'Pounded wheat and lentils slow-beaten for hours with spices, ghee, and bone broth until silky; traditionally cooked during Ramzan and heritage kitchens.' },
+          { title: 'Irani Chai, Osmania Biscuits & Qubani ka Meetha', body: 'Sweet-and-salty shortbread biscuits steeped beside strong reduced-milk tea, finished with stewed dried apricots and fresh malai.' },
         ],
       },
       travellerNotes: [
-        { title: 'Time Old City walks early or late', body: 'Charminar streets grow dense in the late afternoon; mornings are best for photography, while evenings bring the food trail alive.' },
+        { title: 'Check museum and Friday closures', body: 'Chowmahalla Palace and Salar Jung Museum close on Fridays (with Old City lanes growing busy around midday mosque prayers); plan western forts for Friday afternoons.' },
+        { title: 'Golconda climb & heat pacing', body: 'Ascend Golconda’s steep open granite steps before 10:30 AM or after 4 PM outside winter months, carrying water, sun protection, and steady footwear.' },
+        { title: 'Market lane courtesy', body: 'Laad Bazaar and Pathergatti lanes narrow cleanly around Charminar; dress modestly when visiting adjoining mosque courtyards and ask artisans before filming workshops.' },
       ],
     },
-    nearby: ['warangal', 'bidar'],
+    nearby: ['golconda-fort', 'qutb-shahi-tombs', 'warangal'],
   },
   {
     id: 'agartala',
@@ -4246,101 +4437,167 @@ destinations.push(
     status: 'draft',
     tier: 'standard',
     title: 'Puducherry',
+    altName: 'Pondicherry',
     name: 'Puducherry',
     state: 'puducherry',
     region: 'South',
     treasures: ['culture', 'food', 'places'],
     treasureTags: ['culture', 'food', 'places'],
     moods: ['Coast', 'Heritage', 'Food'],
-    tagline: 'Ochre French Quarter facades, bougainvillea walls, and dawn waves on Promenade Beach.',
-    lastVerified: '2026-12-08',
+    tagline: 'Ochre White Town lanes, stone promenade surf, and Franco-Tamil craft.',
+    lastVerified: '2026-12-16',
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'Late October to March',
+      idealDuration: '2 to 4 days',
+      bestSeason: 'November to March',
       nearestAirport: 'Puducherry (PNY) / Chennai (MAA)',
       nearestRailway: 'Puducherry (PDY) / Villupuram (VM)',
-      languages: ['Tamil', 'French', 'English'],
+      languages: ['Tamil', 'French', 'English', 'Telugu'],
       budget: { budget: '1400', mid: '3200', comfort: '7500' },
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'Late October to March brings pleasant coastal breezes (20°C to 30°C) ideal for cycling White Town, walking Promenade Beach, and visiting Auroville (note northeast monsoon showers peak intermittently in October–December). April to June is hot and humid.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: 'November to March delivers bright Coromandel mornings and cool sea breezes (20°C to 30°C) ideal for walking Promenade Beach and cycling White Town. Note northeast monsoon downpours peak across October and November; April to June turns hot and humid.',
+          months: [11, 12, 1, 2, 3],
         },
         sources: [
-          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+          { label: 'Government of Puducherry · Tourism', url: 'https://py.gov.in/' },
+          { label: 'Puducherry Tourism Official Portal', url: 'https://pondytourism.py.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       nearestAirport: {
         value: {
-          name: 'Puducherry Airport (PNY) / Chennai International Airport (MAA)',
-          iata: 'MAA',
-          city: 'Puducherry / Chennai',
-          summary: 'Puducherry Airport at Lawspet (PNY, ~6 km) handles limited regional flights; most visitors fly into Chennai International Airport (MAA, ~150 km north) and drive 3 to 4 hours south along the scenic East Coast Road (ECR).',
+          name: 'Puducherry Airport',
+          iata: 'PNY',
+          city: 'Lawspet, Puducherry',
+          alternative: { name: 'Chennai International Airport', iata: 'MAA' },
+          summary: 'Puducherry Airport at Lawspet (~6 km from White Town) handles limited regional routes; most travellers arrive via Chennai International Airport (MAA, ~150 km north) before driving 3 to 3.5 hours south down the coastal East Coast Road.',
         },
         sources: [
-          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+          { label: 'Government of Puducherry · About Puducherry', url: 'https://py.gov.in/about-puducherry' },
+          { label: 'Puducherry Tourism Official Portal', url: 'https://pondytourism.py.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       nearestRailway: {
         value: {
           station: 'Puducherry (PDY) / Villupuram Junction (VM)',
-          summary: 'Puducherry station sits ~2 km from Promenade Beach with trains to Chennai and Bengaluru; Villupuram Junction (~40 km west) connects to major broad-gauge routes across South India.',
+          summary: 'Puducherry terminus lies within 2 km of Promenade Beach with passenger services from Chennai Egmore and Bengaluru; broad-gauge hub Villupuram Junction (~40 km west) connects trains across all corridors of South India.',
         },
         sources: [
-          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+          { label: 'Puducherry Tourism Official Portal', url: 'https://pondytourism.py.gov.in/' },
+          { label: 'Government of Puducherry · History and Port', url: 'https://py.gov.in/history' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       roads: {
         value: {
-          summary: 'Linked to Chennai (~155 km) via the coastal East Coast Road (ECR / NH 32) and NH 32 via Tindivanam. Inside White Town and Heritage Town, rent bicycles or walk the pedestrian-friendly evening seafront.',
+          summary: 'Linked smoothly from Chennai (~150 km) along the coastal East Coast Road corridor and overland via NH 32 / NH 332A by frequent PRTC and TNSTC express buses. Promenade Beach restricts evening motor traffic for unhurried pedestrian strolls.',
         },
         sources: [
-          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+          { label: 'Government of Puducherry · Tourism', url: 'https://py.gov.in/' },
+          { label: 'Puducherry Tourism Official Portal', url: 'https://pondytourism.py.gov.in/' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. White Town streets, Promenade Beach, and Sri Aurobindo Ashram are free to visit; entering the inner meditation chamber of Auroville’s Matrimandir requires free advance online booking well ahead of arrival.',
+          summary: 'No territorial travel permits are required. Promenade Beach, White Town streets, and Sri Aurobindo Ashram courtyard hours require no fee; entering Auroville’s inner Matrimandir viewing chamber requires advance free online booking via the official Matrimandir access portal.',
+        },
+        note: 'Book Matrimandir chamber access several days ahead on the official Auroville portal (closed Tuesdays).',
+        sources: [
+          { label: 'Auroville Matrimandir Access Portal', url: 'https://mmaccess.auroville.org.in/' },
+          { label: 'Auroville Official Portal', url: 'https://www.auroville.org/' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      heritage: {
+        value: {
+          summary: 'Excavations south of the Ariyankuppam River at Arikamedu reveal Roman amphorae, glass beads, and Sangam maritime port structures over 2,000 years old, centuries prior to the 18th-century canal-divided White and Tamil Quarters and the 1 November 1954 de facto transfer of French establishments to India.',
         },
         sources: [
-          { label: 'Puducherry Tourism', url: 'https://tourism.py.gov.in/' },
+          { label: 'Puducherry Gazetteer · The Transition Period (1954–1963)', url: 'https://statistics.py.gov.in/sites/default/files/x-the-period-of-transition-1954-1963.pdf' },
+          { label: 'Ministry of Tourism · Arikamedu Archaeological Site', url: 'https://www.incredibleindia.gov.in/en/puducherry/puducherry/arikamedu' },
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: '2026-12-16',
+      },
+      culture: {
+        value: {
+          summary: 'Divided historically by the Grand Canal between coastal French-plan avenues (Rue Dumas, Rue Romain Rolland, Sri Aurobindo Ashram founded in 1926) and Tamil Courtyard Quarters anchored by Sri Manakula Vinayagar Temple, Goubert Market, and Villianur GI-tagged terracotta kilns.',
+        },
+        sources: [
+          { label: 'Government of Puducherry · History', url: 'https://py.gov.in/history' },
+          { label: 'Intellectual Property India · Villianur Terracotta Works (GI 201)', url: 'https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/201' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      ecology: {
+        value: {
+          summary: 'Ten kilometres west of town across the Puducherry–Tamil Nadu boundary, Oussudu Wildlife Sanctuary conserves shallow freshwater reed beds and migratory bird wintering habitat assessed regularly by the Wildlife Institute of India.',
+        },
+        sources: [
+          { label: 'Wildlife Institute of India · Oussudu Sanctuary MEE Report', url: 'https://v1.wii.gov.in/images/images/documents/mee/MEE%20REPORT_compressed.pdf#page=316' },
+        ],
+        lastVerified: '2026-12-16',
+      },
+      cuisine: {
+        value: {
+          summary: 'Creole-Franco-Tamil culinary craft blends French boulangeries and seafood bouillabaisse with Tamil coastal curries (meen assad fish stew, coriander-infused prawn masala, crisp appams, and strong brass-davara filter coffee).',
+        },
+        sources: [
+          { label: 'Puducherry Tourism Official Portal', url: 'https://pondytourism.py.gov.in/' },
+        ],
+        lastVerified: '2026-12-16',
       },
     },
-    images: ['puducherry-beach-promenade-pondicherry-india-22581747'],
+    images: ['puducherry-puducherry-dumas-street-5966193'],
     gallery: [
-      'puducherry-pondicherry-municipality-2-white-town-pondicherry-india-201327164',
+      'puducherry-french-quarter-in-pondicherry-1-36804239394-69739888',
+      'puducherry-pondicherry-puducherry-india-122727335',
+      'puducherry-basilica-of-the-sacred-heart-of-jesus-pondicherry-1907-3-36804518614-69739984',
       'puducherry-matrimandir-auroville-03-113888664',
     ],
     whyVisit: [
-      'Facing the Bay of Bengal across a 1.5-kilometre stone sea-wall, Puducherry is a study in quiet cross-cultural grace. Mustard-ochre colonial villas draped in magenta bougainvillea line the grid streets of White Town, Tamil temple gopurams and spice markets hum just across the canal, and 12 kilometres north, Auroville’s golden Matrimandir sphere rises out of reforested red-earth groves.',
+      'Facing the Bay of Bengal across a 1.5-kilometre granite boulder seawall, Puducherry holds two thousand years of Indian Ocean crossroads inside an unhurried coastal grid. South along the Ariyankuppam River mouth, excavations at Arikamedu uncovered Indo-Roman port warehouses, terracotta lamps, and bead workshops predating Europe’s colonial arrival; centuries later, orthogonal streets beside the Grand Canal split sunlit mustard-ochre villas and French bougainvillea courtyards in White Town from bustling Tamil pillared houses and temple gopurams in the Heritage Quarter.',
+      'Beyond architecture, the union territory capital moves seamlessly between shore and atelier. Wake early to watch Bay of Bengal swells crash across Promenade rocks near Bharathi Park’s white Aayi Mandapam, examine excavated Arikamedu artifacts inside the Puducherry Museum, spend a morning amidst the silent red-earth trees and ceramic workshops around Auroville’s Matrimandir, or cycle westward to bird-filled reed flats at Oussudu Lake and Villianur’s traditional terracotta potters.',
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Sunrise & evening stroll along Promenade Beach', body: 'Walk the traffic-free 1.5 km seafront past the Gandhi Statue, Old Lighthouse, and French War Memorial.' },
-        { title: 'Cycle the bougainvillea lanes of White Town', body: 'Admire restored Franco-Tamil villas, Sri Aurobindo Ashram, and the Basilica of the Sacred Heart of Jesus.' },
-        { title: 'Visit Auroville & Matrimandir Viewing Point', body: 'Explore Auroville’s Visitor Centre, artisanal paper and pottery studios, and the golden sphere gardens.' },
+        { title: 'Walk Promenade Beach & Bharathi Park at sunrise', body: 'Stroll Goubert Avenue along boulder-lined surf past the Gandhi Memorial, Old Lighthouse, and Aayi Mandapam before equatorial sun climbs.' },
+        { title: 'Cycle the lanes of White Town & Tamil Heritage Town', body: 'Notice how Rue Dumas ochre colonnades contrast right across the canal with shaded thinnai verandahs, Goubert Market spice stalls, and temple shrines.' },
+        { title: 'Pair Puducherry Museum with Arikamedu excavations', body: 'Inspect Roman amphora fragments and Sangam-era stone beads retrieved from Arikamedu before visiting the serene riverside brick ruins south of town.' },
+        { title: 'Spend a morning in Auroville & Matrimandir gardens', body: 'Walk the Visitor Centre pathways, explore sustainable stoneware pottery and handmade paper studios, and observe the golden meditation sphere.' },
+        { title: 'Birdwatch early at Oussudu Lake or Villianur kilns', body: 'Head out at dawn to Oussudu freshwater reeds for migratory waterbirds, stopping in Villianur to watch potters shape GI-tagged terracotta vessels.' },
       ],
       nearby: [
-        { id: 'auroville', blurb: 'Experimental universal township and Matrimandir gardens 12 km north.' },
-        { id: 'mahabalipuram', blurb: 'UNESCO Pallava shore temples along the East Coast Road, ~95 km north.' },
+        { id: 'auroville', blurb: 'Reforested township 12 km north home to the Matrimandir, organic bakeries, and acoustic sound-pottery studios.' },
+        { id: 'arikamedu', blurb: '2,000-year-old Indo-Roman river port ruins beside Ariyankuppam coconut groves 7 km south of White Town.' },
+        { id: 'oussudu-lake', blurb: 'Transboundary freshwater bird sanctuary sharing reed beds between Puducherry and Tamil Nadu 10 km west.' },
       ],
+      practicalGuide: {
+        houseboatAccess: 'Renting bicycles, e-bikes, or taking short walking loops covers White Town and the Heritage Quarter comfortably; hire an auto or cab for Auroville, Oussudu, and Arikamedu.',
+        ferryRoutes: 'Frequent PRTC and TNSTC coastal coaches connect Chennai Koyambedu and Thiruvanmiyur along the East Coast Road (~3.5 hrs), while Karaikal, Mahe, and Yanam lie on separate coastal corridors.',
+        acclimatisation: 'Recommended pace: Spend 3 days so one morning covers White Town/Arikamedu museum heritage, one focuses north on Auroville, and evenings stay unhurried along the car-free Promenade.',
+      },
       stayAndEat: {
-        stay: [{ title: 'White Town & Heritage Town boutique villas', body: 'Stay inside restored courtyard mansions within walking distance of the seafront.' }],
-        eat: [{ title: 'Franco-Tamil cafés, croissants & Chettinad kitchens', body: 'Pair morning espresso and almond croissants with wood-fired pizzas and Tamil coastal curries.' }],
+        stay: [
+          { title: 'White Town courtyard villas', body: 'Restored limestone and laterite mansions shaded by bougainvillea offering high-timber ceilings steps from Goubert Avenue surf.' },
+          { title: 'Heritage Town & Auroville forest stays', body: 'Intimate Tamil veranda guesthouses or earthen forest cottages tucked inside serene Auroville greenbelts north of town.' },
+        ],
+        eat: [
+          { title: 'Creole seafood & Prawn Assad', body: 'Local Bay of Bengal catch simmered in shallots, curry leaf, clove-cinnamon masala, and coconut milk at generations-old Franco-Tamil kitchens.' },
+          { title: 'Morning Boulangeries & Filter Coffee', body: 'Flaky wood-fired croissants, sourdough loaves, and crisp brioche alongside steaming brass-tumbler South Indian filter kaapi.' },
+          { title: 'Tamil dosas, parotta & evening beach sundal', body: 'Crisp ghee roast dosas in Mission Street mess halls followed by steamed lemon-and-coconut chick-pea sundal along the evening Promenade walk.' },
+        ],
       },
       travellerNotes: [
-        { title: 'Book Matrimandir passes days ahead', body: 'Walk-in visitors can view Matrimandir from the viewing point, while inner chamber meditation slots require advance online reservation.' },
+        { title: 'Reserve Matrimandir access well ahead', body: 'Walk-in guests can enter the Viewing Point gardens via Visitor Centre registration, while the inner crystal meditation chamber requires free online booking days in advance.' },
+        { title: 'Observe Ashram & Heritage silence rules', body: 'Maintain quiet voices inside Sri Aurobindo Ashram courtyards (closed 12–2 PM, footwear removed, young children under 3 restricted) and ask before photographing private residences.' },
+        { title: 'Protect coastal rocks & Oussudu wetlands', body: 'Promenade’s granite sea-wall holds slippery surf spray and zero swimming currents—do not scramble down wet tetrapods or litter near Oussudu wildlife reeds.' },
       ],
     },
-    nearby: ['auroville', 'mahabalipuram'],
+    nearby: ['auroville', 'arikamedu', 'oussudu-lake'],
   },
 );
 export function getDestination(id: string) { return destinations.find((destination) => destination.id === id); }

@@ -379,6 +379,9 @@ export function runImageAudit(options?: ImageAuditOptions): ImageAuditResult {
     if (record.license === 'ai-generated' || record.illustrative === true) {
       errors.push(`state ${state.slug}: AI-generated / illustrative image "${state.heroImage}" cannot be state heroImage`);
     }
+    if (record.status !== 'cleared') {
+      errors.push(`state ${state.slug}: heroImage "${state.heroImage}" must be cleared`);
+    }
     if (!record.file.startsWith(`/destination/${state.slug}/`)) {
       errors.push(
         `state ${state.slug}: heroImage "${state.heroImage}" (${record.file}) does not match /destination/${state.slug}/`
@@ -390,6 +393,8 @@ export function runImageAudit(options?: ImageAuditOptions): ImageAuditResult {
         errors.push(
           `state ${state.slug}: heroImage "${state.heroImage}" destinationId "${record.destinationId}" does not belong to state ${state.slug}`
         );
+      } else if (linkedDest.status !== 'published') {
+        errors.push(`state ${state.slug}: heroImage "${state.heroImage}" belongs to a draft destination`);
       }
     }
   }

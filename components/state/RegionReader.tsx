@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import ChapterLink from '../motion/ChapterLink';
 import RegistryImage from '../images/RegistryImage';
 import ImageCreditLine from '../images/ImageCreditLine';
 import type { ImageRecord } from '../../data/images';
@@ -62,14 +62,14 @@ export default function RegionReader({ regions }: { regions: Region[] }) {
                 </figure>
               )}
               {active.intro && <p className="region-intro">{active.intro}</p>}
-              <Link className="region-open" href={'/states/' + active.slug}>Read {active.name} <span aria-hidden="true">↗</span></Link>
+              <ChapterLink className="region-open" href={'/states/' + active.slug}>Read {active.name} <span aria-hidden="true">↗</span></ChapterLink>
             </article>
           )}
         </div>
       </div>
       <details className="region-direct">
         <summary>Direct links to all regions</summary>
-        <ul>{regions.map(region => <li key={region.slug}><Link href={'/states/' + region.slug} prefetch={false}>{region.name}</Link></li>)}</ul>
+        <ul>{regions.map(region => <li key={region.slug}><ChapterLink href={'/states/' + region.slug} prefetch={false}>{region.name}</ChapterLink></li>)}</ul>
       </details>
     </section>
   );

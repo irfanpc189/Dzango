@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from 'react';
 import { flushSync } from 'react-dom';
 import Link from 'next/link';
+import { FieldTitle } from '../motion/ChapterCut';
 import { useRouter } from 'next/navigation';
 import type { Treasure } from '../../data/destinations';
 import type { ImageRecord } from '../../data/images';
@@ -314,7 +315,7 @@ export default function ExploreClient({
       <div className="explore-arrival">
         <header className="explore-header">
           <p className="eyebrow">Explore</p>
-          <h1><span>Find your</span><br /><em>next place.</em></h1>
+          <FieldTitle><h1><span>Find your</span><br /><em>next place.</em></h1></FieldTitle>
         </header>
         <div className="explore-controls" role="search" aria-label="Search and sort destinations">
           <div className="explore-search-field">

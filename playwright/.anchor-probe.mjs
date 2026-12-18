@@ -1,0 +1,22 @@
+import { chromium } from '@playwright/test';
+const base = process.argv[2] || 'http://localhost:3001';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(base + '/');
+await page.waitForTimeout(2500);
+console.log(await page.evaluate(async () => {
+  const lenis = window.__lenis;
+  const log = [];
+  const a = document.querySelector('a[href="#explore"]');
+  log.push({ phase: 'before', y: scrollY, animated: lenis?.animatedScroll, target: lenis?.targetScroll, isScrolling: lenis?.isScrolling, href: a?.getAttribute('href'), dm: a?.dataset });
+  a.click();
+  log.push({ phase: 'sync', y: scrollY, animated: lenis?.animatedScroll, target: lenis?.targetScroll, isScrolling: lenis?.isScrolling, hash: location.hash });
+  await new Promise(r => requestAnimationFrame(r));
+  log.push({ phase: 'raf1', y: scrollY, animated: lenis?.animatedScroll, target: lenis?.targetScroll, isScrolling: lenis?.isScrolling });
+  await new Promise(r => setTimeout(r, 120));
+  log.push({ phase: '120ms', y: scrollY, animated: lenis?.animatedScroll, isScrolling: lenis?.isScrolling });
+  await new Promise(r => setTimeout(r, 400));
+  log.push({ phase: '520ms', y: scrollY, animated: lenis?.animatedScroll, isScrolling: lenis?.isScrolling });
+  return log;
+}));
+await browser.close();
