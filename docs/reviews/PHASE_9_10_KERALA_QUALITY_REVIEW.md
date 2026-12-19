@@ -15,11 +15,11 @@ In separate desktop and emulated-mobile sessions with normal motion, trusted whe
 
 | Evidence | Desktop | Mobile |
 | --- | --- | --- |
-| Full page after decoding | [1440 px](.cache/kerala-photo-qa/desktop-full.png) | [390 px](.cache/kerala-photo-qa/mobile-full.png) |
-| Pattanam chapter | [Desktop](.cache/kerala-photo-qa/desktop-pattanam.png) | [Mobile](.cache/kerala-photo-qa/mobile-pattanam.png) |
-| Wayanad chapter | [Desktop](.cache/kerala-photo-qa/desktop-wayanad.png) | [Mobile](.cache/kerala-photo-qa/mobile-wayanad.png) |
-| Coastal chapter | [Desktop](.cache/kerala-photo-qa/desktop-coastal.png) | [Mobile](.cache/kerala-photo-qa/mobile-coastal.png) |
-| Same-scroll reproduction | [Before decode](.cache/kerala-photo-qa/desktop-before-decode.png) · [After decode](.cache/kerala-photo-qa/desktop-after-decode.png) | [Before decode](.cache/kerala-photo-qa/mobile-before-decode.png) · [After decode](.cache/kerala-photo-qa/mobile-after-decode.png) |
+| Full page after decoding | [1440 px](../../.cache/kerala-photo-qa/desktop-full.png) | [390 px](../../.cache/kerala-photo-qa/mobile-full.png) |
+| Pattanam chapter | [Desktop](../../.cache/kerala-photo-qa/desktop-pattanam.png) | [Mobile](../../.cache/kerala-photo-qa/mobile-pattanam.png) |
+| Wayanad chapter | [Desktop](../../.cache/kerala-photo-qa/desktop-wayanad.png) | [Mobile](../../.cache/kerala-photo-qa/mobile-wayanad.png) |
+| Coastal chapter | [Desktop](../../.cache/kerala-photo-qa/desktop-coastal.png) | [Mobile](../../.cache/kerala-photo-qa/mobile-coastal.png) |
+| Same-scroll reproduction | [Before decode](../../.cache/kerala-photo-qa/desktop-before-decode.png) · [After decode](../../.cache/kerala-photo-qa/desktop-after-decode.png) | [Before decode](../../.cache/kerala-photo-qa/mobile-before-decode.png) · [After decode](../../.cache/kerala-photo-qa/mobile-after-decode.png) |
 
 Raw measurements are in `.cache/kerala-photo-qa/results.json`. Full-page screenshots are large and use CSS-pixel output. Screenshots remain outside tracked production assets.
 

@@ -32,10 +32,10 @@ From the repository root, run `node .cache/phase8a/server.cjs` and open [the loo
 
 Run `powershell -NoProfile -File .cache/phase8a/qa.ps1` with the manual lab server stopped. It records desktop, mobile, reduced-motion and WebGL-disabled sessions.
 
-- [Landscape captures](playwright/.artifacts/phase8a/enter-the-landscape) · [Worlds captures](playwright/.artifacts/phase8a/worlds-in-motion) · [Spatial Editorial captures](playwright/.artifacts/phase8a/spatial-editorial)
-- [Desktop recording](playwright/.artifacts/phase8a/comparison/desktop-experiments.webm) · [Mobile recording](playwright/.artifacts/phase8a/comparison/mobile-experiments.webm) · [Reduced-motion recording](playwright/.artifacts/phase8a/comparison/reduced-experiments.webm) · [WebGL-disabled recording](playwright/.artifacts/phase8a/comparison/disabled-experiments.webm)
-- [Approved Atlas desktop](playwright/.artifacts/phase8a/comparison/approved-atlas-desktop.png) · [Approved Atlas mobile](playwright/.artifacts/phase8a/comparison/approved-atlas-mobile.png)
-- [Raw viewport and performance results](playwright/.artifacts/phase8a/performance/results.json)
+- [Landscape captures](../../playwright/.artifacts/phase8a/enter-the-landscape) · [Worlds captures](../../playwright/.artifacts/phase8a/worlds-in-motion) · [Spatial Editorial captures](../../playwright/.artifacts/phase8a/spatial-editorial)
+- [Desktop recording](../../playwright/.artifacts/phase8a/comparison/desktop-experiments.webm) · [Mobile recording](../../playwright/.artifacts/phase8a/comparison/mobile-experiments.webm) · [Reduced-motion recording](../../playwright/.artifacts/phase8a/comparison/reduced-experiments.webm) · [WebGL-disabled recording](../../playwright/.artifacts/phase8a/comparison/disabled-experiments.webm)
+- [Approved Atlas desktop](../../playwright/.artifacts/phase8a/comparison/approved-atlas-desktop.png) · [Approved Atlas mobile](../../playwright/.artifacts/phase8a/comparison/approved-atlas-mobile.png)
+- [Raw viewport and performance results](../../playwright/.artifacts/phase8a/performance/results.json)
 
 ## Accessibility, lifecycle and review boundaries
 
@@ -62,20 +62,20 @@ Single loopback Chromium run per mode. Desktop used 1440 × 900. Mobile used Pix
 
 Startup controller was 3,883 B uncompressed. The optional shader module was 3,839 B and transferred on explicit activation. Original JPEG transfers were 297,878 B for Nubra, 1,042,808 B for Nohkalikai and 469,777 B for Alleppey. The texture estimate excludes the canvas framebuffer, decode surfaces and driver overhead. This sample establishes neither real-device frame rates nor field Core Web Vitals. The lab's mobile image transfer and interaction stall warrant responsive derivatives and a separate upload-timing benchmark before any production proposal.
 
-The desktop test simulated WebGL context loss and validated CSS fallback. Three subsequent reload cycles verified that the shader stayed unloaded until requested and that stopping the renderer hid the canvas. Reduced-motion and WebGL-disabled samples allocated no shader textures. [Raw results](playwright/.artifacts/phase8a/performance/results.json)
+The desktop test simulated WebGL context loss and validated CSS fallback. Three subsequent reload cycles verified that the shader stayed unloaded until requested and that stopping the renderer hid the canvas. Reduced-motion and WebGL-disabled samples allocated no shader textures. [Raw results](../../playwright/.artifacts/phase8a/performance/results.json)
 
 ## Phase 8B follow-up
 
-Phase 8B kept the isolated lab model and tested a perspective camera through three authentic planes, a two-plane WebGL hinge with a capturable in-flight frame, a stateful Explore preview and a connected editorial narrative. The implementation uses matching CSS and WebGL passages, caps the native texture cache and preserves named HTML controls. Responsive WebP derivatives keep their original licensing. Direct Three.js and React Three Fiber remain candidates for larger reviewed scenes. [Implementation and benchmarks](PHASE_8B_CINEMATIC_REVIEW.md)
+Phase 8B kept the isolated lab model and tested a perspective camera through three authentic planes, a two-plane WebGL hinge with a capturable in-flight frame, a stateful Explore preview and a connected editorial narrative. The implementation uses matching CSS and WebGL passages, caps the native texture cache and preserves named HTML controls. Responsive WebP derivatives keep their original licensing. Direct Three.js and React Three Fiber remain candidates for larger reviewed scenes. [Implementation and benchmarks](../reviews/PHASE_8B_CINEMATIC_REVIEW.md)
 
 ## Phase 8C follow-up
 
-Cold passage motion uses CSS once the photo decodes. The explicitly enabled renderer warms a bounded set of textures after opt-in and handles the next prepared selections. The outgoing photograph now fills the background of the hinge, and its caption, description and credit remain committed until the incoming image has settled. Native route transitions form a separate progressive enhancement. [Phase 8C implementation and measurements](PHASE_8C_CINEMATIC_NAVIGATION_REVIEW.md)
+Cold passage motion uses CSS once the photo decodes. The explicitly enabled renderer warms a bounded set of textures after opt-in and handles the next prepared selections. The outgoing photograph now fills the background of the hinge, and its caption, description and credit remain committed until the incoming image has settled. Native route transitions form a separate progressive enhancement. [Phase 8C implementation and measurements](../reviews/PHASE_8C_CINEMATIC_NAVIGATION_REVIEW.md)
 
 ## Phase 8D.1 production integration
 
-The production homepage uses document photography, CSS perspective and scoped GSAP transforms. The Pangong photograph arrives as an optimized responsive image in the HTML. Camera work and masks begin after the document renders, and reduced motion uses the same static composition. Leaving the homepage, changing the relevant breakpoint or opting out reverts the effect through its GSAP context. The lab renderer remains opt-in within the local lab. Require physical-device upload, thermal, context-loss and memory evidence before evaluating a production shader. The Living Atlas keeps its SVG geography. [Phase 8D.1 production review](PHASE_8D_1_HOMEPAGE_REVIEW.md)
+The production homepage uses document photography, CSS perspective and scoped GSAP transforms. The Pangong photograph arrives as an optimized responsive image in the HTML. Camera work and masks begin after the document renders, and reduced motion uses the same static composition. Leaving the homepage, changing the relevant breakpoint or opting out reverts the effect through its GSAP context. The lab renderer remains opt-in within the local lab. Require physical-device upload, thermal, context-loss and memory evidence before evaluating a production shader. The Living Atlas keeps its SVG geography. [Phase 8D.1 production review](../reviews/PHASE_8D_1_HOMEPAGE_REVIEW.md)
 
 ## Phase 8D.2 production Explore
 
-Explore uses responsive HTML photographs in a CSS perspective frame, a cancellable directional WAAPI aperture and an approved App Router View Transition when the selected photo matches the destination hero. JavaScript is only needed to change the preview or filter the archive. The initial photo, link and credit have a static HTML representation. CSS and native scroll share the existing site coordinator. WebGL and 3D terrain stay outside the production route. [Explore production review](PHASE_8D_2_EXPLORE_REVIEW.md)
+Explore uses responsive HTML photographs in a CSS perspective frame, a cancellable directional WAAPI aperture and an approved App Router View Transition when the selected photo matches the destination hero. JavaScript is only needed to change the preview or filter the archive. The initial photo, link and credit have a static HTML representation. CSS and native scroll share the existing site coordinator. WebGL and 3D terrain stay outside the production route. [Explore production review](../reviews/PHASE_8D_2_EXPLORE_REVIEW.md)

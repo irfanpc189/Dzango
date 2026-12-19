@@ -4,7 +4,7 @@
 
 Work started on `main` at `428b451d316a4d07c34f98cec949a94a4f50ec21`, the Phase 7C.2P recovery checkpoint. The verified Git bundle, worktree and index diffs, and 16 hash-checked working-file copies are in `.cache/phase8b/backup/`. The unrelated configuration and diagnostic files remain in place. Phase 8A source and captures were preserved.
 
-All four prototypes are served by a separate loopback lab. The production source, dependency manifest, image registry, publication policies, 2D SVG map and navigation are unchanged. Twelve before-and-after PNGs at 1440 × 900 and 390 × 844 matched exactly, including Places, Culture and Nature in Five Treasures. The comparison also covers the homepage, Living Atlas arrival and Explore. The before-and-after recordings exercise the original Five Treasures transitions. [Pixel comparison](playwright/.artifacts/phase8b/protected-sections/comparison.json) · [Before captures and recordings](playwright/.artifacts/phase8b/protected-sections/before/) · [After captures and recordings](playwright/.artifacts/phase8b/protected-sections/after/)
+All four prototypes are served by a separate loopback lab. The production source, dependency manifest, image registry, publication policies, 2D SVG map and navigation are unchanged. Twelve before-and-after PNGs at 1440 × 900 and 390 × 844 matched exactly, including Places, Culture and Nature in Five Treasures. The comparison also covers the homepage, Living Atlas arrival and Explore. The before-and-after recordings exercise the original Five Treasures transitions. [Pixel comparison](../../playwright/.artifacts/phase8b/protected-sections/comparison.json) · [Before captures and recordings](../../playwright/.artifacts/phase8b/protected-sections/before) · [After captures and recordings](../../playwright/.artifacts/phase8b/protected-sections/after)
 
 ## Creative experiments
 
@@ -54,7 +54,7 @@ Cinematic Passage render measurements sample three sequential selections using S
 
 The viewport sweep passed all 36 route-and-viewport combinations with zero horizontal overflow and no console or request errors. Replay tests covered instant URL filters, sorting, empty and reset states, keyboard passage reversal, touch, slow-image supersession, reduced motion, no-script content and WebGL disabled. An interrupted WebGL frame passed the visible-photo pixel check. Context-loss simulation released the texture cache and restored CSS selection. The sustained desktop run completed 120 cuts over 106.6 seconds across all three textures. After warm-up the estimated cache held 11.76 MiB and stayed level. Three subsequent back-navigation cycles restored usable DOM controls with the canvas hidden. Real-device GPU frame pacing, thermal behaviour and longer human reading sessions remain unverified.
 
-[Startup samples](playwright/.artifacts/phase8b/performance/startup.json) · [Rendering samples](playwright/.artifacts/phase8b/performance/rendering.json) · [Viewport results](playwright/.artifacts/phase8b/performance/viewports.json) · [Interaction and stability results](playwright/.artifacts/phase8b/performance/interactions.json)
+[Startup samples](../../playwright/.artifacts/phase8b/performance/startup.json) · [Rendering samples](../../playwright/.artifacts/phase8b/performance/rendering.json) · [Viewport results](../../playwright/.artifacts/phase8b/performance/viewports.json) · [Interaction and stability results](../../playwright/.artifacts/phase8b/performance/interactions.json)
 
 ## Local launch and visual evidence
 
@@ -71,12 +71,12 @@ To reproduce the browser recordings and matched Phase 8A/8B profiles, stop the m
 
 | Review | Evidence |
 | --- | --- |
-| Beyond the Frame | [Desktop](playwright/.artifacts/phase8b/01-beyond-the-frame/desktop-opening.png) · [Mobile](playwright/.artifacts/phase8b/01-beyond-the-frame/mobile-opening.png) · [Camera advance](playwright/.artifacts/phase8b/01-beyond-the-frame/desktop-camera.png) |
-| Cinematic Passage | [Desktop hinge](playwright/.artifacts/phase8b/02-cinematic-passage/desktop-hinge.png) · [Mobile hinge](playwright/.artifacts/phase8b/02-cinematic-passage/mobile-hinge.png) · [Interrupted cut](playwright/.artifacts/phase8b/02-cinematic-passage/desktop-interrupted.png) |
-| Discover India | [Desktop](playwright/.artifacts/phase8b/03-discover-india/desktop-masthead.png) · [Mobile](playwright/.artifacts/phase8b/03-discover-india/mobile-masthead.png) · [Filtered mobile](playwright/.artifacts/phase8b/03-discover-india/mobile-filtered.png) |
-| The Living Narrative | [Shore](playwright/.artifacts/phase8b/04-living-narrative/desktop-shore.png) · [Drop](playwright/.artifacts/phase8b/04-living-narrative/mobile-drop.png) · [Current](playwright/.artifacts/phase8b/04-living-narrative/desktop-current.png) |
-| Full recordings | [Desktop](playwright/.artifacts/phase8b/desktop/complete-interactions.webm) · [Mobile](playwright/.artifacts/phase8b/mobile/complete-interactions.webm) |
-| Alternatives | [Reduced motion](playwright/.artifacts/phase8b/accessibility/reduced-motion.webm) · [WebGL disabled](playwright/.artifacts/phase8b/accessibility/webgl-disabled.webm) · [Context loss](playwright/.artifacts/phase8b/accessibility/context-loss.webm) |
+| Beyond the Frame | [Desktop](../../playwright/.artifacts/phase8b/01-beyond-the-frame/desktop-opening.png) · [Mobile](../../playwright/.artifacts/phase8b/01-beyond-the-frame/mobile-opening.png) · [Camera advance](../../playwright/.artifacts/phase8b/01-beyond-the-frame/desktop-camera.png) |
+| Cinematic Passage | [Desktop hinge](../../playwright/.artifacts/phase8b/02-cinematic-passage/desktop-hinge.png) · [Mobile hinge](../../playwright/.artifacts/phase8b/02-cinematic-passage/mobile-hinge.png) · [Interrupted cut](../../playwright/.artifacts/phase8b/02-cinematic-passage/desktop-interrupted.png) |
+| Discover India | [Desktop](../../playwright/.artifacts/phase8b/03-discover-india/desktop-masthead.png) · [Mobile](../../playwright/.artifacts/phase8b/03-discover-india/mobile-masthead.png) · [Filtered mobile](../../playwright/.artifacts/phase8b/03-discover-india/mobile-filtered.png) |
+| The Living Narrative | [Shore](../../playwright/.artifacts/phase8b/04-living-narrative/desktop-shore.png) · [Drop](../../playwright/.artifacts/phase8b/04-living-narrative/mobile-drop.png) · [Current](../../playwright/.artifacts/phase8b/04-living-narrative/desktop-current.png) |
+| Full recordings | [Desktop](../../playwright/.artifacts/phase8b/desktop/complete-interactions.webm) · [Mobile](../../playwright/.artifacts/phase8b/mobile/complete-interactions.webm) |
+| Alternatives | [Reduced motion](../../playwright/.artifacts/phase8b/accessibility/reduced-motion.webm) · [WebGL disabled](../../playwright/.artifacts/phase8b/accessibility/webgl-disabled.webm) · [Context loss](../../playwright/.artifacts/phase8b/accessibility/context-loss.webm) |
 
 ## Review decisions and next phase
 

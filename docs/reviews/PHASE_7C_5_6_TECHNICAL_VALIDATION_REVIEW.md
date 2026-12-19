@@ -13,7 +13,7 @@ The technical closure resolves the Five Treasures ARIA ownership issue and the E
 
 ### Switzer provisioning
 
-Download the original variable WOFF2 from [Fontshare’s Switzer page](https://www.fontshare.com/fonts/switzer) and provision it at `app/fonts/switzer/Switzer-Variable.woff2` before running `npm run build`. The adjacent tracked [ITF Free Font License](app/fonts/switzer/FFL.txt) permits use on the licensee’s own websites, including commercial use and self-hosting, and restricts redistribution. Keep the binary out of Git and provision it through an authorized source on each build machine. Next serves the font from the site origin. The validated local asset is 43,220 bytes, with SHA-256 `D1BF801FFB1A6096DEF70A7C532255722AD87D948B13A8A586E342F7091F8EE4`. The new build preflight checks the WOFF2 signature and gives provisioning instructions on failure.
+Download the original variable WOFF2 from [Fontshare’s Switzer page](https://www.fontshare.com/fonts/switzer) and provision it at `app/fonts/switzer/Switzer-Variable.woff2` before running `npm run build`. The adjacent tracked [ITF Free Font License](../../app/fonts/switzer/FFL.txt) permits use on the licensee’s own websites, including commercial use and self-hosting, and restricts redistribution. Keep the binary out of Git and provision it through an authorized source on each build machine. Next serves the font from the site origin. The validated local asset is 43,220 bytes, with SHA-256 `D1BF801FFB1A6096DEF70A7C532255722AD87D948B13A8A586E342F7091F8EE4`. The new build preflight checks the WOFF2 signature and gives provisioning instructions on failure.
 
 ### Eventual checkpoint scope
 

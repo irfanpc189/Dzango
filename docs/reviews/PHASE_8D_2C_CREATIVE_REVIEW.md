@@ -38,7 +38,7 @@ The separate recording probe checked forward and reverse chapter transforms, red
 
 The recorded scroll windows contained no rAF gaps over 50 ms. Mobile's longer tasks occurred during startup observation. This probe does not attribute their origin or establish compositor frame pacing. Heap grew over six trips while node and listener counts held or fell. Longer runs are needed to distinguish retained memory from warm-up. These are single-context local profiles, with physical-device performance still open.
 
-[Desktop screenshot](.cache/expedition-integration-evidence/desktop.png) · [Desktop recording](.cache/expedition-integration-evidence/desktop.webm) · [Mobile screenshot](.cache/expedition-integration-evidence/mobile.png) · [Mobile recording](.cache/expedition-integration-evidence/mobile.webm) · [Raw measurements](.cache/expedition-integration-evidence/measurements.json) · [Full suite log](.cache/expedition-e2e-rerun.log)
+[Desktop screenshot](../../.cache/expedition-integration-evidence/desktop.png) · [Desktop recording](../../.cache/expedition-integration-evidence/desktop.webm) · [Mobile screenshot](../../.cache/expedition-integration-evidence/mobile.png) · [Mobile recording](../../.cache/expedition-integration-evidence/mobile.webm) · [Raw measurements](../../.cache/expedition-integration-evidence/measurements.json) · [Full suite log](../../.cache/expedition-e2e-rerun.log)
 
 The lab findings below predate the owner's selection. Production integration awaits creative review.
 
@@ -74,11 +74,11 @@ Chrome recorded six journeys at 1440 × 900 and 390 × 844 using touch emulation
 
 | Direction | Desktop | Mobile |
 | --- | --- | --- |
-| Horizon | [Still](.cache/8d2c-evidence/horizon-desktop.png) · [Recording](.cache/8d2c-evidence/horizon-desktop.webm) | [Still](.cache/8d2c-evidence/horizon-mobile.png) · [Recording](.cache/8d2c-evidence/horizon-mobile.webm) |
-| Archive | [Still](.cache/8d2c-evidence/archive-desktop.png) · [Recording](.cache/8d2c-evidence/archive-desktop.webm) | [Still](.cache/8d2c-evidence/archive-mobile.png) · [Recording](.cache/8d2c-evidence/archive-mobile.webm) |
-| Expedition | [Still](.cache/8d2c-evidence/expedition-desktop.png) · [Recording](.cache/8d2c-evidence/expedition-desktop.webm) | [Still](.cache/8d2c-evidence/expedition-mobile.png) · [Recording](.cache/8d2c-evidence/expedition-mobile.webm) |
+| Horizon | [Still](../../.cache/8d2c-evidence/horizon-desktop.png) · [Recording](../../.cache/8d2c-evidence/horizon-desktop.webm) | [Still](../../.cache/8d2c-evidence/horizon-mobile.png) · [Recording](../../.cache/8d2c-evidence/horizon-mobile.webm) |
+| Archive | [Still](../../.cache/8d2c-evidence/archive-desktop.png) · [Recording](../../.cache/8d2c-evidence/archive-desktop.webm) | [Still](../../.cache/8d2c-evidence/archive-mobile.png) · [Recording](../../.cache/8d2c-evidence/archive-mobile.webm) |
+| Expedition | [Still](../../.cache/8d2c-evidence/expedition-desktop.png) · [Recording](../../.cache/8d2c-evidence/expedition-desktop.webm) | [Still](../../.cache/8d2c-evidence/expedition-mobile.png) · [Recording](../../.cache/8d2c-evidence/expedition-mobile.webm) |
 
-[Comparison screenshot](.cache/8d2c-evidence/comparison.png) · [Raw timings](.cache/8d2c-evidence/results.json) · [Production regression log](.cache/8d2c-production.log)
+[Comparison screenshot](../../.cache/8d2c-evidence/comparison.png) · [Raw timings](../../.cache/8d2c-evidence/results.json) · [Production regression log](../../.cache/8d2c-production.log)
 
 The timing probe records the latest observed LCP candidate before scripted input, encoded bytes for the three photos, startup long tasks, and click-to-visible field heading. The handoff time does not include the full visual transition. These are single local samples per direction and viewport without network or CPU throttling.
 

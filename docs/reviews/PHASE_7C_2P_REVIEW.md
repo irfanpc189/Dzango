@@ -22,18 +22,18 @@ The only homepage changes are the prototype entry link and spacing between the t
 Playwright exercised map and list selection, all six atlas plates and their individual credit and license links, keyboard focus rings and restoration, Back, reload, continuation to a published story, touch, JavaScript disabled and reduced motion. It also verified that changed motion preferences cancel a cut while a photograph request is pending, and that leaving the route removes the scene. The viewport sweep checked horizontal overflow, map and gutter geometry, minimum 44 px map targets, heading fit and photograph loading. It covered 1920 × 1080, 1440 × 900, 1280 × 800, 1024 × 768, 768 × 1024, 430 × 932, 390 × 844, 360 × 800 and 320 × 640.
 
 - All 30 tests passed, including 24 existing regressions and six atlas tests. The atlas sweeps recorded zero horizontal overflow, console errors or network failures. The image frame retained the same dimensions between lenses in the touch test.
-- Pixel samples beneath rendered hero glyphs showed that some mobile body and CTA text initially fell below a 4.5:1 ratio. I strengthened the photographic overlay behind the copy. At 390 px the lowest sampled body-text ratio rose from 3.09:1 to 6.07:1, and the CTA rose from 3.49:1 to 6.53:1. The final desktop, 390 px and 320 px samples cleared their large- and small-text thresholds. [Before](playwright/.artifacts/phase7c2p/contrast-before.json) · [After](playwright/.artifacts/phase7c2p/contrast.json)
+- Pixel samples beneath rendered hero glyphs showed that some mobile body and CTA text initially fell below a 4.5:1 ratio. I strengthened the photographic overlay behind the copy. At 390 px the lowest sampled body-text ratio rose from 3.09:1 to 6.07:1, and the CTA rose from 3.49:1 to 6.53:1. The final desktop, 390 px and 320 px samples cleared their large- and small-text thresholds. [Before](../../playwright/.artifacts/phase7c2p/contrast-before.json) · [After](../../playwright/.artifacts/phase7c2p/contrast.json)
 - TypeScript, ESLint and `npm test` passed. The release-mode build `3b8ueKNU369-eLuv6fPs2` generated 49/49 static pages. The audits found 108 cleared photographs, 173 verified facts and three published destinations with zero errors. The browser and automated regressions exercised existing draft visibility controls.
 
 | Evidence | Desktop 1440 × 900 | Mobile 390 × 844 |
 | --- | --- | --- |
-| Arrival | [Cover and locator](playwright/.artifacts/phase7c2p/desktop-arrival.png) | [Cover and locator](playwright/.artifacts/phase7c2p/mobile-arrival.png) |
-| Scroll | [Arrival exit](playwright/.artifacts/phase7c2p/desktop-handoff.png) | [Native scroll](playwright/.artifacts/phase7c2p/mobile-handoff.png) |
-| Field record | [Places · Nongriat](playwright/.artifacts/phase7c2p/desktop-record.png) | [Places · Nongriat](playwright/.artifacts/phase7c2p/mobile-record.png) |
-| Lens comparison | [Nature · Nohkalikai](playwright/.artifacts/phase7c2p/desktop-nature.png) | [Nature · Nohkalikai](playwright/.artifacts/phase7c2p/mobile-nature.png) |
-| Return | [Selected map](playwright/.artifacts/phase7c2p/desktop-map-return.png) | [Selected map](playwright/.artifacts/phase7c2p/mobile-map-return.png) |
+| Arrival | [Cover and locator](../../playwright/.artifacts/phase7c2p/desktop-arrival.png) | [Cover and locator](../../playwright/.artifacts/phase7c2p/mobile-arrival.png) |
+| Scroll | [Arrival exit](../../playwright/.artifacts/phase7c2p/desktop-handoff.png) | [Native scroll](../../playwright/.artifacts/phase7c2p/mobile-handoff.png) |
+| Field record | [Places · Nongriat](../../playwright/.artifacts/phase7c2p/desktop-record.png) | [Places · Nongriat](../../playwright/.artifacts/phase7c2p/mobile-record.png) |
+| Lens comparison | [Nature · Nohkalikai](../../playwright/.artifacts/phase7c2p/desktop-nature.png) | [Nature · Nohkalikai](../../playwright/.artifacts/phase7c2p/mobile-nature.png) |
+| Return | [Selected map](../../playwright/.artifacts/phase7c2p/desktop-map-return.png) | [Selected map](../../playwright/.artifacts/phase7c2p/mobile-map-return.png) |
 
-[Reduced-motion field record](playwright/.artifacts/phase7c2p/reduced-mobile-nature.png) · [Playwright suite report](playwright/.artifacts/report/index.html) · [Atlas interaction specs](playwright/phase7c2p-atlas.spec.ts)
+[Reduced-motion field record](../../playwright/.artifacts/phase7c2p/reduced-mobile-nature.png) · [Playwright suite report](../../playwright/.artifacts/report/index.html) · [Atlas interaction specs](../../playwright/phase7c2p-atlas.spec.ts)
 
 ## Performance
 
@@ -45,7 +45,7 @@ The comparison uses medians of three fresh Chromium contexts per route and profi
 | After · homepage | 0.160 s | 3.484 s | 0.000075 | 0.000215 | 208.06 / 203.97 KiB |
 | Prototype · Living Atlas | 0.120 s | 0.944 s | 0.000122 | 0.000519 | 210.49 / 204.81 KiB |
 
-The atlas added 3.31 KiB desktop and 1.40 KiB mobile against the baseline homepage, inside the 10 KiB gate. On the atlas, Chromium reported the map image as the LCP element. The Pangong cover finished decoding at a 2.135 s median on throttled mobile, with a single 1080 px optimized response of 71,713 B. Profiling caught a duplicate 1200 px mobile request in the first pass, which was eliminated by aligning the handheld source and fallback. The existing slow-mobile homepage still exceeds the longer-term 2.5 s LCP target. [Baseline samples](playwright/.artifacts/phase7c2p/baseline-profile.json) · [Final samples](playwright/.artifacts/phase7c2p/profile-profile.json)
+The atlas added 3.31 KiB desktop and 1.40 KiB mobile against the baseline homepage, inside the 10 KiB gate. On the atlas, Chromium reported the map image as the LCP element. The Pangong cover finished decoding at a 2.135 s median on throttled mobile, with a single 1080 px optimized response of 71,713 B. Profiling caught a duplicate 1200 px mobile request in the first pass, which was eliminated by aligning the handheld source and fallback. The existing slow-mobile homepage still exceeds the longer-term 2.5 s LCP target. [Baseline samples](../../playwright/.artifacts/phase7c2p/baseline-profile.json) · [Final samples](../../playwright/.artifacts/phase7c2p/profile-profile.json)
 
 ## Review boundaries
 

@@ -30,7 +30,7 @@ The previous 835 ms throttled-mobile cold WebGL result combined the first image 
 
 ## Protected sections, content and security
 
-The production homepage, Explore, Living Atlas and all five Five Treasures states matched across 16 paired desktop and mobile screenshots. Both protected recordings follow the same category selections and routes. Production Playwright assertions still cover keyboard focus, direction-aware plates, interruption, retained selections and reduced motion. [Pixel checks](playwright/.artifacts/phase8c/protected-sections/comparison.json) · [Before recordings and images](playwright/.artifacts/phase8c/protected-sections/before/) · [After recordings and images](playwright/.artifacts/phase8c/protected-sections/after/)
+The production homepage, Explore, Living Atlas and all five Five Treasures states matched across 16 paired desktop and mobile screenshots. Both protected recordings follow the same category selections and routes. Production Playwright assertions still cover keyboard focus, direction-aware plates, interruption, retained selections and reduced motion. [Pixel checks](../../playwright/.artifacts/phase8c/protected-sections/comparison.json) · [Before recordings and images](../../playwright/.artifacts/phase8c/protected-sections/before) · [After recordings and images](../../playwright/.artifacts/phase8c/protected-sections/after)
 
 TypeScript, ESLint, automated tests, the audited 49/49-page production build, and all 30 production Playwright tests passed. The audits counted 108 cleared photos, 173 facts, and three published destinations with zero errors. The existing 33 drafts and publication controls remain protected. Both npm audit scopes returned zero registry findings. No dependency, production JavaScript or lockfile changed. Phase 6.5 security clearance continues to gate any public deployment.
 
@@ -42,7 +42,7 @@ The lab passed 54 route-and-viewport checks across nine viewport sizes, with no 
 
 desktop restored at 586 px from 586 px with the same URL and history entry. The captured forward and reverse handoffs reported `forward / reverse` respectively. mobile restored at 734 px from 734 px with the same URL and history entry. The captured forward and reverse handoffs reported `forward / reverse` respectively. Discover restored the query, the Ladakh state filter and name sorting on browser Back. The manual link returned to the relevant card. In the field index, Cherrapunji and Nature were retained across a destination round trip. Escape restored menu focus and unlocked scrolling. The lab verified direct entry, reload, native Forward, the slow-photo route, an interrupted request, a 404 return path, reduced-motion changes during an active shader, WebGL-disabled navigation and no-script discovery. A scripted session completed 30 round trips in 19.711 seconds without stale link feedback or a scroll lock.
 
-At the sampled hinge, the dark recess colour fell from 6.12% to 0.04% of the image area. Colour matching counts any photograph pixels close to that colour. The ledger retained the outgoing Ladakh headline while the hinge was active, rapid selection captured a new in-flight frame, and context loss returned to readable CSS with zero resident shader textures. [Browser verification data](playwright/.artifacts/phase8c/performance/qa.json)
+At the sampled hinge, the dark recess colour fell from 6.12% to 0.04% of the image area. Colour matching counts any photograph pixels close to that colour. The ledger retained the outgoing Ladakh headline while the hinge was active, rapid selection captured a new in-flight frame, and context loss returned to readable CSS with zero resident shader textures. [Browser verification data](../../playwright/.artifacts/phase8c/performance/qa.json)
 
 Startup profiles use the same Chromium host, 1440 × 900 desktop, and Pixel 7 emulation at 390 × 844 with 4× CPU, 125 ms latency and 1.6/0.75 Mbps throughput. Opening medians use three fresh contexts, and the other routes use the midpoint of two. JS transfer shows measured external JavaScript bodies, with the 4.05 KiB lab handoff script delivered inside HTML. The two openings use different photographs and composition. The numbers describe each rendered experience rather than an isolated engine delta.
 
@@ -63,7 +63,7 @@ Navigation timings are medians of three cold destination visits. Feedback is the
 | desktop | 1 ms | 103 ms | 33 ms / 4 ms | 21 ms | 0 / 47 | 52 ms | 11.76 MiB | 0 |
 | mobile | 4 ms | 385 ms | 497 ms / 35 ms | 200 ms | 0 / 49 | 171 ms | 0.92 MiB | 0 |
 
-[Startup samples](playwright/.artifacts/phase8c/performance/startup.json) · [Navigation and rendering profiles](playwright/.artifacts/phase8c/performance/summary.json)
+[Startup samples](../../playwright/.artifacts/phase8c/performance/startup.json) · [Navigation and rendering profiles](../../playwright/.artifacts/phase8c/performance/summary.json)
 
 ## Local launch and evidence
 
@@ -81,14 +81,14 @@ With ports 3089 and 3090 free, `powershell -NoProfile -File .cache/phase8c/run.p
 
 | Review | Evidence |
 | --- | --- |
-| Arrival at rest and in motion | [Desktop rest](playwright/.artifacts/phase8c/01-cinematic-arrival/desktop-rest.png) · [Mobile kinetic](playwright/.artifacts/phase8c/01-cinematic-arrival/mobile-kinetic.png) |
-| Continuous narrative | [Desktop drop](playwright/.artifacts/phase8c/02-continuous-narrative/desktop-fall.png) · [Mobile current](playwright/.artifacts/phase8c/02-continuous-narrative/mobile-bank.png) |
-| Full scroll sequences | [Desktop forward and reverse](playwright/.artifacts/phase8c/02-continuous-narrative/desktop-forward-and-reverse.webm) · [Mobile forward and reverse](playwright/.artifacts/phase8c/02-continuous-narrative/mobile-forward-and-reverse.webm) |
-| Discover and destinations | [Desktop filtered](playwright/.artifacts/phase8c/03-seamless-discovery/desktop-filtered.png) · [Mobile destination](playwright/.artifacts/phase8c/03-seamless-discovery/mobile-destination.png) |
-| Menu, field context and restoration | [Menu](playwright/.artifacts/phase8c/04-navigation-system/desktop-menu.png) · [Nature lens](playwright/.artifacts/phase8c/04-navigation-system/mobile-field.png) · [Restored desktop query and position](playwright/.artifacts/phase8c/navigation/desktop-restored.png) |
-| Full playback | [Desktop journey](playwright/.artifacts/phase8c/desktop/full-journey.webm) · [Mobile journey](playwright/.artifacts/phase8c/mobile/full-journey.webm) · [Interrupted and failed routes](playwright/.artifacts/phase8c/navigation/rapid-and-failed-navigation.webm) |
-| Accessibility and renderer alternatives | [Live reduced motion](playwright/.artifacts/phase8c/accessibility/live-reduced-motion.webm) · [WebGL disabled](playwright/.artifacts/phase8c/accessibility/webgl-disabled.webm) · [Context loss](playwright/.artifacts/phase8c/accessibility/context-loss-and-interruption.webm) |
-| Passage comparison | [Phase 8B hinge](playwright/.artifacts/phase8c/comparison/phase8b-hinge.png) · [Phase 8C hinge](playwright/.artifacts/phase8c/comparison/phase8c-hinge.png) |
+| Arrival at rest and in motion | [Desktop rest](../../playwright/.artifacts/phase8c/01-cinematic-arrival/desktop-rest.png) · [Mobile kinetic](../../playwright/.artifacts/phase8c/01-cinematic-arrival/mobile-kinetic.png) |
+| Continuous narrative | [Desktop drop](../../playwright/.artifacts/phase8c/02-continuous-narrative/desktop-fall.png) · [Mobile current](../../playwright/.artifacts/phase8c/02-continuous-narrative/mobile-bank.png) |
+| Full scroll sequences | [Desktop forward and reverse](../../playwright/.artifacts/phase8c/02-continuous-narrative/desktop-forward-and-reverse.webm) · [Mobile forward and reverse](../../playwright/.artifacts/phase8c/02-continuous-narrative/mobile-forward-and-reverse.webm) |
+| Discover and destinations | [Desktop filtered](../../playwright/.artifacts/phase8c/03-seamless-discovery/desktop-filtered.png) · [Mobile destination](../../playwright/.artifacts/phase8c/03-seamless-discovery/mobile-destination.png) |
+| Menu, field context and restoration | [Menu](../../playwright/.artifacts/phase8c/04-navigation-system/desktop-menu.png) · [Nature lens](../../playwright/.artifacts/phase8c/04-navigation-system/mobile-field.png) · [Restored desktop query and position](../../playwright/.artifacts/phase8c/navigation/desktop-restored.png) |
+| Full playback | [Desktop journey](../../playwright/.artifacts/phase8c/desktop/full-journey.webm) · [Mobile journey](../../playwright/.artifacts/phase8c/mobile/full-journey.webm) · [Interrupted and failed routes](../../playwright/.artifacts/phase8c/navigation/rapid-and-failed-navigation.webm) |
+| Accessibility and renderer alternatives | [Live reduced motion](../../playwright/.artifacts/phase8c/accessibility/live-reduced-motion.webm) · [WebGL disabled](../../playwright/.artifacts/phase8c/accessibility/webgl-disabled.webm) · [Context loss](../../playwright/.artifacts/phase8c/accessibility/context-loss-and-interruption.webm) |
+| Passage comparison | [Phase 8B hinge](../../playwright/.artifacts/phase8c/comparison/phase8b-hinge.png) · [Phase 8C hinge](../../playwright/.artifacts/phase8c/comparison/phase8c-hinge.png) |
 
 ## Review limits and next phase
 

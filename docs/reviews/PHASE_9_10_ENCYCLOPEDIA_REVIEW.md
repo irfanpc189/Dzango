@@ -2,12 +2,12 @@
 
 ## Kerala reference batch · 14 December 2026
 
-The first reference entry adds five sourced editorial chapters to the approved Kerala page. It covers all 14 substantive categories at introductory depth and publishes references alongside the material. Documentary readiness is recorded as research themes in the [regional progress matrix](PHASE_9_10_PROGRESS.md). Kerala remains in progress, and the other 35 regions retain their existing records.
+The first reference entry adds five sourced editorial chapters to the approved Kerala page. It covers all 14 substantive categories at introductory depth and publishes references alongside the material. Documentary readiness is recorded as research themes in the [regional progress matrix](../phases/PHASE_9_10_PROGRESS.md). Kerala remains in progress, and the other 35 regions retain their existing records.
 
 ### Factual verification
 
 - **202 registered records** in the expanded audit, comprising the existing 185 destination facts and 17 Kerala regional records. Each regional record is a sourced paragraph with a stable claim anchor and verification date. The CLI checks the structure, dates and anchors. The researcher checked the claims against the cited material.
-- For Alleppey, official lighthouse and Coir Board records and Kerala Tourism material replace encyclopaedic citations on harbour heritage, boatbuilding, coir and food. The regional entry uses institutional sources for state formation, physiography, the 2011 Census, agricultural heritage and Kutiyattam. See the [claim record](data/regions/kerala.ts).
+- For Alleppey, official lighthouse and Coir Board records and Kerala Tourism material replace encyclopaedic citations on harbour heritage, boatbuilding, coir and food. The regional entry uses institutional sources for state formation, physiography, the 2011 Census, agricultural heritage and Kutiyattam. See the [claim record](../../data/regions/kerala.ts).
 - Several culture and cuisine sections use government tourism material. Community-authored sources, scholarly histories, deeper district coverage and practical verification remain part of the reference gate. Cultural practices are placed in specific settings such as North Malabar, Kannur and Balaramapuram.
 
 ### Photography and attribution

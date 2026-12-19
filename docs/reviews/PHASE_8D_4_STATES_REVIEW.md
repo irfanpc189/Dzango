@@ -19,7 +19,7 @@ Open [States](http://127.0.0.1:3198/states). Scroll past the opening and back. U
 
 Production generated 50 pages. TypeScript, targeted ESLint and all 48 existing Playwright tests passed, including the nine viewport sweeps. Audits returned 108 cleared images, 173 facts and three published destinations with zero errors. Additional Chrome journeys at 1440 × 900 and 390 × 844 passed the reversible-perspective check, 36/28/8 region counts, empty-query reset, keyboard and touch selection, regional navigation, reduced motion and overflow checks. Physical devices and assistive technology remain open for review.
 
-[Desktop opening](.cache/states-reset-evidence/desktop-opening.png) · [Mobile opening](.cache/states-reset-evidence/mobile-opening.png) · [Desktop journey](.cache/states-reset-evidence/desktop.webm) · [Mobile journey](.cache/states-reset-evidence/mobile.webm) · [Additional regional screenshots](.cache/states-reset-evidence/) · [Regression log](.cache/states-reset-e2e.log)
+[Desktop opening](../../.cache/states-reset-evidence/desktop-opening.png) · [Mobile opening](../../.cache/states-reset-evidence/mobile-opening.png) · [Desktop journey](../../.cache/states-reset-evidence/desktop.webm) · [Mobile journey](../../.cache/states-reset-evidence/mobile.webm) · [Additional regional screenshots](../../.cache/states-reset-evidence) · [Regression log](../../.cache/states-reset-e2e.log)
 
 The sections below record the earlier implementation and its historical validation status.
 

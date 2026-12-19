@@ -1,6 +1,6 @@
 # DZÖNGA motion architecture
 
-Phase 7C.1 extends the approved Phase 7B foundation at `4cada6b`. Knowledge, modern design, storytelling, motion and immersion carry equal creative weight. Choreography should show relationships, establish orientation or support a deliberate action. The prototype uses the approved photography, typography, overlays and editorial grid. All 24 individual quality targets in [project context](DZONGA_PROJECT_CONTEXT.md) remain the review criteria.
+Phase 7C.1 extends the approved Phase 7B foundation at `4cada6b`. Knowledge, modern design, storytelling, motion and immersion carry equal creative weight. Choreography should show relationships, establish orientation or support a deliberate action. The prototype uses the approved photography, typography, overlays and editorial grid. All 24 individual quality targets in [project context](../../DZONGA_PROJECT_CONTEXT.md) remain the review criteria.
 
 ## Reference observations
 
@@ -26,7 +26,7 @@ Reference checks used isolated desktop Chromium. Mobile and extended WebGL perfo
 
 ## Tokens and primitives
 
-[lib/motion.ts](lib/motion.ts) defines the typed values used by the prototype and the existing editorial hooks. Homepage CSS feedback reads the same tokens via custom properties.
+[lib/motion.ts](../../lib/motion.ts) defines the typed values used by the prototype and the existing editorial hooks. Homepage CSS feedback reads the same tokens via custom properties.
 
 | Class | Token or policy | Use |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Reference checks used isolated desktop Chromium. Mobile and extended WebGL perfo
 | Cinematic | 720 ms desktop or 460 ms mobile, `power3.out`, 80 ms title offset | Hero photo aperture of 7% or 4% and type travel of 7 or 4 px. The wide fine-pointer photo layer travels up to 1.5% with 1.04× overscan. Credits, coordinates and navigation stay on the original grid. |
 | Route | Candidate budget of 180–320 ms after commit | Add separate tokens in Phase 7C.3 when the transition prototype establishes durations and easing. |
 
-[Scene effects](components/motion/useMotionEffects.ts) pair a fixed crop boundary with an independently moving photo layer. The helpers add a type mask or a photo clip to a caller-owned timeline. Use the existing stagger where sequence aids scanning. Keep imagery and text visible in server HTML, and clear temporary inline properties at completion. The hero skips the introduction on a deep link or when initialization occurs after 1.5 seconds. Desktop pairs the monograph heading and photo. Mobile leaves the heading static and reveals the photo when it enters the viewport.
+[Scene effects](../../components/motion/useMotionEffects.ts) pair a fixed crop boundary with an independently moving photo layer. The helpers add a type mask or a photo clip to a caller-owned timeline. Use the existing stagger where sequence aids scanning. Keep imagery and text visible in server HTML, and clear temporary inline properties at completion. The hero skips the introduction on a deep link or when initialization occurs after 1.5 seconds. Desktop pairs the monograph heading and photo. Mobile leaves the heading static and reveals the photo when it enters the viewport.
 
 Own GSAP effects in a component-scoped context or media scope. Revert the scope on unmount, reduced motion and relevant breakpoint changes. Bind work scheduled after setup to the same scope and cancel pending callbacks on cleanup. Prefer transform and opacity, leave geometry to CSS and profile large clips on representative hardware. Avoid persistent `will-change` and keep practical notes and facts steady during reading.
 
@@ -128,13 +128,13 @@ Raw evidence is under `playwright/.artifacts/phase7c2/` in `baseline`, `final`, 
 
 Phase 7B.1 establishes upright Switzer as the display and reading typeface. Keep the two semantic hero lines as separate `data-hero-line` targets and keep the weight contrast between them. Use rendered Switzer metrics when setting masks and responsive type. Check glyph clearance for ascenders and descenders, the longest line at 320 px, and narrow tablet layouts before introducing a new sequence. Preserve readable content when the font loads slowly, after the temporary transforms and masks clear, and in reduced-motion and no-script modes. Unbounded is reserved for the existing wordmark.
 
-The Switzer review uses the existing entrance, scroll and plate timelines. [Local font setup and approval](DZONGA_PROJECT_CONTEXT.md)
+The Switzer review uses the existing entrance, scroll and plate timelines. [Local font setup and approval](../../DZONGA_PROJECT_CONTEXT.md)
 
 ## Phase 7C.2P The Living Atlas
 
 The arrival uses Switzer and two scroll-linked planes. On wider screens, the Pangong photograph and the map separate during the cover’s exit using a CSS view timeline. The map-to-record cut opens the photograph along a horizontal aperture over 520 ms. It runs only after a place or lens choice. The active cut is canceled on the next choice, focus movement, history traversal, a motion-preference change or unmount. The record text, image box and image credit occupy stable positions throughout.
 
-The route uses the existing motion preference provider. Reduced motion and `?motion=off` keep the composition and suppress movement. Small screens keep the scroll sequence in normal flow with direct map and index links. CSS selection by fragment gives readers access to both lenses and return links with JavaScript disabled. See the [prototype review](PHASE_7C_2P_REVIEW.md) for Chromium verification and platform limits.
+The route uses the existing motion preference provider. Reduced motion and `?motion=off` keep the composition and suppress movement. Small screens keep the scroll sequence in normal flow with direct map and index links. CSS selection by fragment gives readers access to both lenses and return links with JavaScript disabled. See the [prototype review](../reviews/PHASE_7C_2P_REVIEW.md) for Chromium verification and platform limits.
 
 ## Phase 7C.3 route transitions
 
@@ -167,25 +167,25 @@ Keep semantic text and native scrolling, with static fallbacks, on-demand render
 
 The isolated loopback lab uses a bounded native-scroll camera over independent documentary planes, directional CSS and WebGL photographic hinges, FLIP for Explore rearrangement, and shared progress for the three narrative chapters. Framebuffer handoff preserves the visible composite on rapid selection. Native scrolling and semantics retain input, with direct selection for reduced motion, two-plane CSS fallback on WebGL failure and resource disposal on page exit.
 
-Five Treasures keeps the existing typography, geometry, colours, interactions and choreography. The 2D Atlas keeps its production navigation and lens behavior. Phase 8C concerns kinetic type and connected scrolling. Approved integration proceeds through 8D.1 homepage, 8D.2 Explore, 8D.3 Living Atlas, 8D.4 States and 8D.5 destinations. Shared-route transitions remain Phase 7C.3. [Approved roadmap](DZONGA_PROJECT_CONTEXT.md#owner-approved-cinematic-and-editorial-execution-order) · [Phase 8B review](PHASE_8B_CINEMATIC_REVIEW.md)
+Five Treasures keeps the existing typography, geometry, colours, interactions and choreography. The 2D Atlas keeps its production navigation and lens behavior. Phase 8C concerns kinetic type and connected scrolling. Approved integration proceeds through 8D.1 homepage, 8D.2 Explore, 8D.3 Living Atlas, 8D.4 States and 8D.5 destinations. Shared-route transitions remain Phase 7C.3. [Approved roadmap](../../DZONGA_PROJECT_CONTEXT.md#owner-approved-cinematic-and-editorial-execution-order) · [Phase 8B review](../reviews/PHASE_8B_CINEMATIC_REVIEW.md)
 
 ## Phase 8C typography, scroll and navigation lab
 
 The lab scores title and photo movement from native scroll with one intersection-aware RAF. The arrival has a short bounded hold, and the three water chapters have independent layouts, native anchors and a shared editorial throughline. Production Lenis, ScrollTrigger and the shared menu and gallery locks retain their existing ownership.
 
-The paired photo names in pageswap and pagereveal are attached only to matching cards and heroes. Native navigation restores history and scroll and handles supersession. An unready hero skips the shared-picture effect and uses a small attributed poster. Loading controls have immediate feedback, menus use a native dialog, and preference changes and page exit release effects. Cross-route rollout stays in Phase 7C.3. [Phase 8C browser evidence](PHASE_8C_CINEMATIC_NAVIGATION_REVIEW.md)
+The paired photo names in pageswap and pagereveal are attached only to matching cards and heroes. Native navigation restores history and scroll and handles supersession. An unready hero skips the shared-picture effect and uses a small attributed poster. Loading controls have immediate feedback, menus use a native dialog, and preference changes and page exit release effects. Cross-route rollout stays in Phase 7C.3. [Phase 8C browser evidence](../reviews/PHASE_8C_CINEMATIC_NAVIGATION_REVIEW.md)
 
 ## Phase 8D.1 production homepage
 
 The homepage adapts the Phase 8C arrival and continuous narrative to the production ScrollTrigger context. A single scrubbed score starts when the top of the hero reaches the top of the viewport and ends when its bottom reaches 46 percent of the viewport. The camera has a shorter translation and push on handheld screens. Separate spans own the arrival masks so first scroll or focus can finish the entrance without disturbing the scroll score. The monograph and lead dispatch ease into their frames with a shallow desktop yaw. Controls, credits and section geometry retain their layout boxes.
 
-Lenis, native handheld scrolling and the shared overlay lock retain ownership. The home menu uses a short CSS aperture and releases its lock on dismissal or browser history changes. Fragment anchors use the shared editorial anchor scroll described below. Responsive and motion-preference teardown revert inline transforms. Dispatch photo and destination attributes support a later transition experiment when Phase 7C.3 is approved. [Phase 8D.1 implementation and browser review](PHASE_8D_1_HOMEPAGE_REVIEW.md)
+Lenis, native handheld scrolling and the shared overlay lock retain ownership. The home menu uses a short CSS aperture and releases its lock on dismissal or browser history changes. Fragment anchors use the shared editorial anchor scroll described below. Responsive and motion-preference teardown revert inline transforms. Dispatch photo and destination attributes support a later transition experiment when Phase 7C.3 is approved. [Phase 8D.1 implementation and browser review](../reviews/PHASE_8D_1_HOMEPAGE_REVIEW.md)
 
 ## Phase 8D.2 production Explore
 
 The preview uses two bounded image planes during a selection. Only the incoming decoded photograph moves through the perspective aperture. The caption, credit and destination link advance when the cut commits. A cancelled choice restores the last committed plate. Explore’s results use keyed FLIP motions after real search and filter updates. CSS ties the preview frame’s final angle to native scroll. The browser owns the matched destination snapshot, and native history owns scroll restoration.
 
-On route exit, revert GSAP in layout-effect cleanup while responsive images are still attached. A native media query listener owns each breakpoint and is removed with its scene. Scope and cancel preview and result animations on rerender and exit. Use the committed image to warm one destination after decode, and preserve immediate ordinary links when a named snapshot is unavailable. [Phase 8D.2 implementation and browser review](PHASE_8D_2_EXPLORE_REVIEW.md)
+On route exit, revert GSAP in layout-effect cleanup while responsive images are still attached. A native media query listener owns each breakpoint and is removed with its scene. Scope and cancel preview and result animations on rerender and exit. Use the committed image to warm one destination after decode, and preserve immediate ordinary links when a named snapshot is unavailable. [Phase 8D.2 implementation and browser review](../reviews/PHASE_8D_2_EXPLORE_REVIEW.md)
 
 ## Phase 8D.2R global smooth anchor navigation
 
@@ -205,6 +205,6 @@ The owner approved the finalized Phase 8D.1R homepage (`HomeClient.tsx`, `IdeaSe
 
 ## Phase 7C.5 + 7C.6 motion validation (2026-12-14)
 
-Approved choreography remains frozen. The final production suite passed the homepage top-boundary, scroll interruption, history restoration, reduced-motion and Five Treasures tests. The 32-cycle Chrome soak observed one or two pending animation frames on sampled returns and an active Lenis document class. The production bundle did not expose GSAP or ScrollTrigger counters to that probe. Repeated mobile lab measurements and remaining frame pacing and physical-device checks are in the [technical validation report](PHASE_7C_5_6_TECHNICAL_VALIDATION_REVIEW.md).
+Approved choreography remains frozen. The final production suite passed the homepage top-boundary, scroll interruption, history restoration, reduced-motion and Five Treasures tests. The 32-cycle Chrome soak observed one or two pending animation frames on sampled returns and an active Lenis document class. The production bundle did not expose GSAP or ScrollTrigger counters to that probe. Repeated mobile lab measurements and remaining frame pacing and physical-device checks are in the [technical validation report](../reviews/PHASE_7C_5_6_TECHNICAL_VALIDATION_REVIEW.md).
 
 The closure updates Five Treasures accessibility semantics while retaining the existing keyboard direction, plate turn and reduced-motion paths. Explore only changes preview-label wrapping when space runs out. The geometry comparison and enlarged-text regression are recorded in the same report.
