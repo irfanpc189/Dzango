@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/credits' },
 };
 
+const transparentPreview = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 export default function CreditsPage() {
   const isProd = process.env.NODE_ENV === 'production';
   const visibleDestinations = getVisibleDestinations();
@@ -51,6 +53,7 @@ export default function CreditsPage() {
           </div>
         </header>
         <section className="credits-section" aria-label="Photography attributions">
+          <noscript><style>{'.credits-section [data-script-preview]{display:none}'}</style></noscript>
           <div className="credits-grid">
             {visibleEntries.map(([id, image], index) => {
               const dest = image.destinationId ? getDestination(image.destinationId) : undefined;
@@ -61,18 +64,24 @@ export default function CreditsPage() {
                 fill: true,
                 sizes: '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw',
               } as const;
-              const { props } = getImageProps({
+              const { props: { src, srcSet, sizes, ...props } } = getImageProps({
                 ...imageOptions,
                 style: { objectPosition: getImageFocalPosition(image.file) },
                 ...(index === 0 && { loading: 'eager', fetchPriority: 'high' }),
               });
               return (
                 <article className="credit-card" key={id}>
-                  <div className="credit-image">
-                    {isProd ? (
+                  <div className="credit-image" data-script-preview={isProd && index > 0 || undefined}>
+                    {isProd && index === 0 ? (
                       // getImageProps supplies the responsive optimizer URLs without a client image boundary.
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img {...props} alt={image.alt} />
+                      <img {...props} src={src} srcSet={srcSet} sizes={sizes} alt={image.alt} />
+                    ) : isProd ? (
+                      <picture>
+                        {/* Native lazy loading is disabled without JavaScript. Only offer network candidates when scripting is available. */}
+                        <source media="not all and (scripting: none)" srcSet={srcSet ?? src} sizes={sizes} />
+                        <img {...props} src={transparentPreview} alt={image.alt} />
+                      </picture>
                     ) : <RegistryImage {...imageOptions} />}
                   </div>
                   <h2>{heading}</h2>

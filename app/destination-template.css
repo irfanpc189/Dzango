@@ -1,6 +1,14 @@
 .destination-cover {
   object-fit: cover;
 }
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  /* The capture can start before React runs the destination's layout effect. */
+  html:active-view-transition-type(field-plate) .editorial-ladakh:not([data-layout-interrupted]) > :is(section, div):not(.dest-arrival, .ladakh-index),
+  .editorial-ladakh > [data-preparing-layout] {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 420px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .destination-cover { transition: none !important; transform: none !important; }
 }
@@ -546,6 +554,21 @@
   height: min(74vh, 720px);
 }
 .gallery-lightbox-image img { object-fit: contain; }
+.lightbox-thumbnail { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lightbox-image-status {
+  position: absolute;
+  top: 72px;
+  left: var(--gutter-page);
+  right: var(--gutter-page);
+  justify-self: center;
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter-page));
+  background: var(--obsidian);
+  padding: 8px 12px;
+  color: var(--ivory);
+  font-size: .8125rem;
+  text-align: center;
+}
 .gallery-lightbox-image [data-plate-layer] { position: absolute; inset: 0; }
 .gallery-lightbox-image [data-plate-layer="pending"] { visibility: hidden; }
 .gallery-lightbox p {

@@ -2,6 +2,18 @@ export type PrefetchRouter = {
   prefetch: (href: string, options?: { kind?: 'auto' | 'full' }) => void;
 };
 
+let destinationPassage: { id: string; at: number } | undefined;
+
+export function markDestinationPassage(id: string) {
+  destinationPassage = { id, at: performance.now() };
+}
+
+export function consumeDestinationPassage(id: string) {
+  const passage = destinationPassage;
+  destinationPassage = undefined;
+  return Boolean(passage && passage.id === id && performance.now() - passage.at < 2500);
+}
+
 type NetworkInfo = {
   saveData?: boolean;
   effectiveType?: string;
@@ -37,7 +49,7 @@ export function canRunSharedPhotoTransition(
   motionEnabled: boolean,
   plate: HTMLElement | null,
 ): boolean {
-  if (!motionEnabled || typeof document === 'undefined' || !('startViewTransition' in document)) {
+  if (!motionEnabled || typeof document === 'undefined' || typeof document.startViewTransition !== 'function') {
     return false;
   }
   if (isSnapshotBudgetConstrained()) return false;

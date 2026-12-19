@@ -2,13 +2,65 @@
 
 import { useLayoutEffect } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useMotionEnabled } from '../motion/MotionProvider';
 import { getLastPopStateAgeMs } from '../motion/smoothScroll';
+import { consumeDestinationPassage } from '../explore/navigationWarmup';
 
 type Props = {
   destinationId: string;
   selector?: string;
 };
+
+function stageDistantChapters(hero: HTMLElement) {
+  const main = hero.closest('main');
+  if (!main || !CSS.supports('content-visibility', 'auto')) return;
+  // The hero and chapter index participate in normal layout. The browser
+  // still lays out chapters near the viewport as part of the snapshot.
+  const chapters = Array.from(main.children).filter(chapter =>
+    chapter.matches('section, div') && !chapter.matches('.dest-arrival, .ladakh-index'),
+  );
+  if (!chapters.length) return;
+  chapters.forEach(chapter => chapter.setAttribute('data-preparing-layout', ''));
+  const input = ['pointerdown', 'wheel', 'touchstart', 'keydown', 'click', 'popstate', 'resize'];
+  let frame = 0;
+
+  function detachListeners() {
+    input.forEach(event => window.removeEventListener(event, onInput, true));
+  }
+
+  function restore() {
+    cancelAnimationFrame(frame);
+    chapters.splice(0).forEach(chapter => chapter.removeAttribute('data-preparing-layout'));
+    detachListeners();
+  }
+
+  function onInput() {
+    main?.setAttribute('data-layout-interrupted', '');
+    restore();
+    ScrollTrigger.refresh(true);
+  }
+
+  function prepareNext() {
+    chapters.shift()?.removeAttribute('data-preparing-layout');
+    if (chapters.length) frame = requestAnimationFrame(prepareNext);
+    else {
+      detachListeners();
+      ScrollTrigger.refresh(true);
+    }
+  }
+
+  input.forEach(event => window.addEventListener(event, onInput, { capture: true, passive: true }));
+  return {
+    finish() {
+      if (chapters.length && !frame) frame = requestAnimationFrame(prepareNext);
+    },
+    dispose() {
+      restore();
+      main?.removeAttribute('data-layout-interrupted');
+    },
+  };
+}
 
 /**
  * Coordinates Stages 2–4 of the monograph arrival sequence:
@@ -41,25 +93,19 @@ export default function DestinationArrivalStage({
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isBackReturn = getLastPopStateAgeMs() < 2500;
     const isAnchorEntry = Boolean(window.location.hash);
+    // Explore identifies an eligible, decoded plate before routing. Scanning all
+    // document animations here would force layout during the arrival snapshot.
+    const activePassage = consumeDestinationPassage(destinationId);
 
     if (!motion || reduced || isBackReturn || isAnchorEntry || !titleLine) {
       hero.setAttribute('data-arrival-stage', 'settled');
       return;
     }
 
-    const passageWindow = window as Window & { __dzongaPassageDest?: { id: string; at: number } };
-    const pendingPassage = passageWindow.__dzongaPassageDest;
-    const activePassage = Boolean(
-      pendingPassage && pendingPassage.id === destinationId && Date.now() - pendingPassage.at < 2500,
-    ) || document.getAnimations().some(anim =>
-      Boolean((anim.effect as KeyframeEffect | null)?.pseudoElement?.includes('explore-photo')),
-    );
-    if (pendingPassage?.id === destinationId) {
-      delete passageWindow.__dzongaPassageDest;
-    }
-
     let timeline: gsap.core.Timeline | undefined;
     let ctx: gsap.Context | undefined;
+    const staged = activePassage && destinationId === 'ladakh' && hero.closest('.editorial-ladakh')
+      && window.matchMedia('(max-width: 767px)').matches ? stageDistantChapters(hero) : undefined;
 
     const clearStageProps = () => {
       const targets = [frame, camera, veil, eyebrow, titleLine, tagline, stateMeta, fieldCta].filter(
@@ -76,6 +122,7 @@ export default function DestinationArrivalStage({
       }
       clearStageProps();
       hero.setAttribute('data-arrival-stage', 'settled');
+      staged?.finish();
     };
 
     ctx = gsap.context(() => {
@@ -86,6 +133,7 @@ export default function DestinationArrivalStage({
         onComplete: () => {
           clearStageProps();
           hero.setAttribute('data-arrival-stage', 'settled');
+          staged?.finish();
         },
       });
 
@@ -184,6 +232,7 @@ export default function DestinationArrivalStage({
       window.removeEventListener('scroll', onInterrupt);
       window.removeEventListener('keydown', onKeyInterrupt);
       hero.removeEventListener('focusin', onFocusIn);
+      staged?.dispose();
       ctx?.revert();
       clearStageProps();
       hero.removeAttribute('data-arrival-stage');

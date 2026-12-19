@@ -12,10 +12,11 @@
   outline-offset: 4px;
 }
 
-.atlas-arrival :focus-visible { outline-color: var(--ivory); }
+:where(.living-atlas) .atlas-arrival :focus-visible { outline-color: var(--ivory); }
 .living-atlas .atlas-marker:focus-visible { outline-color: var(--atlas-deep); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ivory); }
 
-.atlas-arrival {
+/* This route stylesheet can remain loaded after client navigation. */
+:where(.living-atlas) .atlas-arrival {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -28,7 +29,7 @@
 }
 
 .atlas-arrival-photo,
-.atlas-arrival::after {
+:where(.living-atlas) .atlas-arrival::after {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -39,7 +40,7 @@
   object-position: center 56%;
 }
 
-.atlas-arrival::after {
+:where(.living-atlas) .atlas-arrival::after {
   content: '';
   background:
     linear-gradient(0deg, #172520df, transparent 24%, transparent 78%, #17252094),
@@ -295,8 +296,8 @@
 }
 
 @media (max-width: 680px) {
-  .atlas-arrival { padding-block: 88px 82px; }
-  .atlas-arrival::after { background: linear-gradient(180deg, #172520d1, #172520b8 43%, #17252080 61%, #17252096 76%, #172520eb); }
+  :where(.living-atlas) .atlas-arrival { padding-block: 88px 82px; }
+  :where(.living-atlas) .atlas-arrival::after { background: linear-gradient(180deg, #172520d1, #172520b8 43%, #17252080 61%, #17252096 76%, #172520eb); }
   .atlas-arrival-photo img { object-position: 42% center; }
   .atlas-arrival-frame, .atlas-field-grid, .atlas-field-lead { grid-template-columns: 1fr; }
   .atlas-arrival-frame { gap: 19px; }
@@ -334,7 +335,7 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 681px) {
-    html[data-motion='on'] .atlas-arrival { view-timeline-name: --atlas-arrival; }
+    html[data-motion='on'] :where(.living-atlas) .atlas-arrival { view-timeline-name: --atlas-arrival; }
     html[data-motion='on'] .atlas-arrival-photo { animation: atlas-shoreline linear both; animation-timeline: --atlas-arrival; animation-range: exit 0% exit 76%; }
     html[data-motion='on'] .atlas-arrival-locator { animation: atlas-locator-drift linear both; animation-timeline: --atlas-arrival; animation-range: exit 0% exit 76%; }
   }

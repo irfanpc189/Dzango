@@ -12,7 +12,7 @@ import ImageCreditLine from '../images/ImageCreditLine';
 import { useMotionEnabled } from '../motion/MotionProvider';
 import { scrollToTarget } from '../motion/smoothScroll';
 import DiscoveryStage from './DiscoveryStage';
-import { canRunSharedPhotoTransition, isSnapshotBudgetConstrained, warmDestinationRoute } from './navigationWarmup';
+import { canRunSharedPhotoTransition, isSnapshotBudgetConstrained, markDestinationPassage, warmDestinationRoute } from './navigationWarmup';
 
 const treasures: Treasure[] = ['places', 'culture', 'food', 'nature', 'stories'];
 const months = [
@@ -131,12 +131,6 @@ const ExploreResultCard = memo(function ExploreResultCard({
       onPointerDown={() => onWarm(d.id)}
       onNavigate={() => {
         linkRef.current?.setAttribute('data-navigating', 'true');
-        if (canMorph && typeof window !== 'undefined') {
-          (window as Window & { __dzongaPassageDest?: { id: string; at: number } }).__dzongaPassageDest = {
-            id: d.id,
-            at: Date.now(),
-          };
-        }
         onNavigate(d.id, plateRef.current);
       }}
     >
@@ -255,6 +249,7 @@ export default function ExploreClient({
 
     warmDestinationRoute(router, id, warmedRoutes.current);
     if (canRunSharedPhotoTransition(motion, plate)) {
+      markDestinationPassage(id);
       flushSync(() => setHandoff({ source, id }));
     }
   }, [motion, router]);
@@ -317,6 +312,11 @@ export default function ExploreClient({
           <p className="eyebrow">Explore</p>
           <FieldTitle><h1><span>Find your</span><br /><em>next place.</em></h1></FieldTitle>
         </header>
+        <noscript>
+          <style>{'.explore-page :is(.explore-controls,#explore-filters,.discovery-index){display:none}.explore-page .explore-layout{grid-template-columns:minmax(0,1fr)}'}</style>
+          <p className="explore-note">Search, filters and changing previews require JavaScript.</p>
+          <a className="explore-results-link" href="#explore-results">Browse results <span aria-hidden="true">↓</span></a>
+        </noscript>
         <div className="explore-controls" role="search" aria-label="Search and sort destinations">
           <div className="explore-search-field">
             <label htmlFor="explore-search">Search places, states or moods</label>

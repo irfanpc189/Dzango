@@ -6,7 +6,8 @@ test('Explore has a photographed static arrival, source credit and ordinary dest
     const page = await context.newPage();
     await page.goto(baseURL + '/explore');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Find your\s*next place\./);
-    await expect(page.getByRole('searchbox')).toBeVisible();
+    await expect(page.getByRole('searchbox')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Browse results' })).toHaveAttribute('href', '#explore-results');
     const scene = page.getByRole('region', { name: 'Destination previews' });
     await expect(scene.locator('img')).toHaveAttribute('alt', /Pangong/i);
     await expect(scene.locator('.discovery-credit a[href*="commons.wikimedia.org"]')).toHaveCount(1);

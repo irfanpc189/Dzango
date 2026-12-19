@@ -76,3 +76,11 @@ The production build generated 49/49 routes. All 15 targeted Chromium tests pass
 ### Owner-approved pilot and website-wide rollout
 
 The owner approved the revised connected journey with the Expedition preview switch restored. That build is the rollout reference. Preserve the signature introduction, Five Treasures, the three-destination preview selector, Living Atlas map and settled geometry. The earlier recordings with photographic strips are historical and are superseded by the restored baseline recordings in `.cache/immersion-rollout/before`.
+
+The shared rollout is ready for creative review on `http://127.0.0.1:3196/`. Both production distributions generated 49 routes. The full Chromium suite passed 88/88 and the nine-viewport comparison measured no settled differences across 81 route and viewport combinations. The [rollout review](PHASE_CINEMATIC_EXPERIENCE_REVIEW.md#website-wide-creative-rollout) records the route changes, paired recordings and test evidence.
+
+### Cinematic stabilization
+
+The owner approved homepage return choreography and history restoration on port 3203. The cinematic design, animation and interaction are locked. The [stabilization handoff](PHASE_CINEMATIC_BUG_INVESTIGATION.md#stabilization-handoff) records the gallery and menu fixes and the Ladakh handoff. The [closure review](PHASE_CINEMATIC_BUG_INVESTIGATION.md#final-cinematic-closure) at port 3204 covers the Atlas stylesheet collision, script-disabled discovery and Credits, and the checkpoint scope. Keep public deployment on hold pending the failed Vercel status review and security clearance.
+
+Final closure passed 112/112 Playwright tests. The six-route sweep found zero homepage geometry differences over 54 comparisons, including the same-tab Living Atlas → Credits → Home reproduction. Both distributions generated the same 49 routes. The checkpoint awaits owner approval.

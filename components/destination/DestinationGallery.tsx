@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import type { ImageRecord } from '../../data/images';
 import ImageCreditLine from '../images/ImageCreditLine';
@@ -17,7 +17,16 @@ export type GalleryItem = {
 
 type Direction = -1 | 1;
 type Request = { index: number; direction: Direction };
-type Viewer = { current: number; pending?: Request; previous?: Request; failed?: boolean };
+type Opening = { thumbnail?: string; failed?: boolean };
+type Viewer = {
+  current: number;
+  opening?: Opening;
+  pending?: Request;
+  previous?: Request & { thumbnail?: string };
+  failed?: boolean;
+};
+
+const subscribeToHydration = () => () => {};
 
 function advance(viewer: Viewer | null, count: number, direction: Direction): Viewer | null {
   if (!viewer || count < 2) return viewer;
@@ -26,8 +35,10 @@ function advance(viewer: Viewer | null, count: number, direction: Direction): Vi
 }
 
 export default function DestinationGallery({ items, id }: { items: GalleryItem[]; id?: string }) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [viewer, setViewer] = useState<Viewer | null>(null);
   const active = viewer?.current ?? null;
+  const opening = viewer?.opening;
   const previous = viewer?.previous;
   const pending = viewer?.pending;
   const isOpen = active !== null;
@@ -46,6 +57,21 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
   };
 
   useEffect(() => {
+    if (!opening || opening.failed) return;
+    const image = plateRef.current?.querySelector<HTMLImageElement>('[data-plate-layer="current"] img[data-full-plate]');
+    if (!image) return;
+    let cancelled = false;
+    const finish = (failed: boolean) => {
+      if (cancelled) return;
+      setViewer(current => current?.opening === opening
+        ? { ...current, opening: failed ? { ...opening, failed: true } : undefined }
+        : current);
+    };
+    void image.decode().then(() => finish(false), () => finish(true));
+    return () => { cancelled = true; };
+  }, [opening]);
+
+  useEffect(() => {
     const image = plateRef.current?.querySelector<HTMLImageElement>('[data-plate-layer="pending"] img');
     if (!pending || !image) return;
     let cancelled = false;
@@ -56,7 +82,9 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
         if (failed) return { ...current, pending: undefined, failed: true };
         return {
           current: pending.index,
-          previous: motionEnabled ? { index: current.current, direction: pending.direction } : undefined,
+          previous: motionEnabled && (!current.opening || current.opening.thumbnail)
+            ? { index: current.current, direction: pending.direction, thumbnail: current.opening?.thumbnail }
+            : undefined,
         };
       });
     };
@@ -181,9 +209,9 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
   if (!items.length) return null;
   const activeItem = active === null ? null : items[active];
   const layers = [
-    previous && previous.index !== pending?.index ? { index: previous.index, role: 'previous' } : null,
-    active === null ? null : { index: active, role: 'current' },
-    pending ? { index: pending.index, role: 'pending' } : null,
+    previous && previous.index !== pending?.index ? { index: previous.index, role: 'previous', thumbnail: previous.thumbnail } : null,
+    active === null ? null : { index: active, role: 'current', thumbnail: opening?.thumbnail },
+    pending ? { index: pending.index, role: 'pending', thumbnail: undefined } : null,
   ];
 
 
@@ -201,12 +229,27 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
       <div className="gallery-grid">
         {items.map(({ id, image: item, licenseText }, index) => (
           <figure key={id}>
-            <button
+            <a
               className="gallery-trigger"
+              href={item.file}
+              role={hydrated ? 'button' : undefined}
+              aria-haspopup={hydrated ? 'dialog' : undefined}
+              onKeyDown={event => {
+                if (event.key === ' ') event.preventDefault();
+              }}
+              onKeyUp={event => {
+                if (event.key === ' ') event.currentTarget.click();
+              }}
               onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
                 openerRef.current = e.currentTarget;
                 openingCrop.current = e.currentTarget.querySelector('.gallery-image')?.getBoundingClientRect() ?? null;
-                setViewer({ current: index });
+                const thumbnail = e.currentTarget.querySelector('img');
+                setViewer({
+                  current: index,
+                  opening: { thumbnail: thumbnail?.complete && thumbnail.naturalWidth > 0 ? thumbnail.currentSrc : undefined },
+                });
               }}
               aria-label={`Open ${item.alt}`}
             >
@@ -214,7 +257,7 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
                 <RegistryImage src={item.file} alt={item.alt} fill sizes="(max-width: 767px) 100vw, 50vw" />
                 <span className="gallery-open-cue" aria-hidden="true">View photo ↗</span>
               </div>
-            </button>
+            </a>
             <figcaption>
               {item.alt}<br />
               <span><ImageCreditLine image={item} licenseText={licenseText} /></span>
@@ -278,15 +321,31 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
             {layers.map(layer => {
               if (!layer) return null;
               const item = items[layer.index];
+              const isOpening = layer.role === 'current' && Boolean(opening);
               return (
                 <div key={item.id} data-plate-layer={layer.role} aria-hidden={layer.role !== 'current' || undefined}>
-                  <RegistryImage
+                  {layer.thumbnail && (
+                    // eslint-disable-next-line @next/next/no-img-element -- reuse the exact candidate the opener decoded
+                    <img src={layer.thumbnail} alt="" aria-hidden="true" className="lightbox-thumbnail" />
+                  )}
+                  {!(layer.role === 'previous' && layer.thumbnail) && <RegistryImage
                     src={item.image.file} alt={item.image.alt} fill sizes="100vw" loading="eager"
-                  />
+                    data-full-plate="" style={isOpening ? { visibility: 'hidden' } : undefined}
+                  />}
                 </div>
               );
             })}
           </div>
+          {opening && (
+            <div
+              className="lightbox-image-status"
+              role="status"
+            >
+              {opening.failed
+                ? opening.thumbnail ? 'The full-size photograph could not load. The preview is still available.' : 'The photograph could not load.'
+                : 'Loading full-size photograph…'}
+            </div>
+          )}
           {viewer?.failed && <span className="sr-only" role="status">The next photograph could not be loaded.</span>}
           <p>
             {activeItem.image.alt}<br />

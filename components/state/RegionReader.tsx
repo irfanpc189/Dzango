@@ -28,6 +28,7 @@ export default function RegionReader({ regions }: { regions: Region[] }) {
         <p className="eyebrow">Regional reading room</p>
         <h2 id="region-reader-title">Choose a region</h2>
       </header>
+      <noscript><style>{'.region-reader .region-reader-grid{display:none}'}</style></noscript>
       <div className="region-reader-grid">
         <div className="region-selector">
           <div className="region-controls" role="search" aria-label="Find a region">

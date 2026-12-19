@@ -1131,6 +1131,24 @@ select:focus-visible {
 }
 
 /* Modal Menu Overlay */
+.site-menu-fallback { display: none; position: relative; }
+.site-menu-fallback summary { cursor: pointer; }
+.site-menu-fallback nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: grid;
+  min-width: 156px;
+  padding: 8px 14px;
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+.site-menu-fallback nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ivory);
+}
 .menu-overlay {
   position: fixed;
   z-index: 50;
@@ -1143,6 +1161,7 @@ select:focus-visible {
   flex-direction: column;
   justify-content: space-between;
 }
+.menu-overlay .eyebrow { color: var(--sand); }
 .menu-top {
   display: flex;
   justify-content: space-between;

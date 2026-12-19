@@ -37,6 +37,13 @@
   html[data-motion='on']:not(:has(.editorial-home)):active-view-transition-type(chapter-back)::view-transition-new(root) {
     animation-name: return-chapter-edge;
   }
+  html[data-motion='on'] .editorial-home .hero[data-home-return] .hero-image {
+    animation: 275ms cubic-bezier(.24,.68,.24,1) both return-chapter-edge;
+  }
+  html[data-motion='on'] .editorial-home .hero[data-home-return] .hero-inner h1 {
+    --chapter-direction: -1;
+    animation: 260ms cubic-bezier(.22,.72,.24,1) both chapter-open;
+  }
 }
 
 @keyframes turn-chapter-edge {

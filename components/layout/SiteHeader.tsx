@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Link from 'next/link';
 import ChapterLink from '../motion/ChapterLink';
 import { useRouter } from 'next/navigation';
 import { TREASURE_LINKS } from '../../lib/site';
@@ -17,6 +18,7 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
   const [menu, setMenu] = useState(false);
   const warmed = useRef(new Set<string>());
   const wasOpenRef = useRef(false);
+  const historyClosedRef = useRef(false);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -68,22 +70,37 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
         }
       };
 
-      const onHistory = () => setMenu(false);
+      const onHistory = () => {
+        historyClosedRef.current = true;
+        // Let the browser restore its scroll position without a live scroll lock.
+        release();
+        setMenu(false);
+      };
       document.addEventListener('keydown', onKeyDown);
-      if (homeCinema) window.addEventListener('popstate', onHistory);
+      window.addEventListener('popstate', onHistory);
       return () => {
         document.removeEventListener('keydown', onKeyDown);
-        if (homeCinema) window.removeEventListener('popstate', onHistory);
+        window.removeEventListener('popstate', onHistory);
         release();
       };
     } else if (wasOpenRef.current) {
       wasOpenRef.current = false;
+      const fromHistory = historyClosedRef.current;
+      historyClosedRef.current = false;
       const frame = requestAnimationFrame(() => {
+        if (fromHistory) {
+          if (document.activeElement && document.activeElement !== document.body) return;
+          const fragment = document.getElementById(location.hash.slice(1));
+          const main = document.querySelector('main');
+          const focusTarget = fragment?.hasAttribute('tabindex') ? fragment : main;
+          focusTarget?.focus({ preventScroll: true });
+          return;
+        }
         if (menuBtnRef.current?.isConnected) menuBtnRef.current.focus({ preventScroll: true });
       });
       return () => cancelAnimationFrame(frame);
     }
-  }, [menu, homeCinema]);
+  }, [menu]);
 
   return (
     <>
@@ -119,6 +136,7 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
           <button
             ref={menuBtnRef}
             type="button"
+            className="site-menu-trigger"
             onClick={() => setMenu(true)}
             aria-label="Open menu"
             aria-expanded={menu}
@@ -126,6 +144,19 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
           >
             Menu <span className="menu-icon">↗</span>
           </button>
+          <noscript>
+            <style>{'.nav .site-menu-trigger{display:none}@media(max-width:767px){.nav .site-menu-fallback{display:block}}'}</style>
+            <details className="site-menu-fallback">
+              <summary>Menu</summary>
+              <nav aria-label="Site navigation">
+                <Link href="/" prefetch={false}>Home</Link>
+                <Link href="/explore" prefetch={false}>Explore</Link>
+                <Link href="/states" prefetch={false}>States</Link>
+                <Link href="/living-atlas" prefetch={false}>Living Atlas</Link>
+                <Link href="/credits" prefetch={false}>Credits</Link>
+              </nav>
+            </details>
+          </noscript>
         </div>
       </nav>
 

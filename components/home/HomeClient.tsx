@@ -6,7 +6,7 @@ import ChapterLink from '../motion/ChapterLink';
 import { ChapterPlate, ChapterTitle, FieldTitle } from '../motion/ChapterCut';
 import { getImageProps } from 'next/image';
 import type { ImageRecord } from '../../data/images';
-import { useCinematicHero, useDispatchScene } from '../motion/useMotionEffects';
+import { useCinematicHero, useDispatchScene, useHomeHistoryScroll, useHomeReturn } from '../motion/useMotionEffects';
 import { motion } from '../../lib/motion';
 import IdeaSection from './IdeaSection';
 import FiveTreasuresSection, { type TreasureShowcaseItem } from './FiveTreasuresSection';
@@ -82,7 +82,9 @@ export default function HomeClient({
   const handheldFallback = handheldCandidates?.at(-1)?.split(' ')[0];
   const handheldSrcSet = handheldCandidates?.join(', ');
 
+  useHomeHistoryScroll(heroRef);
   useCinematicHero(heroRef);
+  useHomeReturn(heroRef);
   useDispatchScene(dispatchRef);
 
   return (

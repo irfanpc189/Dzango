@@ -282,3 +282,64 @@ Each median uses three fresh 390 × 844 Pixel 7 Chromium contexts with 4× CPU t
 ## Owner-approved rollout reference
 
 The owner approved the revised connected journey after the approved Expedition preview switch was restored. The trip through Explore retains the original 460 ms directional photograph cut and 340 ms caption entrance. This supersedes the strip switching shown in the historical recordings above. The rollout baseline was captured from the approved 3195 production preview at 1440 × 900 and 390 × 844, with nine-viewport geometry and throttled mobile measurements stored in `.cache/immersion-rollout/before`.
+
+## Website-wide creative rollout
+
+FORMAT’s use of vertical and horizontal edges informed how photographs open across different page formats. The exact Vita Travel Webflow site remained inaccessible from this session. [FORMAT by Obys](https://format.obys.agency/) · [Vita Travel](https://vita-travel.webflow.io/)
+
+| Route or interaction | Rollout |
+| --- | --- |
+| Homepage | Kept the approved introduction, dispatch handoff and Five Treasures. The regional atlas heading sets as the reader approaches the index. |
+| Explore | The Expedition results add a reading-line mask to their existing directional photo movement. The approved destination selector and Read chapter control use the existing implementation. |
+| States and Union Territories | The reading-room heading responds to scroll. Selecting a region sets its title and, where a cleared preview exists, opens the existing portrait along an angled edge. Existing index photography remains in place. |
+| All 36 regional monographs | Shared chapter title transitions and scroll-set headings work alongside a folio opening on photographic interludes. The chapter template supplies the behavior to every eligible chapter. Facts, images, source links and chapter anchors remain in place. |
+| Published destinations | Destination and region names carry through the chapter links. Ladakh keeps the approved stepped composition. Alleppey opens along a waterline, while Cherrapunji develops from the canopy edge. |
+| Living Atlas | Place selection tips only the decoded record photograph on wide pointer devices. Lens selection opens another edge of the record in place. Existing 2D geography, marker positions, fragments and focus handling are preserved. |
+| Galleries and fullscreen viewers | The next decoded photograph cuts in along a diagonal that follows the browse direction while the previous plate remains present for the exchange. Mobile uses a flat cut. The established opening, attribution, focus trap and exit remain in place. |
+| Global navigation and Credits | Ordinary chapter links turn along the reading direction. Returning home keeps the approved arrival. The Credits headline participates in the route handoff while its attribution catalog remains static. |
+
+Native view and scroll timelines share the current motion preference, route and animation cleanup. Rendered content and basic navigation remain available to browsers without motion support. The rollout uses CSS perspective and existing image surfaces, with no renderer or additional assets.
+
+The review build is on `http://127.0.0.1:3196/`. Restart it from the repository with `$env:DZONGA_LOCAL_DIST='1'; npm run start -- -H 127.0.0.1 -p 3196`. The local distribution build ID is `QTK84nTMO2V_MAClYYsuY`; the default distribution build ID is `24pJ6xLq13meOr7Eogno8`. Their prerender manifests contain the same 49 routes.
+
+### Matched browser review
+
+The paired journeys use the same steps across Homepage, Explore, Cherrapunji, Meghalaya, the States reader, the Living Atlas lenses and Credits. Recordings and input timestamps are in `.cache/immersion-rollout/before` and `.cache/immersion-rollout/after`. Both device sizes recorded zero page exceptions.
+
+In the revised desktop video, the caption sets into the Cherrapunji photograph around 8.0 s and the fullscreen photograph enters on the angled edge around 9.67 s. In the revised mobile video, the Meghalaya chapter title sets around 11.20 s and the Alleppey Nature record opens across the existing frame around 17.13 s. The new photographic masks settle back to the original crop. The viewport comparison recorded zero settled differences in 81 route and viewport combinations. See `parity-differences.json` for the comparison of measured dimensions, colors, typography and spacing.
+
+### Regression and protected elements
+
+TypeScript, all four unit suites, both builds and the image, fact and publication audits passed. ESLint reported zero errors and the inherited private hero-lab warning. The registry remains at 474 cleared photographs and 820 verified facts. All three published destinations remain available and all 33 draft URLs return 404.
+
+The full two-worker Chromium suite passed 88/88 in 4.8 minutes. It covered all nine viewport sizes, all 36 no-JavaScript regional hero renders, the protected opening and its delayed-asset safeguards, Five Treasures keyboard and anchor behavior, the original desktop and mobile selector timing, map geometry, reduced motion, reader and gallery cleanup, and history and scroll restoration. The viewport matrix covers the homepage hero, selector, map and the affected editorial templates. Five Treasures was verified by its dedicated interaction and anchor tests. The revised desktop video shows an initial capture resize around 0.12 s. The independent delayed-asset first-paint check passed against the running build.
+
+### Throttled mobile performance
+
+Each build was sampled in 27 fresh 390 × 844 Pixel 7 Chromium contexts. The three runs per route used 4× CPU throttling, 150 ms latency and 1.6 Mbps download. Results are in the corresponding `performance.json` files.
+
+| Route | Approved median LCP | Rollout median LCP |
+| --- | ---: | ---: |
+| Homepage | 1,868 ms | 1,808 ms |
+| Explore | 1,388 ms | 1,332 ms |
+| States | 1,372 ms | 1,392 ms |
+| Kerala | 1,036 ms | 1,124 ms |
+| Meghalaya | 1,152 ms | 1,224 ms |
+| Living Atlas | 1,060 ms | 1,036 ms |
+| Alleppey | 1,144 ms | 1,080 ms |
+| Cherrapunji | 1,080 ms | 1,108 ms |
+| Credits | 1,072 ms | 1,060 ms |
+
+The slowest rollout LCP was 1,860 ms. Maximum CLS was 0.013709 in both runs. The longest recorded main-thread task was 275 ms after the rollout and 287 ms in the baseline. These are local lab results. The image optimizer and machine load can vary between runs. Physical devices, non-Chromium engines and manual screen readers remain open.
+
+### Repeated navigation
+
+Sixteen Explore → Ladakh gallery → Explore cycles each on desktop and emulated mobile left one document and 447 DOM nodes after every cycle. Listener counts stayed fixed per device. No dialog, outgoing plate or running route animation remained at the checkpoints. After forced collection, desktop heap went from 5.51 to 6.96 MiB and mobile went from 5.60 to 6.96 MiB. The desktop reduced-motion control also grew from 4.93 to 6.08 MiB over 12 cycles with fixed document, node and listener counts. This confirms cleanup in the observed runs. The heap growth has no assigned cause, and an extended soak remains open. Raw samples are in `.cache/immersion-rollout/after/*-memory*.json`.
+
+During validation, local `main` moved externally from `a26b2dc` to `2f7b682`. That commit includes the rollout source, and the local `origin/main` reflog records an update to it by push. Codex did not create, push or rewrite that commit. The review server remains local and the formal owner review of the rollout remains open.
+
+### Stabilization follow-up
+
+The owner confirmed the earlier push was intentional. The failed Vercel status is tracked separately from the interaction defects. The [cinematic stabilization report](PHASE_CINEMATIC_BUG_INVESTIGATION.md#stabilization-handoff) documents the port 3200 build and earlier port 3196 rollout baseline. The owner approved [homepage return and history restoration](PHASE_CINEMATIC_BUG_INVESTIGATION.md#cin-010--homepage-return-and-history-restoration) on port 3203 and froze the creative experience. The [final closure review](PHASE_CINEMATIC_BUG_INVESTIGATION.md#final-cinematic-closure) uses port 3204 and documents the scoped CSS and fallback corrections. Physical-device, manual accessibility and security validation remain separate work.
+
+The final local production build passed 112/112 Playwright tests. Homepage parity matched across all 54 route and viewport comparisons. Credits retained all attribution cards with one image request in the script-disabled check. The destination handoff still measured 117–133 ms peak frame gaps at 4× CPU throttle, and the bounded memory run reproduced slowing heap growth with stable DOM and listener counts. [Final regression](.cache/cinematic-closure/final-full.log) · [Geometry](.cache/cinematic-closure/home-parity.json) · [Performance trace](.cache/cinematic-closure/final-handoff.json) · [Memory samples](.cache/cinematic-closure/memory-bounded.json)

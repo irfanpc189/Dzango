@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from '../../lib/motion';
 import { useMotionEnabled } from './MotionProvider';
+import { consumeHomeReturn, watchHomeHistory } from './homeReturn';
 
 const wide = '(min-width: 768px) and (pointer: fine)';
 
@@ -60,6 +61,33 @@ function approachPlate(frame: HTMLElement, layer: HTMLElement, desktop: boolean,
     yPercent: 0, rotateY: 0, scale: 1, ease: 'none',
     scrollTrigger: { id, trigger: frame, start: 'top 96%', end: 'top 15%', scrub: true },
   });
+}
+
+export function useHomeHistoryScroll(ref: RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    if (ref.current) return watchHomeHistory(ref.current);
+  }, [ref]);
+}
+
+export function useHomeReturn(ref: RefObject<HTMLElement | null>) {
+  const enabled = useMotionEnabled();
+  useLayoutEffect(() => {
+    const hero = ref.current;
+    if (!hero || !enabled || !consumeHomeReturn()) return;
+    const input = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate', 'resize'];
+    const finish = () => {
+      delete hero.dataset.homeReturn;
+      hero.removeEventListener('animationend', onEnd);
+      input.forEach(event => window.removeEventListener(event, finish, true));
+    };
+    const onEnd = (event: AnimationEvent) => {
+      if (event.animationName === 'return-chapter-edge') finish();
+    };
+    hero.dataset.homeReturn = '';
+    hero.addEventListener('animationend', onEnd);
+    input.forEach(event => window.addEventListener(event, finish, { capture: true, passive: true }));
+    return finish;
+  }, [enabled, ref]);
 }
 
 export function useCinematicHero(ref: RefObject<HTMLElement | null>) {
