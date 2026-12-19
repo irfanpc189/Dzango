@@ -1,18 +1,8 @@
-import { open } from 'node:fs/promises';
-
-const fontPath = new URL('../app/fonts/switzer/Switzer-Variable.woff2', import.meta.url);
+import { readFile } from 'node:fs/promises';
+import { switzerPath, verifySwitzer } from './switzer-integrity.mjs';
 
 try {
-  const file = await open(fontPath);
-  try {
-    const signature = Buffer.alloc(4);
-    const { bytesRead } = await file.read(signature);
-    if (bytesRead !== 4 || signature.toString('ascii') !== 'wOF2') {
-      throw new Error('Expected a WOFF2 font file.');
-    }
-  } finally {
-    await file.close();
-  }
+  verifySwitzer(await readFile(switzerPath));
 } catch (error) {
   console.error(`Switzer build prerequisite: ${error.message}`);
   console.error('Download the official variable WOFF2 from https://www.fontshare.com/fonts/switzer and provision app/fonts/switzer/Switzer-Variable.woff2 before building. See the adjacent FFL.txt.');

@@ -19,6 +19,7 @@
     "credits:sync": "tsx scripts/sync-image-registry.ts",
     "credits:report": "tsx scripts/report-image-credits.ts",
     "images:fetch": "tsx scripts/fetch-commons-images.ts",
+    "font:provision": "node scripts/provision-switzer.mjs",
     "prebuild": "node scripts/check-switzer.mjs",
     "build": "npm run audit:images && npm run audit:facts && npm run audit:publish && next build --webpack",
     "start": "next start",
