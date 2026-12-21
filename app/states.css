@@ -307,11 +307,11 @@
   color: var(--ink);
 }
 .regional-band-sand {
-  padding: var(--space-sec-major) var(--gutter-page);
+  padding: clamp(56px, 6vw, 96px) var(--gutter-page);
   background: var(--sand);
 }
 .regional-band-paper {
-  padding: var(--space-sec-major) var(--gutter-page);
+  padding: clamp(56px, 6vw, 96px) var(--gutter-page);
   background: var(--paper);
 }
 .regional-band-obsidian {
@@ -321,6 +321,12 @@
   background: var(--obsidian);
   color: var(--ivory);
   border-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .regional-band-obsidian {
+    padding-bottom: clamp(64px, 6vw, 96px);
+  }
 }
 .regional-band-obsidian .why-list p,
 .regional-band-obsidian .regional-claim-prose,
@@ -793,7 +799,7 @@
 .culture-plane figcaption, .region-preview figcaption { padding-top: 7px; font-size: .75rem; color: var(--muted); }
 .culture-plane figcaption span { display: block; color: var(--green); font-weight: 650; }
 .culture-plane figcaption a, .region-preview figcaption a { text-decoration: underline; text-underline-offset: .2em; }
-.culture-index .region-reader { margin-top: clamp(66px, 11vw, 172px); border-top: 1px solid var(--line); padding-top: 22px; scroll-margin-top: 24px; }
+.culture-index .region-reader { margin-top: clamp(48px, 7vw, 112px); border-top: 1px solid var(--line); padding-top: 22px; scroll-margin-top: 24px; }
 .region-reader h2 { font: var(--type-title) clamp(36px, 7vw, 102px)/.95 var(--font-sans); letter-spacing: -.05em; margin: 8px 0 24px; }
 .region-reader-grid { display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr); align-items: start; gap: clamp(20px, 5vw, 90px); }
 .region-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); gap: 8px; }

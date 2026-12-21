@@ -11,14 +11,14 @@
 }
 .explore-arrival {
   display: grid;
-  grid-template: "heading scene" 1fr "controls scene" auto / minmax(0, .86fr) minmax(0, 1.14fr);
+  grid-template: "heading scene" auto "controls scene" 1fr / minmax(0, .86fr) minmax(0, 1.14fr);
   column-gap: clamp(36px, 6vw, 100px);
   row-gap: clamp(20px, 3vw, 38px);
-  padding-bottom: clamp(36px, 6.5vw, 96px);
+  padding-bottom: clamp(28px, 4.3vw, 64px);
   border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(32px, 5vw, 72px);
+  margin-bottom: clamp(28px, 3.7vw, 56px);
 }
-.explore-header { grid-area: heading; align-self: end; }
+.explore-header { grid-area: heading; align-self: start; }
 .explore-page h1 {
   font: var(--type-title) clamp(42px, 6.15vw, 108px)/.96 var(--font-sans);
   letter-spacing: var(--tracking-display);
@@ -30,6 +30,7 @@
 }
 .explore-controls {
   grid-area: controls;
+  align-self: start;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 14px;

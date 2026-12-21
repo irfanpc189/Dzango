@@ -224,7 +224,7 @@ function WhyVisit({ d }: { d: Destination }) {
   return (
     <Reveal className="why" id={d.id === 'ladakh' ? 'ladakh-essay' : undefined}>
       <div className="why-spread">
-        <div className="why-aside">
+        <div className="why-aside" data-film-cue={d.id === 'ladakh' ? 'essay' : undefined}>
           <p className="eyebrow">Chapter I — The essence</p>
           <h2>Sense of place</h2>
           <p className="why-aside-meta">{stateName}</p>

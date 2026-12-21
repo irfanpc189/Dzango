@@ -400,7 +400,7 @@ select:focus-visible {
 
 /* Chapter II: The Editorial Premise (Idea Section) */
 .idea-chapter {
-  padding: var(--space-sec-major) var(--gutter-page);
+  padding: clamp(52px, 6.6vw, 96px) var(--gutter-page) clamp(56px, 6vw, 90px);
   background: var(--paper);
   color: var(--ink);
 }
@@ -964,7 +964,7 @@ select:focus-visible {
 
 /* Chapter V: Across 36 States & Territories Preview */
 .atlas-preview {
-  padding: var(--space-sec-compact) var(--gutter-page);
+  padding: clamp(48px, 5vw, 76px) var(--gutter-page);
   background: var(--paper);
   color: var(--ink);
   border-top: 1px solid var(--line);
@@ -1244,7 +1244,7 @@ select:focus-visible {
 
 /* Credits Page Monograph Colophon */
 .credits-hero {
-  padding: clamp(112px, 14vw, 152px) var(--gutter-page) clamp(44px, 5vw, 72px);
+  padding: clamp(104px, 10vw, 132px) var(--gutter-page) clamp(36px, 4vw, 56px);
   background: var(--obsidian);
   color: var(--ivory);
 }
@@ -1264,8 +1264,18 @@ select:focus-visible {
   margin: 0;
 }
 .credits-section {
-  padding: var(--space-sec-compact) var(--gutter-page) var(--space-sec-major);
+  padding: clamp(44px, 4.5vw, 72px) var(--gutter-page) var(--space-sec-major);
   background: var(--paper);
+}
+
+@media (min-width: 1024px) {
+  .explore {
+    padding-block: clamp(72px, 6.4vw, 96px);
+  }
+
+  .credits-section {
+    padding-bottom: clamp(64px, 6vw, 96px);
+  }
 }
 .credits-grid {
   display: grid;

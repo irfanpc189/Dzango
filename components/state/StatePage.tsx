@@ -540,7 +540,7 @@ export default function StatePage({ state }: { state: StateRecord }) {
           </nav>
 
           <header className="state-hero destination-hero" data-cinematic-arrival="state-monograph">
-            <div className="dest-hero-title culture-region-title">
+            <div className="dest-hero-title culture-region-title" data-film-cue={state.slug === 'ladakh' ? 'region' : undefined}>
               <p className="eyebrow">
                 {atlasGroup} · {state.kind === 'state' ? 'State' : 'Union territory'}
               </p>

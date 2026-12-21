@@ -1,0 +1,28 @@
+# Editorial Film Choreography Roadmap
+
+## Direction
+
+Use the selected photograph as the continuity cue. The reader sees a place, chooses it, then reads the reason it belongs in the atlas. Choreograph the transitions between those actions. Keep the approved page itself unchanged at rest. Use one treatment and one owner review, with the [audit](../reviews/PHASE_EDITORIAL_CHOREOGRAPHY_AUDIT.md) as evidence.
+
+## Ordered implementation, subject to approval
+
+1. **P0 · Record the control.** Capture settled screenshots and box geometry at all nine standard sizes. Record the same Home → Explore → Ladakh → Ladakh monograph journey with fine pointer, keyboard and handheld input. Include Credits → Home via Living Atlas, reverse scrolling, gallery and browser history. Save motion-enabled, reduced-motion, no-JavaScript and missing View Transition conditions. Use the same build, font readiness, selected images, timer windows and cache settings for the paired comparison.
+2. **P1 · Coordinate the approved editorial frames.** Start at the homepage monograph and dispatch handoff, then the existing Ladakh chapter threshold. Use the existing photo frame for a temporary directional aperture and one line-based reveal for the existing title. Let the photo lead the eye and the stable title tell the reader where to go next. Give the hierarchy a quiet hold before body copy. Use one local progress source for continuous forward/reverse movement and cancel on new input or route exit. Keep the signature intro, hero scroll and return choreography unchanged. Effort Medium.
+3. **P1 · Validate route intent.** The selected image, destination title and next regional chapter should read as the same editorial choice. Reuse the existing chapter system for genuine matches and native direct navigation otherwise. Treat settled focus, previous scroll and content visibility as higher priority than any handoff. Maintain existing Explore selector and destination arrivals. Advance only after the owner can identify the improvement in ordinary browsing at both sizes. Effort Medium.
+4. **P2 · Extend the selected principle.** Once approved, apply it only to editorial hinges with a suitable photograph. Start with one contrasting destination and one regional template sample. Move to the States arrival/reader boundary only after the initial journey meets its performance and parity gates. Preserve all 36 regional resting layouts, the Living Atlas map and the quiet Credits and utility surfaces. Effort Medium per route family.
+5. **Optional · Test one case for extra spatial depth.** Consider line splitting or a small opt-in spatial study only when the existing CSS aperture and typography cannot express the editorial relationship. Evaluate motion-off and no-WebGL parity, low-memory fallback, device GPU use and image license context before any adoption. No new dependency is justified for the first implementation. Effort High.
+
+## Acceptance
+
+- At the nine approved sizes, record zero unintended settled geometry differences for headline lines, margins, padding, grids, image crop and aspect ratio, overlay stacking, navigation, attribution and document width. Compare screenshots before and after. Preserve palette, font families, type metrics, copy, image identity and spacing. A proposed exception requires explicit owner approval.
+- Demonstrate one clearly readable editorial emphasis change during normal browsing. The title and image should settle in the existing positions, remain readable at keyboard focus and link arrival, and respond continuously to reversal. Demonstrate repeat and interrupt behavior with recordings instead of a duration-only result.
+- Preserve signature once-per-tab behavior, Five Treasures interactions, 460 ms Explore photo and 340 ms caption timing, Living Atlas 2D semantics, gallery credits and focus restoration, and explicit homepage arrival. Assert exact Back/Forward scroll restoration and zero Credits-return geometry drift. Keep the 112 baseline tests and add narrowly scoped tests for confirmed new behavior.
+- Keep native touch and wheel input, focus, reduced-motion and no-JavaScript paths, indexable reading order, 49 routes and all 33 draft boundaries. Avoid new scroll locks. Verify cleanup of scene timers, triggers, animation objects and snapshot state after repeat navigation.
+- Compare fresh Pixel 7 390 × 844 runs at 4× CPU throttle, 150 ms RTT and 1.6 Mbps download. Use at least three matched cold samples per representative route. Require median mobile LCP ≤2.5 s and maximum CLS <0.1. Compare post-click max frame gaps and longest tasks using the same trace window, and allow no material regression against the matched baseline. Preserve ready-to-read mobile content during image decode or low-end CPU stalls. Validate physical devices and manual accessibility separately.
+- Assess knowledge, modern design, storytelling, motion and immersion independently. Keep all 24 individual 10/10 targets. Record evidenced weaknesses and owner decisions without assigning unsupported perfect scores.
+
+This roadmap awaits owner approval. Public deployment remains a separate decision gated by security remediation and Vercel release verification.
+
+## Owner decision
+
+All eight editorial film and spatial review areas are approved. The connected journey and the final whitespace corrections define the approved baseline. Preserve the protected animations and typography. The [implementation review](../reviews/PHASE_EDITORIAL_FILM_IMPLEMENTATION_REVIEW.md) and [final spatial review](../reviews/FINAL_WHITESPACE_REFINEMENT.md) record the accepted implementation and validation. Release gates remain tracked in the project context.

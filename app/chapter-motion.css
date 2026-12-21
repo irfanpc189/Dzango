@@ -149,9 +149,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 98%;
     }
-    html[data-motion='on'] .expedition-chapter .expedition-ledger h2 {
-      animation-name: register-field-type;
-    }
     html[data-motion='on'] .regional-interlude-hero .dest-interlude-media,
     html[data-motion='on'] .interlude-waterline .dest-interlude-media,
     html[data-motion='on'] .interlude-canopy .dest-interlude-media {
@@ -170,10 +167,6 @@
   }
 }
 
-@keyframes register-field-type {
-  from { transform: translateX(calc(var(--bank, 1) * .18em)); clip-path: inset(0 0 100%); }
-  to { transform: none; clip-path: inset(-14% 0); }
-}
 @keyframes open-folio {
   from { clip-path: polygon(0 0, 45% 0, 61% 100%, 0 100%); }
   to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
@@ -196,4 +189,83 @@
     animation-duration: 0s;
     animation-delay: 0s;
   }
+}
+/* Editorial registration travels through the existing title frame. The frame
+   has no painting at either endpoint, including after interrupted navigation. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] [data-film-cue] {
+      position: relative;
+      view-timeline-name: --editorial-registration;
+      --film-direction: 1;
+    }
+
+    html[data-motion='on'] [data-film-cue='index'],
+    html[data-motion='on'] [data-film-cue='region'] {
+      --film-direction: -1;
+    }
+
+    html[data-motion='on'] [data-film-cue]::before,
+    html[data-motion='on'] [data-film-cue]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      animation: editorial-register linear both;
+      animation-timeline: --editorial-registration;
+      animation-range: cover 0% cover 56%;
+    }
+
+    html[data-motion='on'] [data-film-cue]::before {
+      border-block-start: 2px solid var(--terracotta);
+      transform-origin: left top;
+    }
+
+    html[data-motion='on'] [data-film-cue]::after {
+      border-block-end: 2px solid var(--green);
+      transform-origin: right bottom;
+      animation-range: cover 5% cover 61%;
+    }
+
+    html[data-motion='on'] :is([data-film-cue='index'], [data-film-cue='region'])::before {
+      animation-timeline: scroll(root block);
+      animation-range: 0px 360px;
+    }
+
+    html[data-motion='on'] :is([data-film-cue='index'], [data-film-cue='region'])::after {
+      animation-timeline: scroll(root block);
+      animation-range: 25px 400px;
+    }
+
+    html[data-motion='on'] .atlas-monograph .idea-grid {
+      view-timeline-name: --monograph-spread;
+    }
+
+    html[data-motion='on'] .atlas-monograph .idea-image-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--ink) 0%, transparent 46% 54%, var(--ink) 100%);
+      opacity: 0;
+      animation: editorial-exposure linear both;
+      animation-timeline: --monograph-spread;
+      animation-range: cover 2% cover 52%;
+    }
+  }
+}
+
+@keyframes editorial-register {
+  0% { opacity: 0; clip-path: inset(0 94% 0 0); transform: skewY(0); }
+  24% { opacity: .95; clip-path: inset(0 65% 0 0); transform: skewY(calc(-3deg * var(--film-direction))); }
+  64% { opacity: .9; clip-path: inset(0 8% 0 22%); transform: skewY(calc(2deg * var(--film-direction))); }
+  100% { opacity: 0; clip-path: inset(0 0 0 96%); transform: none; }
+}
+
+
+@keyframes editorial-exposure {
+  0%, 100% { opacity: 0; }
+  28% { opacity: .66; }
+  65% { opacity: .24; }
 }

@@ -308,7 +308,7 @@ export default function ExploreClient({
   return (
     <main id="main-content" tabIndex={-1} className="explore-page" ref={main}>
       <div className="explore-arrival">
-        <header className="explore-header">
+        <header className="explore-header" data-film-cue="index">
           <p className="eyebrow">Explore</p>
           <FieldTitle><h1><span>Find your</span><br /><em>next place.</em></h1></FieldTitle>
         </header>

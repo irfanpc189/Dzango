@@ -35,7 +35,7 @@ export default function IdeaSection({
 
       <div className="idea-grid">
         <div className="idea-text-col">
-          <div className="idea-headline">
+          <div className="idea-headline" data-film-cue="premise">
             <h2>Not a checklist.</h2>
             <p className="idea-subhead">
               <em>A deeper way into India.</em>

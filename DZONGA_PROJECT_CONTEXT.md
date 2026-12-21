@@ -1266,3 +1266,11 @@ The closure build passed 112/112 browser tests and generated 49/49 routes in bot
 ## Repository organization
 
 The [documentation index](docs/README.md) is the entry point for architecture, research, phase history and reviews. See the [repository organization review](docs/reviews/REPOSITORY_ORGANIZATION_REVIEW.md) for the move inventory and validation. The Editorial Film Choreography Audit remains paused until the organization checkpoint is approved and created.
+
+## Editorial film and spatial refinement closure
+
+The owner approved all eight creative review areas, including the connected editorial journey and the second website-wide spacing pass. The approved baseline now includes the Home → Explore → Ladakh destination → Ladakh monograph journey, Explore headline alignment, forward and reverse choreography refinements and the measured desktop section spacing corrections. Keep the signature introduction, Five Treasures, Explore preview switching, Living Atlas 2D map and homepage return behavior locked.
+
+The [editorial film roadmap](docs/phases/PHASE_EDITORIAL_CHOREOGRAPHY_ROADMAP.md), [implementation review](docs/reviews/PHASE_EDITORIAL_FILM_IMPLEMENTATION_REVIEW.md) and [final spatial review](docs/reviews/FINAL_WHITESPACE_REFINEMENT.md) record the scope and evidence. Switzer provisioning remains at 43f4fcb and Next.js 16.5.3 at b0c6ff2. Physical-device performance, manual screen-reader review, Vercel prebuilt artifact verification and font provider-access licensing confirmation remain open.
+
+Final closure validation passed 112/112 browser regressions, 24/24 repeated introduction checks and 49/49 routes in each production distribution. The active intro regression controls startup time in Playwright. Production timing and fallback behavior remain unchanged.

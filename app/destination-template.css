@@ -391,7 +391,7 @@
 
 /* Gallery (Paper Ground for Crisp Contrast Beneath Sand Essay & Before Obsidian Interlude) */
 .destination-gallery {
-  padding: var(--space-sec-major) var(--gutter-page);
+  padding: clamp(56px, 6vw, 96px) var(--gutter-page);
   background: var(--paper);
   color: var(--ink);
   border-top: 1px solid var(--line);
@@ -401,6 +401,16 @@
   background: var(--sand);
   color: var(--ink);
   border-top: 1px solid var(--line);
+}
+
+@media (min-width: 1024px) {
+  .things {
+    padding-block: clamp(64px, 6.25vw, 96px);
+  }
+
+  .nearby-places {
+    padding-bottom: clamp(64px, 6vw, 96px);
+  }
 }
 .gallery-grid {
   display: grid;

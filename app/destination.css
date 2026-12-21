@@ -108,7 +108,7 @@
 
 /* Asymmetric Why Visit Spread (12-Col on Limestone Sand) */
 .why {
-  padding: var(--space-sec-major) var(--gutter-page);
+  padding: clamp(58px, 6.5vw, 100px) var(--gutter-page);
   background: var(--sand);
   color: var(--ink);
   border-top: 1px solid var(--line);

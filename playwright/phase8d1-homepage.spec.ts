@@ -129,9 +129,16 @@ test('mobile gets one full-density arrival photo and native scrolling without We
 
 test('the 5-prism daylight opening animates and clears inline styles cleanly on skip', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  // Resource delivery varies with the image cache and worker load. Hold the
+  // browser clock during startup so this test always exercises the active intro.
+  // The fallback tests below still exercise the production deadline in real time.
+  const start = new Date('2026-01-01T00:00:00Z');
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(new Date(start.getTime() + 100));
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const stage = page.locator('#top[data-atlas-stage]');
   await expect(stage).toBeVisible();
+  await page.clock.resume();
   const skip = page.locator('[data-intro-skip]');
   await expect(skip).toBeVisible();
 
