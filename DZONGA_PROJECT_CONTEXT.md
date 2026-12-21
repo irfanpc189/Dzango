@@ -1274,3 +1274,7 @@ The owner approved all eight creative review areas, including the connected edit
 The [editorial film roadmap](docs/phases/PHASE_EDITORIAL_CHOREOGRAPHY_ROADMAP.md), [implementation review](docs/reviews/PHASE_EDITORIAL_FILM_IMPLEMENTATION_REVIEW.md) and [final spatial review](docs/reviews/FINAL_WHITESPACE_REFINEMENT.md) record the scope and evidence. Switzer provisioning remains at 43f4fcb and Next.js 16.5.3 at b0c6ff2. Physical-device performance, manual screen-reader review, Vercel prebuilt artifact verification and font provider-access licensing confirmation remain open.
 
 Final closure validation passed 112/112 browser regressions, 24/24 repeated introduction checks and 49/49 routes in each production distribution. The active intro regression controls startup time in Playwright. Production timing and fallback behavior remain unchanged.
+
+## Destination encyclopedia publication baseline
+
+South Mainland Batch 1 is locally published for owner review. Hampi, Madurai, Araku Valley, Hyderabad and Puducherry join the three reference destinations for eight published and 28 draft entries. The catalogue retains 820 registered facts and 474 cleared photographs. The [publication review](docs/reviews/PHASE_9_10_DESTINATION_READINESS.md#batch-1-local-publication) records source verification and integration details. Keep the three approved Explore previews and the shared cinematic template. Checkpoint approval precedes any Batch 2 work.

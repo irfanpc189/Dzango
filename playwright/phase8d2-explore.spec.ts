@@ -15,7 +15,7 @@ test('Explore has a photographed static arrival, source credit and ordinary dest
     // Production exposes the three published records; a development preview
     // intentionally exposes the draft-inclusive catalogue. Detect the active
     // visibility mode from the status control rather than changing policy.
-    const expectedResults = await page.locator('#explore-status').count() ? 36 : 3;
+    const expectedResults = await page.locator('#explore-status').count() ? 36 : 8;
     await expect(page.locator('[data-result-id]')).toHaveCount(expectedResults);
   } finally {
     await context.close();
@@ -65,7 +65,7 @@ test('query, facets, ordering and result animations stay coherent during rapid c
   await expect(cards).toHaveCount(devCatalogue ? 1 : 1);
   await expect(cards.first()).toHaveAttribute('data-result-id', 'alleppey');
   await page.getByRole('checkbox', { name: 'Kerala' }).uncheck();
-  await expect(cards).toHaveCount(devCatalogue ? 36 : 3);
+  await expect(cards).toHaveCount(devCatalogue ? 36 : 8);
   await expect(cards.first()).toHaveAttribute('data-result-id', 'alleppey');
   await page.locator('#explore-sort').selectOption('featured');
   await expect(cards.first()).toHaveAttribute('data-result-id', 'ladakh');
@@ -77,7 +77,7 @@ test('query, facets, ordering and result animations stay coherent during rapid c
   await expect(page.getByText('No destinations match these filters.')).toBeVisible();
   await page.getByRole('button', { name: 'Reset filters' }).click();
   await expect(search).toBeFocused();
-  await expect(cards).toHaveCount(devCatalogue ? 36 : 3);
+  await expect(cards).toHaveCount(devCatalogue ? 36 : 8);
   await expect(cards.first()).toHaveAttribute('data-result-id', 'ladakh');
 });
 

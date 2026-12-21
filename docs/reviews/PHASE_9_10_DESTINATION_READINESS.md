@@ -17,7 +17,7 @@
 | Batch | Destinations (Count) | Geographical Grouping | Status |
 | --- | --- | --- | --- |
 | Reference | `ladakh`, `alleppey`, `cherrapunji` (`3`) | Published baseline | Published (`3/3`) |
-| **Batch 1** | `hampi`, `madurai`, `araku-valley`, `hyderabad`, `puducherry` (`5`) | South Mainland | **Ready for owner review (`5/5` drafts — private dev-verified)** |
+| **Batch 1** | `hampi`, `madurai`, `araku-valley`, `hyderabad`, `puducherry` (`5`) | South Mainland | **Published locally (`5/5`) · owner checkpoint pending** |
 | **Batch 2** | `srinagar`, `spiti-valley`, `rishikesh`, `amritsar`, `rock-garden` (`5`) | Himalayan North & Foothills | Audited (`draft`) |
 | **Batch 3** | `old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, `bodh-gaya` (`5`) | Northern Plains & Capital | Audited (`draft`) |
 | **Batch 4** | `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls` (`6`) | Western & Central India | Audited (`draft`) |
@@ -86,3 +86,50 @@ Audit source: `.cache/destination-36-audit.json` + contact-sheet inspection.
   - Updated `hampi` moods in `data/destinations.ts` to `'Temple Ruins' | 'Granite Hills' | 'River Valley'` so Pixel 7 font-swap wrapping collapsed from `CLS 0.17013` down to `0.000189`.
 - **Owner review artifacts:** Desktop (`1440×900` hero + full scroll) and mobile (`390×844` hero + full scroll) PNGs plus JSON telemetry live at `.cache/batch1-owner-review/` (local dev preview `DZONGA_LOCAL_DIST=1` on port `3341`, distinct from production `next start`).
 - **Next action:** Wait for owner visual approval on Batch 1 (`hampi`, `madurai`, `araku-valley`, `hyderabad`, `puducherry`) before publishing them, integrating them into `/living-atlas`, checkpointing Batch 1 on `main`, and starting Batch 2 (`srinagar`, `spiti-valley`, `rishikesh`, `amritsar`, `rock-garden`).
+
+## Batch 1 recovery on the approved editorial baseline
+
+Reviewed at 650203f279e6fc1b68f0b57ed5820c78f9a8fd1f. The five prepared entries are intact and still marked draft. They use the shared destination template, including the approved cinematic arrival, gallery and desktop spatial rules. No editorial copy, production source, publication status or photo assets were changed.
+
+| Draft | Registered facts | Cleared photographs |
+| --- | ---: | ---: |
+| Hampi | 10 | 5 |
+| Madurai | 9 | 5 |
+| Araku Valley | 9 | 5 |
+| Hyderabad | 9 | 5 |
+| Puducherry | 9 | 5 |
+
+Each draft includes the main essay, activities, stay and food guidance, traveller notes and practical information. All 46 fact records have HTTPS sources and retain their 16 December 2026 verification date. Institutional spot checks covered [Hampi heritage](https://whc.unesco.org/en/list/241), [Madurai's Nayak palace](https://govtmuseumchennai.org/uploads/topics/16529639911706.pdf#page=170), [Araku coffee GI](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/607), [Hyderabad monuments](https://hyderabad.telangana.gov.in/tourist-packages/) and [Matrimandir](https://www.incredibleindia.gov.in/en/puducherry/puducherry/matrimandir). This was a recovery review of existing records. A complete live recheck of each source and visitor schedule was outside these spot checks. Reconfirm time-sensitive booking, ticketing and transport claims before publication.
+
+All 25 displayed photographs have cleared registry records with creator, source and license metadata. The displayed assets use CC BY or CC BY-SA. The image audit and credits synchronization dry run passed with 474 unchanged cleared entries. Gallery images decoded in Chrome across ten desktop and mobile sessions, with no horizontal overflow or uncaught page errors. Keyboard opening, advancing, dismissal and opener focus restoration passed. Screenshots and browser JSON are under .cache/batch1-recovery.
+
+The loopback development preview runs on port 3342. All five drafts passed private Explore search and state-filter navigation, browser Back, and settled canonical checks. Each corresponding regional page links to its draft in development. Production returned 404 on all five direct URLs. Explore, Living Atlas, Credits and sitemap remained isolated. Living Atlas records, the final continuation ring and public discovery checks belong to the approved publication step.
+
+Both production distributions generated 49/49 routes. Image, fact and publication audits passed with 474 photographs, 820 facts and three published destinations. TypeScript and unit tests passed. ESLint reported zero errors and the existing hero-lab image warning. Private review is ready for the owner. Batch 2 and any publication changes await approval.
+
+Final production browser regression passed 112/112, including isolation of all 33 drafts.
+
+## Batch 1 local publication
+
+All five entries were promoted through the centralized status field. The site now has eight published destinations, 28 drafts, 820 registered fact records and 474 cleared photographs. Batch 1 uses 25 cleared photos with creator, source, license and alt text retained. The new Atlas observations reuse ten of those photos. Explore retains its three approved previews while the searchable result list includes the five additions.
+
+### Visitor guidance checked on 21 December 2026
+
+- **Hampi.** Keep the ASI admission categories and sunrise-to-sunset guidance linked to the protected complex. Refer readers to site notices and local transport information for current access. [ASI Hampi](https://www.asi.nic.in/pages/WorldHeritageHampi) · [Vijayanagara District](https://vijayanagara.nic.in/en/tourist-place/purandara-mandapam-hampi/)
+- **Madurai.** Check current darshan, camera and entry rules with the temple. Removed the absolute device ban and round-the-clock coach claim. [Temple authority](https://maduraimeenakshi.hrce.tn.gov.in/) · [District transport guidance](https://madurai.nic.in/tourism/how-to-reach/)
+- **Araku Valley.** The district confirms road and rail approaches. Borra Cave entry and stair access are directed to the operator, and trail and coach availability depend on local conditions and booked service. [District tourism](https://allurisitharamaraju.ap.gov.in/tourism-2/) · [Ministry of Tourism Borra project report](https://sd2.tourism.gov.in/DocumentRepoFiles/DPRReport/DPR328189bb-12ad-47aa-8915-c19f5242ddc0.pdf)
+- **Hyderabad.** Use separate venue admission and visiting information. Chowmahalla publishes counter hours and filming restrictions. The guide avoids promising a particular Metro connection to the monuments. [Chowmahalla Palace](https://www.chowmahalla.in/visit/) · [Telangana Tourism](https://tourism.telangana.gov.in/page/hyderabad) · [Metro network](https://ltmetro.com/)
+- **Puducherry.** Auroville distinguishes Viewing Point passes from Inner Chamber booking. Use the Ashram’s published visitor guidance in place of fixed age and time claims. [Auroville](https://auroville.org/page/visiting-the-matrimandir) · [Sri Aurobindo Ashram](https://www.sriaurobindoashram.org/faq/activities.php)
+
+Exact fees, operator schedules, temporary closures, seasonal trail access and step-free coverage should be checked with the venue or operator for a specific visit. The reviewed pages avoid promising access where the sources did not confirm it.
+
+Atlas markers keep their geographic points. Labels for the five additions are offset to keep crowded southern points selectable, and the no-script map-return selectors cover both lenses. The existing map artwork and motion remain in place. Remaining destination batches are Himalayan North and Foothills (5), Northern Plains and Capital (5), Western and Central India (6), Eastern India and Island Territories (5), and Northeast Frontier (7).
+
+### Production validation
+
+- The full Playwright suite passed 113/113. All eight published URLs returned HTTP 200 and all 28 draft URLs returned HTTP 404. The final production preview is on loopback port 3346.
+- Desktop and mobile gallery verification passed 10/10, including four decoded gallery images per draft promoted, keyboard advance and dismissal, restored opener focus and no horizontal overflow. All five Explore journeys recorded the shared photo transition, restored focus on Back and opened a valid onward destination. Both new Atlas lenses passed the no-JavaScript return check.
+- Image, fact, publication and Credits checks passed. Credits dry run reported 474 unchanged cleared entries. Unit tests and TypeScript passed. ESLint reported zero errors and the existing hero-lab image warning.
+- Throttled mobile profiling used three fresh Pixel 7 emulated sessions per destination at 390 × 844, 4× CPU slowdown, 150 ms latency and 1.6 Mbps downstream. Median LCP was 1.88 s Hampi, 2.22 s Madurai, 1.82 s Araku Valley, 1.96 s Hyderabad and 2.38 s Puducherry. Maximum measured CLS was 0.000249 across the 15 runs. Physical-device performance and manual assistive-technology review remain open. Captures and measurements are in .cache/batch1-publication.
+
+Both final production distributions generated 54/54 routes.

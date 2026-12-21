@@ -3,6 +3,40 @@ import { destinations } from '../data/destinations';
 import { regionalEntries } from '../data/regions';
 import { states } from '../data/states';
 
+test('Batch 1 is discoverable across published routes and both Atlas lenses', async ({ page, request }) => {
+  const batch = ['hampi', 'madurai', 'araku-valley', 'hyderabad', 'puducherry'];
+  const published = destinations.filter(destination => destination.status === 'published');
+  expect(published).toHaveLength(8);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const { id } of published) {
+    expect((await request.get(`/destinations/${id}`)).status()).toBe(200);
+    expect(sitemap).toContain(`/destinations/${id}</loc>`);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const credits = await (await request.get('/credits')).text();
+  for (const id of batch) {
+    const entry = published.find(destination => destination.id === id)!;
+    await page.goto(`/explore?q=${encodeURIComponent(entry.title)}&state=${entry.state}&sort=name`);
+    const result = page.locator(`[data-result-id="${id}"]`);
+    await expect(result).toBeVisible();
+    await result.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`/destinations/${id}$`));
+    await expect(page.locator('.destination-hero h1')).toHaveText(entry.title);
+    await page.goBack();
+    await expect(result).toBeFocused();
+    await page.goto(`/states/${entry.state}`);
+    await expect(page.locator(`main a[href="/destinations/${id}"]`).first()).toBeVisible();
+    expect(credits).toContain(entry.title);
+    for (const lens of ['places', 'nature']) {
+      await page.goto(`/living-atlas#record-${id}-${lens}`);
+      const record = page.locator(`#record-${id}-${lens}`);
+      await expect(record.getByRole('link', { name: /Read the .* story/ })).toHaveAttribute('href', `/destinations/${id}`);
+      await record.locator('img').evaluate((image: HTMLImageElement) => image.decode());
+      await expect(record.locator('figcaption a[href*="commons.wikimedia.org"]')).toHaveCount(1);
+    }
+  }
+});
+
 test('Kerala publishes sourced regional chapters and keeps the existing destination boundary', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -65,12 +99,12 @@ test('Tamil Nadu keeps the regional template, cited chapters and independent pho
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/madurai')).status()).toBe(404);
+  expect((await page.request.get('/destinations/madurai')).status()).toBe(200);
   await page.goto('/credits');
   await expect(page.getByRole('link', { name: 'McKay Savage', exact: true }).and(page.locator('a[href*="Silk_Sari_Weaving"]'))).toBeVisible();
 });
 
-test('Karnataka renders sourced knowledge and cleared photography without exposing Hampi', async ({ page }) => {
+test('Karnataka renders sourced knowledge and cleared photography with the published Hampi destination', async ({ page }) => {
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     const response = await page.goto('/states/karnataka');
@@ -87,12 +121,12 @@ test('Karnataka renders sourced knowledge and cleared photography without exposi
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/hampi')).status()).toBe(404);
+  expect((await page.request.get('/destinations/hampi')).status()).toBe(200);
   await page.goto('/credits');
   await expect(page.locator('a[href*="Channapatna_artist_making_toy"]')).toHaveText('KartikMistry');
 });
 
-test('Andhra Pradesh renders regional knowledge and leaves Araku Valley unpublished', async ({ page }) => {
+test('Andhra Pradesh renders regional knowledge and links to published Araku Valley', async ({ page }) => {
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect((await page.goto('/states/andhra-pradesh'))?.status()).toBe(200);
@@ -108,7 +142,7 @@ test('Andhra Pradesh renders regional knowledge and leaves Araku Valley unpublis
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/araku-valley')).status()).toBe(404);
+  expect((await page.request.get('/destinations/araku-valley')).status()).toBe(200);
   await page.goto('/credits');
   await expect(page.locator('a[href*="Coringa_wildlife_sanctuary"]')).toHaveText('Tejalee');
 });
@@ -129,7 +163,7 @@ test('Telangana renders cited Kakatiya and regional stories with separate Credit
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/hyderabad')).status()).toBe(404);
+  expect((await page.request.get('/destinations/hyderabad')).status()).toBe(200);
   await page.goto('/credits');
   await expect(page.locator('a[href*="Bathukamma_Celebrations_At_Ramalayam"]')).toHaveText('Chanduclicks');
 });
@@ -150,7 +184,7 @@ test('Puducherry gives all four regions a sourced record and a credited photogra
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/puducherry')).status()).toBe(404);
+  expect((await page.request.get('/destinations/puducherry')).status()).toBe(200);
   await page.goto('/credits');
   await expect(page.locator('a[href*="Yanam_Godavari_Ghat"]')).toHaveText('Sudha1985');
 });
@@ -427,9 +461,9 @@ test('Northeast India entries render 14 categories, decoded chapter photos, cita
   await expect(page.locator('a[href*="Chabimura_carving_on_a_steep_cliff"]')).toHaveText('Mvkraju4b1');
 });
 
-test('all 33 destination drafts remain isolated in production', async ({ request }) => {
+test('all 28 destination drafts remain isolated in production', async ({ request }) => {
   const drafts = destinations.filter(destination => destination.status === 'draft');
-  expect(drafts).toHaveLength(33);
+  expect(drafts).toHaveLength(28);
   for (const draft of drafts) {
     const path = `/destinations/${draft.id}`;
     expect((await request.get(path)).status(), path).toBe(404);

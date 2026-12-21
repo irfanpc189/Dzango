@@ -65,6 +65,41 @@ const definitions: SiteDefinition[] = [
       },
     },
   },
+  {
+    id: 'hampi', locator: 'Vijayanagara · Karnataka', coordinates: [76.46, 15.34],
+    observations: {
+      places: { title: 'The stone chariot', note: 'The chariot stands in the Vitthala temple complex.', image: 'karnataka-hampi-vittala-temple-garuda-stone-chariot-rupesh-sarkar-24-123136690' },
+      nature: { title: 'The Tungabhadra at Hampi', note: 'Boulders frame the river beside the historic settlement.', image: 'karnataka-hampi-hampi-tungabhadra-river-india-122687260' },
+    },
+  },
+  {
+    id: 'madurai', locator: 'Vaigai basin · Tamil Nadu', coordinates: [78.12, 9.92],
+    observations: {
+      places: { title: 'A Nayak palace courtyard', note: 'Tall arcade columns frame the palace courtyard.', image: 'tamil-nadu-madurai-nayakkar-mahal-madurai-79962764' },
+      nature: { title: 'Water at Teppakulam', note: 'The temple tank opens up the view across the surrounding neighbourhood.', image: 'tamil-nadu-madurai-a-panoramic-view-of-vandiyur-mariamman-teppakulam-48107972' },
+    },
+  },
+  {
+    id: 'araku-valley', locator: 'Eastern Ghats · Andhra Pradesh', coordinates: [82.87, 18.33],
+    observations: {
+      places: { title: 'The Araku Tribal Museum', note: 'The museum introduces material culture from the surrounding region.', image: 'andhra-pradesh-araku-valley-tribal-museum-at-araku-24891136' },
+      nature: { title: 'Katiki Waterfall', note: 'A narrow waterfall descends through the forested hills.', image: 'andhra-pradesh-araku-valley-katiki-waterfall-49237260' },
+    },
+  },
+  {
+    id: 'hyderabad', locator: 'Deccan · Telangana', coordinates: [78.48, 17.36],
+    observations: {
+      places: { title: 'Charminar in the Old City', note: 'The four minarets rise over the historic street network.', image: 'telangana-hyderabad-charminar-at-sunset-21814592' },
+      nature: { title: 'The ridge at Golconda', note: 'The view from Golconda puts the rocky ground and the spread of the city in the same frame.', image: 'telangana-hyderabad-view-of-hyderabad-from-golconda-fort-02-201228960' },
+    },
+  },
+  {
+    id: 'puducherry', locator: 'Coromandel Coast · Puducherry', coordinates: [79.81, 11.93],
+    observations: {
+      places: { title: 'The Sacred Heart Basilica', note: 'The basilica adds a Gothic silhouette to the town’s streets.', image: 'puducherry-basilica-of-the-sacred-heart-of-jesus-pondicherry-1907-3-36804518614-69739984' },
+      nature: { title: 'Green space at Matrimandir', note: 'Planting frames the open grounds around Matrimandir at nearby Auroville.', image: 'puducherry-matrimandir-auroville-03-113888664' },
+    },
+  },
 ];
 
 const published = new Map(getPublishedDestinations().map((destination) => [destination.id, destination]));

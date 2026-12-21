@@ -149,6 +149,33 @@
 .atlas-marker:hover span, .atlas-marker:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
 .atlas-marker[aria-current] i { background: var(--saffron); box-shadow: 0 0 0 2px var(--ivory); }
 
+/* Keep the southern pins at their projected coordinates. The label may sit
+   away from its pin so nearby places remain independently selectable. */
+.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry']) {
+  transform: none;
+  margin: -22px 0 0 -16px;
+  width: 44px;
+  pointer-events: none;
+  z-index: auto;
+}
+.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry']) i {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry']) span {
+  position: absolute;
+  left: calc(28px + var(--pin-label-x, 0px));
+  top: calc(50% + var(--pin-label-y, 0px));
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+.atlas-marker[data-atlas-select='hampi'] { --pin-label-x: -72px; }
+.atlas-marker[data-atlas-select='hyderabad'] { --pin-label-x: -106px; --pin-label-y: -24px; }
+.atlas-marker[data-atlas-select='araku-valley'] { --pin-label-y: -16px; }
+.atlas-marker[data-atlas-select='puducherry'] { --pin-label-y: -10px; }
+.atlas-marker[data-atlas-select='madurai'] { --pin-label-y: 28px; }
+
 .atlas-cover-credit {
   position: absolute;
   inset: auto var(--atlas-gutter) 20px;
@@ -272,7 +299,17 @@
   .living-atlas:has(#map-cherrapunji-places:target) #record-cherrapunji-places,
   .living-atlas:has(#map-cherrapunji-nature:target) #record-cherrapunji-nature,
   .living-atlas:has(#map-alleppey-places:target) #record-alleppey-places,
-  .living-atlas:has(#map-alleppey-nature:target) #record-alleppey-nature { display: block; }
+  .living-atlas:has(#map-alleppey-nature:target) #record-alleppey-nature,
+  .living-atlas:has(#map-hampi-places:target) #record-hampi-places,
+  .living-atlas:has(#map-hampi-nature:target) #record-hampi-nature,
+  .living-atlas:has(#map-madurai-places:target) #record-madurai-places,
+  .living-atlas:has(#map-madurai-nature:target) #record-madurai-nature,
+  .living-atlas:has(#map-araku-valley-places:target) #record-araku-valley-places,
+  .living-atlas:has(#map-araku-valley-nature:target) #record-araku-valley-nature,
+  .living-atlas:has(#map-hyderabad-places:target) #record-hyderabad-places,
+  .living-atlas:has(#map-hyderabad-nature:target) #record-hyderabad-nature,
+  .living-atlas:has(#map-puducherry-places:target) #record-puducherry-places,
+  .living-atlas:has(#map-puducherry-nature:target) #record-puducherry-nature { display: block; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-places { display: none; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-nature { display: block; }
   .living-atlas:has(:target[data-atlas-site='ladakh']) .atlas-marker[data-atlas-select='ladakh'] i,

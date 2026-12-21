@@ -224,7 +224,7 @@ destinations.push(
   },
   {
     id: 'hampi',
-    status: 'draft',
+    status: 'published',
     tier: 'standard',
     title: 'Hampi',
     altName: 'Vijayanagara',
@@ -281,34 +281,35 @@ destinations.push(
       nearestRailway: {
         value: {
           station: 'Hosapete Junction (HPT)',
-          summary: 'Situated 13 km southwest of Hampi Bazaar on South Western Railway with overnight express connections from Bengaluru, Hyderabad, Goa, and Hubballi; KKRTC buses and autos link Hosapete to Kamalapur and Hampi.',
+          summary: 'Use Hosapete Junction as the railhead and confirm the onward bus or auto-rickshaw locally.',
         },
         sources: [
           { label: 'Vijayanagara District Administration · How to Reach', url: 'https://vijayanagara.nic.in/en/how-to-reach/' },
           { label: 'Karnataka Tourism · Hampi', url: 'https://karnatakatourism.org/en/destinations/hampi/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       roads: {
         value: {
-          summary: 'Linked via NH 50 (from Chitradurga and Bengaluru, ~350 km) and NH 67 (from Hubballi and Ballari). Private motor vehicles are restricted beyond designated parking hubs inside the core monument circuit; use bicycles, walking trails, or e-carts between Vijaya Vitthala and the Royal Enclosure.',
+          summary: 'Arrange transport between monument clusters and ask locally which paths and shuttle services are operating.',
         },
         sources: [
           { label: 'Vijayanagara District Administration · How to Reach', url: 'https://vijayanagara.nic.in/en/how-to-reach/' },
           { label: 'Karnataka Tourism · Hampi', url: 'https://karnatakatourism.org/en/destinations/hampi/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       permits: {
         value: {
-          summary: 'No inner-area travel permit is required. Most outer monuments and Virupaksha Bazaar remain open without barriers, while the Vijaya Vitthala Temple Complex and Zenana Enclosure (Lotus Mahal) require Archaeological Survey of India (ASI) entrance tickets.',
+          summary: 'ASI lists sunrise-to-sunset access for the protected Hampi complex and publishes its admission categories. Check the site notice for the ticket and last entry before setting out.',
         },
         note: 'Respect footwear and sanctum photography rules inside active shrines such as Virupaksha Temple.',
         sources: [
+          { label: 'ASI visitor information', url: 'https://www.asi.nic.in/pages/WorldHeritageHampi' },
           { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
           { label: 'UNESCO World Heritage Centre · Hampi', url: 'https://whc.unesco.org/en/list/241/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       heritage: {
         value: {
@@ -377,8 +378,8 @@ destinations.push(
         { id: 'hosapete', blurb: 'Administrative hub and main railhead 13 km southwest, anchoring Tungabhadra Dam evenings and intercity buses.' },
       ],
       practicalGuide: {
-        houseboatAccess: 'Hiring bicycles or hiring local auto-rickshaws works best inside the scattered 41 sq km core zone, where shuttle e-carts run the 1 km pedestrian lane to Vijaya Vitthala Temple.',
-        ferryRoutes: 'Hosapete Junction (13 km) links Hampi overnight to Bengaluru and Hyderabad by rail, while Toranagallu/Ballari and Koppal corridors connect eastward and northward across the Kalyana Karnataka plateau.',
+        houseboatAccess: 'Arrange transport between monument clusters and ask locally which paths and shuttle services are operating.',
+        ferryRoutes: 'Arrange transport between monument clusters and ask locally which paths and shuttle services are operating.',
         acclimatisation: 'Recommended pace: Plan 3 full days so mornings and late afternoons remain unhurried on foot and bicycle while midday heat (12–3 PM) is kept for shaded museum halls or rest.',
       },
       stayAndEat: {
@@ -549,7 +550,7 @@ destinations.push(
   },
   {
     id: 'araku-valley',
-    status: 'draft',
+    status: 'published',
     tier: 'standard',
     title: 'Araku Valley',
     name: 'Araku Valley',
@@ -585,7 +586,7 @@ destinations.push(
           name: 'Visakhapatnam International Airport',
           iata: 'VTZ',
           city: 'Visakhapatnam',
-          summary: 'Located ~115 km southeast of Araku Valley via SH 39 / Ananthagiri ghat curves (about 3.5 to 4 hours by road) with direct flights from Delhi, Hyderabad, Bengaluru, Chennai, Mumbai, and Kolkata.',
+          summary: 'Located ~115 km southeast of Araku Valley via SH 39 / Ananthagiri ghat curves; confirm current flights with the airline.',
         },
         sources: [
           { label: 'Alluri Sitharama Raju District · Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
@@ -596,30 +597,31 @@ destinations.push(
       nearestRailway: {
         value: {
           station: 'Araku Railway Station (ARK)',
-          summary: 'Situated right in the valley on the scenic Kothavalasa–Kirandul line of East Coast Railway; daily express and Vistadome tourist trains climb from Visakhapatnam (VSKP) through 58 tunnels and over 80 bridges.',
+          summary: 'Araku has a railway station on the hill line from Visakhapatnam. Check the booked train and coach before departure.',
         },
         sources: [
           { label: 'Alluri Sitharama Raju District Administration · Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       roads: {
         value: {
-          summary: 'Connected cleanly from Visakhapatnam via the ~115 km Ananthagiri ghat highway and northward toward Padwa and Koraput in Odisha. Regular APSRTC buses and taxis run daily from Dwaraka Bus Station, Visakhapatnam.',
+          summary: 'The district describes both the ghat road and the rail route into Araku. Confirm return transport separately.',
         },
         sources: [
           { label: 'Alluri Sitharama Raju District · Tourism', url: 'https://allurisitharamaraju.ap.gov.in/tourism/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       permits: {
         value: {
-          summary: 'No inner-area travel permits are required for Indian or international visitors to Araku Valley or Ananthagiri viewpoints. Standard conservation and museum tickets apply at Borra Caves, the Tribal Museum, and the Coffee Museum.',
+          summary: 'Check the Borra Caves ticket counter for admission and ask about stair access. Confirm waterfall trail access locally before setting out, especially after rain.',
         },
         sources: [
+          { label: 'District tourism and access', url: 'https://allurisitharamaraju.ap.gov.in/tourism-2/' },
           { label: 'Alluri Sitharama Raju District Administration · Araku Valley', url: 'https://allurisitharamaraju.ap.gov.in/tourist-place/araku-valley/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       agriculture: {
         value: {
@@ -676,8 +678,8 @@ destinations.push(
     editorial: {
       thingsToDo: [
         {
-          title: 'Ride the Vistadome climb from Visakhapatnam',
-          body: 'Board the morning train on the Kothavalasa–Kirandul engineering route through 58 mountain tunnels, valleys, and stone railway bridges climbing across Ananthagiri to Araku Station.',
+          title: 'Ride the hill railway from Visakhapatnam',
+          body: 'The Kothavalasa–Kirandul line climbs through tunnels and forested hills to Araku Station. Verify the train, departure and available coaches for your travel date.',
         },
         {
           title: 'Enter the karst caverns of Borra Caves',
@@ -692,8 +694,8 @@ destinations.push(
           body: 'Explore traditional hut architecture, earthen pottery, bamboo implements, and Dhimsa dance heritage showcasing communities across the Eastern Ghats.',
         },
         {
-          title: 'Hike gently to Katiki Waterfall & Chaparai cascades',
-          body: 'Follow forest streams and broad water-polished rock sheets framed by evergreen woods around Katiki and Dumbriguda (Chaparai).',
+          title: 'Explore Katiki Waterfall and the Chaparai cascades',
+          body: 'Katiki and Dumbriguda (Chaparai) are waterfall and stream stops around Araku. Ask locally about trail conditions and access before setting out.',
         },
       ],
       nearby: [
@@ -712,7 +714,7 @@ destinations.push(
       ],
       practicalGuide: {
         houseboatAccess: 'Hiring local station cabs or hiring a jeep for half-day loops works smoothly between Araku town, Padmapuram Gardens, Tribal Museum, and Borra/Katiki trailheads.',
-        ferryRoutes: 'Pair one direction on the East Coast Railway Visakhapatnam–Kirandul train (best scenery uphill in the morning) with an APSRTC or hired-car descent over the Ananthagiri ghat road.',
+        ferryRoutes: 'The district describes both the ghat road and the rail route into Araku. Confirm return transport separately.',
         acclimatisation: 'Recommended pace: Spend 2 to 3 relaxed nights so the mountain rail ascent, Borra Caves loop, coffee plantation walk, and tribal museum visit never rush.',
       },
       stayAndEat: {
@@ -747,8 +749,8 @@ destinations.push(
           body: 'Araku is home to diverse indigenous Adivasi communities. Always seek consent before photographing residents or weekly tribal haats (shandies), and purchase local honey, spices, and coffee at fair prices.',
         },
         {
-          title: 'Book Vistadome seats ahead & drive ghats cautiously',
-          body: 'Ananthagiri curves experience dense early-morning fog in winter and heavy rainfall in monsoon; book glass-roof IRCTC Vistadome seats weeks ahead in peak months.',
+          title: 'Check rail bookings and ghat-road conditions',
+          body: 'Check ghat-road and trail conditions after rain and confirm rail bookings before travel.',
         },
         {
           title: 'Caverns & forest trail preparedness',
@@ -2869,7 +2871,7 @@ destinations.push(
   },
   {
     id: 'madurai',
-    status: 'draft',
+    status: 'published',
     tier: 'standard',
     title: 'Madurai',
     name: 'Madurai',
@@ -2916,33 +2918,34 @@ destinations.push(
       nearestRailway: {
         value: {
           station: 'Madurai Junction (MDU)',
-          summary: 'Centrally positioned ~1.5 km west of the Meenakshi Temple complex on Southern Railway, linking Madurai via daily superfast trains and Vande Bharat/Tejas expresses to Chennai Egmore, Bengaluru, Kochi, and northern hubs.',
+          summary: 'Use Madurai Junction for rail access. Check live services before booking.',
         },
         sources: [
           { label: 'District Administration Madurai · How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
           { label: 'Tamil Nadu Tourism · Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       roads: {
         value: {
-          summary: 'Junction point along NH 44, NH 38, and NH 85 linking Tamil Nadu to Kerala’s Cardamom Hills and Kanyakumari. Round-the-clock TNSTC and SETC express coaches operate from Mattuthavani (MGR) and Arappalayam terminals.',
+          summary: 'Check current departures at the appropriate Madurai bus terminal rather than relying on a fixed frequency.',
         },
         sources: [
           { label: 'District Administration Madurai · How to Reach', url: 'https://madurai.nic.in/how-to-reach/' },
           { label: 'Tamil Nadu Tourism · Madurai Destination Guide', url: 'https://www.tamilnadutourism.tn.gov.in/destinations/madurai' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. Outer Meenakshi Amman Temple courtyards permit unticketed entry while the Aayiram Kaal Mandapam (Thousand Pillar Hall museum) issues a nominal ticket; phones, cameras, and electronics must be stored at exterior cloakrooms, and conservative traditional dress applies.',
+          summary: 'Check the temple authority’s current darshan hours, access and device rules before visiting. Ask at the gate before photographing or joining a queue.',
         },
         sources: [
+          { label: 'Meenakshi Temple visitor information', url: 'https://maduraimeenakshi.hrce.tn.gov.in/' },
           { label: 'District Administration Madurai · Tourist Places', url: 'https://madurai.nic.in/tourist-places/' },
           { label: 'Incredible India · Madurai', url: 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       heritage: {
         value: {
@@ -3035,7 +3038,7 @@ destinations.push(
       ],
       practicalGuide: {
         houseboatAccess: 'Compact concentric Masi, Avani, and Chithirai bazaar streets make walking or quick auto-rickshaw hops ideal around Meenakshi Temple and Thirumalai Nayakkar Mahal.',
-        ferryRoutes: 'Round-the-clock TNSTC and SETC services connect Mattuthavani Bus Terminus to Rameswaram, Chettinad (Karaikudi), Thanjavur, Kanyakumari, and Kodaikanal.',
+        ferryRoutes: 'Check current departures at the appropriate Madurai bus terminal rather than relying on a fixed frequency.',
         acclimatisation: 'Recommended pace: Allow 2 to 3 full days so morning jasmine markets, unhurried museum hours at Keezhadi and Nayakkar Mahal, and night street food trails stay distinct from temple queues.',
       },
       stayAndEat: {
@@ -3070,8 +3073,8 @@ destinations.push(
           body: 'Traditional conservative attire covering shoulders and ankles (dhoti/veshti, saree, salwar-kameez, or formal trousers) is enforced at Meenakshi Amman Temple gates.',
         },
         {
-          title: 'Zero electronics & cloakroom storage',
-          body: 'Mobile phones, smartwatches with cameras, and DSLRs are prohibited inside Meenakshi Temple; deposit bags and devices at official gate cloakrooms before entering queues.',
+          title: 'Check temple visitor rules',
+          body: 'Check the temple authority’s current darshan hours, access and device rules before visiting. Ask at the gate before photographing or joining a queue.',
         },
         {
           title: 'Inner sanctum access & quietude',
@@ -3083,7 +3086,7 @@ destinations.push(
   },
   {
     id: 'hyderabad',
-    status: 'draft',
+    status: 'published',
     tier: 'standard',
     title: 'Hyderabad',
     name: 'Hyderabad',
@@ -3129,32 +3132,33 @@ destinations.push(
       nearestRailway: {
         value: {
           station: 'Hyderabad Deccan / Nampally (HYB) & Secunderabad Junction (SC)',
-          summary: 'Hyderabad Deccan (HYB) sits closest to Charminar and Old City quarters, complemented by Secunderabad Junction (SC) and Kacheguda (KCG) linking Delhi, Mumbai, Bengaluru, Chennai, and Warangal.',
+          summary: 'Hyderabad Deccan, Secunderabad and Kacheguda serve the city. Check the station and departure on your ticket.',
         },
         sources: [
           { label: 'Hyderabad District Administration · How to Reach', url: 'https://hyderabad.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       roads: {
         value: {
-          summary: 'Connected nationwide via NH 44 and NH 65; inside the city, Hyderabad Metro Rail serves core corridors while auto-rickshaws and cabs cover the last stretch to Golconda Fort, Qutb Shahi Tombs, and Laad Bazaar.',
+          summary: 'Allow separate travel time between the Old City and the Golconda precinct. Check the venue’s current opening day before travelling.',
         },
         sources: [
           { label: 'Telangana Tourism · Hyderabad', url: 'https://tourism.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. ASI-protected monuments including Charminar and Golconda Fort charge standard entrance tickets, while Qutb Shahi Tombs, Chowmahalla Palace, and Salar Jung Museum operate separate ticket counters.',
+          summary: 'Check admission separately at each monument. Chowmahalla publishes its opening hours and ticket-counter cutoff and prohibits filming.',
         },
         note: 'Confirm Friday prayer closures (Chowmahalla Palace closes Fridays; Salar Jung Museum closes Fridays) before planning Old City loops.',
         sources: [
+          { label: 'Chowmahalla Palace visitor information', url: 'https://www.chowmahalla.in/visit/' },
           { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
           { label: 'Telangana Tourism · Hyderabad', url: 'https://tourism.telangana.gov.in/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       heritage: {
         value: {
@@ -3221,8 +3225,8 @@ destinations.push(
         { id: 'warangal', blurb: 'Older Kakatiya capital 145 km northeast anchoring granite star-plan temples and Ramappa UNESCO brick stonework.' },
       ],
       practicalGuide: {
-        houseboatAccess: 'Pair morning Metro or cab hops out to Golconda and Qutb Shahi Tombs in the cooler western precinct with an Old City walking circuit between Chowmahalla, Charminar, and Salar Jung Museum.',
-        ferryRoutes: 'Secunderabad, Nampally (HYB), and Shamshabad Airport link Hyderabad smoothly into the Kakatiya corridor (Warangal/Ramappa) eastward and coastal Andhra southward.',
+        houseboatAccess: 'Allow road travel to Golconda and Qutb Shahi Tombs in the cooler western precinct with an Old City walking circuit between Chowmahalla, Charminar, and Salar Jung Museum.',
+        ferryRoutes: 'Allow separate travel time between the Old City and the Golconda precinct. Check the venue’s current opening day before travelling.',
         acclimatisation: 'Recommended pace: Dedicate 3 days so Golconda and Ibrahim Bagh take a full unhurried half-day while Old City palaces, markets, and late dining spread out across relaxed evenings.',
       },
       stayAndEat: {
@@ -3238,7 +3242,7 @@ destinations.push(
       },
       travellerNotes: [
         { title: 'Check museum and Friday closures', body: 'Chowmahalla Palace and Salar Jung Museum close on Fridays (with Old City lanes growing busy around midday mosque prayers); plan western forts for Friday afternoons.' },
-        { title: 'Golconda climb & heat pacing', body: 'Ascend Golconda’s steep open granite steps before 10:30 AM or after 4 PM outside winter months, carrying water, sun protection, and steady footwear.' },
+        { title: 'Golconda climb & heat pacing', body: 'Ascend Golconda’s steep open granite steps during open hours when conditions are cooler, carrying water, sun protection, and steady footwear.' },
         { title: 'Market lane courtesy', body: 'Laad Bazaar and Pathergatti lanes narrow cleanly around Charminar; dress modestly when visiting adjoining mosque courtyards and ask artisans before filming workshops.' },
       ],
     },
@@ -4434,7 +4438,7 @@ destinations.push(
   },
   {
     id: 'puducherry',
-    status: 'draft',
+    status: 'published',
     tier: 'standard',
     title: 'Puducherry',
     altName: 'Pondicherry',
@@ -4472,7 +4476,7 @@ destinations.push(
           iata: 'PNY',
           city: 'Lawspet, Puducherry',
           alternative: { name: 'Chennai International Airport', iata: 'MAA' },
-          summary: 'Puducherry Airport at Lawspet (~6 km from White Town) handles limited regional routes; most travellers arrive via Chennai International Airport (MAA, ~150 km north) before driving 3 to 3.5 hours south down the coastal East Coast Road.',
+          summary: 'Puducherry Airport at Lawspet (~6 km from White Town) serves Puducherry. Chennai International Airport (MAA) is another option. Verify flights and allow for onward road travel.',
         },
         sources: [
           { label: 'Government of Puducherry · About Puducherry', url: 'https://py.gov.in/about-puducherry' },
@@ -4483,34 +4487,35 @@ destinations.push(
       nearestRailway: {
         value: {
           station: 'Puducherry (PDY) / Villupuram Junction (VM)',
-          summary: 'Puducherry terminus lies within 2 km of Promenade Beach with passenger services from Chennai Egmore and Bengaluru; broad-gauge hub Villupuram Junction (~40 km west) connects trains across all corridors of South India.',
+          summary: 'Puducherry has a railway terminus. Check your date and whether the itinerary requires a change at Villupuram.',
         },
         sources: [
           { label: 'Puducherry Tourism Official Portal', url: 'https://pondytourism.py.gov.in/' },
           { label: 'Government of Puducherry · History and Port', url: 'https://py.gov.in/history' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       roads: {
         value: {
-          summary: 'Linked smoothly from Chennai (~150 km) along the coastal East Coast Road corridor and overland via NH 32 / NH 332A by frequent PRTC and TNSTC express buses. Promenade Beach restricts evening motor traffic for unhurried pedestrian strolls.',
+          summary: 'Check current coach departures and pickup points before travelling between Chennai and Puducherry.',
         },
         sources: [
           { label: 'Government of Puducherry · Tourism', url: 'https://py.gov.in/' },
           { label: 'Puducherry Tourism Official Portal', url: 'https://pondytourism.py.gov.in/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       permits: {
         value: {
-          summary: 'No territorial travel permits are required. Promenade Beach, White Town streets, and Sri Aurobindo Ashram courtyard hours require no fee; entering Auroville’s inner Matrimandir viewing chamber requires advance free online booking via the official Matrimandir access portal.',
+          summary: 'Auroville offers free Viewing Point passes through its Visitors Centre. Follow the separate advance booking instructions for the Inner Chamber and check the Ashram’s own visitor guidance before visiting.',
         },
         note: 'Book Matrimandir chamber access several days ahead on the official Auroville portal (closed Tuesdays).',
         sources: [
+          { label: 'Auroville visitor guidance', url: 'https://auroville.org/page/visiting-the-matrimandir' },
           { label: 'Auroville Matrimandir Access Portal', url: 'https://mmaccess.auroville.org.in/' },
           { label: 'Auroville Official Portal', url: 'https://www.auroville.org/' },
         ],
-        lastVerified: '2026-12-16',
+        lastVerified: '2026-12-21',
       },
       heritage: {
         value: {
@@ -4577,7 +4582,7 @@ destinations.push(
       ],
       practicalGuide: {
         houseboatAccess: 'Renting bicycles, e-bikes, or taking short walking loops covers White Town and the Heritage Quarter comfortably; hire an auto or cab for Auroville, Oussudu, and Arikamedu.',
-        ferryRoutes: 'Frequent PRTC and TNSTC coastal coaches connect Chennai Koyambedu and Thiruvanmiyur along the East Coast Road (~3.5 hrs), while Karaikal, Mahe, and Yanam lie on separate coastal corridors.',
+        ferryRoutes: 'Check current coach departures and pickup points before travelling between Chennai and Puducherry.',
         acclimatisation: 'Recommended pace: Spend 3 days so one morning covers White Town/Arikamedu museum heritage, one focuses north on Auroville, and evenings stay unhurried along the car-free Promenade.',
       },
       stayAndEat: {
@@ -4592,9 +4597,9 @@ destinations.push(
         ],
       },
       travellerNotes: [
-        { title: 'Reserve Matrimandir access well ahead', body: 'Walk-in guests can enter the Viewing Point gardens via Visitor Centre registration, while the inner crystal meditation chamber requires free online booking days in advance.' },
-        { title: 'Observe Ashram & Heritage silence rules', body: 'Maintain quiet voices inside Sri Aurobindo Ashram courtyards (closed 12–2 PM, footwear removed, young children under 3 restricted) and ask before photographing private residences.' },
-        { title: 'Protect coastal rocks & Oussudu wetlands', body: 'Promenade’s granite sea-wall holds slippery surf spray and zero swimming currents—do not scramble down wet tetrapods or litter near Oussudu wildlife reeds.' },
+        { title: 'Reserve Matrimandir access well ahead', body: 'Check the official instructions for the Viewing Point and book Inner Chamber access separately.' },
+        { title: 'Respect the Ashram and residential streets', body: 'Check the Ashram’s published visiting hours and admission guidance, keep voices low, and ask before photographing private residences.' },
+        { title: 'Protect the shore and Oussudu wetlands', body: 'Stay on the public promenade and follow posted coastal notices. Keep to designated paths around the wetland and carry litter out.' },
       ],
     },
     nearby: ['auroville', 'arikamedu', 'oussudu-lake'],
