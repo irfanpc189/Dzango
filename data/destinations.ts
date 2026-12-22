@@ -402,72 +402,279 @@ destinations.push(
     nearby: ['anegundi', 'daroji-sloth-bear-sanctuary', 'hosapete'],
   },
   {
-    id: 'amritsar',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Amritsar',
-    name: 'Amritsar',
-    state: 'punjab',
-    treasureTags: ['culture', 'food'],
-    images: ['punjab-amritsar-photograph-of-the-golden-temple-at-night-amritsar-punjab-india-april-202-170975730'],
+    id: "amritsar",
+    status: "published",
+    tier: "standard",
+    title: "Amritsar",
+    name: "Amritsar",
+    state: "punjab",
+    treasureTags: [
+      "culture",
+      "food"
+    ],
+    images: [
+      "punjab-amritsar-golden-temple-amritsar-india-123532267"
+    ],
     gallery: [
-      'punjab-amritsar-golden-temple-amritsar-india-123532267',
-      'punjab-amritsar-panorama-of-jallianwala-bagh-img-6348-50663447',
+      "punjab-amritsar-photograph-of-the-golden-temple-at-night-amritsar-punjab-india-april-202-170975730",
+      "punjab-amritsar-panorama-of-jallianwala-bagh-img-6348-50663447",
+      "punjab-amritsar-amritsar-s-town-hall-now-houses-the-partition-museum-171011232",
+      "punjab-amritsar-durgiana-temple-amritsar-7693707"
     ],
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the most comfortable season. Winter nights can be cold.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March is the most comfortable season. Winter nights can be cold.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'MakeMyTrip - Amritsar', url: 'https://www.makemytrip.com/tripideas/places/amritsar' },
-          { label: 'Incredible India - Amritsar', url: 'https://www.incredibleindia.gov.in/en/punjab/amritsar' },
+          {
+            label: "Amritsar district · Weather conditions",
+            url: "https://amritsar.nic.in/weather-conditions/"
+          },
+          {
+            label: "Incredible India - Amritsar",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-21"
       },
       nearestAirport: {
         value: {
-          name: 'Sri Guru Ram Dass Jee International Airport',
-          iata: 'ATQ',
-          summary: 'About 10 to 13 km from the city centre.',
+          name: "Sri Guru Ram Dass Jee International Airport",
+          iata: "ATQ",
+          summary: "About 10 to 13 km from the city centre."
         },
         sources: [
-          { label: 'Incredible India - Amritsar', url: 'https://www.incredibleindia.gov.in/en/punjab/amritsar' },
-          { label: 'Punjab Tourism listing', url: 'https://utsav.gov.in/view-event/diwali-1' },
+          {
+            label: "Incredible India - Amritsar",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar"
+          },
+          {
+            label: "Punjab Tourism listing",
+            url: "https://utsav.gov.in/view-event/diwali-1"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-11-24"
       },
       nearestRailway: {
         value: {
-          station: 'Amritsar (ASR)',
-          summary: 'Listed as Amritsar Central by Incredible India and as Amritsar Junction by other sources.',
+          station: "Amritsar (ASR)",
+          summary: "Listed as Amritsar Central by Incredible India and as Amritsar Junction by other sources."
         },
         sources: [
-          { label: 'Incredible India - Amritsar', url: 'https://www.incredibleindia.gov.in/en/punjab/amritsar' },
-          { label: 'Punjab Tourism listing', url: 'https://utsav.gov.in/view-event/diwali-1' },
+          {
+            label: "Incredible India - Amritsar",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar"
+          },
+          {
+            label: "Punjab Tourism listing",
+            url: "https://utsav.gov.in/view-event/diwali-1"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-11-24"
       },
+      heritage: {
+        value: {
+          summary: "Guru Ram Das established the pool associated with the founding of Amritsar. Jallianwala Bagh commemorates the massacre of 1919; the Partition Museum is housed in Town Hall."
+        },
+        sources: [
+          {
+            label: "Amritsar district · Places of interest",
+            url: "https://amritsar.nic.in/places-of-interest/"
+          },
+          {
+            label: "Ministry of Tourism · Partition Museum",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar/partition-museum"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      culture: {
+        value: {
+          summary: "Sri Harmandir Sahib is a Sikh place of worship. Its langar is a community meal prepared and served by volunteers."
+        },
+        sources: [
+          {
+            label: "Incredible India · Sri Harmandir Sahib",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar/sri-harmandir-sahib-golden-temple"
+          },
+          {
+            label: "Incredible India · Amritsar food guide",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar/amritsar-travel-and-food-guide"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      cuisine: {
+        value: {
+          summary: "Amritsari kulcha is a stuffed bread often served with chickpeas. Langar is a religious and community practice, distinct from the old-city restaurant circuit."
+        },
+        sources: [
+          {
+            label: "Incredible India · Amritsar food guide",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar/amritsar-travel-and-food-guide"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      ecology: {
+        value: {
+          summary: "South of Amritsar, Harike Lake is a Ramsar-listed wetland at the Beas and Sutlej confluence. It supports resident and migratory waterbirds. Check sanctuary access before making a separate visit and use designated viewing areas."
+        },
+        sources: [
+          {
+            label: "Ramsar Sites Information Service · Harike Lake",
+            url: "https://rsis.ramsar.org/RISapp/files/RISrep/IN462RIS.pdf"
+          },
+          {
+            label: "Ferozepur district · Harike Wildlife Sanctuary",
+            url: "https://ferozepur.nic.in/tourist-place/harike-wild-life-sanctuary-harike/"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      roads: {
+        value: {
+          summary: "Use the railway station or airport for arrival and allow for a transfer to the walled city. Consider walking the closely grouped shrine, memorial and museum once there."
+        },
+        sources: [
+          {
+            label: "Amritsar district · Places of interest",
+            url: "https://amritsar.nic.in/places-of-interest/"
+          },
+          {
+            label: "Ministry of Tourism · Partition Museum",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar/partition-museum"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      permits: {
+        value: {
+          summary: "Check current shrine visitor rules and museum admission separately. The Ministry of Tourism lists the Partition Museum as closed on Mondays and public holidays; confirm same-day opening before setting out."
+        },
+        sources: [
+          {
+            label: "Ministry of Tourism · Partition Museum",
+            url: "https://www.incredibleindia.gov.in/en/punjab/amritsar/partition-museum"
+          },
+          {
+            label: "Amritsar district · Places of interest",
+            url: "https://amritsar.nic.in/places-of-interest/"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      }
     },
     whyVisit: [
-      'Amritsar is the heart of Sikhism, and daily life here circles around the Golden Temple. Around it you find lanes of sweet shops and bakeries, busy bazaars, and memorials that keep the history of Partition in view. Come to see the temple at different hours of the day, eat very well, and leave time for the quieter places.',
+      "Amritsar’s centre is organised around the sarovar associated with Guru Ram Das and the shrine of Sri Harmandir Sahib. The water, causeway and arcades shape the visit, while the langar shows the everyday work of volunteers preparing and sharing a meal. The surrounding lanes lead into the markets and residential quarters of the old city.",
+      "Nearby Jallianwala Bagh and the Partition Museum ask for a different pace. One marks the massacre of 1919; the other gathers testimony and everyday objects through which families remember the upheaval of 1947. Allow time for both, then follow the old city through its bazaars, fort and kitchens without treating its memorials as quick photo stops."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'See the Golden Temple at different hours', body: "Visit once in the early morning and again after dark, and follow the guidance of the temple's own volunteers." },
-        { title: 'Eat in the old city', body: 'Follow the smell of fresh bread and sweets through the lanes around the temple.' },
-        { title: 'Walk the memorial sites', body: 'Spend time at Jallianwala Bagh and the Partition Museum.' },
-        { title: 'Browse the bazaars', body: 'Wander Hall Bazaar and the lanes around it.' },
-        { title: 'Visit a second temple', body: 'Durgiana Temple sits in the same old-city circuit.' },
+        {
+          title: "Learn how the sarovar shapes the precinct",
+          body: "Move around the pool where permitted and follow the volunteers’ guidance for entering the shrine."
+        },
+        {
+          title: "Visit Jallianwala Bagh",
+          body: "Give yourself time to read the memorial’s accounts before moving on."
+        },
+        {
+          title: "Hear the Partition Museum’s oral histories",
+          body: "Check opening and admission, then allow time for testimony as well as objects."
+        },
+        {
+          title: "Compare a second sacred precinct",
+          body: "If open, visit Durgiana Temple and observe its own visitor rules."
+        },
+        {
+          title: "Follow the food lanes",
+          body: "Try kulcha with chickpeas in the old city, independently of the shrine visit."
+        }
       ],
       nearby: [
-        { id: 'jallianwala-bagh', blurb: 'A memorial garden close to the Golden Temple.' },
-        { id: 'durgiana-temple', blurb: 'A temple set in the old city.' },
-        { id: 'gobindgarh-fort', blurb: 'A fort in the city, open to visitors.' },
+        {
+          id: "jallianwala-bagh",
+          blurb: "A memorial garden close to the Golden Temple."
+        },
+        {
+          id: "durgiana-temple",
+          blurb: "A temple set in the old city."
+        },
+        {
+          id: "gobindgarh-fort",
+          blurb: "A fort in the city, open to visitors."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Plan the walled city on foot where practical; ask ahead about accessible approaches and queues.",
+        ferryRoutes: "Verify rail and airport departures directly with operators. Allow time for the transfer to your accommodation.",
+        acclimatisation: "Put the shrine and museums in separate blocks so queues or a closure do not determine the whole day."
+      },
+      stayAndEat: {
+        stay: [
+          {
+            title: "Old city",
+            body: "Choose a stay near the walled city for short walks. Ask about luggage drop-off and vehicle access."
+          },
+          {
+            title: "Station-side base",
+            body: "Useful for a rail arrival if you prefer to arrange a separate transfer into the old city."
+          }
+        ],
+        eat: [
+          {
+            title: "Kulcha and chickpeas",
+            body: "Try stuffed kulcha with chole and ask what fillings are available."
+          },
+          {
+            title: "A shared meal",
+            body: "If you join the langar, follow the volunteers’ guidance about seating and serving."
+          }
+        ]
+      },
+      travellerNotes: [
+        {
+          title: "Respect worship",
+          body: "Cover your head, remove shoes where directed and follow photography and queue instructions."
+        },
+        {
+          title: "Give the memorials time",
+          body: "Read exhibits and respect restrictions on photography or conduct."
+        },
+        {
+          title: "Plan for hot and crowded periods",
+          body: "Check opening and conditions on the day and build in water and breaks."
+        }
+      ]
     },
-    nearby: ['jallianwala-bagh', 'durgiana-temple', 'gobindgarh-fort'],
+    nearby: [
+      "jallianwala-bagh",
+      "durgiana-temple",
+      "gobindgarh-fort"
+    ],
+    lastVerified: "2026-12-21",
+    region: "North",
+    tagline: "A sacred pool, a walled city and the records of Partition.",
+    quickFacts: {
+      idealDuration: "2 to 3 days",
+      nearestAirport: "Sri Guru Ram Dass Jee International Airport (ATQ)",
+      nearestRailway: "Amritsar Junction",
+      languages: [
+        "Punjabi",
+        "Hindi",
+        "English"
+      ]
+    }
   },
   {
     id: 'kutch',
@@ -1678,239 +1885,364 @@ destinations.push(
     nearby: ['pehowa', 'chandigarh'],
   },
   {
-    id: 'spiti-valley',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Spiti Valley',
-    name: 'Spiti Valley',
-    state: 'himachal-pradesh',
-    region: 'North',
-    treasures: ['places', 'nature', 'culture'],
-    treasureTags: ['places', 'nature', 'culture'],
-    moods: ['Mountains', 'Offbeat'],
-    tagline: 'A middle land of high desert, prayer, and silence.',
-    lastVerified: '2026-11-24',
+    id: "spiti-valley",
+    status: "published",
+    tier: "standard",
+    title: "Spiti Valley",
+    name: "Spiti Valley",
+    state: "himachal-pradesh",
+    region: "North",
+    treasures: [
+      "places",
+      "nature",
+      "culture"
+    ],
+    treasureTags: [
+      "places",
+      "nature",
+      "culture"
+    ],
+    moods: [
+      "Mountains",
+      "Offbeat"
+    ],
+    tagline: "A middle land of high desert, prayer, and silence.",
+    lastVerified: "2026-12-21",
     quickFacts: {
-      idealDuration: '7 to 10 days',
-      bestSeason: 'May to October',
-      nearestAirport: 'Bhuntar Airport (KUU)',
-      nearestRailway: 'Shimla / Chandigarh',
-      languages: ['Spiti Bhoti', 'Hindi', 'English'],
-      budget: { budget: '1500', mid: '3500', comfort: '7000' },
+      idealDuration: "7 to 10 days",
+      bestSeason: "Route and weather dependent",
+      nearestAirport: "Bhuntar Airport (KUU)",
+      nearestRailway: "Shimla / Chandigarh",
+      languages: [
+        "Spiti Bhoti",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'May to October is the main travel window when high mountain passes are open, with daytime temperatures between 15°C and 25°C. November to April brings extreme cold (-15°C to -30°C) and heavy snow; the Manali route closes completely, leaving only the Shimla-Kinnaur road occasionally passable.',
-          months: [5, 6, 7, 8, 9, 10],
+          summary: "The main travel window varies by route and weather. The Manali approach depends on Kunzum access; the Kinnaur road can also be interrupted. Check district updates immediately before travel.",
+          months: [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
         },
         sources: [
-          { label: 'Himachal Tourism - Lahaul and Spiti', url: 'https://himachaltourism.gov.in/destination/lahaul-spiti/' },
-          { label: 'District Lahaul and Spiti Administration', url: 'https://lahaulspiti.nic.in/' },
+          {
+            label: "Himachal Tourism - Lahaul and Spiti",
+            url: "https://himachaltourism.gov.in/destination/lahaul-spiti/"
+          },
+          {
+            label: "District Lahaul and Spiti Administration",
+            url: "https://lahaulspiti.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-21"
       },
       nearestAirport: {
         value: {
-          name: 'Bhuntar Airport (Kullu-Manali Airport)',
-          iata: 'KUU',
-          city: 'Kullu',
-          summary: 'Located approximately 245 km from Kaza via the Rohtang/Atal Tunnel and Kunzum Pass route. Flights are limited and weather-dependent; Chandigarh International Airport (IXC, ~450 km) is the primary major gateway.',
+          name: "Bhuntar Airport (Kullu-Manali Airport)",
+          iata: "KUU",
+          city: "Kullu",
+          summary: "Verify current flights with the airline and confirm onward ground transport before booking."
         },
         sources: [
-          { label: 'Himachal Tourism - How to Reach Lahaul & Spiti', url: 'https://himachaltourism.gov.in/' },
-          { label: 'District Lahaul and Spiti - Transport', url: 'https://lahaulspiti.nic.in/' },
+          {
+            label: "Himachal Tourism - How to Reach Lahaul & Spiti",
+            url: "https://himachaltourism.gov.in/"
+          },
+          {
+            label: "District Lahaul and Spiti - Transport",
+            url: "https://lahaulspiti.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-11-24"
       },
       nearestRailway: {
         value: {
-          station: 'Shimla Railway Station / Chandigarh Junction (CDG)',
-          summary: 'Shimla (~412 km) has a narrow-gauge toy train station from Kalka. Chandigarh Junction (~440 km) is the nearest major broad-gauge railhead connecting to all major Indian cities.',
+          station: "Shimla Railway Station / Chandigarh Junction (CDG)",
+          summary: "Shimla (~412 km) has a narrow-gauge toy train station from Kalka. Chandigarh Junction (~440 km) is the nearest major broad-gauge railhead connecting to all major Indian cities."
         },
         sources: [
-          { label: 'Himachal Tourism - Accessibility', url: 'https://himachaltourism.gov.in/' },
-          { label: 'District Lahaul and Spiti Administration', url: 'https://lahaulspiti.nic.in/' },
+          {
+            label: "Himachal Tourism - Accessibility",
+            url: "https://himachaltourism.gov.in/"
+          },
+          {
+            label: "District Lahaul and Spiti Administration",
+            url: "https://lahaulspiti.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-11-24"
       },
       roads: {
         value: {
-          summary: 'Two principal overland routes: the Shimla-Kinnaur route via Reckong Peo, Nako, and Tabo (~412 km, open almost year-round with a gradual ascent), and the Manali route via Atal Tunnel, Gramphu, and Kunzum Pass (~200 km, strictly seasonal from June to October).',
+          summary: "Approaches run via Shimla and Kinnaur or via Manali and Kunzum. Kunzum access depends on snow, maintenance and road orders. Check the district road-status page and confirm the complete intended route before departing."
         },
         sources: [
-          { label: 'District Lahaul and Spiti - Road Routes', url: 'https://lahaulspiti.nic.in/' },
-          { label: 'Himachal Pradesh Tourism Department', url: 'https://himachaltourism.gov.in/' },
+          {
+            label: "Lahaul and Spiti district · How to reach",
+            url: "https://hplahaulspiti.nic.in/how-to-reach/"
+          },
+          {
+            label: "Lahaul and Spiti district · Road status",
+            url: "https://hplahaulspiti.nic.in/road-status/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-21"
       },
       permits: {
         value: {
-          summary: 'Indian domestic travellers do not require an Inner Line Permit for the standard Spiti Valley circuit, though government photo ID must be logged at security checkpoints (such as Sumdo). Foreign nationals must obtain an Inner Line / Protected Area Permit (PAP) to transit through border-adjacent areas like Khab and Sumdo.',
+          summary: "Himachal Tourism identifies permit requirements for foreign travellers on the Shimla–Kinnaur approach. Confirm requirements for your passport and exact route with the district administration before booking."
         },
         sources: [
-          { label: 'District Lahaul and Spiti - Foreigner Permits', url: 'https://lahaulspiti.nic.in/' },
-          { label: 'Himachal Pradesh Tourism Official Portal', url: 'https://himachaltourism.gov.in/' },
+          {
+            label: "Himachal Tourism · Spiti Valley",
+            url: "https://himachaltourism.gov.in/destination/spiti-valley/"
+          },
+          {
+            label: "Lahaul and Spiti district · How to reach",
+            url: "https://hplahaulspiti.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-21"
       },
       altitude: {
         value: {
-          base: { label: 'Kaza base elevation', elevation: '~3,800 m' },
-          highPoint: { label: 'Kunzum Pass', elevation: '4,551 m' },
-          advice: 'Because Spiti sits between 3,600 m and 4,500 m, plan at least two days of acclimatisation. Taking the gradual Shimla-Kinnaur route helps avoid acute mountain sickness (AMS); stay hydrated and avoid strenuous trekking on arrival.',
+          base: {
+            label: "Kaza base elevation",
+            elevation: "~3,800 m"
+          },
+          highPoint: {
+            label: "Kunzum Pass",
+            elevation: "4,551 m"
+          },
+          advice: "Plan a gradual ascent with time to acclimatise. Above 3,000 metres, CDC recommends limiting sleeping altitude gain to 500 metres per day and adding a rest day per 1,000 metres gained. Do not ascend with altitude symptoms. Seek urgent medical help and descend if symptoms worsen."
         },
         sources: [
-          { label: 'District Lahaul and Spiti - Topography', url: 'https://lahaulspiti.nic.in/' },
+          {
+            label: "CDC Yellow Book · High-altitude travel",
+            url: "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+          },
+          {
+            label: "Lahaul and Spiti district · How to reach",
+            url: "https://hplahaulspiti.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-21"
       },
+      heritage: {
+        value: {
+          summary: "Key, Dhankar and Tabo are distinct monastic sites. Dhankar was the historic capital of Spiti and stands above the left bank of the Spiti River."
+        },
+        sources: [
+          {
+            label: "Himachal Tourism · Spiti Valley",
+            url: "https://himachaltourism.gov.in/destination/spiti-valley/"
+          },
+          {
+            label: "District Lahaul and Spiti",
+            url: "https://hplahaulspiti.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      culture: {
+        value: {
+          summary: "Himachal Tourism documents Stod Bhoti in Spiti and describes masked chham dances in the monastic festival calendar. Attendance depends on the host monastery and date."
+        },
+        sources: [
+          {
+            label: "Himachal Tourism · Spiti Valley",
+            url: "https://himachaltourism.gov.in/destination/spiti-valley/"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      cuisine: {
+        value: {
+          summary: "Himachal Tourism describes Tibetan-style thukpa and momos among the foods available in Spiti."
+        },
+        sources: [
+          {
+            label: "Himachal Tourism · Spiti Valley",
+            url: "https://himachaltourism.gov.in/destination/spiti-valley/"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      ecology: {
+        value: {
+          summary: "The Pin Valley excursion branches off the main Spiti corridor and enters a high-altitude landscape. Confirm park access and avoid disturbing wildlife or collecting natural material."
+        },
+        sources: [
+          {
+            label: "Himachal Pradesh regional plan · Spiti",
+            url: "https://tcp.hp.gov.in/Application/uploadDocuments/news/News20250205_123842.pdf"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      }
     },
-    images: ['himachal-pradesh-spiti-valley-nh505-spiti-kaza-losar-jun18-d72-7800-94174827'],
+    images: [
+      "himachal-pradesh-spiti-valley-nh505-spiti-kaza-losar-jun18-d72-7800-94174827"
+    ],
     gallery: [
-      'himachal-pradesh-spiti-valley-key-monastery-spiti-valley-may-2016-49377169',
-      'himachal-pradesh-spiti-valley-dhankar-gompa-14-gje-66655426',
+      "himachal-pradesh-spiti-valley-key-monastery-spiti-valley-may-2016-49377169",
+      "himachal-pradesh-spiti-valley-dhankar-gompa-14-gje-66655426",
+      "himachal-pradesh-spiti-valley-buddha-statue-at-langza-village-spiti-valley-49809881",
+      "himachal-pradesh-spiti-valley-horses-in-a-field-in-mudh-himachal-pradesh-india-82677912"
     ],
     whyVisit: [
-      'Spiti Valley is a high-altitude desert world carved by the Spiti River between dramatic scree slopes and snowy ridges. Ancient Tibetan Buddhist gompas such as Key, Tabo, and Dhankar cling like swallows\' nests to sheer cliffs above barren riverbeds, preserving thousand-year-old murals and peaceful prayer halls. The silence here is vast and untamed, punctuated only by wind in prayer flags and the ring of village streams. Come for the raw Himalayan scale, stay for the warmth of mud-brick village homestays, and leave touched by a pace of life governed purely by seasons and sunlight.',
+      "The Spiti River cuts across a high, dry valley where fields and settlements occupy the relatively level ground between steep slopes. Kaza is a service centre for exploring this dispersed landscape. From the road, terraces and ribbons of green make the small scale of cultivable land visible against the bare rock.",
+      "Key, Dhankar and Tabo tell different stories through their settings and buildings. Key climbs a spur above the river; Dhankar stands above eroded cliffs; Tabo is low and close to the valley floor. Visit with the permission of caretakers, and leave time in the itinerary for acclimatisation, weather and road closures."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Visit Key Monastery at morning prayers',
-          body: 'Climb up to the iconic hilltop fortress-monastery overlooking the Spiti River, join the monks during early morning butter-tea chants, and explore ancient assembly halls.',
+          title: "Read the valley from Kaza",
+          body: "Start with a short outing at the elevation you have already reached and notice how cultivated plots follow the water."
         },
         {
-          title: 'Explore the 1000-year-old murals at Tabo',
-          body: 'Step into the dim mud-brick shrine rooms of Tabo Monastery, a UNESCO-recognized sanctuary preserving exquisite 10th-century Indo-Tibetan frescoes and stucco statues.',
+          title: "Visit Key Monastery respectfully",
+          body: "Ask which courtyards are open. Give worshippers space and follow photography restrictions."
         },
         {
-          title: 'Cross high passes to Chandratal Lake',
-          body: 'Journey over the 4,551-metre Kunzum Pass to reach the crescent-shaped blue waters of Chandratal, surrounded by bare scree peaks and alpine silence.',
+          title: "Compare Dhankar and Tabo",
+          body: "Allow separate visits for the cliffside settlement and the valley-floor monastery. Confirm road and heritage access ahead."
         },
         {
-          title: 'Send a postcard from Hikkim',
-          body: 'Walk through the high-altitude village of Hikkim (~4,400 m) and mail a handwritten letter from one of the world\'s highest post offices.',
+          title: "Look across Langza’s uplands",
+          body: "From public paths, observe the village, statue and open mountain slopes. Leave fossils and stones in place."
         },
         {
-          title: 'Search for marine fossils in Langza',
-          body: 'Stroll across the limestone terraces beneath Chau Chau Kang Nilda peak in Langza, where prehistoric Tethys Sea ammonite fossils lie embedded in the shale.',
-        },
+          title: "Explore Pin Valley when access permits",
+          body: "Check the road and any park rules before travelling toward Mudh. Stay on established roads and paths."
+        }
       ],
       nearby: [
         {
-          id: 'kaza',
-          blurb: 'The administrative heart of Spiti Valley, home to a bustling market, local bakeries, fuel pumps, and the starting point for high village loops.',
+          id: "kaza",
+          blurb: "The administrative heart of Spiti Valley, home to a bustling market, local bakeries, fuel pumps, and the starting point for high village loops."
         },
         {
-          id: 'tabo',
-          blurb: 'A quiet valley village centered on the ancient mud monastery founded in 996 CE, famous for its historic meditation caves.',
+          id: "tabo",
+          blurb: "A quiet valley village centered on the ancient mud monastery founded in 996 CE, famous for its historic meditation caves."
         },
         {
-          id: 'chandratal',
-          blurb: 'A spectacular crescent-shaped glacial lake at 4,300 metres along the Kunzum-Manali route, known for striking color changes throughout the day.',
-        },
+          id: "chandratal",
+          blurb: "A spectacular crescent-shaped glacial lake at 4,300 metres along the Kunzum-Manali route, known for striking color changes throughout the day."
+        }
       ],
       practicalGuide: {
-        houseboatAccess: 'Overland access is strictly mountain-road based. Enter via Shimla and Kinnaur for gradual altitude adjustment, or take the shorter, seasonal Manali-Kunzum highway during summer months.',
-        ferryRoutes: 'HRTC (Himachal Road Transport Corporation) runs regular mountain buses connecting Shimla, Reckong Peo, Kaza, and Manali during the summer window.',
-        acclimatisation: 'Pacing advisory: Spend at least 2 nights ascending through Kinnaur (Kalpa/Nako) before reaching Kaza (3,800 m) to ensure safe physiological acclimatisation to thin mountain air.',
+        houseboatAccess: "Overland access is strictly mountain-road based. Enter via Shimla and Kinnaur for gradual altitude adjustment, or take the shorter, seasonal Manali-Kunzum highway during summer months.",
+        ferryRoutes: "HRTC (Himachal Road Transport Corporation) runs regular mountain buses connecting Shimla, Reckong Peo, Kaza, and Manali during the summer window.",
+        acclimatisation: "Pacing advisory: Spend at least 2 nights ascending through Kinnaur (Kalpa/Nako) before reaching Kaza (3,800 m) to ensure safe physiological acclimatisation to thin mountain air."
       },
       stayAndEat: {
         stay: [
           {
-            title: 'Village homestays',
-            body: 'Traditional rammed-earth homes in villages like Kibber, Langza, and Demul, offering family hospitality, warm hearths, dry eco-toilets, and home-cooked meals.',
+            title: "Village homestays",
+            body: "Traditional rammed-earth homes in villages like Kibber, Langza, and Demul, offering family hospitality, warm hearths, dry eco-toilets, and home-cooked meals."
           },
           {
-            title: 'Guesthouses & small hotels',
-            body: 'Locally run guesthouses centered around Kaza and Tabo providing private rooms, hot water on solar setups, and easy access to local markets.',
+            title: "Guesthouses & small hotels",
+            body: "Locally run guesthouses centered around Kaza and Tabo providing private rooms, hot water on solar setups, and easy access to local markets."
           },
           {
-            title: 'Seasonal camps',
-            body: 'Eco-camps and tented sites operating around Chandratal and valley meadows from June to September, providing comfortable bedding amidst raw wilderness.',
-          },
+            title: "Seasonal camps",
+            body: "Eco-camps and tented sites operating around Chandratal and valley meadows from June to September, providing comfortable bedding amidst raw wilderness."
+          }
         ],
         eat: [
           {
-            title: 'Tsampa & Barley dishes',
-            body: 'Nutrient-rich roasted barley flour mixed with butter tea or warm milk into a dense porridge, forming the fundamental high-altitude mountain staple.',
+            title: "Tsampa & Barley dishes",
+            body: "Nutrient-rich roasted barley flour mixed with butter tea or warm milk into a dense porridge, forming the fundamental high-altitude mountain staple."
           },
           {
-            title: 'Thukpa & Thenthuk',
-            body: 'Steaming Tibetan noodle broths with seasonal vegetables or meat, spiced with garlic and ginger to warm travellers against cold Himalayan evenings.',
+            title: "Thukpa & Thenthuk",
+            body: "Steaming Tibetan noodle broths with seasonal vegetables or meat, spiced with garlic and ginger to warm travellers against cold Himalayan evenings."
           },
           {
-            title: 'Butter tea & Seabuckthorn',
-            body: 'Savory salted butter tea (po cha) for hydration, alongside tangy hot herbal tea brewed from wild seabuckthorn berries (chharma) rich in Vitamin C.',
-          },
-        ],
+            title: "Butter tea & Seabuckthorn",
+            body: "Savory salted butter tea (po cha) for hydration, alongside tangy hot herbal tea brewed from wild seabuckthorn berries (chharma) rich in Vitamin C."
+          }
+        ]
       },
       travellerNotes: [
         {
-          title: 'Responsible travel & waste rules',
-          body: 'Spiti is an ecologically fragile cold desert. Single-use plastic bottles should be strictly avoided; carry refillable flasks and pack out all non-biodegradable waste to major road junctions.',
+          title: "Responsible travel & waste rules",
+          body: "Spiti is an ecologically fragile cold desert. Single-use plastic bottles should be strictly avoided; carry refillable flasks and pack out all non-biodegradable waste to major road junctions."
         },
         {
-          title: 'Monastery & village etiquette',
-          body: 'Dress modestly, remove footwear before entering prayer halls, circumambulate stupas and mani walls clockwise, and always request permission before taking photos of monks or inside shrines.',
+          title: "Monastery & village etiquette",
+          body: "Dress modestly, remove footwear before entering prayer halls, circumambulate stupas and mani walls clockwise, and always request permission before taking photos of monks or inside shrines."
         },
         {
-          title: 'What to pack & seasonal care',
-          body: 'Bring thermal layers, windproof and fleece jackets, high-SPF sunscreen, UV-rated sunglasses, lip balm, broad-spectrum cold medication, and sturdy hiking shoes.',
-        },
-      ],
+          title: "What to pack & seasonal care",
+          body: "Bring thermal layers, windproof and fleece jackets, high-SPF sunscreen, UV-rated sunglasses, lip balm, broad-spectrum cold medication, and sturdy hiking shoes."
+        }
+      ]
     },
     practicalGuide: {
-      houseboatAccess: 'Overland access is strictly mountain-road based. Enter via Shimla and Kinnaur for gradual altitude adjustment, or take the shorter, seasonal Manali-Kunzum highway during summer months.',
-      ferryRoutes: 'HRTC (Himachal Road Transport Corporation) runs regular mountain buses connecting Shimla, Reckong Peo, Kaza, and Manali during the summer window.',
-      acclimatisation: 'Pacing advisory: Spend at least 2 nights ascending through Kinnaur (Kalpa/Nako) before reaching Kaza (3,800 m) to ensure safe physiological acclimatisation to thin mountain air.',
+      houseboatAccess: "Use Kaza as a service base and plan short day trips only after acclimatising. Seek current road and fuel information locally.",
+      ferryRoutes: "Confirm road status and permits for the full itinerary. Do not assume a through-route via Kunzum.",
+      acclimatisation: "Plan a gradual ascent with time to acclimatise. Above 3,000 metres, CDC recommends limiting sleeping altitude gain to 500 metres per day and adding a rest day per 1,000 metres gained. Do not ascend with altitude symptoms. Seek urgent medical help and descend if symptoms worsen."
     },
     stayAndEat: {
       stay: [
         {
-          title: 'Village homestays',
-          body: 'Traditional rammed-earth homes in villages like Kibber, Langza, and Demul, offering family hospitality, warm hearths, dry eco-toilets, and home-cooked meals.',
+          title: "Village homestays",
+          body: "Traditional rammed-earth homes in villages like Kibber, Langza, and Demul, offering family hospitality, warm hearths, dry eco-toilets, and home-cooked meals."
         },
         {
-          title: 'Guesthouses & small hotels',
-          body: 'Locally run guesthouses centered around Kaza and Tabo providing private rooms, hot water on solar setups, and easy access to local markets.',
+          title: "Guesthouses & small hotels",
+          body: "Locally run guesthouses centered around Kaza and Tabo providing private rooms, hot water on solar setups, and easy access to local markets."
         },
         {
-          title: 'Seasonal camps',
-          body: 'Eco-camps and tented sites operating around Chandratal and valley meadows from June to September, providing comfortable bedding amidst raw wilderness.',
-        },
+          title: "Seasonal camps",
+          body: "Eco-camps and tented sites operating around Chandratal and valley meadows from June to September, providing comfortable bedding amidst raw wilderness."
+        }
       ],
       eat: [
         {
-          title: 'Tsampa & Barley dishes',
-          body: 'Nutrient-rich roasted barley flour mixed with butter tea or warm milk into a dense porridge, forming the fundamental high-altitude mountain staple.',
+          title: "Tsampa & Barley dishes",
+          body: "Nutrient-rich roasted barley flour mixed with butter tea or warm milk into a dense porridge, forming the fundamental high-altitude mountain staple."
         },
         {
-          title: 'Thukpa & Thenthuk',
-          body: 'Steaming Tibetan noodle broths with seasonal vegetables or meat, spiced with garlic and ginger to warm travellers against cold Himalayan evenings.',
+          title: "Thukpa & Thenthuk",
+          body: "Steaming Tibetan noodle broths with seasonal vegetables or meat, spiced with garlic and ginger to warm travellers against cold Himalayan evenings."
         },
         {
-          title: 'Butter tea & Seabuckthorn',
-          body: 'Savory salted butter tea (po cha) for hydration, alongside tangy hot herbal tea brewed from wild seabuckthorn berries (chharma) rich in Vitamin C.',
-        },
-      ],
+          title: "Butter tea & Seabuckthorn",
+          body: "Savory salted butter tea (po cha) for hydration, alongside tangy hot herbal tea brewed from wild seabuckthorn berries (chharma) rich in Vitamin C."
+        }
+      ]
     },
     travellerNotes: [
       {
-        title: 'Responsible travel & waste rules',
-        body: 'Spiti is an ecologically fragile cold desert. Single-use plastic bottles should be strictly avoided; carry refillable flasks and pack out all non-biodegradable waste to major road junctions.',
+        title: "Allow time for acclimatisation",
+        body: "Plan a gradual ascent with time to acclimatise. Above 3,000 metres, CDC recommends limiting sleeping altitude gain to 500 metres per day and adding a rest day per 1,000 metres gained. Do not ascend with altitude symptoms. Seek urgent medical help and descend if symptoms worsen."
       },
       {
-        title: 'Monastery & village etiquette',
-        body: 'Dress modestly, remove footwear before entering prayer halls, circumambulate stupas and mani walls clockwise, and always request permission before taking photos of monks or inside shrines.',
+        title: "Follow monastery guidance",
+        body: "Ask before entering prayer halls or photographing interiors, and avoid interrupting worship."
       },
       {
-        title: 'What to pack & seasonal care',
-        body: 'Bring thermal layers, windproof and fleece jackets, high-SPF sunscreen, UV-rated sunglasses, lip balm, broad-spectrum cold medication, and sturdy hiking shoes.',
-      },
+        title: "Leave the landscape intact",
+        body: "Pack out waste. Avoid off-track driving and do not collect fossils or disturb wildlife."
+      }
     ],
-    nearby: ['kaza', 'tabo', 'chandratal'],
+    nearby: [
+      "kaza",
+      "tabo",
+      "chandratal"
+    ]
   },
   {
     id: 'netarhat',
@@ -3350,239 +3682,356 @@ destinations.push(
     nearby: ['neermahal', 'unakoti'],
   },
   {
-    id: 'rishikesh',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Rishikesh',
-    name: 'Rishikesh',
-    state: 'uttarakhand',
-    region: 'North',
-    treasures: ['places', 'nature', 'culture'],
-    treasureTags: ['places', 'nature', 'culture'],
-    moods: ['Spiritual', 'Mountains', 'Adventure'],
-    tagline: 'Where the Ganges leaves the mountains in prayer and emerald rapids.',
-    lastVerified: '2026-12-03',
+    id: "rishikesh",
+    status: "published",
+    tier: "standard",
+    title: "Rishikesh",
+    name: "Rishikesh",
+    state: "uttarakhand",
+    region: "North",
+    treasures: [
+      "places",
+      "nature",
+      "culture"
+    ],
+    treasureTags: [
+      "places",
+      "nature",
+      "culture"
+    ],
+    moods: [
+      "Spiritual",
+      "Mountains",
+      "Adventure"
+    ],
+    tagline: "Where the Ganges leaves the mountains in prayer and emerald rapids.",
+    lastVerified: "2026-12-21",
     quickFacts: {
-      idealDuration: '3 to 4 days',
-      bestSeason: 'September to May (winter nights are cold; peak comfort Sep–Nov & Feb–Apr)',
-      nearestAirport: 'Jolly Grant Airport (DED)',
-      nearestRailway: 'Haridwar Junction / Yog Nagari Rishikesh',
-      languages: ['Hindi', 'Garhwali', 'English'],
-      budget: { budget: '1200', mid: '2800', comfort: '6500' },
+      idealDuration: "3 to 4 days",
+      bestSeason: "Cooler dry months for walking; check river notices separately",
+      nearestAirport: "Jolly Grant Airport (DED)",
+      nearestRailway: "Haridwar Junction / Yog Nagari Rishikesh",
+      languages: [
+        "Hindi",
+        "Garhwali",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'September to May covers the main dry-weather travel season, with distinct windows by activity. Incredible India highlights September to November and February to April for comfortable spiritual travel and outdoor exploration; monthly temperatures warm from 5.3°C–27.2°C in December and 5.4°C–24.4°C in January to 12.0°C–36.4°C in March, before daytime highs climb sharply in April (17.4°C–42.8°C) and May (20.7°C–45.7°C). December and January offer clear, sunny days well suited to ashram stays, meditation, and evening Ganga Aarti, though early mornings and nights are cold. Uttarakhand Tourism recommends September to June for white-water rafting on the Ganga and advises avoiding the monsoon (July and August, when district rainfall peaks and rivers swell dangerously); heavy rain begins in June.',
-          months: [9, 10, 11, 12, 1, 2, 3, 4, 5],
+          summary: "Conditions differ for walking, ashram visits and river activities. Check river and weather notices before arranging rafting, especially around the monsoon.",
+          months: [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
         },
         sources: [
-          { label: 'Incredible India - Rishikesh', url: 'https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh' },
-          { label: 'Uttarakhand Tourism - Rishikesh', url: 'https://uttarakhandtourism.gov.in/destination/rishikesh' },
-          { label: 'Uttarakhand Tourism - River Rafting', url: 'https://uttarakhandtourism.gov.in/feel-thrill/river-rafting' },
-          { label: 'District Administration Dehradun - Climate', url: 'https://dehradun.nic.in/climate/' },
-          { label: 'District Administration Dehradun - Rishikesh', url: 'https://dehradun.nic.in/tourist-place/dehradun/' },
+          {
+            label: "Incredible India - Rishikesh",
+            url: "https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh"
+          },
+          {
+            label: "Uttarakhand Tourism - Rishikesh",
+            url: "https://uttarakhandtourism.gov.in/destination/rishikesh"
+          },
+          {
+            label: "Uttarakhand Tourism - River Rafting",
+            url: "https://uttarakhandtourism.gov.in/feel-thrill/river-rafting"
+          },
+          {
+            label: "District Administration Dehradun - Climate",
+            url: "https://dehradun.nic.in/climate/"
+          },
+          {
+            label: "District Administration Dehradun - Rishikesh",
+            url: "https://dehradun.nic.in/tourist-place/dehradun/"
+          }
         ],
-        lastVerified: '2026-12-03',
+        lastVerified: "2026-12-21"
       },
       nearestAirport: {
         value: {
-          name: 'Dehradun Jolly Grant Airport',
-          iata: 'DED',
-          city: 'Dehradun',
-          summary: 'Located at Jolly Grant, approximately 20 to 22 km northwest of Rishikesh (about 30 to 45 minutes by taxi or bus). Offers regular domestic flights connecting to New Delhi, Mumbai, Bengaluru, Ahmedabad, and Lucknow. Taxis and airport shuttle services are available at the terminal.',
+          name: "Dehradun Jolly Grant Airport",
+          iata: "DED",
+          city: "Dehradun",
+          summary: "Verify current flights with the airline and confirm onward ground transport before booking."
         },
         sources: [
-          { label: 'District Administration Dehradun - How to Reach', url: 'https://dehradun.nic.in/how-to-reach/' },
-          { label: 'District Administration Dehradun - Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
+          {
+            label: "District Administration Dehradun - How to Reach",
+            url: "https://dehradun.nic.in/how-to-reach/"
+          },
+          {
+            label: "District Administration Dehradun - Rishikesh",
+            url: "https://dehradun.nic.in/tourist-place/rishikesh/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-11-27"
       },
       nearestRailway: {
         value: {
-          station: 'Haridwar Junction (HW) / Yog Nagari Rishikesh (YNRK)',
-          summary: 'Yog Nagari Rishikesh (YNRK) and legacy Rishikesh station (RKSH) serve the town, while Haridwar Junction (HW, ~25 km away) is the primary broad-gauge railhead connecting express and superfast trains (including Shatabdi, Jan Shatabdi, and Vande Bharat) from Delhi, Mumbai, Kolkata, and Varanasi. Frequent buses and taxis connect Haridwar to Rishikesh in 40 minutes.',
+          station: "Haridwar Junction (HW) / Yog Nagari Rishikesh (YNRK)",
+          summary: "Check services to Yog Nagari Rishikesh or Haridwar for your travel date, and allow time for onward transport."
         },
         sources: [
-          { label: 'District Administration Dehradun - Tourist Place Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
-          { label: 'Incredible India - Rishikesh', url: 'https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh' },
+          {
+            label: "District Administration Dehradun - Tourist Place Rishikesh",
+            url: "https://dehradun.nic.in/tourist-place/rishikesh/"
+          },
+          {
+            label: "Incredible India - Rishikesh",
+            url: "https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-11-27"
       },
       roads: {
         value: {
-          summary: 'National Highway 58 (NH 58) and NH 7 connect Rishikesh directly to Haridwar (25 km), Dehradun (45 km), and New Delhi (~240 km, roughly 5 to 6 hours drive via the Meerut Expressway). State transport buses (UTC) and private coaches run round-the-clock from Delhi ISBT Kashmiri Gate into the Rishikesh bus depot.',
+          summary: "Check current road and bridge access before crossing between the markets, ghats and Swargashram. Historic photographs of Lakshman Jhula do not indicate current crossing access."
         },
         sources: [
-          { label: 'District Administration Dehradun - How to Reach', url: 'https://dehradun.nic.in/how-to-reach/' },
-          { label: 'District Administration Dehradun - Tourist Place Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
+          {
+            label: "Uttarakhand Tourism · Rishikesh",
+            url: "https://www.uttarakhandtourism.gov.in/destination/rishikesh"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-21"
       },
       permits: {
         value: {
-          summary: 'No general entry permits are required for Indian or foreign nationals visiting Rishikesh. Certain heritage sites like the Beatles Ashram (Chaurasi Kutia within Rajaji Tiger Reserve boundary) require ticketed entry at the gate; check the official forest or tourism site for current rules. River rafting operations require registration with certified operators adhering to Uttarakhand Tourism safety guidelines. In the municipal temple zones around the Ganges, alcohol and non-vegetarian food are strictly prohibited by law.',
+          summary: "Confirm current Chaurasi Kutia admission before visiting. Use a registered rafting operator and confirm current river restrictions and safety requirements before booking."
         },
         sources: [
-          { label: 'District Administration Dehradun - Tourist Place Rishikesh', url: 'https://dehradun.nic.in/tourist-place/rishikesh/' },
-          { label: 'Incredible India - Rishikesh', url: 'https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh' },
+          {
+            label: "Uttarakhand Tourism · Rishikesh",
+            url: "https://www.uttarakhandtourism.gov.in/destination/rishikesh"
+          },
+          {
+            label: "Uttarakhand Tourism · Commercial rafting rules",
+            url: "https://uttarakhandtourism.gov.in/assets/pdf/rafting_rules_in_english_7sept15-1.pdf"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-21"
       },
+      heritage: {
+        value: {
+          summary: "Uttarakhand Tourism identifies Bharat Mandir as an old Rishikesh shrine and Chaurasi Kutia as Maharishi Mahesh Yogi’s former ashram, where the Beatles stayed."
+        },
+        sources: [
+          {
+            label: "Uttarakhand Tourism · Rishikesh",
+            url: "https://www.uttarakhandtourism.gov.in/destination/rishikesh"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      culture: {
+        value: {
+          summary: "Triveni Ghat is a pilgrimage riverfront and Rishikesh is associated with ashrams and yoga practice. Follow each institution’s visitor and photography rules."
+        },
+        sources: [
+          {
+            label: "Uttarakhand Tourism · Rishikesh",
+            url: "https://www.uttarakhandtourism.gov.in/destination/rishikesh"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      ecology: {
+        value: {
+          summary: "The river remains central to both worship and rafting. Take rubbish away from the ghats and stay out of restricted water or riverbank areas."
+        },
+        sources: [
+          {
+            label: "Uttarakhand Tourism · Rishikesh",
+            url: "https://www.uttarakhandtourism.gov.in/destination/rishikesh"
+          },
+          {
+            label: "Uttarakhand Tourism · Commercial rafting rules",
+            url: "https://uttarakhandtourism.gov.in/assets/pdf/rafting_rules_in_english_7sept15-1.pdf"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      cuisine: {
+        value: {
+          summary: "Garhwali cooking includes kafuli, a leafy greens preparation, and mandua flatbread made with finger millet. Check local menus for availability."
+        },
+        sources: [
+          {
+            label: "Incredible India · Uttarakhand cuisine",
+            url: "https://www.incredibleindia.gov.in/en/uttarakhand"
+          },
+          {
+            label: "NITI Aayog · Uttarakhand culinary traditions",
+            url: "https://www.niti.gov.in/node/2250"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      }
     },
-    images: ['uttarakhand-rishikesh-ganges-and-the-shivalik-ranges-near-rishikesh-7317362'],
+    images: [
+      "uttarakhand-rishikesh-ganges-and-the-shivalik-ranges-near-rishikesh-7317362"
+    ],
     gallery: [
-      'uttarakhand-rishikesh-rishikesh-lakshman-jhula-by-kaustubh-nayyar-59761668',
-      'uttarakhand-rishikesh-aarti-at-triveni-ghat-rishikesh-85637077',
+      "uttarakhand-rishikesh-rishikesh-lakshman-jhula-by-kaustubh-nayyar-59761668",
+      "uttarakhand-rishikesh-aarti-at-triveni-ghat-rishikesh-85637077",
+      "uttarakhand-rishikesh-meditation-chambers-at-the-old-maharishi-mahesh-yogi-ashram-now-in-ruins-68492849",
+      "uttarakhand-rishikesh-ram-jhoola-rishikesh-uttrakhand-india-26629877"
     ],
     whyVisit: [
-      'Rishikesh is where the jade-green waters of the Ganges spill out from the steep Himalayan gorges into the gentle plains of northern India. The town carries a dual pulse: serene contemplation in century-old riverside ashrams where temple bells and chanting drift over the water at dusk, alongside the adrenaline of white-water rafts carving through foam rapids in upstream gorges. Across the iconic suspension bridges of Ram Jhula and Lakshman Jhula, the foothills rise sheer and green, dotted with temples, meditation caves, and cafes alive with travellers from across the globe. Come for the transcendent quiet of dawn meditation by the riverbanks, linger for the golden warmth of evening Ganga Aarti at Triveni Ghat, and discover a sanctuary where the physical mountain wilderness and spiritual devotion meet in effortless harmony.',
+      "The Ganga passes from mountain bends into the Shivalik foothills at Rishikesh. The river ties together working ghats, crossings, neighbourhoods and ashrams. At Triveni Ghat, the steps are places of worship and gathering as well as a way down to the water. Around Swargashram, a slower walk reveals a different rhythm from the markets across the river.",
+      "Bharat Mandir and Chaurasi Kutia offer two perspectives on the town’s religious history. One is an active shrine near the centre; the other is a former retreat in a wooded setting. Leave room for Garhwali food and the everyday life of the riverfront. Check which bridge approaches and river activities are operating before planning your route."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Attend the evening Ganga Aarti at Triveni Ghat',
-          body: 'Join hundreds of pilgrims and sadhus as dusk falls on the wide stone steps, listening to Vedic chants, rhythmic drums, and watching hundreds of leaf-boat oil lamps float into the dark river.',
+          title: "Spend time at Triveni Ghat",
+          body: "Observe the changed pace of the riverfront at dusk and make room for worshippers."
         },
         {
-          title: 'Experience yoga and meditation at an ashram',
-          body: 'Participate in early morning Hatha or Ashtanga yoga classes and pranayama sessions guided by seasoned teachers in historic ashrams like Parmarth Niketan or Sivananda.',
+          title: "Visit Bharat Mandir",
+          body: "Check visiting arrangements at this active shrine and follow posted guidance."
         },
         {
-          title: 'Explore the historic Beatles Ashram (Chaurasi Kutia)',
-          body: 'Walk through the overgrown stone meditation domes, murals, and forest trails of Maharishi Mahesh Yogi\'s 1968 sanctuary inside the forested boundary of Rajaji Tiger Reserve.',
+          title: "Explore Chaurasi Kutia",
+          body: "Confirm admission and keep to open paths among the former ashram buildings."
         },
         {
-          title: 'White-water rafting through the Ganges gorges',
-          body: 'Embark on an exhilarating river run from Shivpuri or Marine Drive down to Rishikesh, navigating classic Class III rapids like Roller Coaster and Golf Course.',
+          title: "Walk between neighbourhoods",
+          body: "Use an open public crossing and allow extra time if the most direct route is closed."
         },
         {
-          title: 'Sunrise hike to Kunjapuri Devi Temple',
-          body: 'Drive early to this hilltop temple at 1,645 metres above sea level to watch the morning sun illuminate the snow-capped Himalayan peaks of Banderpooch, Chaukhamba, and Swargarohini.',
-        },
+          title: "Consider a guided river outing",
+          body: "Use only registered operators when rafting is permitted and ask about equipment and suitability before booking."
+        }
       ],
       nearby: [
         {
-          id: 'haridwar',
-          blurb: 'Ancient pilgrimage city where the Ganges enters the plains, 25 km south, famous for Har Ki Pauri and majestic evening rituals.',
+          id: "haridwar",
+          blurb: "Ancient pilgrimage city where the Ganges enters the plains, 25 km south, famous for Har Ki Pauri and majestic evening rituals."
         },
         {
-          id: 'rajaji-national-park',
-          blurb: 'Sprawling Shivalik tiger and elephant reserve along the river foothills, bordering the southern reaches of Rishikesh.',
+          id: "rajaji-national-park",
+          blurb: "Sprawling Shivalik tiger and elephant reserve along the river foothills, bordering the southern reaches of Rishikesh."
         },
         {
-          id: 'shivpuri',
-          blurb: 'A scenic riverside village 16 km upstream, renowned as the primary launch pad for white-water rafting expeditions and beach camps.',
-        },
+          id: "shivpuri",
+          blurb: "A scenic riverside village 16 km upstream, renowned as the primary launch pad for white-water rafting expeditions and beach camps."
+        }
       ],
       practicalGuide: {
-        houseboatAccess: 'Shared auto-rickshaws (Vikrams), e-rickshaws, and walking bridges connect the town centre with Tapovan, Ram Jhula, and Swarg Ashram across the river.',
-        ferryRoutes: 'State transport buses and regular taxis link Rishikesh to Haridwar, Dehradun, and Char Dham routes; local motorboats ferry passengers across the Ganga near Ram Jhula.',
-        acclimatisation: 'Pacing advisory: Plan at least 3 to 4 days to balance ashram yoga sessions, river activities, temple visits, and a day trip into the lower Himalayan foothills.',
+        houseboatAccess: "Shared auto-rickshaws (Vikrams), e-rickshaws, and walking bridges connect the town centre with Tapovan, Ram Jhula, and Swarg Ashram across the river.",
+        ferryRoutes: "State transport buses and regular taxis link Rishikesh to Haridwar, Dehradun, and Char Dham routes; local motorboats ferry passengers across the Ganga near Ram Jhula.",
+        acclimatisation: "Pacing advisory: Plan at least 3 to 4 days to balance ashram yoga sessions, river activities, temple visits, and a day trip into the lower Himalayan foothills."
       },
       stayAndEat: {
         stay: [
           {
-            title: 'Ashrams & spiritual retreats',
-            body: 'Traditional monastic and residential ashrams such as Parmarth Niketan, Sivananda Ashram, and Geeta Bhawan offering peaceful rooms, daily yoga, guided meditation, and simple vegetarian meals along the riverbanks.',
+            title: "Ashrams & spiritual retreats",
+            body: "Traditional monastic and residential ashrams such as Parmarth Niketan, Sivananda Ashram, and Geeta Bhawan offering peaceful rooms, daily yoga, guided meditation, and simple vegetarian meals along the riverbanks."
           },
           {
-            title: 'Boutique yoga resorts & eco-lodges',
-            body: 'Wellness resorts and ayurvedic spas located in Tapovan and upper hills of Shivpuri, offering panoramic views of forested ridges, wellness therapies, and quiet reading terraces.',
+            title: "Boutique yoga resorts & eco-lodges",
+            body: "Wellness resorts and ayurvedic spas located in Tapovan and upper hills of Shivpuri, offering panoramic views of forested ridges, wellness therapies, and quiet reading terraces."
           },
           {
-            title: 'Backpacker hostels & riverside camps',
-            body: 'Lively riverside camps along the upper Ganges stretch (Shivpuri and Marine Drive) and modern traveler hostels in Tapovan with rooftop cafes overlooking the river valley.',
-          },
+            title: "Backpacker hostels & riverside camps",
+            body: "Lively riverside camps along the upper Ganges stretch (Shivpuri and Marine Drive) and modern traveler hostels in Tapovan with rooftop cafes overlooking the river valley."
+          }
         ],
         eat: [
           {
-            title: 'Satvik thalis & ashram bhojan',
-            body: 'Pure vegetarian meals cooked without onion or garlic, centering on seasonal vegetables, yellow dal, kheer, and fresh whole-wheat rotis prepared in traditional ashram kitchens.',
+            title: "Satvik thalis & ashram bhojan",
+            body: "Pure vegetarian meals cooked without onion or garlic, centering on seasonal vegetables, yellow dal, kheer, and fresh whole-wheat rotis prepared in traditional ashram kitchens."
           },
           {
-            title: 'Ayurvedic herbal teas & health cafes',
-            body: 'Organic cafes in Tapovan and Lakshman Jhula serving cold-pressed juices, kombucha, turmeric-ginger lattes, wholesome smoothie bowls, and gluten-free millet flatbreads.',
+            title: "Ayurvedic herbal teas & health cafes",
+            body: "Organic cafes in Tapovan and Lakshman Jhula serving cold-pressed juices, kombucha, turmeric-ginger lattes, wholesome smoothie bowls, and gluten-free millet flatbreads."
           },
           {
-            title: 'Garhwali mountain specialties',
-            body: 'Local Himalayan cuisine including Kafuli (creamy spiced spinach and fenugreek greens), Chainsu (roasted black gram dal curry), and hot Garhwali jhangora (barnyard millet) kheer.',
-          },
-        ],
+            title: "Garhwali mountain specialties",
+            body: "Local Himalayan cuisine including Kafuli (creamy spiced spinach and fenugreek greens), Chainsu (roasted black gram dal curry), and hot Garhwali jhangora (barnyard millet) kheer."
+          }
+        ]
       },
       travellerNotes: [
         {
-          title: 'Ganges current & river safety',
-          body: 'The Ganga in Rishikesh flows with powerful, deceptive Himalayan undercurrents and glacial temperatures. Never attempt to swim across or bathe unattended outside designated ghats with safety chains. For river rafting, only book through licensed operators providing certified lifejackets and helmets.',
+          title: "Ganges current & river safety",
+          body: "The Ganga in Rishikesh flows with powerful, deceptive Himalayan undercurrents and glacial temperatures. Never attempt to swim across or bathe unattended outside designated ghats with safety chains. For river rafting, only book through licensed operators providing certified lifejackets and helmets."
         },
         {
-          title: 'Holy town regulations & etiquette',
-          body: 'Rishikesh is a designated sacred spiritual center; the sale and consumption of alcohol, meat, and fish are strictly prohibited within town limits. Remove footwear before stepping onto bathing ghats or entering temples, dress modestly covering shoulders and knees, and avoid using soap or shampoo in the river.',
+          title: "Holy town regulations & etiquette",
+          body: "Rishikesh is a designated sacred spiritual center; the sale and consumption of alcohol, meat, and fish are strictly prohibited within town limits. Remove footwear before stepping onto bathing ghats or entering temples, dress modestly covering shoulders and knees, and avoid using soap or shampoo in the river."
         },
         {
-          title: 'Evening Ganga Aarti at Triveni Ghat & Parmarth',
-          body: 'Arrive at least 45 minutes before dusk to secure a place on the river steps for the evening prayers. Maintain silent reverence during the conch shell blowing and camphor lamp rituals.',
+          title: "Evening Ganga Aarti at Triveni Ghat & Parmarth",
+          body: "Arrive at least 45 minutes before dusk to secure a place on the river steps for the evening prayers. Maintain silent reverence during the conch shell blowing and camphor lamp rituals."
         },
         {
-          title: 'What to pack & seasonal layers',
-          body: 'Slip-on sandals for frequent temple visits, modest cotton clothing for yoga and ashram visits, warm layers for winter evenings (temperatures drop sharply after sunset), and refillable water bottles (single-use plastic is banned).',
-        },
-      ],
+          title: "What to pack & seasonal layers",
+          body: "Slip-on sandals for frequent temple visits, modest cotton clothing for yoga and ashram visits, warm layers for winter evenings (temperatures drop sharply after sunset), and refillable water bottles (single-use plastic is banned)."
+        }
+      ]
     },
     practicalGuide: {
-      houseboatAccess: 'Shared auto-rickshaws (Vikrams), e-rickshaws, and walking bridges connect the town centre with Tapovan, Ram Jhula, and Swarg Ashram across the river.',
-      ferryRoutes: 'State transport buses and regular taxis link Rishikesh to Haridwar, Dehradun, and Char Dham routes; local motorboats ferry passengers across the Ganga near Ram Jhula.',
-      acclimatisation: 'Pacing advisory: Plan at least 3 to 4 days to balance ashram yoga sessions, river activities, temple visits, and a day trip into the lower Himalayan foothills.',
+      houseboatAccess: "Confirm bridge access and consider an alternate crossing before booking on the opposite bank.",
+      ferryRoutes: "Check current rail and bus schedules directly with the operator. Keep enough time for onward transport from your arrival station.",
+      acclimatisation: "Separate a quiet ghat or temple walk from a river-sport day. Confirm registration, operating conditions and safety equipment with the operator."
     },
     stayAndEat: {
       stay: [
         {
-          title: 'Ashrams & spiritual retreats',
-          body: 'Traditional monastic and residential ashrams such as Parmarth Niketan, Sivananda Ashram, and Geeta Bhawan offering peaceful rooms, daily yoga, guided meditation, and simple vegetarian meals along the riverbanks.',
+          title: "Ashrams & spiritual retreats",
+          body: "Traditional monastic and residential ashrams such as Parmarth Niketan, Sivananda Ashram, and Geeta Bhawan offering peaceful rooms, daily yoga, guided meditation, and simple vegetarian meals along the riverbanks."
         },
         {
-          title: 'Boutique yoga resorts & eco-lodges',
-          body: 'Wellness resorts and ayurvedic spas located in Tapovan and upper hills of Shivpuri, offering panoramic views of forested ridges, wellness therapies, and quiet reading terraces.',
+          title: "Boutique yoga resorts & eco-lodges",
+          body: "Wellness resorts and ayurvedic spas located in Tapovan and upper hills of Shivpuri, offering panoramic views of forested ridges, wellness therapies, and quiet reading terraces."
         },
         {
-          title: 'Backpacker hostels & riverside camps',
-          body: 'Lively riverside camps along the upper Ganges stretch (Shivpuri and Marine Drive) and modern traveler hostels in Tapovan with rooftop cafes overlooking the river valley.',
-        },
+          title: "Backpacker hostels & riverside camps",
+          body: "Lively riverside camps along the upper Ganges stretch (Shivpuri and Marine Drive) and modern traveler hostels in Tapovan with rooftop cafes overlooking the river valley."
+        }
       ],
       eat: [
         {
-          title: 'Satvik thalis & ashram bhojan',
-          body: 'Pure vegetarian meals cooked without onion or garlic, centering on seasonal vegetables, yellow dal, kheer, and fresh whole-wheat rotis prepared in traditional ashram kitchens.',
+          title: "Garhwali cooking",
+          body: "Ask about seasonal vegetable dishes, kafuli and mandua roti. Local menus vary with the kitchen and time of year."
         },
         {
-          title: 'Ayurvedic herbal teas & health cafes',
-          body: 'Organic cafes in Tapovan and Lakshman Jhula serving cold-pressed juices, kombucha, turmeric-ginger lattes, wholesome smoothie bowls, and gluten-free millet flatbreads.',
-        },
-        {
-          title: 'Garhwali mountain specialties',
-          body: 'Local Himalayan cuisine including Kafuli (creamy spiced spinach and fenugreek greens), Chainsu (roasted black gram dal curry), and hot Garhwali jhangora (barnyard millet) kheer.',
-        },
-      ],
+          title: "Simple meals near the ghats",
+          body: "Choose a cooked meal suited to the day’s schedule and check dining arrangements separately if staying at an ashram."
+        }
+      ]
     },
     travellerNotes: [
       {
-        title: 'Ganges current & river safety',
-        body: 'The Ganga in Rishikesh flows with powerful, deceptive Himalayan undercurrents and glacial temperatures. Never attempt to swim across or bathe unattended outside designated ghats with safety chains. For river rafting, only book through licensed operators providing certified lifejackets and helmets.',
+        title: "Verify crossings on the day",
+        body: "Use open, designated crossings. The gallery shows Lakshman Jhula as a historic landmark. Check local crossing status."
       },
       {
-        title: 'Holy town regulations & etiquette',
-        body: 'Rishikesh is a designated sacred spiritual center; the sale and consumption of alcohol, meat, and fish are strictly prohibited within town limits. Remove footwear before stepping onto bathing ghats or entering temples, dress modestly covering shoulders and knees, and avoid using soap or shampoo in the river.',
+        title: "Give river rituals room",
+        body: "Keep stairs clear, keep your distance from ceremonies and obtain consent before photographing people."
       },
       {
-        title: 'Evening Ganga Aarti at Triveni Ghat & Parmarth',
-        body: 'Arrive at least 45 minutes before dusk to secure a place on the river steps for the evening prayers. Maintain silent reverence during the conch shell blowing and camphor lamp rituals.',
-      },
-      {
-        title: 'What to pack & seasonal layers',
-        body: 'Slip-on sandals for frequent temple visits, modest cotton clothing for yoga and ashram visits, warm layers for winter evenings (temperatures drop sharply after sunset), and refillable water bottles (single-use plastic is banned).',
-      },
+        title: "Keep the river clean",
+        body: "Carry waste away. Follow local closure notices and stay back from fast water."
+      }
     ],
-    nearby: ['haridwar', 'rajaji-national-park', 'shivpuri'],
+    nearby: [
+      "haridwar",
+      "rajaji-national-park",
+      "shivpuri"
+    ]
   },
   {
     id: 'darjeeling',
@@ -3918,105 +4367,256 @@ destinations.push(
     nearby: ['neil-island', 'port-blair'],
   },
   {
-    id: 'rock-garden',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Rock Garden',
-    name: 'Rock Garden, Chandigarh',
-    state: 'chandigarh',
-    region: 'North',
-    treasures: ['places', 'culture'],
-    treasureTags: ['places', 'culture'],
-    moods: ['Architecture', 'City'],
-    tagline: 'Labyrinthine mosaics of salvaged porcelain, stone, and Shivalik light.',
-    lastVerified: '2026-12-08',
+    id: "rock-garden",
+    status: "published",
+    tier: "standard",
+    title: "Rock Garden",
+    name: "Rock Garden, Chandigarh",
+    state: "chandigarh",
+    region: "North",
+    treasures: [
+      "places",
+      "culture"
+    ],
+    treasureTags: [
+      "places",
+      "culture"
+    ],
+    moods: [
+      "Architecture",
+      "City"
+    ],
+    tagline: "Labyrinthine mosaics of salvaged porcelain, stone, and Shivalik light.",
+    lastVerified: "2026-12-21",
     quickFacts: {
-      idealDuration: '1 to 2 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Shaheed Bhagat Singh International Airport (IXC)',
-      nearestRailway: 'Chandigarh Junction (CDG)',
-      languages: ['Hindi', 'Punjabi', 'English'],
-      budget: { budget: '1200', mid: '3000', comfort: '6800' },
+      idealDuration: "1 to 2 days",
+      bestSeason: "October to March",
+      nearestAirport: "Shaheed Bhagat Singh International Airport (IXC)",
+      nearestRailway: "Chandigarh Junction (CDG)",
+      languages: [
+        "Hindi",
+        "Punjabi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March brings crisp, sunny days (10°C to 24°C) suited to wandering the open-air courtyard mazes of Nek Chand’s Rock Garden and walking the Sukhna Lake promenade. February also hosts the annual Rose Festival. April to June exceeds 40°C.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "Cooler months are usually more comfortable for the open-air courts. Confirm opening, ticket availability and weather before visiting; individual sections can have different conditions.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+          {
+            label: "Chandigarh Administration - Tourism",
+            url: "https://chandigarhtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-21"
       },
       nearestAirport: {
         value: {
-          name: 'Shaheed Bhagat Singh International Airport',
-          iata: 'IXC',
-          city: 'Chandigarh',
-          summary: 'Located ~14 km south of Sector 1 (~25 to 35 minutes by taxi or CTU airport bus), with direct flights to New Delhi, Mumbai, Bengaluru, Hyderabad, and Leh.',
+          name: "Shaheed Bhagat Singh International Airport",
+          iata: "IXC",
+          city: "Chandigarh",
+          summary: "Verify current flights with the airline and confirm onward ground transport before booking."
         },
         sources: [
-          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+          {
+            label: "Chandigarh Administration - Tourism",
+            url: "https://chandigarhtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-08"
       },
       nearestRailway: {
         value: {
-          station: 'Chandigarh Junction (CDG)',
-          summary: 'Located ~8 km southeast of Sector 1 (~20 minutes by cab or auto), linked to New Delhi in ~3 to 3.5 hours via Shatabdi and Vande Bharat trains.',
+          station: "Chandigarh Junction (CDG)",
+          summary: "Located ~8 km southeast of Sector 1 (~20 minutes by cab or auto), linked to New Delhi in ~3 to 3.5 hours via Shatabdi and Vande Bharat trains."
         },
         sources: [
-          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+          {
+            label: "Chandigarh Administration - Tourism",
+            url: "https://chandigarhtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-08"
       },
       roads: {
         value: {
-          summary: 'Connected to New Delhi (~250 km) via NH 44 and NH 152, and serves as the main road gateway to Shimla and Himachal Pradesh. Wide grid-sector boulevards make taxis and bicycles easy locally.',
+          summary: "Connected to New Delhi (~250 km) via NH 44 and NH 152, and serves as the main road gateway to Shimla and Himachal Pradesh. Wide grid-sector boulevards make taxis and bicycles easy locally."
         },
         sources: [
-          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+          {
+            label: "Chandigarh Administration - Tourism",
+            url: "https://chandigarhtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-08"
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. Rock Garden (Sector 1) issues a nominal entry ticket at the gate; guided tours of the neighbouring UNESCO-listed Capitol Complex require free visitor registration at the Sector 1 Tourist Information Centre.',
+          summary: "Check Chandigarh Tourism’s official booking for Rock Garden admission. The Capitol Complex is a separate visit; consult the official booking service for availability and access requirements."
         },
         sources: [
-          { label: 'Chandigarh Administration - Tourism', url: 'https://chandigarhtourism.gov.in/' },
+          {
+            label: "Chandigarh Tourism · Official ticketing",
+            url: "https://chandigarhtourism.gov.in/eticketing"
+          },
+          {
+            label: "Chandigarh Tourism · City itineraries",
+            url: "https://chandigarhtourism.gov.in/itineraries"
+          },
+          {
+            label: "Chandigarh Tourism · Rock Garden hours",
+            url: "https://www.chandigarhtourism.gov.in/rock-garden"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-21"
       },
+      heritage: {
+        value: {
+          summary: "Nek Chand began the Rock Garden in 1957. Its linked courts contain sculptures and surfaces made with salvaged materials."
+        },
+        sources: [
+          {
+            label: "Incredible India · Nek Chand Rock Garden",
+            url: "https://www.incredibleindia.gov.in/en/chandigarh/chandigarh/rock-garden"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      culture: {
+        value: {
+          summary: "Chandigarh Tourism groups the Rock Garden, Sukhna Lake and the UNESCO-listed Capitol Complex in its city itinerary."
+        },
+        sources: [
+          {
+            label: "Chandigarh Tourism · City itineraries",
+            url: "https://chandigarhtourism.gov.in/itineraries"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      ecology: {
+        value: {
+          summary: "Sukhna Lake is a reservoir at the Shivalik foothills near the garden. Treat the shore as a shared habitat and follow posted lake rules."
+        },
+        sources: [
+          {
+            label: "Chandigarh Tourism · Sukhna Lake",
+            url: "https://chandigarhtourism.gov.in/itineraries"
+          },
+          {
+            label: "Incredible India · Nek Chand Rock Garden",
+            url: "https://www.incredibleindia.gov.in/en/chandigarh/chandigarh/rock-garden"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      cuisine: {
+        value: {
+          summary: "Chandigarh’s food options include Punjabi dishes such as stuffed kulcha with chole. Sector 17 can be paired with a Sector 1 visit rather than relying on food inside the garden."
+        },
+        sources: [
+          {
+            label: "Incredible India · Chandigarh food",
+            url: "https://www.incredibleindia.gov.in/en/chandigarh/chandigarh/a-gastronomic-journey-through-must-try-local"
+          },
+          {
+            label: "Chandigarh Tourism · City itineraries",
+            url: "https://chandigarhtourism.gov.in/itineraries"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      }
     },
-    images: ['chandigarh-rock-garden-chandigarh-rock-garden-4-50686064'],
+    images: [
+      "chandigarh-rock-garden-a-bridge-embellished-with-broken-ceramic-tiles-44223568502-87674220"
+    ],
     gallery: [
-      'chandigarh-rock-garden-rock-garden-chandigarh-40-52611084',
-      'chandigarh-rock-garden-sukhna-lake-chandigarh-evening-98017247',
+      "chandigarh-rock-garden-rock-garden-chandigarh-40-52611084",
+      "chandigarh-rock-garden-sukhna-lake-chandigarh-evening-98017247",
+      "chandigarh-rock-garden-01-statues-at-rock-garden-chandigarh-25338584",
+      "chandigarh-rock-garden-waterfall-at-rock-garden-49399174"
     ],
     whyVisit: [
-      'Begun secretly in a wooded gorge in 1957 by road inspector Nek Chand, Chandigarh’s Rock Garden transforms 40 acres of salvaged bangles, broken ceramics, electrical insulators, and river boulders into a surreal amphitheatre of waterfalls, archways, and thousands of mosaic figures. Paired with sunrise walks at nearby Sukhna Lake and Le Corbusier’s monumental concrete Capitol Complex, it reveals the whimsical counterpoint inside India’s best-known modernist city.',
+      "Near Sukhna Lake, Nek Chand’s Rock Garden condenses the city into an unfamiliar scale. Narrow passages give way to open courts; fragments of ceramic, stone and salvaged material become surfaces, figures and walls. Look first at how the recycled pieces are joined, then at how each opening changes the height and view of the next court.",
+      "The garden can anchor a wider visit to Sector 1. Sukhna Lake opens the horizon after the tight courts, while the Capitol Complex offers another approach to arranging concrete and public space. The garden’s steps and small passages also affect how it can be visited, so ask about current access and choose a route that suits your group."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Wander all three phases of Nek Chand’s Rock Garden', body: 'Duck through low stone arches into sunken courtyards filled with terracotta dancers, waterfalls, and mosaic walls.' },
-        { title: 'Morning walk at Sukhna Lake', body: 'Stroll the 3 km Shivalik-backed promenade or rent a rowboat across the calm reservoir.' },
-        { title: 'Tour Le Corbusier’s Capitol Complex', body: 'Register in Sector 1 to see the Open Hand Monument, High Court, and Secretariat.' },
+        {
+          title: "Trace the garden’s sequence of courts",
+          body: "Pause where narrow thresholds open into wider courtyards and notice changes in material and scale."
+        },
+        {
+          title: "Look closely at the mosaic",
+          body: "Look for ceramic fragments and reused objects from the path without touching the surfaces."
+        },
+        {
+          title: "Compare the garden with Sukhna Lake",
+          body: "Use the lake promenade for a broader view of the foothills after the enclosed courts."
+        },
+        {
+          title: "Arrange a separate Capitol Complex visit",
+          body: "Use the official entry instructions for the complex; a Rock Garden ticket does not cover it."
+        }
       ],
       nearby: [
-        { id: 'sukhna-lake', blurb: 'Tree-lined Shivalik reservoir walking distance east of the Rock Garden.' },
-        { id: 'pinjore-gardens', blurb: '17th-century terraced Mughal gardens (Yadavindra Gardens) 20 km northeast toward Kalka.' },
+        {
+          id: "sukhna-lake",
+          blurb: "Tree-lined Shivalik reservoir walking distance east of the Rock Garden."
+        },
+        {
+          id: "pinjore-gardens",
+          blurb: "17th-century terraced Mughal gardens (Yadavindra Gardens) 20 km northeast toward Kalka."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Sector 17 & Sector 10/35 stays', body: 'Stay near green northern sectors for quick morning access to Rock Garden and Sukhna Lake.' }],
-        eat: [{ title: 'Punjabi tandoori classics & Sector 17 cafés', body: 'Enjoy butter chicken, chole bhature, and lassi across Sector 17, Sector 26, and Sector 35.' }],
+        stay: [
+          {
+            title: "Central Chandigarh",
+            body: "Choose a sector with the transport and accessibility you need, then arrange a separate trip to Sector 1."
+          }
+        ],
+        eat: [
+          {
+            title: "Punjabi lunch in the city",
+            body: "Look for stuffed kulcha and chole or a simpler meal in a market sector. Check opening before relying on a specific stop."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Visit early for light and quiet courtyards', body: 'Arriving near the 9:00 AM opening lets you photograph the mosaic alcoves before midday crowds.' },
+        {
+          title: "Protect the artwork",
+          body: "Leave mosaic fragments and figures untouched, and keep narrow exits clear."
+        },
+        {
+          title: "Ask about access",
+          body: "The experience includes changes in level. Confirm the route and support available for visitors with limited mobility."
+        },
+        {
+          title: "Keep the lake edge clean",
+          body: "Use designated paths, and follow the lakeside notices on boating and wildlife."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Ask Chandigarh Tourism about steps, narrow passages and current accessible routes before booking.",
+        ferryRoutes: "Chandigarh Tourism publishes separate seasonal opening hours. Confirm the opening day and ticket availability on its site before visiting.",
+        acclimatisation: "Allow a break between the garden and the lake, especially in warm weather."
+      }
     },
-    nearby: ['sukhna-lake', 'pinjore-gardens'],
+    nearby: [
+      "sukhna-lake",
+      "pinjore-gardens"
+    ]
   },
   {
     id: 'diu',
@@ -4223,117 +4823,293 @@ destinations.push(
     nearby: ['humayuns-tomb', 'qutb-minar'],
   },
   {
-    id: 'srinagar',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Srinagar',
-    name: 'Srinagar',
-    state: 'jammu-and-kashmir',
-    region: 'North',
-    treasures: ['places', 'nature', 'culture'],
-    treasureTags: ['places', 'nature', 'culture'],
-    moods: ['Lakes', 'Mountains', 'Heritage'],
-    tagline: 'Willow-fringed lakes, wooden shikaras, and terraced Mughal gardens.',
-    lastVerified: '2026-12-08',
+    id: "srinagar",
+    status: "published",
+    tier: "standard",
+    title: "Srinagar",
+    name: "Srinagar",
+    state: "jammu-and-kashmir",
+    region: "North",
+    treasures: [
+      "places",
+      "nature",
+      "culture"
+    ],
+    treasureTags: [
+      "places",
+      "nature",
+      "culture"
+    ],
+    moods: [
+      "Lakes",
+      "Mountains",
+      "Heritage"
+    ],
+    tagline: "Willow-fringed lakes, wooden shikaras, and terraced Mughal gardens.",
+    lastVerified: "2026-12-21",
     quickFacts: {
-      idealDuration: '3 to 4 days',
-      bestSeason: 'April to October (autumn Chinars Sep–Nov)',
-      nearestAirport: 'Sheikh ul-Alam International Airport (SXR)',
-      nearestRailway: 'Srinagar / Banihal (BAHL)',
-      languages: ['Kashmiri', 'Urdu', 'Hindi', 'English'],
-      budget: { budget: '1600', mid: '3800', comfort: '8500' },
+      idealDuration: "3 to 4 days",
+      bestSeason: "April to October (autumn Chinars Sep–Nov)",
+      nearestAirport: "Sheikh ul-Alam International Airport (SXR)",
+      nearestRailway: "Srinagar railway station",
+      languages: [
+        "Kashmiri",
+        "Urdu",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'April to October spans lush spring blossoms (tulip blooms in late March–April), pleasant 15°C to 28°C summer houseboat weather (May–August), and amber Chinar foliage in autumn (September–November). December to February brings sub-zero nights and winter snow.',
-          months: [4, 5, 6, 7, 8, 9, 10],
+          summary: "Spring flowers and autumn chinar colour offer distinct views of the city. Winter can bring snow and transport disruptions. The seasonal description does not override government travel advice.",
+          months: [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
         },
         sources: [
-          { label: 'Jammu & Kashmir Tourism', url: 'https://jktourism.jk.gov.in/' },
-          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+          {
+            label: "Jammu & Kashmir Tourism",
+            url: "https://jktourism.jk.gov.in/"
+          },
+          {
+            label: "Srinagar District Administration",
+            url: "https://srinagar.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-21"
       },
       nearestAirport: {
         value: {
-          name: 'Sheikh ul-Alam International Airport',
-          iata: 'SXR',
-          city: 'Srinagar',
-          summary: 'Located ~12 to 15 km southwest of Dal Lake (~30 to 40 minutes by taxi), with high-frequency direct flights to New Delhi, Mumbai, Jammu, and Bengaluru.',
+          name: "Sheikh ul-Alam International Airport",
+          iata: "SXR",
+          city: "Srinagar",
+          summary: "Verify current flights with the airline and confirm onward ground transport before booking."
         },
         sources: [
-          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+          {
+            label: "Srinagar District Administration",
+            url: "https://srinagar.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-08"
       },
       nearestRailway: {
         value: {
-          station: 'Srinagar (SINA) / Banihal (BAHL)',
-          summary: 'Srinagar station links the Kashmir Valley line via Banihal and the Pir Panjal tunnel; confirm current through-rail connectivity from Jammu Tawi (JAT) / Katra (SVDK) before booking.',
+          station: "Srinagar railway station",
+          summary: "The district describes the rail corridor via Katra, Banihal and Qazigund to Srinagar. Check live train bookings and applicable government travel advice."
         },
         sources: [
-          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+          {
+            label: "Srinagar district · How to reach",
+            url: "https://srinagar.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-21"
       },
       roads: {
         value: {
-          summary: 'Connected to Jammu via NH 44 through the Banihal/Qazigund tunnel (~250 km, 6 to 8 hours weather permitting) and east toward Leh via Zoji La (May–October).',
+          summary: "NH 44 is the Jammu approach. Check current highway traffic orders and security advisories before any road journey. A seasonal pattern does not establish whether an individual route is open."
         },
         sources: [
-          { label: 'Jammu & Kashmir Tourism', url: 'https://jktourism.jk.gov.in/' },
+          {
+            label: "Jammu & Kashmir Tourism",
+            url: "https://jktourism.jk.gov.in/"
+          },
+          {
+            label: "UK FCDO · India regional risks",
+            url: "https://www.gov.uk/foreign-travel-advice/india/regional-risks"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-21"
       },
       permits: {
         value: {
-          summary: 'No special travel permits are required for Indian or international visitors to stay in Srinagar or tour Dal Lake and the Mughal Gardens. Standard ticketed entry applies at Mughal gardens and Pari Mahal.',
+          summary: "Travel advice checked 21 December 2026. The UK, Canada and Australia advise against travel to Srinagar or the wider Jammu and Kashmir area. Follow the advice for your nationality and check current local orders before considering travel."
         },
         sources: [
-          { label: 'Jammu & Kashmir Tourism', url: 'https://jktourism.jk.gov.in/' },
+          {
+            label: "UK FCDO · India regional risks",
+            url: "https://www.gov.uk/foreign-travel-advice/india/regional-risks"
+          },
+          {
+            label: "Government of Canada · India travel advice",
+            url: "https://travel.gc.ca/destinations/india"
+          },
+          {
+            label: "Australian Government · India travel advice",
+            url: "https://www.smartraveller.gov.au/destinations/asia/india"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-21"
       },
       altitude: {
         value: {
-          base: { label: 'Srinagar / Dal Lake', elevation: '1,585 m' },
-          highPoint: { label: 'Pari Mahal / Zabarwan foothills', elevation: '1,700 m' },
-          advice: 'Srinagar sits comfortably at 1,585 m (5,200 ft), requiring no special acclimatisation, though day trips to Gulmarg (2,650 m) or Sonamarg (2,800 m) bring crisp mountain air and rapid weather shifts.',
+          base: {
+            label: "Srinagar / Dal Lake",
+            elevation: "1,585 m"
+          },
+          highPoint: {
+            label: "Pari Mahal / Zabarwan foothills",
+            elevation: "1,700 m"
+          },
+          advice: "Srinagar sits comfortably at 1,585 m (5,200 ft), requiring no special acclimatisation, though day trips to Gulmarg (2,650 m) or Sonamarg (2,800 m) bring crisp mountain air and rapid weather shifts."
         },
         sources: [
-          { label: 'Srinagar District Administration', url: 'https://srinagar.nic.in/' },
+          {
+            label: "Srinagar District Administration",
+            url: "https://srinagar.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-08"
       },
+      heritage: {
+        value: {
+          summary: "Mughal-period Nishat and Shalimar are terraced gardens on the Dal lakeshore. Old Srinagar’s Jamia Masjid is noted for its timber architecture, and Hazratbal is a lakeside shrine."
+        },
+        sources: [
+          {
+            label: "Srinagar district · Dal Lake",
+            url: "https://srinagar.nic.in/tourist-place/dal-lake/"
+          },
+          {
+            label: "Incredible India · Srinagar",
+            url: "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/srinagar"
+          },
+          {
+            label: "Srinagar district · Dargah Hazratbal",
+            url: "https://srinagar.nic.in/media-gallery/"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      culture: {
+        value: {
+          summary: "Srinagar’s markets and workshops sell Kashmiri handicrafts including pashmina. Ask sellers about fibre and provenance when buying textiles."
+        },
+        sources: [
+          {
+            label: "Incredible India · Srinagar",
+            url: "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/srinagar"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      ecology: {
+        value: {
+          summary: "Dal Lake contains floating gardens and supports boat-based livelihoods. Keep litter and wastewater out of the lake and use landing points approved locally."
+        },
+        sources: [
+          {
+            label: "Srinagar district · Dal Lake",
+            url: "https://srinagar.nic.in/tourist-place/dal-lake/"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      },
+      cuisine: {
+        value: {
+          summary: "Kashmiri wazwan is a multi-course culinary tradition; restaurants may offer individual dishes rather than the complete ceremonial meal."
+        },
+        sources: [
+          {
+            label: "Incredible India · Srinagar",
+            url: "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/srinagar"
+          }
+        ],
+        lastVerified: "2026-12-21"
+      }
     },
-    images: ['jammu-and-kashmir-srinagar-empty-shikara-on-dal-lake-srinagar-india-2013-08-23-flickr-9967093983-40012517'],
+    images: [
+      "jammu-and-kashmir-srinagar-empty-shikara-on-dal-lake-srinagar-india-2013-08-23-flickr-9967093983-40012517"
+    ],
     gallery: [
-      'jammu-and-kashmir-srinagar-india-srinagar-023-nishat-bagh-mughal-gardens-8846653',
-      'jammu-and-kashmir-srinagar-shalimar-bagh-srinagar-49471089',
+      "jammu-and-kashmir-srinagar-india-srinagar-023-nishat-bagh-mughal-gardens-8846653",
+      "jammu-and-kashmir-srinagar-shalimar-bagh-srinagar-49471089",
+      "jammu-and-kashmir-srinagar-hazratbal-shrine-4652248",
+      "jammu-and-kashmir-srinagar-zero-bridge-in-srinagar-on-river-jhelum-145675114"
     ],
     whyVisit: [
-      'Cradled along the Jhelum River and mirror-still Dal and Nigeen lakes at 1,585 metres, Srinagar is a city of waterborne markets, cedar-carved houseboats, and terraced Mughal gardens framing the Zabarwan hills. Glide past dawn lotus beds in a wooden shikara, trace chinar-shaded terraces at Shalimar and Nishat Bagh, and warm up over saffron kahwa in the old city.',
+      "Dal Lake places water at the centre of Srinagar’s everyday geography. Shikaras sit low on the water beside houseboats and planted plots. From the eastern shore, the formal terraces of Nishat and Shalimar frame the lake against the Zabarwan hills. These Mughal gardens and the working lake reveal different histories of how the city has shaped its waterside.",
+      "The old city extends the story inland. Jamia Masjid anchors streets of workshops and markets where textile, wood and paper crafts remain visible in everyday trade. Approach shrines as places of worship, ask before photographing artisans, and treat the valley’s landscape and food as parts of a living city. Check official security advice before making any travel plans."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Dawn shikara ride on Dal & Nigeen lakes', body: 'Drift past floating vegetable gardens, willow channels, and cedar houseboat verandas at first light.' },
-        { title: 'Stroll Nishat Bagh, Shalimar Bagh & Pari Mahal', body: 'Walk terraced Mughal fountains and stone pavilions overlooking the lake below Zabarwan ridge.' },
-        { title: 'Explore Old City shrines & Jhelum bridges', body: 'Visit the carved deodar-pillar Jama Masjid and Shah-e-Hamdan shrine along historic wooden bazaars.' },
+        {
+          title: "Read the lake from the shore",
+          body: "Compare a public lakeside view with the stepped garden terraces. Check current entry, opening and access information before setting out."
+        },
+        {
+          title: "Compare Nishat and Shalimar",
+          body: "Notice how terraces, channels and chinar shade organise the garden walk. Let the grounds’ open sections determine your route."
+        },
+        {
+          title: "Take in old-city architecture",
+          body: "At Jamia Masjid, look for the timber structure and courtyard from areas open to visitors. Observe local guidance around worship."
+        },
+        {
+          title: "Learn how pashmina is made",
+          body: "Where invited, ask a cooperative or workshop about preparation, weaving and fibre verification. Obtain consent before taking photographs."
+        },
+        {
+          title: "Look for the lakeside setting of Hazratbal",
+          body: "The white dome and minaret are landmarks near Dal Lake. Observe the site’s current visitor instructions and give worshippers space."
+        }
       ],
       nearby: [
-        { id: 'gulmarg', blurb: 'High alpine meadow and gondola ridge at 2,650 m, ~50 km west.' },
-        { id: 'pahalgam', blurb: 'Lidder river valley and pine trails at 2,740 m, ~90 km southeast.' },
+        {
+          id: "gulmarg",
+          blurb: "High alpine meadow and gondola ridge at 2,650 m, ~50 km west."
+        },
+        {
+          id: "pahalgam",
+          blurb: "Lidder river valley and pine trails at 2,740 m, ~90 km southeast."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Nigeen Lake houseboats & Boulevard hotels', body: 'Nigeen offers quieter cedar houseboats, while Boulevard Road keeps gardens and cafés close.' }],
-        eat: [{ title: 'Kashmiri wazwan, nadru & noon chai', body: 'Sample lotus-stem yakhni, rogan josh, bakerkhani flatbreads, and almond-studded kahwa.' }],
+        stay: [
+          {
+            title: "Lakeshore or city stays",
+            body: "Compare road access with boat-dependent accommodation. Confirm transfers, heating in cold weather and wastewater arrangements before booking."
+          }
+        ],
+        eat: [
+          {
+            title: "Kashmiri kitchen",
+            body: "Ask which dishes are prepared that day. A single dish such as rogan josh should not be presented as the full wazwan meal."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Use official J&K Tourism shikara rate cards', body: 'Confirm posted hourly rates at Dal Lake ghats before boarding and check NH 44 advisories in winter.' },
+        {
+          title: "Follow current government travel advice",
+          body: "Travel advice checked 21 December 2026. The UK, Canada and Australia advise against travel to Srinagar or the wider Jammu and Kashmir area. Follow the advice for your nationality and check current local orders before considering travel."
+        },
+        {
+          title: "Respect prayer and work",
+          body: "Keep passageways clear, ask permission for photographs and favour transparent sourcing when buying craft."
+        },
+        {
+          title: "Protect the lake",
+          body: "Carry out litter and ask operators how they handle wastewater."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Confirm the landing point, step-free access and boat arrangements with your accommodation. Avoid boats operating against posted notices.",
+        ferryRoutes: "Check official traffic and government security advice before committing to road, rail or onward valley travel.",
+        acclimatisation: "Allow flexibility for weather and local closures. Confirm venue admission and accessibility individually."
+      }
     },
-    nearby: ['gulmarg', 'pahalgam'],
+    nearby: [
+      "gulmarg",
+      "pahalgam"
+    ]
   },
   {
     id: 'agatti-island',

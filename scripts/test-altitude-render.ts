@@ -92,6 +92,6 @@ assert.ok(
   'Rishikesh must not render altitude blocks'
 );
 assert.deepEqual(rishikesh.facts?.bestSeason?.value.months, [9, 10, 11, 12, 1, 2, 3, 4, 5]);
-assert.ok(rishikeshHtml.includes('September to May covers the main dry-weather travel season'));
+assert.ok(rishikeshHtml.includes('Check river and weather notices before arranging rafting'));
 
 console.log('Altitude rendering tests passed: ladakh, spiti-valley, tawang, custom-generic, alleppey, rishikesh.');

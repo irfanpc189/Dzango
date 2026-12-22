@@ -149,21 +149,21 @@
 .atlas-marker:hover span, .atlas-marker:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
 .atlas-marker[aria-current] i { background: var(--saffron); box-shadow: 0 0 0 2px var(--ivory); }
 
-/* Keep the southern pins at their projected coordinates. The label may sit
-   away from its pin so nearby places remain independently selectable. */
-.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry']) {
+/* Keep clustered southern and northern pins at their projected coordinates.
+   Labels may sit away from their pin so nearby places stay independently selectable. */
+.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry'], [data-atlas-select='srinagar'], [data-atlas-select='spiti-valley'], [data-atlas-select='rishikesh'], [data-atlas-select='amritsar'], [data-atlas-select='rock-garden'], [data-atlas-select='ladakh']) {
   transform: none;
   margin: -22px 0 0 -16px;
   width: 44px;
   pointer-events: none;
   z-index: auto;
 }
-.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry']) i {
+.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry'], [data-atlas-select='srinagar'], [data-atlas-select='spiti-valley'], [data-atlas-select='rishikesh'], [data-atlas-select='amritsar'], [data-atlas-select='rock-garden'], [data-atlas-select='ladakh']) i {
   position: relative;
   z-index: 2;
   pointer-events: auto;
 }
-.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry']) span {
+.atlas-marker:is([data-atlas-select='hampi'], [data-atlas-select='madurai'], [data-atlas-select='araku-valley'], [data-atlas-select='hyderabad'], [data-atlas-select='puducherry'], [data-atlas-select='srinagar'], [data-atlas-select='spiti-valley'], [data-atlas-select='rishikesh'], [data-atlas-select='amritsar'], [data-atlas-select='rock-garden'], [data-atlas-select='ladakh']) span {
   position: absolute;
   left: calc(28px + var(--pin-label-x, 0px));
   top: calc(50% + var(--pin-label-y, 0px));
@@ -175,6 +175,12 @@
 .atlas-marker[data-atlas-select='araku-valley'] { --pin-label-y: -16px; }
 .atlas-marker[data-atlas-select='puducherry'] { --pin-label-y: -10px; }
 .atlas-marker[data-atlas-select='madurai'] { --pin-label-y: 28px; }
+.atlas-marker[data-atlas-select='ladakh'] { --pin-label-x: 2px; --pin-label-y: -16px; }
+.atlas-marker[data-atlas-select='srinagar'] { --pin-label-x: -94px; --pin-label-y: -10px; }
+.atlas-marker[data-atlas-select='spiti-valley'] { --pin-label-x: 4px; --pin-label-y: -2px; }
+.atlas-marker[data-atlas-select='amritsar'] { --pin-label-x: -94px; --pin-label-y: 2px; }
+.atlas-marker[data-atlas-select='rock-garden'] { --pin-label-x: -116px; --pin-label-y: 22px; }
+.atlas-marker[data-atlas-select='rishikesh'] { --pin-label-x: 4px; --pin-label-y: 16px; }
 
 .atlas-cover-credit {
   position: absolute;
@@ -309,12 +315,32 @@
   .living-atlas:has(#map-hyderabad-places:target) #record-hyderabad-places,
   .living-atlas:has(#map-hyderabad-nature:target) #record-hyderabad-nature,
   .living-atlas:has(#map-puducherry-places:target) #record-puducherry-places,
-  .living-atlas:has(#map-puducherry-nature:target) #record-puducherry-nature { display: block; }
+  .living-atlas:has(#map-puducherry-nature:target) #record-puducherry-nature,
+  .living-atlas:has(#map-srinagar-places:target) #record-srinagar-places,
+  .living-atlas:has(#map-srinagar-nature:target) #record-srinagar-nature,
+  .living-atlas:has(#map-spiti-valley-places:target) #record-spiti-valley-places,
+  .living-atlas:has(#map-spiti-valley-nature:target) #record-spiti-valley-nature,
+  .living-atlas:has(#map-rishikesh-places:target) #record-rishikesh-places,
+  .living-atlas:has(#map-rishikesh-nature:target) #record-rishikesh-nature,
+  .living-atlas:has(#map-amritsar-places:target) #record-amritsar-places,
+  .living-atlas:has(#map-amritsar-nature:target) #record-amritsar-nature,
+  .living-atlas:has(#map-rock-garden-places:target) #record-rock-garden-places,
+  .living-atlas:has(#map-rock-garden-nature:target) #record-rock-garden-nature { display: block; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-places { display: none; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-nature { display: block; }
   .living-atlas:has(:target[data-atlas-site='ladakh']) .atlas-marker[data-atlas-select='ladakh'] i,
   .living-atlas:has(:target[data-atlas-site='cherrapunji']) .atlas-marker[data-atlas-select='cherrapunji'] i,
-  .living-atlas:has(:target[data-atlas-site='alleppey']) .atlas-marker[data-atlas-select='alleppey'] i {
+  .living-atlas:has(:target[data-atlas-site='alleppey']) .atlas-marker[data-atlas-select='alleppey'] i,
+  .living-atlas:has(:target[data-atlas-site='hampi']) .atlas-marker[data-atlas-select='hampi'] i,
+  .living-atlas:has(:target[data-atlas-site='madurai']) .atlas-marker[data-atlas-select='madurai'] i,
+  .living-atlas:has(:target[data-atlas-site='araku-valley']) .atlas-marker[data-atlas-select='araku-valley'] i,
+  .living-atlas:has(:target[data-atlas-site='hyderabad']) .atlas-marker[data-atlas-select='hyderabad'] i,
+  .living-atlas:has(:target[data-atlas-site='puducherry']) .atlas-marker[data-atlas-select='puducherry'] i,
+  .living-atlas:has(:target[data-atlas-site='srinagar']) .atlas-marker[data-atlas-select='srinagar'] i,
+  .living-atlas:has(:target[data-atlas-site='spiti-valley']) .atlas-marker[data-atlas-select='spiti-valley'] i,
+  .living-atlas:has(:target[data-atlas-site='rishikesh']) .atlas-marker[data-atlas-select='rishikesh'] i,
+  .living-atlas:has(:target[data-atlas-site='amritsar']) .atlas-marker[data-atlas-select='amritsar'] i,
+  .living-atlas:has(:target[data-atlas-site='rock-garden']) .atlas-marker[data-atlas-select='rock-garden'] i {
     background: var(--saffron);
     box-shadow: 0 0 0 2px var(--ivory);
   }

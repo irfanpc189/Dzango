@@ -15,6 +15,10 @@ const IMAGE_FOCAL_POSITIONS: Record<string, string> = {
   '/destination/tamil-nadu/madurai-nayakkar-mahal-madurai-79962764.jpg': '50% 44%',
   // Balance Rue Dumas colonial compound arch and street canopy in hero crops.
   '/destination/puducherry/puducherry-dumas-street-5966193.jpg': '50% 48%',
+  // Keep Harmandir Sahib domes and Ramgarhia Bunga watchtowers framed above Amrit Sarovar reflection.
+  '/destination/punjab/amritsar-golden-temple-amritsar-india-123532267.jpg': '50% 42%',
+  // Center the ceramic-mosaic bridge span and piers over dark canal water in 2.05:1 hero crops.
+  '/destination/chandigarh/rock-garden-a-bridge-embellished-with-broken-ceramic-tiles-44223568502-87674220.jpg': '50% 42%',
 };
 
 export function getImageFocalPosition(src: string): string | undefined {

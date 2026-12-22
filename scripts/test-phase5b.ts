@@ -7,11 +7,11 @@ import sitemap from '../app/sitemap';
 // 1. Publishing isolation & baseline data integrity
 const published = getPublishedDestinations();
 assert.equal(destinations.length, 36, 'Expected 36 total destinations');
-assert.equal(published.length, 8, 'Expected 8 published destinations');
+assert.equal(published.length, 13, 'Expected 13 published destinations');
 assert.deepEqual(
   published.map((d) => d.id).sort(),
-  ['alleppey', 'araku-valley', 'cherrapunji', 'hampi', 'hyderabad', 'ladakh', 'madurai', 'puducherry'],
-  'Published destination IDs must match the approved batch and references',
+  ['alleppey', 'amritsar', 'araku-valley', 'cherrapunji', 'hampi', 'hyderabad', 'ladakh', 'madurai', 'puducherry', 'rishikesh', 'rock-garden', 'spiti-valley', 'srinagar'],
+  'Published destination IDs must match the approved batches and references',
 );
 
 // 2. Credits production visibility parity (only published destination assets exposed)
@@ -30,7 +30,7 @@ for (const [id, img] of visibleInProdCredits) {
 // 3. Sitemap isolation (no draft destination routes)
 const sitemapEntries = sitemap();
 const urls = sitemapEntries.map((entry) => entry.url);
-assert.equal(urls.length, 4 + 8 + 36, 'Sitemap should contain 4 core + 8 published + 36 state routes');
+assert.equal(urls.length, 4 + 13 + 36, 'Sitemap should contain 4 core + 13 published + 36 state routes');
 for (const d of destinations) {
   if (d.status === 'draft') {
     assert.ok(

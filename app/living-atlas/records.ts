@@ -100,6 +100,41 @@ const definitions: SiteDefinition[] = [
       nature: { title: 'Green space at Matrimandir', note: 'Planting frames the open grounds around Matrimandir at nearby Auroville.', image: 'puducherry-matrimandir-auroville-03-113888664' },
     },
   },
+  {
+    id: 'srinagar', locator: 'Dal Lake · Jammu & Kashmir', coordinates: [74.80, 34.08],
+    observations: {
+      places: { title: 'Hazratbal Shrine on Dal Lake', note: 'The white dome and minaret sit near the shoreline against the Zabarwan slopes.', image: 'jammu-and-kashmir-srinagar-hazratbal-shrine-4652248' },
+      nature: { title: 'Water terraces at Shalimar Bagh', note: 'Chinar shade and stepped marble cascades shape the Mughal garden’s microclimate.', image: 'jammu-and-kashmir-srinagar-shalimar-bagh-srinagar-49471089' },
+    },
+  },
+  {
+    id: 'spiti-valley', shortTitle: 'Spiti', locator: 'Kaza · Himachal Pradesh', coordinates: [78.07, 32.22],
+    observations: {
+      places: { title: 'Key Monastery above the river', note: 'Whitewashed monastic tiers step down a steep rocky spur above the valley floor.', image: 'himachal-pradesh-spiti-valley-key-monastery-spiti-valley-may-2016-49377169' },
+      nature: { title: 'Pasture near Mudh in Pin Valley', note: 'Horses graze high-altitude stony meadow framed by cold-desert scree slopes.', image: 'himachal-pradesh-spiti-valley-horses-in-a-field-in-mudh-himachal-pradesh-india-82677912' },
+    },
+  },
+  {
+    id: 'rishikesh', locator: 'Shivalik Foothills · Uttarakhand', coordinates: [78.27, 30.09],
+    observations: {
+      places: { title: 'Chaurasi Kutia domes', note: 'Curved river-cobble meditation chambers sit tucked among foothill forest trees.', image: 'uttarakhand-rishikesh-meditation-chambers-at-the-old-maharishi-mahesh-yogi-ashram-now-in-ruins-68492849' },
+      nature: { title: 'Where the Ganga meets the hills', note: 'Emerald water emerges past wooded Shivalik slopes on the approach to the plains.', image: 'uttarakhand-rishikesh-ganges-and-the-shivalik-ranges-near-rishikesh-7317362' },
+    },
+  },
+  {
+    id: 'amritsar', locator: 'Majha Plain · Punjab', coordinates: [74.87, 31.63],
+    observations: {
+      places: { title: 'Town Hall & Partition Museum', note: 'Historic brick arcades house oral testimony and objects recording 1947.', image: 'punjab-amritsar-amritsar-s-town-hall-now-houses-the-partition-museum-171011232' },
+      nature: { title: 'The Amrit Sarovar at night', note: 'Still water doubles the illuminated shrine precinct across the surrounding pool.', image: 'punjab-amritsar-photograph-of-the-golden-temple-at-night-amritsar-punjab-india-april-202-170975730' },
+    },
+  },
+  {
+    id: 'rock-garden', locator: 'Sector 1 · Chandigarh', coordinates: [76.81, 30.75],
+    observations: {
+      places: { title: 'Ceramic mosaic bridge', note: 'Salvaged broken porcelain shards dress the footbridge and columns above the canal.', image: 'chandigarh-rock-garden-a-bridge-embellished-with-broken-ceramic-tiles-44223568502-87674220' },
+      nature: { title: 'Dusk across Sukhna Lake', note: 'Calm reservoir water mirrors the sky and lower Shivalik ridge beside Sector 1.', image: 'chandigarh-rock-garden-sukhna-lake-chandigarh-evening-98017247' },
+    },
+  },
 ];
 
 const published = new Map(getPublishedDestinations().map((destination) => [destination.id, destination]));

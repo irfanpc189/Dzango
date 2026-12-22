@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const recordId = (site: string, lens: Lens) => `record-${site}-${lens}`;
 const mapId = (site: string, lens: Lens) => `map-${site}-${lens}`;
 const lensLabels = { places: 'Places', nature: 'Nature' };
-const number = (index: number) => `0${index + 1}`;
+const number = (index: number) => String(index + 1).padStart(2, '0');
 
 function MapField({ lens, arrival = false }: { lens: Lens; arrival?: boolean }) {
   return (
