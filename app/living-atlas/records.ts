@@ -247,6 +247,55 @@ const definitions: SiteDefinition[] = [
       nature: { title: 'Turquoise flats at Anthan Beach', note: 'Pale coral sand borders calm shallow water across the slender eight-kilometre atoll.', image: 'lakshadweep-agatti-island-anthan-beach-in-agatti-130102807' },
     },
   },
+  {
+    id: 'tawang', locator: 'Monpa Ridge · Arunachal Pradesh', coordinates: [91.87, 27.59],
+    observations: {
+      places: { title: 'Galden Namgyal Lhatse above the valley', note: 'Whitewashed monastic walls crown the eastern Himalayan spur above Tawang.', image: 'arunachal-pradesh-tawang-tawang-monastery-tibetan-buddhist-38093219' },
+      nature: { title: 'Glacial stillness at Sangetsar Tso', note: 'Submerged conifers rise through snow-fed alpine water beneath granite crags.', image: 'arunachal-pradesh-tawang-sangestar-tso-tawang-arunachal-pradesh-india-171055849' },
+    },
+  },
+  {
+    id: 'kaziranga', locator: 'Brahmaputra Plains · Assam', coordinates: [93.36, 26.58],
+    observations: {
+      places: { title: 'One-horned rhino in open grass', note: 'Alluvial floodplain meadows sustain the world’s largest breeding population.', image: 'assam-kaziranga-indian-one-horned-rhinoceros-in-kaziranga-national-park-180312561' },
+      nature: { title: 'Swamp deer inside emerald beels', note: 'Seasonal wetlands feed dense elephant grass and aquatic habitat across Kaziranga.', image: 'assam-kaziranga-kaziranga-national-park-swamp-deer-169240229' },
+    },
+  },
+  {
+    id: 'gangtok', locator: 'Eastern Himalaya · Sikkim', coordinates: [88.61, 27.33],
+    observations: {
+      places: { title: 'Courtyard galleries at Rumtek', note: 'Carved timber pillars and red-white masonry anchor the historic Karma Kagyu seat.', image: 'sikkim-gangtok-rumtek-monastery-05-77581213' },
+      nature: { title: 'High mirror of Tsomgo Lake', note: 'Steep ridges cradle sacred glacial water high above Gangtok along the eastern frontier.', image: 'sikkim-gangtok-tsomgo-lake-alias-tsongmo-lake-or-changgu-lake-in-east-sikkim-02-148880563' },
+    },
+  },
+  {
+    id: 'loktak-lake', shortTitle: 'Loktak', locator: 'Moirang Valley · Manipur', coordinates: [93.81, 24.53],
+    observations: {
+      places: { title: 'Still hills around Moirang', note: 'Open freshwater plains stretch calmly across southern Manipur beneath wooded ridges.', image: 'manipur-loktak-lake-loktak-lake-manipur-01-104414504' },
+      nature: { title: 'Lily pads across calm shallows', note: 'Floating organic biomass supports fisheries and rare Ramsar wetland life.', image: 'manipur-loktak-lake-loktak-lake-manipur-07-104414527' },
+    },
+  },
+  {
+    id: 'aizawl', locator: 'Lushai Hills · Mizoram', coordinates: [92.72, 23.73],
+    observations: {
+      places: { title: 'Chaltlang ridge over the valley', note: 'Steep hillside houses step neatly down the narrow crest above the Tlawng gorge.', image: 'mizoram-aizawl-chaltlang-veng-view-aizawl-city-mizoram-panoramio-57271075' },
+      nature: { title: 'Wind-swept crest at Reiek Tlang', note: 'Grassy sandstone bluffs drop west across layered blue ridges in Mizoram.', image: 'mizoram-aizawl-reiek-31019826' },
+    },
+  },
+  {
+    id: 'kohima', locator: 'Angami Hills · Nagaland', coordinates: [94.11, 25.67],
+    observations: {
+      places: { title: 'Terraced stone of Garrison Hill', note: 'Quiet lawns preserve the 1944 wartime memorial overlooking the Kohima ridge.', image: 'nagaland-kohima-kohima-war-cemetery-34-142911937' },
+      nature: { title: 'Rolling ridges of Dzukou Valley', note: 'Dwarf-bamboo meadows fold softly along the high Nagaland–Manipur watershed.', image: 'nagaland-kohima-breathtaking-beauty-of-dzukou-valley-in-manipur-nagaland-border-edit-167262514' },
+    },
+  },
+  {
+    id: 'agartala', locator: 'Manikya Plains · Tripura', coordinates: [91.29, 23.83],
+    observations: {
+      places: { title: 'White domes of Ujjayanta Palace', note: 'Formal reflecting gardens frame the Manikya royal palace housing Tripura’s museum.', image: 'tripura-agartala-right-facade-of-ujjayanta-palace-agartala-tripura-06-169021971' },
+      nature: { title: 'Rudrasagar water around Neermahal', note: 'Red-and-cream pavilions float calmly across the wide Tripura wetland basin.', image: 'tripura-agartala-neer-mahal-the-water-palace-of-tripura-06-177638413' },
+    },
+  },
 ];
 
 const published = new Map(getPublishedDestinations().map((destination) => [destination.id, destination]));

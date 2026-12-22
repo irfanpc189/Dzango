@@ -201,6 +201,8 @@
 .atlas-marker[data-atlas-select='rock-garden'] i { transform: translateY(-2px); }
 .atlas-marker[data-atlas-select='kurukshetra'] i { transform: translateY(2px); }
 .atlas-marker[data-atlas-select='old-delhi'] i { transform: translateY(3px); }
+.atlas-marker[data-atlas-select='gangtok'] i { transform: translate(3px, -3px); }
+.atlas-marker[data-atlas-select='darjeeling'] i { transform: translate(-3px, 3px); }
 
 .atlas-cover-credit {
   position: absolute;
@@ -377,7 +379,21 @@
   .living-atlas:has(#map-havelock-island-places:target) #record-havelock-island-places,
   .living-atlas:has(#map-havelock-island-nature:target) #record-havelock-island-nature,
   .living-atlas:has(#map-agatti-island-places:target) #record-agatti-island-places,
-  .living-atlas:has(#map-agatti-island-nature:target) #record-agatti-island-nature { display: block; }
+  .living-atlas:has(#map-agatti-island-nature:target) #record-agatti-island-nature,
+  .living-atlas:has(#map-tawang-places:target) #record-tawang-places,
+  .living-atlas:has(#map-tawang-nature:target) #record-tawang-nature,
+  .living-atlas:has(#map-kaziranga-places:target) #record-kaziranga-places,
+  .living-atlas:has(#map-kaziranga-nature:target) #record-kaziranga-nature,
+  .living-atlas:has(#map-gangtok-places:target) #record-gangtok-places,
+  .living-atlas:has(#map-gangtok-nature:target) #record-gangtok-nature,
+  .living-atlas:has(#map-loktak-lake-places:target) #record-loktak-lake-places,
+  .living-atlas:has(#map-loktak-lake-nature:target) #record-loktak-lake-nature,
+  .living-atlas:has(#map-aizawl-places:target) #record-aizawl-places,
+  .living-atlas:has(#map-aizawl-nature:target) #record-aizawl-nature,
+  .living-atlas:has(#map-kohima-places:target) #record-kohima-places,
+  .living-atlas:has(#map-kohima-nature:target) #record-kohima-nature,
+  .living-atlas:has(#map-agartala-places:target) #record-agartala-places,
+  .living-atlas:has(#map-agartala-nature:target) #record-agartala-nature { display: block; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-places { display: none; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-nature { display: block; }
   .living-atlas:has(:target[data-atlas-site='ladakh']) .atlas-marker[data-atlas-select='ladakh'] i,
@@ -408,7 +424,14 @@
   .living-atlas:has(:target[data-atlas-site='darjeeling']) .atlas-marker[data-atlas-select='darjeeling'] i,
   .living-atlas:has(:target[data-atlas-site='netarhat']) .atlas-marker[data-atlas-select='netarhat'] i,
   .living-atlas:has(:target[data-atlas-site='havelock-island']) .atlas-marker[data-atlas-select='havelock-island'] i,
-  .living-atlas:has(:target[data-atlas-site='agatti-island']) .atlas-marker[data-atlas-select='agatti-island'] i {
+  .living-atlas:has(:target[data-atlas-site='agatti-island']) .atlas-marker[data-atlas-select='agatti-island'] i,
+  .living-atlas:has(:target[data-atlas-site='tawang']) .atlas-marker[data-atlas-select='tawang'] i,
+  .living-atlas:has(:target[data-atlas-site='kaziranga']) .atlas-marker[data-atlas-select='kaziranga'] i,
+  .living-atlas:has(:target[data-atlas-site='gangtok']) .atlas-marker[data-atlas-select='gangtok'] i,
+  .living-atlas:has(:target[data-atlas-site='loktak-lake']) .atlas-marker[data-atlas-select='loktak-lake'] i,
+  .living-atlas:has(:target[data-atlas-site='aizawl']) .atlas-marker[data-atlas-select='aizawl'] i,
+  .living-atlas:has(:target[data-atlas-site='kohima']) .atlas-marker[data-atlas-select='kohima'] i,
+  .living-atlas:has(:target[data-atlas-site='agartala']) .atlas-marker[data-atlas-select='agartala'] i {
     background: var(--saffron);
     box-shadow: 0 0 0 2px var(--ivory);
   }

@@ -1555,359 +1555,529 @@ destinations.push(
     nearby: ['borra-caves', 'katiki-waterfalls', 'ananthagiri-hills'],
   },
   {
-    id: 'tawang',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Tawang',
-    name: 'Tawang',
-    state: 'arunachal-pradesh',
-    region: 'Northeast',
-    treasures: ['places', 'culture', 'nature'],
-    treasureTags: ['places', 'culture', 'nature'],
-    moods: ['Mountains', 'Offbeat'],
-    tagline: 'High Himalayan monasteries and glacial lakes on the edge of the clouds.',
-    lastVerified: '2026-11-27',
+    id: "tawang",
+    status: "published",
+    tier: "standard",
+    title: "Tawang",
+    name: "Tawang",
+    state: "arunachal-pradesh",
+    region: "Northeast",
+    treasures: [
+      "places",
+      "culture",
+      "nature"
+    ],
+    treasureTags: [
+      "places",
+      "culture",
+      "nature"
+    ],
+    moods: [
+      "Mountains",
+      "Monasteries",
+      "Offbeat"
+    ],
+    tagline: "High Himalayan monasteries and glacial lakes above the rhododendron cloudline.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '5 to 7 days',
-      bestSeason: 'March to May & September to November',
-      nearestAirport: 'Guwahati (GAU) / Tezpur (TEZ)',
-      nearestRailway: 'Guwahati (GHY) / Rangapara North',
-      languages: ['Monpa', 'Hindi', 'English'],
-      budget: { budget: '1500', mid: '3500', comfort: '7500' },
+      idealDuration: "5 to 7 days",
+      bestSeason: "March to May & September to November",
+      nearestAirport: "Guwahati (GAU) / Tezpur (TEZ)",
+      nearestRailway: "Rangapara North (RPAN) / Guwahati (GHY)",
+      languages: [
+        "Monpa",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'March to May (spring) and September to November (autumn) are the ideal travel seasons. Spring brings mild daytime temperatures (10°C to 18°C), melting mountain snows, and blooming rhododendron forests. Autumn offers crisp mountain air, deep blue Himalayan skies, and the clearest views of snow peaks and glacial valleys. December to February brings freezing sub-zero temperatures (dropping below -10°C), heavy snowfall, and frozen lakes, while July and August bring heavy monsoon rains and frequent landslides along mountain roads.',
-          months: [3, 4, 5, 9, 10, 11],
+          summary: "March to May (spring rhododendrons, mild days) and September to November (crisp autumn clarity) offer the most reliable mountain access. December to February brings heavy snowfall and sub-zero temperatures; June to August brings intense monsoon rain and slope slips along NH 13.",
+          months: [
+            3,
+            4,
+            5,
+            9,
+            10,
+            11
+          ]
         },
         sources: [
-          { label: 'Tawang District Administration - Tourism', url: 'https://tawang.nic.in/' },
-          { label: 'Arunachal Pradesh Tourism - Tawang', url: 'https://arunachaltourism.com/destination/tawang/' },
+          {
+            label: "Tawang District Administration",
+            url: "https://tawang.nic.in/"
+          },
+          {
+            label: "Arunachal Pradesh Tourism · Tawang",
+            url: "https://arunachaltourism.com/destination/tawang/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Lokpriya Gopinath Bordoloi International Airport',
-          iata: 'GAU',
-          city: 'Guwahati',
-          summary: 'Located approximately 480 km southeast in Guwahati, Assam, serving as the primary commercial flight hub with direct connections across India. Tezpur Airport (Salonibari, TEZ, ~330 km) operates limited regional flights. Weather-permitting helicopter passenger flights operate on select weekdays connecting Guwahati and Naharlagun to the Tawang helipad.',
+          name: "Lokpriya Gopinath Bordoloi International Airport",
+          iata: "GAU",
+          city: "Guwahati",
+          summary: "Primary gateway (~480 km southeast) with nationwide flights; Tezpur (TEZ, ~330 km) serves limited regional routes. Weather-permitting passenger helicopters operate select days to Tawang."
         },
         sources: [
-          { label: 'Tawang District Administration - How to Reach', url: 'https://tawang.nic.in/how-to-reach/' },
-          { label: 'Arunachal Pradesh Tourism - Accessibility', url: 'https://arunachaltourism.com/' },
+          {
+            label: "Tawang District · How to Reach",
+            url: "https://tawang.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Guwahati Railway Station (GHY) / Rangapara North Junction (RPAN)',
-          summary: 'Rangapara North Junction near Tezpur (~310 km) and Bhalukpong (~285 km) are the closest regional stations. Guwahati Junction (GHY, ~450 km) is the principal broad-gauge railhead offering regular express trains to all major Indian metropolitan cities.',
+          station: "Rangapara North Junction (RPAN) / Guwahati (GHY)",
+          summary: "Rangapara North (~310 km) and Bhalukpong (~285 km) are the closest railheads; Guwahati Junction (GHY, ~450 km) provides broad-gauge trunk connections across India."
         },
         sources: [
-          { label: 'Tawang District Administration - How to Reach', url: 'https://tawang.nic.in/how-to-reach/' },
+          {
+            label: "Tawang District · How to Reach",
+            url: "https://tawang.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Accessible via the classic Bhalukpong–Bomdila–Dirang–Jang route along NH 13 / Trans-Arunachal Highway from Guwahati or Tezpur (about 14 to 16 hours of driving time). The strategic Sela Tunnel provides all-weather vehicular transit beneath the 4,170 m (13,700 ft) Sela Pass. An overnight acclimatisation halt at Dirang or Bomdila is strongly recommended.',
+          summary: "Approached along NH 13 via Bhalukpong, Bomdila, Dirang, and Jang (14–16 hours driving from Guwahati). The Sela Tunnel eases all-weather transit beneath the 4,170 m Sela Pass; check BRO and district advisories during heavy snow or monsoon."
         },
         sources: [
-          { label: 'Tawang District Administration - How to Reach', url: 'https://tawang.nic.in/how-to-reach/' },
-          { label: 'Arunachal Pradesh Tourism - Circuits', url: 'https://arunachaltourism.com/' },
+          {
+            label: "Tawang District · How to Reach",
+            url: "https://tawang.nic.in/how-to-reach/"
+          },
+          {
+            label: "Incredible India · Tawang",
+            url: "https://www.incredibleindia.gov.in/en/arunachal-pradesh/tawang"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'An Inner Line Permit (ILP) is mandatory for all Indian citizens visiting Arunachal Pradesh, obtainable online via the official portal or at state facilitation centres. Foreign nationals require a Protected Area Permit (PAP) or Restricted Area Permit (RAP), issued through the Ministry of Home Affairs or accredited tour operators for groups. Visiting Bum La Pass and Sangetsar (Madhuri) Lake requires additional local civilian and military clearances obtained in Tawang.',
+          summary: "All Indian citizens from outside Arunachal Pradesh require an Inner Line Permit (ILP), issued online via arunachalilp.com or state facilitation desks. Foreign nationals require a Protected Area Permit (PAP). Bum La Pass and Sangetsar Lake demand additional local permits arranged in Tawang."
         },
         sources: [
-          { label: 'Tawang District Administration - Permits', url: 'https://tawang.nic.in/' },
-          { label: 'Arunachal Pradesh Tourism - Permits', url: 'https://arunachaltourism.com/' },
+          {
+            label: "Tawang District Administration",
+            url: "https://tawang.nic.in/"
+          },
+          {
+            label: "Arunachal Pradesh Tourism",
+            url: "https://arunachaltourism.com/destination/tawang/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       altitude: {
         value: {
-          base: { label: 'Tawang base elevation', elevation: '3,048 m' },
-          highPoint: { label: 'Sela Pass', elevation: '4,170 m' },
-          advice: 'Tawang town sits at roughly 3,048 metres (10,000 ft), while Sela Pass rises to 4,170 metres and Bum La Pass reaches 4,633 metres. Break your road journey with an overnight halt at Dirang (1,560 m) or Bomdila (2,200 m) to prevent acute mountain sickness (AMS), stay well hydrated, and avoid heavy physical exertion on arrival.',
+          base: {
+            label: "Tawang base elevation",
+            elevation: "3,048 m"
+          },
+          highPoint: {
+            label: "Sela Pass",
+            elevation: "4,170 m"
+          },
+          advice: "Tawang sits near 3,048 m, Sela Pass rises to 4,170 m, and Bum La reaches 4,633 m. Break the climb with an overnight stay in Dirang or Bomdila, hydrate well, and monitor symptoms of acute mountain sickness."
         },
         sources: [
-          { label: 'Tawang District Administration - Tourism', url: 'https://tawang.nic.in/' },
+          {
+            label: "Tawang District Administration",
+            url: "https://tawang.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Founded in 1680–81 by Merak Lama Lodre Gyatso, Galden Namgyal Lhatse (Tawang Monastery) is India’s largest Buddhist monastery, housing centuries-old Tibetan scriptures, murals, and a monumental gilded Shakyamuni statue."
+        },
+        sources: [
+          {
+            label: "Tawang District Administration",
+            url: "https://tawang.nic.in/"
+          },
+          {
+            label: "Incredible India · Tawang",
+            url: "https://www.incredibleindia.gov.in/en/arunachal-pradesh/tawang"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Monpa heritage shapes valley life through Losar celebrations, wooden mask dances (cham), traditional handmade paper (shugu), and butter-lamp rituals across hillside gompas and Urgelling Monastery."
+        },
+        sources: [
+          {
+            label: "Arunachal Pradesh Tourism · Tawang",
+            url: "https://arunachaltourism.com/destination/tawang/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "High-altitude Monpa kitchens serve finger-millet zan porridge, hand-pulled thukpa noodle broths, fermented yak-milk chhurpi stews, momos, and salted butter tea (suja)."
+        },
+        sources: [
+          {
+            label: "Arunachal Pradesh Tourism · Tawang",
+            url: "https://arunachaltourism.com/destination/tawang/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['arunachal-pradesh-tawang-tawang-monastery-tibetan-buddhist-38093219'],
+    images: [
+      "arunachal-pradesh-tawang-tawang-monastery-tibetan-buddhist-38093219"
+    ],
     gallery: [
-      'arunachal-pradesh-tawang-sangestar-tso-tawang-arunachal-pradesh-india-171055849',
-      'arunachal-pradesh-tawang-buddhist-statue-inside-tawang-monastery-arunachal-pradesh-india-200390508',
+      "arunachal-pradesh-tawang-sangestar-tso-tawang-arunachal-pradesh-india-171055849",
+      "arunachal-pradesh-tawang-buddhist-statue-inside-tawang-monastery-arunachal-pradesh-india-200390508",
+      "arunachal-pradesh-tawang-landscape-as-seen-sela-pass-tawang-dist-arunachal-pradesh-142884524",
+      "arunachal-pradesh-tawang-nuranang-waterfall-49714368"
     ],
     whyVisit: [
-      'Perched at 3,048 metres in the eastern Himalayas, Tawang is a dramatic mountain redoubt where Tibetan Buddhist spirituality blends into untamed alpine grandeur. Crowned by the massive 17th-century Tawang Monastery—the largest in India—the valley reveals whitewashed chortens fluttering with prayer flags, glacial lakes reflecting rugged granite crests, and gentle Monpa hamlets terraced with barley. Reaching Tawang through the high-altitude Sela Pass is an unforgettable journey across mist, snow, and rhododendron-covered valleys.',
+      "Perched above 3,000 metres in the eastern Himalayas, Tawang feels shaped equally by Tibetan Buddhist devotion and deep monsoon-fed valleys. Crowned by the seventeenth-century Tawang Monastery—the largest in India—the ridge looks over whitewashed chortens, strung prayer flags, glacial lakes, and terraced Monpa hamlets clinging to spruce slopes.",
+      "Reaching the valley is part of its character: climbing from the Assam plains past Bomdila, apple orchards in Dirang, the roaring plunge of Nuranang Falls, and the windswept pass at Sela gradually slows the pace before opening into calm monastic silence."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Explore the monumental Tawang Monastery',
-          body: 'Wander through Galden Namgyal Lhatse, founded in 1680–81, exploring its three-storey assembly hall, priceless ancient Buddhist manuscripts, and the imposing 28-foot gilded Buddha statue.',
+          title: "Explore Tawang Monastery at morning prayers",
+          body: "Walk the cobbled monastic courtyards, inspect historic murals and manuscripts, and pause inside the main assembly hall before the 28-foot gilded Buddha."
         },
         {
-          title: 'Cross Sela Pass and the Sela Tunnel',
-          body: 'Marvel at high-altitude mountain vistas at 4,170 metres, viewing the twin Sela glacial lakes framed by snow-covered ridges.',
+          title: "Cross Sela Pass and the high alpine ridge",
+          body: "Stop at the snow-fed glacial lakes framing Sela Pass at 4,170 m and dress warmly against sudden wind chill."
         },
         {
-          title: 'Visit Sangetsar Lake (Madhuri Lake)',
-          body: 'Drive up to the pristine high-altitude glacial lake at 3,708 metres, ringed by snow peaks and eerie submerged tree trunks standing in crystal waters.',
+          title: "Drive up to Sangetsar Lake",
+          body: "With local clearances, visit the quiet high-altitude lake framed by spruce forests and submerged tree trunks."
         },
         {
-          title: 'Pay respects at the Tawang War Memorial',
-          body: 'Reflect at the poignant chorten-style war memorial nestled in the hills, commemorating soldiers who fell during the 1962 Sino-Indian conflict.',
+          title: "Pause at Nuranang (Jang) Waterfall",
+          body: "Break the drive between Dirang and Tawang to watch the 100-metre river plume drop into mossy rock walls."
         },
         {
-          title: 'Witness the cascading Nuranang Falls (Jang Falls)',
-          body: 'Stop at the roaring 100-metre waterfall on the road between Dirang and Tawang, plunging into mist amidst dense mountain jungle.',
-        },
+          title: "Pay respects at the Tawang War Memorial",
+          body: "Reflect at the hilltop chorten honoring soldiers from the 1962 conflict."
+        }
       ],
       nearby: [
         {
-          id: 'bum-la-pass',
-          blurb: 'A historic mountain pass at 4,633 metres on the Indo-China border, accessible by permitted 4x4 vehicles from Tawang.',
+          id: "bum-la-pass",
+          blurb: "High-altitude pass on the northern frontier requiring advance Tawang clearances."
         },
         {
-          id: 'sangetsar-lake',
-          blurb: 'A sacred high-altitude lake surrounded by pine forests and glacial crags, famed for its surreal submerged tree stumps.',
+          id: "sangetsar-lake",
+          blurb: "Glacial lake north of town ringed by alpine slopes and submerged conifers."
         },
         {
-          id: 'dirang',
-          blurb: 'A picturesque valley town at 1,560 metres known for apple orchards, hot springs, and an ancient Monpa dzong.',
-        },
+          id: "dirang",
+          blurb: "Mild valley stopover at 1,560 m ideal for acclimatisation on the climb up."
+        }
       ],
       stayAndEat: {
         stay: [
           {
-            title: 'Monpa Homestays',
-            body: 'Traditional family homestays in Tawang and surrounding villages like Thembang and Kitpi, offering heated bukhari stoves, butter tea, and intimate Monpa hospitality.',
+            title: "Monpa homestays & valley lodges",
+            body: "Warm family homes in Tawang, Kitpi, or Thembang feature wood-burning bukhari stoves and home-cooked mountain meals."
           },
           {
-            title: 'Town Guesthouses & Hotels',
-            body: 'Comfortable mid-range hotels and lodges in Old Market and Nehru Market offering wood-paneled rooms, geysers, and panoramic views of the monastery.',
-          },
-          {
-            title: 'Monastery & Eco Lodges',
-            body: 'Quiet pilgrim guesthouses near the monastic quarters and eco-cottages in the lower valleys of Dirang and Sangti.',
-          },
+            title: "Town guesthouses & Dirang stopovers",
+            body: "Use Old Market lodges for monastery views and break the long drive overnight in lower-elevation Dirang."
+          }
         ],
         eat: [
           {
-            title: 'Thukpa & Gyathuk',
-            body: 'Hearty Tibetan-style hand-pulled noodle soups served in warm meat or vegetable broth, seasoned with mountain herbs and fiery local chilies.',
-          },
-          {
-            title: 'Zan (Millet Porridge)',
-            body: 'A traditional Monpa staple prepared from finger millet or buckwheat flour, paired with fermented vegetables, smoked meat, or fermented soybeans.',
-          },
-          {
-            title: 'Chhurpi Stew & Cheese',
-            body: 'Local yak-milk cottage cheese (chhurpi) cooked into a rich, spicy broth with local greens and dried red chilies, or dried into chewy snacks.',
-          },
-          {
-            title: 'Momos & Suja (Butter Tea)',
-            body: 'Steamed parcels filled with spiced minced meat or vegetables, paired with hot salted tea churned with yak butter and milk.',
-          },
-        ],
+            title: "Zan, thukpa & chhurpi stew",
+            body: "Sample buckwheat or millet zan alongside smoked chilies, fermented soybean, yak-milk cheese broths, and hot salted suja."
+          }
+        ]
       },
       travellerNotes: [
         {
-          title: 'Permit verification & checkpoint protocols',
-          body: 'Keep at least 6 to 8 hard copies of your Inner Line Permit (ILP) or Protected Area Permit (PAP) and government ID. Physical permits are inspected at Bhalukpong check-gate, military transit points, and while applying for Bum La passes in Tawang town.',
+          title: "Carry physical permit copies",
+          body: "Keep printed copies of your ILP/PAP and original photo ID for Bhalukpong and local military checkpoints."
         },
         {
-          title: 'Monastery etiquette & local customs',
-          body: 'Dress respectfully covering arms and legs. Walk clockwise around all monasteries, stupas, and mani stones. Remove shoes before entering sanctums and never point your feet towards religious idols or monks.',
+          title: "Observe monastic etiquette",
+          body: "Walk clockwise around stupas and prayer walls, remove shoes inside sanctums, dress modestly, and ask before photographing monks."
         },
         {
-          title: 'High-altitude cold weather packing',
-          body: 'Weather can shift rapidly from sunshine to freezing snow. Carry heavy thermal innerwear, down jackets, windproof rain gear, woolen caps, thermal socks, UV sunglasses, and lip balm.',
-        },
+          title: "Acclimatise before crossing Sela",
+          body: "Do not rush Guwahati-to-Tawang in a single day; layer warm windproofs, sunglasses, and rain protection."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Overnight in Dirang (1,560 m) or Bomdila (2,200 m) before ascending to Tawang (3,048 m), breaking the climb gently.",
+        ferryRoutes: "Check current e-ILP rules on arunachalilp.com; foreign travellers must confirm PAP eligibility well ahead before booking transit.",
+        acclimatisation: "Bring thermals, down jacket, rain shell, gloves, UV eyewear, and spare warm socks even in spring."
+      }
     },
-    nearby: ['bum-la-pass', 'sangetsar-lake', 'dirang'],
+    nearby: [
+      "bum-la-pass",
+      "sangetsar-lake",
+      "dirang"
+    ]
   },
   {
-    id: 'kaziranga',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Kaziranga',
-    name: 'Kaziranga',
-    state: 'assam',
-    region: 'Northeast',
-    treasures: ['nature', 'places'],
-    treasureTags: ['nature', 'places'],
-    moods: ['Wildlife', 'Nature'],
-    tagline: 'Alluvial grasslands, morning mist, and the realm of the great one-horned rhino.',
-    lastVerified: '2026-11-27',
+    id: "kaziranga",
+    status: "published",
+    tier: "standard",
+    title: "Kaziranga",
+    name: "Kaziranga",
+    state: "assam",
+    region: "Northeast",
+    treasures: [
+      "nature",
+      "places"
+    ],
+    treasureTags: [
+      "nature",
+      "places"
+    ],
+    moods: [
+      "Wildlife",
+      "Grasslands",
+      "UNESCO"
+    ],
+    tagline: "Alluvial grasslands, morning mist, and the realm of the greater one-horned rhino.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'November to April',
-      nearestAirport: 'Jorhat (JRH) / Guwahati (GAU)',
-      nearestRailway: 'Furkating (FKG) / Guwahati (GHY)',
-      languages: ['Assamese', 'Hindi', 'English'],
-      budget: { budget: '1500', mid: '3500', comfort: '7500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "November to April",
+      nearestAirport: "Jorhat (JRH) / Guwahati (GAU)",
+      nearestRailway: "Furkating (FKG) / Guwahati (GHY)",
+      languages: [
+        "Assamese",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'November to April is the official open safari season. Mild daytime temperatures (15°C to 25°C) and cool mornings and evenings (dropping to 8°C to 12°C in December and January) make game drives comfortable. Wildlife viewing peaks from February to April as the towering elephant grasses dry and wither, exposing rhinos and buffalos near wetlands. The park is completely closed from May to October during the monsoon when the Brahmaputra River floods the low-lying grasslands.',
-          months: [11, 12, 1, 2, 3, 4],
+          summary: "November to April is the open safari season; cool dry mornings bring clear sightings across wetlands, peaking from February to April as tall elephant grass dries. The park closes May–October during annual Brahmaputra monsoon floods.",
+          months: [
+            11,
+            12,
+            1,
+            2,
+            3,
+            4
+          ]
         },
         sources: [
-          { label: 'Assam Tourism - Kaziranga National Park', url: 'https://tourism.assam.gov.in/' },
-          { label: 'Incredible India - Kaziranga National Park', url: 'https://www.incredibleindia.gov.in/en/assam/kaziranga-national-park' },
+          {
+            label: "Assam Tourism · Kaziranga",
+            url: "https://tourism.assam.gov.in/"
+          },
+          {
+            label: "UNESCO · Kaziranga National Park (337)",
+            url: "https://whc.unesco.org/en/list/337"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Rowriah Airport (Jorhat) / Lokpriya Gopinath Bordoloi International Airport',
-          iata: 'JRH',
-          city: 'Jorhat / Guwahati',
-          summary: 'Rowriah Airport in Jorhat (JRH, ~97 km east) is the closest commercial airport, offering regional flights to Kolkata and northeastern hubs. Lokpriya Gopinath Bordoloi International Airport in Guwahati (GAU, ~217 km west) is the primary major gateway with frequent non-stop flights to all major Indian metropolitan cities.',
+          name: "Rowriah Airport (Jorhat) / Guwahati (GAU)",
+          iata: "JRH",
+          city: "Jorhat / Guwahati",
+          summary: "Jorhat (JRH, ~97 km east) is the closest regional airport; Guwahati (GAU, ~217 km west) offers broad nationwide connections."
         },
         sources: [
-          { label: 'Assam Tourism - Accessibility', url: 'https://tourism.assam.gov.in/' },
-          { label: 'Incredible India - Kaziranga', url: 'https://www.incredibleindia.gov.in/en/assam/kaziranga-national-park' },
+          {
+            label: "Assam Tourism",
+            url: "https://tourism.assam.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Furkating Junction (FKG) / Guwahati Railway Station (GHY)',
-          summary: 'Furkating Junction (~75 km southeast) and Jakhalabandha (~45 km west) are the nearest regional railheads. Guwahati Railway Station (GHY, ~215 km west) is the major broad-gauge terminal connecting Assam to Delhi, Kolkata, Mumbai, and Bengaluru.',
+          station: "Furkating Junction (FKG) / Guwahati (GHY)",
+          summary: "Furkating (~75 km southeast) and Jakhalabandha (~45 km west) are nearby railheads; Guwahati (GHY, ~215 km) connects trunk lines nationwide."
         },
         sources: [
-          { label: 'Assam Tourism - Transport Guide', url: 'https://tourism.assam.gov.in/' },
+          {
+            label: "Assam Tourism",
+            url: "https://tourism.assam.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Kaziranga is situated directly along National Highway 715 (old NH 37), which runs along the southern boundary of the park. Kohora is the central tourist hub (~4 to 5 hours drive from Guwahati, ~2 hours from Jorhat). Regular state transport (ASTC) buses, private coaches, and taxis ply frequently along the highway.',
+          summary: "Kaziranga borders NH 715 (old NH 37) with Kohora serving as the central safari hub (~4–5 hours from Guwahati, ~2 hours from Jorhat). Strictly obey the 40 km/h animal-corridor speed limit along the highway."
         },
         sources: [
-          { label: 'Assam Tourism - Kaziranga Guide', url: 'https://tourism.assam.gov.in/' },
+          {
+            label: "Assam Tourism",
+            url: "https://tourism.assam.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Indian and international travellers do not require general entry permits to visit Assam. However, safari permits, forest department vehicle entry passes, and armed guard escort fees are mandatory for entering park ranges (Kohora, Bagori, Agaratoli, Burapahar), issued at official range forest offices.',
+          summary: "No state entry permit is required, but Forest Department safari permits, vehicle entry fees, and guide escorts are mandatory at Kohora, Bagori, Agaratoli, and Burapahar range counters."
         },
         sources: [
-          { label: 'Assam Forest Department - Kaziranga Safaris', url: 'https://tourism.assam.gov.in/' },
+          {
+            label: "Assam Tourism",
+            url: "https://tourism.assam.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Inscribed as a UNESCO World Heritage Site (#337) in 1985, Kaziranga safeguards the world’s largest population of greater one-horned rhinoceroses alongside significant breeding populations of Asian elephants, wild water buffalo, and swamp deer."
+        },
+        sources: [
+          {
+            label: "UNESCO · Kaziranga National Park (337)",
+            url: "https://whc.unesco.org/en/list/337"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Annual Brahmaputra flooding renews alluvial silt beds, beel wetlands, and tall elephant grass; wildlife relies on southern corridors into the Karbi Anglong hills during peak floodwaters."
+        },
+        sources: [
+          {
+            label: "UNESCO · Kaziranga National Park (337)",
+            url: "https://whc.unesco.org/en/list/337"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Surrounding Golaghat and Nagaon villages sustain Assamese Bihu traditions, bell-metal dining ware, handloom silk weaving, and neighbouring organic orthodox tea estates."
+        },
+        sources: [
+          {
+            label: "Assam Tourism",
+            url: "https://tourism.assam.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Assamese kitchens highlight Joha fragrant rice, alkaline raw-papaya khar, tangy river-fish masor tenga seasoned with elephant apple (ou tenga), and brisk malty Assam tea."
+        },
+        sources: [
+          {
+            label: "Assam Tourism",
+            url: "https://tourism.assam.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['assam-kaziranga-indian-one-horned-rhinoceros-in-kaziranga-national-park-180312561'],
+    images: [
+      "assam-kaziranga-indian-one-horned-rhinoceros-in-kaziranga-national-park-180312561"
+    ],
     gallery: [
-      'assam-kaziranga-kaziranga-national-park-swamp-deer-169240229',
-      'assam-kaziranga-wild-water-buffalo-in-kaziranga-national-park-march-2025-by-tisha-mukher-163669565',
+      "assam-kaziranga-kaziranga-national-park-swamp-deer-169240229",
+      "assam-kaziranga-wild-water-buffalo-in-kaziranga-national-park-march-2025-by-tisha-mukher-163669565",
+      "assam-kaziranga-a-lone-elephant-in-kaziranga-49824419",
+      "assam-kaziranga-black-necked-stork-in-kaziranga-national-park-march-2025-by-tisha-mukher-163800458"
     ],
     whyVisit: [
-      'Sprawling across the fertile alluvial floodplains of the Brahmaputra River, Kaziranga National Park is one of the worlds greatest conservation triumphs. Home to over two-thirds of the planets Great Indian One-Horned Rhinoceroses, this UNESCO World Heritage Site unfolds across vast expanses of elephant grass, marshy water bodies (beels), and dense semi-evergreen forests. In the early morning mist, herds of wild water buffalo graze alongside swamp deer and wild elephants, while river birds and raptors circle the sky, evoking an untamed, primeval wilderness.',
+      "Sprawling across the fertile alluvial floodplains of the Brahmaputra River, Kaziranga National Park stands among the world’s great conservation triumphs. Home to over two-thirds of the planet’s greater one-horned rhinoceroses, this UNESCO World Heritage Site unfolds across towering elephant grass, mirror-calm marshy beels, and dense semi-evergreen woodland.",
+      "Step out at first light when mist hovers above the reed beds: solitary elephants drift through sunlit grass, black-necked storks probe shallow pools, and wild water buffalo cool themselves in quiet silence beneath Karbi Anglong’s wooded hills."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Embark on a jeep safari across the Western and Central Ranges',
-          body: 'Explore the Bagori (Western) and Kohora (Central) ranges in an open 4x4 safari jeep, spotting rhinos grazing in the open grasslands, wild water buffaloes, and herds of swamp deer.',
+          title: "Jeep safari in Bagori & Kohora ranges",
+          body: "Spot grazing one-horned rhinos, wild buffalo herds, and eastern swamp deer across open floodplain tracks."
         },
         {
-          title: 'Spot migratory waterfowl in the Eastern Range (Agaratoli)',
-          body: 'Traverse the wetland-rich Agaratoli range where hundreds of migratory birds gather at Sohola Beel, including pelicans, storks, bar-headed geese, and river terns.',
+          title: "Birding along Agaratoli’s wetlands",
+          body: "Traverse the Eastern Range near Sohola Beel for black-necked storks, pelicans, migratory geese, and river terns."
         },
         {
-          title: 'Take an early-morning elephant safari',
-          body: 'Mount a guided forest department elephant at dawn in Bagori or Kohora to drift silently through towering elephant grass, getting remarkably close to resting rhinos without disturbing them.',
+          title: "Walk neighbouring organic tea estates",
+          body: "Visit certified gardens along the buffer edge to observe Assam orthodox tea manufacture and sample fresh brews."
         },
         {
-          title: 'Visit the Kaziranga National Orchid and Biodiversity Park',
-          body: 'Tour the extensive cultural and botanical garden near Kohora, displaying over 500 indigenous orchid species, traditional rice varieties, a bamboo garden, and folk dance performances.',
+          title: "Tour the Orchid & Biodiversity Park",
+          body: "Near Kohora, explore hundreds of regional orchid species, bamboo traditions, and heirloom rice varieties."
         },
         {
-          title: 'Explore historic Hathikuli Tea Estate',
-          body: 'Stroll through certified organic tea gardens flanking the park border, learning about traditional Assam orthodox tea production and tasting fresh golden-tipped brews.',
-        },
+          title: "Explore Panbari Reserve Forest",
+          body: "Walk quiet evergreen trails with a local naturalist listening for hoolock gibbons and forest birds."
+        }
       ],
       nearby: [
         {
-          id: 'kakochang-waterfalls',
-          blurb: 'A scenic natural waterfall cascading down coffee and rubber plantations near Bokakhat, roughly 13 km from Kohora.',
+          id: "majuli-island",
+          blurb: "Brahmaputra river island noted for Neo-Vaishnavite satras and mask-making traditions."
         },
         {
-          id: 'majuli-island',
-          blurb: 'The worlds largest inhabited river island on the Brahmaputra, famed for ancient Neo-Vaishnavite Satras and mask-making heritage, reached via Jorhat.',
-        },
-        {
-          id: 'panbari-reserve-forest',
-          blurb: 'A lush evergreen forest corridor adjacent to Kaziranga, ideal for trekking and spotting rare woodland birds and Hoolock Gibbons.',
-        },
+          id: "panbari-reserve-forest",
+          blurb: "Adjacent evergreen forest pocket supporting gibbons and woodland birdlife."
+        }
       ],
       stayAndEat: {
         stay: [
           {
-            title: 'Government Lodges (Assam Tourism)',
-            body: 'State-run Prashanti Tourist Lodge, Bonani, and Bonhabhi near Kohora offer comfortable, clean rooms, lush lawn surroundings, and close proximity to safari booking counters.',
+            title: "State lodges & eco-retreats near Kohora",
+            body: "Assam Tourism lodges and low-impact wildlife resorts sit minutes from central safari booking counters."
           },
           {
-            title: 'Eco-Resorts & Wildlife Lodges',
-            body: 'Boutique jungle resorts and safari retreats along NH 715 featuring thatched stilt cottages, swimming pools, multi-cuisine dining, and naturalists.',
-          },
-          {
-            title: 'Tea Estate Heritage Bungalows',
-            body: 'Colonial-era tea planters bungalows nestled inside nearby tea gardens, offering antique furnishings, sprawling verandas, and high tea.',
-          },
+            title: "Tea estate bungalows",
+            body: "Classic plantation verandas offer calm retreats surrounded by tea rows."
+          }
         ],
         eat: [
           {
-            title: 'Traditional Assamese Thali',
-            body: 'A complete multi-course meal served on bell-metal (kanh) plates: Joha fragrant rice, Khar (alkaline raw papaya dish), Daal, pitika (seasoned potato or roasted brinjal mash), and fresh seasonal greens (xaak).',
-          },
-          {
-            title: 'Masor Tenga (Tangy Fish Curry)',
-            body: 'Assams signature sour river-fish curry, prepared with fresh rohu or carp, tomatoes, elephant apple (ou tenga), and lemon, creating a light, refreshing broth.',
-          },
-          {
-            title: 'Duck Curry with Ash Gourd (Kumura Hah)',
-            body: 'A winter celebration specialty of tender local duck simmered with ash gourd, black pepper, ginger, and garlic, best enjoyed with steaming hot rice.',
-          },
-          {
-            title: 'Pitha, Laru & Assam Tea',
-            body: 'Traditional rice flour confections rolled with jaggery or roasted sesame seeds, accompanied by brisk, malty Assam CTC or orthodox black tea.',
-          },
-        ],
+            title: "Assamese thali & masor tenga",
+            body: "Try Joha rice with khar, roasted pitika mashes, tangy elephant-apple fish curry, and sesame rice pithas."
+          }
+        ]
       },
       travellerNotes: [
         {
-          title: 'Wildlife safari code & clothing guidelines',
-          body: 'Wear neutral, earthy tones such as khaki, olive green, brown, or beige; avoid bright reds, yellows, and strong perfumes that alarm wildlife. Maintain strict silence during animal encounters, never lean out of safari vehicles, and carry telephoto camera lenses for ethical distance photography.',
+          title: "Strict wildlife ethics & neutral dress",
+          body: "Wear earthy khaki or olive tones, avoid perfumes and bright flash colours, stay silent near animals, and never exit safari vehicles."
         },
         {
-          title: 'Highway animal corridor speed limits',
-          body: 'The 60 km stretch of NH 715 along Kaziranga features designated animal corridors where wild animals cross between the park and the Karbi Anglong hills. Automated speed interceptor cameras enforce a strict 40 km/h speed limit with heavy fines for violations.',
+          title: "Obey NH 715 animal-corridor speeds",
+          body: "Speed interceptors enforce a strict 40 km/h limit along the southern highway so crossing wildlife stays safe."
         },
         {
-          title: 'Seasonal park schedule & morning bookings',
-          body: 'Kaziranga is open only from November to April. Elephant safaris book out days in advance due to strict quota limits; book your slots immediately upon arrival or via authorized lodge operators. Morning winter safaris require warm woolen layers and windbreakers against thick Brahmaputra fog.',
-        },
+          title: "Confirm open safari dates",
+          body: "Ranges normally operate November–April only; book official Forest Department slots well ahead in peak winter."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Reserve official jeep and elephant safari permits via authorized counters/portals with valid government photo ID.",
+        ferryRoutes: "Ranges operate along NH 715 from Kohora; strictly obey the 40 km/h animal-corridor speed limit between zones.",
+        acclimatisation: "Morning fog on the Brahmaputra floodplain is cold—bring windproof layers, binoculars, and dust protection."
+      }
     },
-    nearby: ['kakochang-waterfalls', 'majuli-island', 'panbari-reserve-forest'],
+    nearby: [
+      "majuli-island",
+      "panbari-reserve-forest"
+    ]
   },
   {
     id: "bodh-gaya",
@@ -4055,309 +4225,708 @@ destinations.push(
     ]
   },
   {
-    id: 'loktak-lake',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Loktak Lake',
-    name: 'Loktak Lake',
-    state: 'manipur',
-    region: 'Northeast',
-    treasures: ['nature', 'places'],
-    treasureTags: ['nature', 'places'],
-    moods: ['Lakes', 'Offbeat'],
-    tagline: 'Floating phumdi meadows and misty hills across Northeast India’s largest lake.',
-    lastVerified: '2026-12-08',
+    id: "loktak-lake",
+    status: "published",
+    tier: "standard",
+    title: "Loktak Lake",
+    name: "Loktak Lake",
+    state: "manipur",
+    region: "Northeast",
+    treasures: [
+      "nature",
+      "places"
+    ],
+    treasureTags: [
+      "nature",
+      "places"
+    ],
+    moods: [
+      "Lakes",
+      "Wetlands",
+      "Offbeat"
+    ],
+    tagline: "Circular floating phumdi meadows and misty hills across Northeast India’s largest freshwater lake.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Imphal (IMF)',
-      nearestRailway: 'Jiribam (JRBM) / Dimapur (DMV)',
-      languages: ['Meiteilon (Manipuri)', 'Hindi', 'English'],
-      budget: { budget: '1300', mid: '3000', comfort: '6500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "October to March",
+      nearestAirport: "Imphal (IMF)",
+      nearestRailway: "Jiribam (JRBM) / Dimapur (DMV)",
+      languages: [
+        "Meiteilon (Manipuri)",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the prime season, offering cool dry mornings, clear reflections over the phumdis, and migrating waterfowl between November and March. June to September brings heavy monsoon rains.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March offers clear morning reflections across the phumdis and wintering migratory waterfowl between November and March. June–September brings heavy monsoon rain. Always check current official security advisories before planning travel to Manipur.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Manipur Tourism - Loktak Lake', url: 'https://manipurtourism.gov.in/' },
+          {
+            label: "Manipur Tourism",
+            url: "https://manipurtourism.gov.in/"
+          },
+          {
+            label: "UK FCDO · India regional risks (checked 2026-12-22)",
+            url: "https://www.gov.uk/foreign-travel-advice/india/regional-risks"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Bir Tikendrajit International Airport',
-          iata: 'IMF',
-          city: 'Imphal',
-          summary: 'Located ~45 km north of Moirang and Sendra Island (around 1.5 hours by taxi along Tiddim Road), with domestic flights connecting to Guwahati, Kolkata, and New Delhi.',
+          name: "Bir Tikendrajit International Airport",
+          iata: "IMF",
+          city: "Imphal",
+          summary: "Roughly 45 km north of Moirang and Sendra Island (~1.5 hours by road along NH 2/Tiddim Road), subject to active regional travel advisories."
         },
         sources: [
-          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+          {
+            label: "Manipur Tourism",
+            url: "https://manipurtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Jiribam (JRBM) / Dimapur (DMV)',
-          summary: 'Imphal does not yet have a passenger terminal inside the city; Jiribam (~225 km west) and Dimapur in Nagaland (~215 km north) serve as regional railheads before road transit.',
+          station: "Jiribam (JRBM) / Dimapur (DMV)",
+          summary: "Imphal lacks an active inner-city passenger terminus; Jiribam (~225 km west) and Dimapur (~215 km north in Nagaland) serve as distant railheads."
         },
         sources: [
-          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+          {
+            label: "Manipur Tourism",
+            url: "https://manipurtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Connected to Imphal via NH 2 (Tiddim Road) through Bishnupur to Moirang and Sendra Island (~45 km). Check local road and security advisories before overland inter-district travel.',
+          summary: "Linked south from Imphal along Tiddim Road (NH 2) through Bishnupur to Moirang (~45 km). Inter-district road conditions and security restrictions change quickly—verify official local notices beforehand."
         },
         sources: [
-          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+          {
+            label: "Manipur Tourism",
+            url: "https://manipurtourism.gov.in/"
+          },
+          {
+            label: "UK FCDO · India regional risks",
+            url: "https://www.gov.uk/foreign-travel-advice/india/regional-risks"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Non-resident Indian citizens require an Inner Line Permit (ILP), obtainable online via the Manipur ILP portal or at Imphal Airport counters. Foreign nationals must check current Protected Area Permit (PAP) regulations and verify local travel advisories prior to arrival.',
+          summary: "Non-resident Indian citizens require an Inner Line Permit (ILP), available online at manipurilponline.mn.gov.in. Foreign nationals require current Protected Area Permit (PAP) clearance and should review active government travel warnings before booking."
         },
         sources: [
-          { label: 'Manipur ILP Official Portal', url: 'https://manipurilponline.mn.gov.in/' },
-          { label: 'Manipur Tourism', url: 'https://manipurtourism.gov.in/' },
+          {
+            label: "Manipur ILP Official Portal",
+            url: "https://manipurilponline.mn.gov.in/"
+          },
+          {
+            label: "UK FCDO · India regional risks",
+            url: "https://www.gov.uk/foreign-travel-advice/india/regional-risks"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      ecology: {
+        value: {
+          summary: "Designated a Ramsar Wetland of International Importance (site #463) and placed on the Montreux Record, Loktak’s floating organic biomass mats (phumdis) sustain fisheries and form Keibul Lamjao National Park—the world’s only floating wildlife sanctuary and refuge of the endangered Sangai brow-antlered deer (Rucervus eldii eldii)."
+        },
+        sources: [
+          {
+            label: "Ramsar Sites Information Service · Loktak Lake (463)",
+            url: "https://rsis.ramsar.org/ris/463"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      heritage: {
+        value: {
+          summary: "Nearby Moirang preserves the Indian National Army (INA) Memorial complex marking the 1944 wartime campaign in the Manipur valley."
+        },
+        sources: [
+          {
+            label: "Manipur Tourism",
+            url: "https://manipurtourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Traditional Meitei kitchens feature fermented bamboo-shoot eromba, steamed lake fish, seasonal lotus-stem salads, and aromatic purple black-rice kheer (chak-hao)."
+        },
+        sources: [
+          {
+            label: "Manipur Tourism",
+            url: "https://manipurtourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['manipur-loktak-lake-loktak-lake-manipur-01-104414504'],
+    images: [
+      "manipur-loktak-lake-loktak-lake-manipur-01-104414504"
+    ],
     gallery: [
-      'manipur-loktak-lake-loktak-lake-manipur-04-104414517',
-      'manipur-loktak-lake-loktak-lake-manipur-07-104414527',
+      "manipur-loktak-lake-loktak-lake-manipur-04-104414517",
+      "manipur-loktak-lake-loktak-lake-manipur-07-104414527",
+      "manipur-loktak-lake-floating-biomasses-phumdi-or-phumthi-or-phum-in-classical-meitei-languag-150952738",
+      "manipur-loktak-lake-ina-memorial-moirang-manipur-12-30221194"
     ],
     whyVisit: [
-      'Stretching across the Manipur valley near Moirang, Loktak is India’s largest freshwater lake in the Northeast and one of the most singular landscapes on the subcontinent. Circular islands of woven reeds and organic earth—known locally as phumdis—drift slowly across glassy water, supporting bamboo fishermen’s huts and sheltering Keibul Lamjao National Park, the world’s only floating wildlife sanctuary and last refuge of the endangered Sangai brow-antlered deer.',
+      "Stretching across the southern Manipur valley near Moirang, Loktak is the largest freshwater lake in Northeast India and one of the planet’s rarest wetland ecologies. Drifting mats of woven reeds, soil, and vegetation—called phumdis in Meiteilon—create shifting rings across glassy water, anchoring fishing huts and cradling Keibul Lamjao National Park, the world’s only floating wildlife sanctuary.",
+      "Beyond ecological wonder, the shore holds deep modern memory at Moirang’s INA Memorial and living Meitei food traditions. Because parts of Manipur have carried active government security advisories, treat this guide as a researched reference and confirm current official notices before planning any visit."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Watch sunrise from Sendra Island ridge', body: 'Look out over hundreds of ring-shaped phumdi fish farms and distant blue hills at dawn.' },
-        { title: 'Explore Keibul Lamjao National Park at dawn', body: 'Spot the rare Sangai deer grazing on floating vegetative mats from watchtowers near Phubala.' },
-        { title: 'Visit the INA Memorial at Moirang', body: 'See the historic site where the Indian National Army hoisted its tricolour in 1944.' },
+        {
+          title: "Check dawn reflections from Sendra ridge",
+          body: "When open and safe to travel, early light reveals ring-shaped phumdi fisheries and distant valley ridges."
+        },
+        {
+          title: "Observe Keibul Lamjao quietly from watchtowers",
+          body: "Keep distance and silence inside the Ramsar sanctuary protecting the endangered Sangai brow-antlered deer."
+        },
+        {
+          title: "Visit the INA Memorial at Moirang",
+          body: "Explore the 1944 wartime exhibition and memorial statue beside the lakeside town."
+        }
       ],
       nearby: [
-        { id: 'imphal', blurb: 'Manipur’s capital 45 km north, home to Kangla Fort and Ima Keithel women’s market.' },
+        {
+          id: "imphal",
+          blurb: "State capital ~45 km north, home to Kangla Fort and Ima Keithel (check active advisories)."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Sendra & Imphal homestays', body: 'Stay at Sendra Park & Resort overlooking the lake or base in Imphal for day excursions.' }],
-        eat: [{ title: 'Manipuri eromba & chak-hao', body: 'Sample fermented bamboo-shoot eromba, steamed lake fish, and purple black-rice kheer.' }],
+        stay: [
+          {
+            title: "Registered Moirang & Imphal lodges",
+            body: "Confirm current operational status and local security guidance before booking overnight accommodation."
+          }
+        ],
+        eat: [
+          {
+            title: "Eromba & chak-hao kheer",
+            body: "Sample seasonal Manipuri vegetables, fermented bamboo shoots, and purple black-rice dessert."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Verify current advisories & ILP beforehand', body: 'Check local Manipur travel advisories and secure your ILP online ahead of flying into Imphal.' },
+        {
+          title: "Official travel advisory notice (checked Dec 2026)",
+          body: "As of 22 December 2026, official foreign travel advisories (including UK FCDO) continue to advise against all but essential travel to Manipur. Recheck current government and local administration notices before booking flights or road transit."
+        },
+        {
+          title: "ILP & wetland respect",
+          body: "Non-resident Indians require an ILP via manipurilponline.mn.gov.in; never step onto fragile phumdis or litter inside the Ramsar reserve."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Keep noise low on non-motorized country boats and do not step onto fragile phumdis or disturb Sangai habitat.",
+        ferryRoutes: "Check manipurilponline.mn.gov.in and active Ministry/foreign-office advisories close to departure before booking transfers.",
+        acclimatisation: "Allow buffer time and confirm operational status of lakeside lodges and local road routes before arriving."
+      }
     },
-    nearby: ['imphal'],
+    nearby: [
+      "imphal"
+    ]
   },
   {
-    id: 'aizawl',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Aizawl',
-    name: 'Aizawl',
-    state: 'mizoram',
-    region: 'Northeast',
-    treasures: ['culture', 'places'],
-    treasureTags: ['culture', 'places'],
-    moods: ['Mountains', 'Offbeat'],
-    tagline: 'Steep ridge-top streets, choral hills, and sweeping views over the Lushai valleys.',
-    lastVerified: '2026-12-08',
+    id: "aizawl",
+    status: "published",
+    tier: "standard",
+    title: "Aizawl",
+    name: "Aizawl",
+    state: "mizoram",
+    region: "Northeast",
+    treasures: [
+      "culture",
+      "places"
+    ],
+    treasureTags: [
+      "culture",
+      "places"
+    ],
+    moods: [
+      "Mountains",
+      "Ridge City",
+      "Offbeat"
+    ],
+    tagline: "Steep ridge-top streets, choral hills, and sweeping views over the Lushai valleys.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '3 to 4 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Lengpui Airport (AJL)',
-      nearestRailway: 'Sairang / Bairabi (BRB)',
-      languages: ['Mizo', 'English', 'Hindi'],
-      budget: { budget: '1400', mid: '3200', comfort: '7000' },
+      idealDuration: "3 to 4 days",
+      bestSeason: "October to March",
+      nearestAirport: "Lengpui Airport (AJL)",
+      nearestRailway: "Sairang / Bairabi (BRB)",
+      languages: [
+        "Mizo",
+        "English",
+        "Hindi"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March brings crisp mountain skies (15°C to 25°C) with clear views across Mizoram’s forested ridges, culminating in festive Christmas choirs in December and Chapchar Kut in early March. June to August sees heavy monsoon rain and hillside landslides.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings crisp hill-ridge skies (15°C–25°C), December Christmas choirs, and Chapchar Kut in early March. June–August sees intense monsoon rains and hillside slips.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+          {
+            label: "Mizoram Tourism",
+            url: "https://mizoramtourism.com/"
+          },
+          {
+            label: "Incredible India · Aizawl",
+            url: "https://www.incredibleindia.gov.in/en/mizoram/aizawl"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Lengpui Airport',
-          iata: 'AJL',
-          city: 'Aizawl',
-          summary: 'Situated ~32 km northwest of Aizawl (~1 hour winding hill drive), operating direct domestic flights to Kolkata, Guwahati, Imphal, and Shillong.',
+          name: "Lengpui Airport",
+          iata: "AJL",
+          city: "Aizawl",
+          summary: "Situated ~32 km northwest (~1 hour hill drive) with direct domestic flights to Kolkata, Guwahati, Imphal, and Shillong."
         },
         sources: [
-          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+          {
+            label: "Mizoram Tourism",
+            url: "https://mizoramtourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Sairang / Bairabi (BRB)',
-          summary: 'The Bairabi–Sairang broad-gauge rail corridor brings passenger trains closer to Aizawl near Sairang (~20 km); Silchar in Assam (~170 km north) also serves as a road-rail transit hub.',
+          station: "Sairang / Bairabi (BRB)",
+          summary: "Bairabi–Sairang broad-gauge rail links bring services closer to Aizawl near Sairang (~20 km); Silchar in Assam (~170 km north) remains a major transit option."
         },
         sources: [
-          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+          {
+            label: "Mizoram Tourism",
+            url: "https://mizoramtourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Linked north to Silchar via NH 306 / NH 6 (~5 to 6 hours by Sumo shared cab). Within Aizawl’s steep ridge, taxis and two-wheelers navigate vertical stair-linked neighbourhoods.',
+          summary: "Connected north to Silchar via NH 306 / NH 6 (~5–6 hours by shared Sumo or cab). Steep stair-linked neighbourhoods connect Aizawl’s ridge streets."
         },
         sources: [
-          { label: 'Mizoram Tourism', url: 'https://mizoramtourism.com/' },
+          {
+            label: "Mizoram Tourism",
+            url: "https://mizoramtourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Indian citizens from outside Mizoram require an Inner Line Permit (ILP) under the Bengal Eastern Frontier Regulation, obtainable online via ilp.mizoram.gov.in or on arrival at Lengpui Airport and state entry gates (valid 15 days). Foreign nationals require a Protected Area Permit (PAP) and must register within 24 hours in Aizawl.',
+          summary: "Non-resident Indian citizens require an Inner Line Permit (ILP) via ilp.mizoram.gov.in or on arrival at Lengpui Airport and entry gates. Foreign nationals must confirm PAP eligibility and register within 24 hours in Aizawl."
         },
         sources: [
-          { label: 'Mizoram ILP Official Portal', url: 'https://ilp.mizoram.gov.in/' },
-          { label: 'Mizoram District Administration', url: 'https://mizoram.nic.in/' },
+          {
+            label: "Mizoram ILP Official Portal",
+            url: "https://ilp.mizoram.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      culture: {
+        value: {
+          summary: "Mizo civic life emphasizes tlawmngaihna (selfless community service), disciplined zero-honking traffic, vibrant choral singing, and the spring bamboo festival Chapchar Kut."
+        },
+        sources: [
+          {
+            label: "Incredible India · Aizawl",
+            url: "https://www.incredibleindia.gov.in/en/mizoram/aizawl"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      heritage: {
+        value: {
+          summary: "The Mizoram State Museum and reconstructed Reiek heritage village preserve woven puan textiles, bamboo craft, and oral histories of the Lushai hills."
+        },
+        sources: [
+          {
+            label: "Mizoram Tourism",
+            url: "https://mizoramtourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Two-tiered Vantawng Falls near Thenzawl and misty sandstone cliffs atop Reiek Tlang showcase Mizoram’s forested green ridges."
+        },
+        sources: [
+          {
+            label: "Mizoram Tourism",
+            url: "https://mizoramtourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Home-style Mizo cooking favours gentle boiled greens and bamboo shoots (bai), spiced rice-and-meat porridge (sawhchiar), smoked herbs, and mild fermented condiments."
+        },
+        sources: [
+          {
+            label: "Mizoram Tourism",
+            url: "https://mizoramtourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['mizoram-aizawl-chaltlang-veng-view-aizawl-city-mizoram-panoramio-57271075'],
+    images: [
+      "mizoram-aizawl-chaltlang-veng-view-aizawl-city-mizoram-panoramio-57271075"
+    ],
     gallery: [
-      'mizoram-aizawl-reiek-31019826',
-      'mizoram-aizawl-on-the-heart-of-the-serene-land-58631096',
+      "mizoram-aizawl-reiek-31019826",
+      "mizoram-aizawl-on-the-heart-of-the-serene-land-58631096",
+      "mizoram-aizawl-tuirihiau-falls-mizoram-49801258",
+      "mizoram-aizawl-vantawng-waterfall-mizoram-india-64143076"
     ],
     whyVisit: [
-      'Clinging to a knife-edge ridge at 1,132 metres above sea level, Aizawl feels unlike any other state capital in India. Colourful timber-and-concrete houses cascade down misty slopes above the Tlawng valley, connected by steep stairways, zero-honking traffic discipline, and bustling hillside markets. Beyond the city’s museums and panoramic Durtlang cliffs, Reiek Tlang and nearby tribal villages open onto undisturbed blue hills.',
+      "Clinging to a knife-edge ridge at 1,132 metres, Aizawl reads unlike any other state capital in India. Colourful timber-and-concrete houses cascade down misty slopes above the Tlawng valley, knitted together by stairways, zero-honking lane discipline, and crisp mountain air.",
+      "Step beyond the city’s white marble Solomon’s Temple and ethnography galleries toward Reiek Tlang’s windswept ridge and the plunging emerald gorge of Vantawng Falls near Thenzawl—two landscapes that show how tightly Mizo life stays tied to forest and hill."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Climb Reiek Tlang heritage village & peak', body: 'Drive 29 km west for mist-swept cliffs, traditional Mizo huts, and sweeping valley vistas.' },
-        { title: 'Visit Solomon’s Temple & Mizoram State Museum', body: 'Explore Aizawl’s landmark white marble sanctuary and ethnography galleries.' },
-        { title: 'Sunset from Durtlang Hills', body: 'Watch city lights flicker along the spinal ridge as valley fog rises at dusk.' },
+        {
+          title: "Walk Reiek Tlang heritage village & peak",
+          body: "Drive ~29 km west for mist-swept sandstone bluffs, traditional Mizo thatch dwellings, and broad valley panoramas."
+        },
+        {
+          title: "Visit Solomon’s Temple & Mizoram State Museum",
+          body: "Pair the white marble sanctuary outside town with ethnographic exhibits on puan textiles and bamboo craft."
+        },
+        {
+          title: "Day trip to Vantawng Falls near Thenzawl",
+          body: "View Mizoram’s highest two-tiered waterfall framed by dense green gorge walls."
+        },
+        {
+          title: "Watch dusk from Durtlang Hills",
+          body: "See lights flicker along Aizawl’s central spine as valley fog climbs at sunset."
+        }
       ],
       nearby: [
-        { id: 'reiek', blurb: 'Scenic heritage peak and Mizo village 29 km west of Aizawl.' },
+        {
+          id: "reiek",
+          blurb: "Forested peak and traditional Mizo village 29 km west of Aizawl."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Aizawl ridge guesthouses & Tourist Lodge', body: 'Stay near Chaltlang or Zarkawt for walkable market access and ridge views.' }],
-        eat: [{ title: 'Bai, Sawhchiar & bamboo shoot dishes', body: 'Enjoy comforting Mizo vegetable stew (bai), spiced rice porridge, and smoked local greens.' }],
+        stay: [
+          {
+            title: "Chaltlang & Zarkawt ridge lodges",
+            body: "Central hilltop stays offer walkable market access and broad views across the Tlawng valley."
+          }
+        ],
+        eat: [
+          {
+            title: "Bai, sawhchiar & bamboo shoots",
+            body: "Try comforting boiled vegetable bai, herb-scented rice porridge, and home-brewed black tea."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Apply for ILP online ahead of arrival', body: 'Securing the e-ILP before boarding avoids counter queues at Lengpui Airport.' },
-        { title: 'Sundays are quiet', body: 'Most shops, restaurants, and markets close on Sundays across Aizawl; plan logistics accordingly.' },
+        {
+          title: "Apply for e-ILP before flying",
+          body: "Complete ilp.mizoram.gov.in online ahead of arrival to breeze past Lengpui Airport verification."
+        },
+        {
+          title: "Plan around quiet Sundays",
+          body: "Most shops, offices, and eateries close across Aizawl on Sundays—arrange meals and transfers Saturday evening."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Keep digital and printed copies of your Mizoram ILP ready at Lengpui Airport and district entry checkpoints.",
+        ferryRoutes: "Respect no-honking traffic norms on steep ridge streets and plan around quiet Sunday shop closures.",
+        acclimatisation: "Ask permission before photographing worshippers or choir services, and allow extra time on winding hill drives."
+      }
     },
-    nearby: ['reiek'],
+    nearby: [
+      "reiek"
+    ]
   },
   {
-    id: 'kohima',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Kohima',
-    name: 'Kohima',
-    state: 'nagaland',
-    region: 'Northeast',
-    treasures: ['culture', 'stories'],
-    treasureTags: ['culture', 'stories'],
-    moods: ['Mountains', 'Heritage', 'Offbeat'],
-    tagline: 'Terraced Angami hills, wartime memory, and the Hornbill crossroads.',
-    lastVerified: '2026-12-08',
+    id: "kohima",
+    status: "published",
+    tier: "standard",
+    title: "Kohima",
+    name: "Kohima",
+    state: "nagaland",
+    region: "Northeast",
+    treasures: [
+      "culture",
+      "stories"
+    ],
+    treasureTags: [
+      "culture",
+      "stories"
+    ],
+    moods: [
+      "Mountains",
+      "Heritage",
+      "Offbeat"
+    ],
+    tagline: "Terraced Angami hills, wartime memory, and living conservation villages.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '3 to 4 days',
-      bestSeason: 'October to May (Hornbill Dec 1–10)',
-      nearestAirport: 'Dimapur (DMU)',
-      nearestRailway: 'Dimapur (DMV)',
-      languages: ['Tenyidie', 'Nagamese', 'English', 'Hindi'],
-      budget: { budget: '1400', mid: '3200', comfort: '7000' },
+      idealDuration: "3 to 4 days",
+      bestSeason: "October to May (Hornbill Dec 1–10)",
+      nearestAirport: "Dimapur (DMU)",
+      nearestRailway: "Dimapur (DMV)",
+      languages: [
+        "Tenyidie",
+        "Nagamese",
+        "English",
+        "Hindi"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to May brings dry mountain weather and crisp mornings at ~1,440 m elevation (nights turn chilly from November to February). December 1 to 10 hosts the famed Hornbill Festival at Kisama Heritage Village. June to September brings lush Dzukou lilies but heavy monsoon rains and potential road slips.',
-          months: [10, 11, 12, 1, 2, 3, 4, 5],
+          summary: "October to May brings dry ridge skies and crisp mornings (~1,440 m elevation). December 1–10 hosts the Hornbill Festival at Kisama Heritage Village; June–September brings lush Dzukou lilies alongside heavy monsoon rains.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
         },
         sources: [
-          { label: 'Nagaland Tourism', url: 'https://tourism.nagaland.gov.in/' },
+          {
+            label: "Nagaland Tourism",
+            url: "https://tourism.nagaland.gov.in/"
+          },
+          {
+            label: "Incredible India · Kohima",
+            url: "https://www.incredibleindia.gov.in/en/nagaland/kohima"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Dimapur Airport',
-          iata: 'DMU',
-          city: 'Dimapur',
-          summary: 'Nagaland’s sole civil airport, ~70 km northwest of Kohima (~2.5 to 3.5 hours uphill via NH 29), with flights connecting to Kolkata and Guwahati.',
+          name: "Dimapur Airport",
+          iata: "DMU",
+          city: "Dimapur",
+          summary: "Nagaland’s sole civil airport (~70 km northwest, 2.5–3.5 hours uphill via NH 29) with flights to Kolkata and Guwahati."
         },
         sources: [
-          { label: 'Dimapur District Administration', url: 'https://dimapur.nic.in/' },
+          {
+            label: "Dimapur District Administration",
+            url: "https://dimapur.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Dimapur Railway Station (DMV)',
-          summary: 'Major broad-gauge railhead ~70 km from Kohima, connected directly to Guwahati, Kolkata, and New Delhi; shared taxis and buses depart outside the station.',
+          station: "Dimapur Railway Station (DMV)",
+          summary: "Broad-gauge railhead ~70 km northwest linking Guwahati, Kolkata, and New Delhi; shared taxis climb NH 29 directly to Kohima."
         },
         sources: [
-          { label: 'Dimapur District Administration', url: 'https://dimapur.nic.in/' },
+          {
+            label: "Dimapur District Administration",
+            url: "https://dimapur.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Connected to Dimapur via NH 29 (~70 km, 2.5 to 3.5 hours) and south toward Imphal via NH 2. Local taxis link Kohima to Khonoma (~20 km) and Kisama (~12 km).',
+          summary: "Linked uphill from Dimapur via NH 29 (~70 km). Local taxis connect Kohima to Khonoma (~20 km west) and Kisama (~12 km south)."
         },
         sources: [
-          { label: 'Nagaland Tourism', url: 'https://tourism.nagaland.gov.in/' },
+          {
+            label: "Kohima District Administration",
+            url: "https://kohima.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Non-indigenous Indian citizens require an Inner Line Permit (ILP), issued online at ilp.nagaland.gov.in or via facilitation desks (typically 15-day validity). Foreign nationals should verify current Protected/Restricted Area rules and register with the Foreigners Registration Officer on arrival.',
+          summary: "Non-indigenous Indian citizens require an Inner Line Permit (ILP) issued through ilp.nagaland.gov.in or state facilitation desks. Foreign visitors should confirm current registration rules with the Foreigners Registration Officer on arrival."
         },
         sources: [
-          { label: 'Nagaland ILP Official Portal', url: 'https://ilp.nagaland.gov.in/' },
-          { label: 'Nagaland Tourism', url: 'https://tourism.nagaland.gov.in/' },
+          {
+            label: "Nagaland Tourism",
+            url: "https://tourism.nagaland.gov.in/"
+          },
+          {
+            label: "Kohima District Administration",
+            url: "https://kohima.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Maintained by the Commonwealth War Graves Commission on Garrison Hill, Kohima War Cemetery commemorates Allied soldiers who halted the 1944 Battle of Kohima—remembered by the epitaph carved on the 2nd Division memorial."
+        },
+        sources: [
+          {
+            label: "Commonwealth War Graves Commission · Kohima",
+            url: "https://www.cwgc.org/visit-us/find-cemeteries-memorials/cemetery-details/2066900/kohima-war-cemetery/"
+          },
+          {
+            label: "Kohima District Administration",
+            url: "https://kohima.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "West of Kohima, Khonoma’s community-led sanctuary protects Tragopan habitat and traditional alder-based agroforestry where terraced wet-rice fields climb wooded hillsides."
+        },
+        sources: [
+          {
+            label: "Nagaland Tourism",
+            url: "https://tourism.nagaland.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Angami morung gateways, ceremonial handwoven shawls, and the annual December Hornbill gathering at Kisama preserve distinct traditions across Nagaland’s recognized tribes."
+        },
+        sources: [
+          {
+            label: "Incredible India · Kohima",
+            url: "https://www.incredibleindia.gov.in/en/nagaland/kohima"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Angami and Naga kitchens centre on smoked meats with fermented bamboo shoot or axone (fermented soybean), comforting galho rice porridge, wild greens, and Naga king chili."
+        },
+        sources: [
+          {
+            label: "Nagaland Tourism",
+            url: "https://tourism.nagaland.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['nagaland-kohima-kohima-city-30017139'],
+    images: [
+      "nagaland-kohima-kohima-city-30017139"
+    ],
     gallery: [
-      'nagaland-kohima-kohima-war-cemetery-34-142911937',
-      'nagaland-kohima-breathtaking-beauty-of-dzukou-valley-in-manipur-nagaland-border-edit-167262514',
+      "nagaland-kohima-kohima-war-cemetery-34-142911937",
+      "nagaland-kohima-breathtaking-beauty-of-dzukou-valley-in-manipur-nagaland-border-edit-167262514",
+      "nagaland-kohima-the-gateway-to-kisama-heritage-village-nagaland-171132843",
+      "nagaland-kohima-handloom-and-craft-pavilion-kisama-heritage-village-nagaland-171132847"
     ],
     whyVisit: [
-      'Set along high ridges overlooking terraced Angami rice fields, Kohima carries both deep tribal heritage and poignant 20th-century history. Walk the serene terraced lawns of the 1944 Kohima War Cemetery, explore living conservation traditions in nearby Khonoma—Asia’s first green village—and trek into the bamboo-carpeted amphitheatre of Dzukou Valley.',
+      "Set along high ridges overlooking terraced Angami rice fields, Kohima holds extraordinary depth per mile: the quiet terraced lawns of the 1944 Kohima War Cemetery, living community conservation in Khonoma—famous across India for protecting its forests and alder farms—and the sweeping dwarf-bamboo amphitheatre of Dzukou Valley.",
+      "Approach slowly and respectfully: spend an afternoon talking with village hosts rather than rushing between checkpoints, and let Naga craft, food, and oral history set the rhythm."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Walk the Kohima War Cemetery', body: 'Pay respects at Garrison Hill’s manicured terraces and read the famous Kohima Epitaph overlooking the ridge.' },
-        { title: 'Visit Khonoma Green Village & Kisama Heritage Village', body: 'Explore centuries-old alder farming in Khonoma (20 km) and Naga tribal morungs at Kisama (12 km).' },
-        { title: 'Trek into Dzukou Valley', body: 'Hike from Viswema or Jakhama trailheads to 2,450 m rolling alpine meadows and winding streams.' },
+        {
+          title: "Walk the Kohima War Cemetery",
+          body: "Move quietly across Garrison Hill’s stepped terraces, stone markers, and the historic 1944 epitaph."
+        },
+        {
+          title: "Explore Khonoma Green Village",
+          body: "Walk stone alleys, morung gates, and alder-shaded terraced paddies with a local Angami guide (~20 km west)."
+        },
+        {
+          title: "Trek into Dzukou Valley",
+          body: "Hike from Viswema or Jakhama trailheads to rolling 2,450 m bamboo meadows and winding cold streams."
+        },
+        {
+          title: "Visit Kisama Heritage Village",
+          body: "See traditional architecture representing Nagaland’s tribes, busiest during Hornbill Festival (Dec 1–10)."
+        }
       ],
       nearby: [
-        { id: 'khonoma', blurb: 'Historic Angami warrior and conservation village 20 km west of Kohima.' },
-        { id: 'dzukou-valley', blurb: 'High-altitude valley of rolling bamboo and seasonal lilies on the Nagaland–Manipur border.' },
+        {
+          id: "khonoma",
+          blurb: "Community conservation village of terraced paddies and stone gateways 20 km west."
+        },
+        {
+          id: "dzukou-valley",
+          blurb: "High-altitude meadow basin along the Nagaland–Manipur ridge."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Kohima & Khonoma homestays', body: 'Stay in central Kohima or community-run heritage homestays in Khonoma.' }],
-        eat: [{ title: 'Naga smoked pork, axone & galho', body: 'Try traditional Angami rice porridge (galho), fermented soybean (axone), and bamboo-shoot stews.' }],
+        stay: [
+          {
+            title: "Kohima town & Khonoma homestays",
+            body: "Community-run stays in Khonoma support local conservation and bring direct access to morning terraced views."
+          }
+        ],
+        eat: [
+          {
+            title: "Galho, axone & smoked greens",
+            body: "Sample comforting rice-and-vegetable galho alongside fermented soybean or bamboo-shoot stews."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Secure ILP and book December early', body: 'Hornbill Festival weeks sell out months ahead; apply for your e-ILP before travelling.' },
+        {
+          title: "Secure ILP & December stays early",
+          body: "Book lodgings months ahead for Hornbill Festival week and keep printed ILP copies handy."
+        },
+        {
+          title: "Ask before photographing villagers",
+          body: "Seek consent before photographing individuals, morungs, or ceremonial attire; follow local village rules in Khonoma."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Confirm current ILP submission guidelines via Nagaland Tourism and ilp.nagaland.gov.in prior to departure.",
+        ferryRoutes: "Shared taxis climb NH 29 from Dimapur (DMU/DMV); book Hornbill Festival transfers and rooms months ahead.",
+        acclimatisation: "Hire a local guide for Dzukou Valley, pace steep ridge trails carefully, and pack rain gear and reusable water bottles."
+      }
     },
-    nearby: ['khonoma', 'dzukou-valley'],
+    nearby: [
+      "khonoma",
+      "dzukou-valley"
+    ]
   },
   {
     id: "konark",
@@ -4610,116 +5179,257 @@ destinations.push(
     ]
   },
   {
-    id: 'gangtok',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Gangtok',
-    name: 'Gangtok',
-    state: 'sikkim',
-    region: 'Northeast',
-    treasures: ['places', 'nature', 'food'],
-    treasureTags: ['places', 'nature', 'food'],
-    moods: ['Mountains', 'Spiritual'],
-    tagline: 'Cloud-draped monastery ridges beneath the distant crest of Kangchenjunga.',
-    lastVerified: '2026-12-08',
+    id: "gangtok",
+    status: "published",
+    tier: "standard",
+    title: "Gangtok",
+    name: "Gangtok",
+    state: "sikkim",
+    region: "Northeast",
+    treasures: [
+      "places",
+      "nature",
+      "food"
+    ],
+    treasureTags: [
+      "places",
+      "nature",
+      "food"
+    ],
+    moods: [
+      "Mountains",
+      "Monasteries",
+      "Tea & Food"
+    ],
+    tagline: "Cloud-draped monastery ridges beneath the distant crest of Kangchenjunga.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '4 to 5 days',
-      bestSeason: 'March to May & October to December',
-      nearestAirport: 'Bagdogra (IXB) / Pakyong (PYG)',
-      nearestRailway: 'New Jalpaiguri (NJP)',
-      languages: ['Nepali', 'Sikkimese (Bhutia)', 'Lepcha', 'Hindi', 'English'],
-      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+      idealDuration: "4 to 5 days",
+      bestSeason: "March to May & October to December",
+      nearestAirport: "Bagdogra (IXB) / Pakyong (PYG)",
+      nearestRailway: "New Jalpaiguri (NJP)",
+      languages: [
+        "Nepali",
+        "Sikkimese (Bhutia)",
+        "Lepcha",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'March to May (spring rhododendron blooms, 10°C to 22°C) and October to mid-December (crisp autumn skies with the clearest Kangchenjunga views) are the prime windows. Late December to February brings snow at Tsomgo Lake and Nathula Pass; June to September brings heavy monsoon rain and landslides.',
-          months: [3, 4, 5, 10, 11, 12],
+          summary: "March to May brings spring rhododendron blooms (10°C–22°C); October to mid-December offers the clearest autumn light across Kangchenjunga. High passes see heavy snow in winter; June–September brings heavy monsoon rain.",
+          months: [
+            3,
+            4,
+            5,
+            10,
+            11,
+            12
+          ]
         },
         sources: [
-          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+          {
+            label: "Sikkim Tourism",
+            url: "https://sikkimtourism.gov.in/"
+          },
+          {
+            label: "Incredible India · Gangtok",
+            url: "https://www.incredibleindia.gov.in/en/sikkim/gangtok"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Bagdogra Airport (IXB) / Pakyong Airport (PYG)',
-          iata: 'IXB',
-          city: 'Siliguri / Pakyong',
-          summary: 'Bagdogra Airport (IXB, ~124 km south in West Bengal, 4 to 5 hours by road) is the main reliable hub. Pakyong Airport (PYG, ~31 km from Gangtok) handles regional flights subject to mountain weather.',
+          name: "Bagdogra Airport (IXB) / Pakyong (PYG)",
+          iata: "IXB",
+          city: "Siliguri / Pakyong",
+          summary: "Bagdogra (IXB, ~124 km south, 4–5 hours uphill) is the most reliable gateway; Pakyong Airport (PYG, ~31 km) serves weather-dependent regional flights."
         },
         sources: [
-          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+          {
+            label: "Sikkim Tourism",
+            url: "https://sikkimtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'New Jalpaiguri Junction (NJP)',
-          summary: 'Located in Siliguri (~120 km south, 4 to 5 hours uphill via NH 10 along the Teesta River), offering direct broad-gauge trains from Kolkata, New Delhi, Guwahati, and Mumbai.',
+          station: "New Jalpaiguri Junction (NJP)",
+          summary: "Broad-gauge railhead ~120 km south in Siliguri with regular express trains from Kolkata, New Delhi, Guwahati, and Mumbai."
         },
         sources: [
-          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+          {
+            label: "Sikkim Tourism",
+            url: "https://sikkimtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Connected to Siliguri/NJP via NH 10 along the scenic Teesta gorge. Shared Sumos and private taxis operate daily between Siliguri, Gangtok, Rumtek, and Tsomgo.',
+          summary: "Connected to Siliguri/NJP along NH 10 beside the Teesta gorge; monitor landslide and road-work notices during monsoon and post-monsoon repairs."
         },
         sources: [
-          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+          {
+            label: "Sikkim Tourism",
+            url: "https://sikkimtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Indian nationals do not need a permit for Gangtok town, but require a Protected Area Permit (PAP) arranged at least a day ahead through a registered Sikkim tour operator for Tsomgo Lake, Baba Mandir, and Nathula Pass (carry Voter ID, Passport, or Driving Licence + photos; Aadhaar/PAN are not accepted for Nathula). Foreign nationals require an Inner Line Permit (ILP) to enter Sikkim and a Restricted Area Permit (RAP) for Tsomgo Lake; Nathula Pass is restricted to Indian citizens only.',
+          summary: "Indian citizens need no permit for Gangtok town, but require a Protected Area Permit (PAP) via registered operators for Tsomgo Lake, Baba Mandir, and Nathula Pass (Voter ID, Passport, or Driving Licence—Aadhaar/PAN are not accepted for Nathula). Foreign visitors require a Sikkim ILP/RAP; Nathula is restricted to Indian citizens."
         },
         sources: [
-          { label: 'Sikkim Tourism - Permits', url: 'https://sikkimtourism.gov.in/' },
+          {
+            label: "Sikkim Tourism · PAP Rules",
+            url: "https://sikkimtourism.gov.in/Public/TravellerEssentials/pap"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       altitude: {
         value: {
-          base: { label: 'Gangtok town', elevation: '1,650 m' },
-          highPoint: { label: 'Nathula Pass', elevation: '4,310 m' },
-          advice: 'Gangtok sits at ~1,650 m (5,500 ft), while day trips climb steeply to Tsomgo Lake (3,750 m / 12,300 ft) and Nathula Pass (4,310 m / 14,140 ft). Spend at least one restful night in Gangtok before ascending, hydrate well, and carry warm layers.',
+          base: {
+            label: "Gangtok town",
+            elevation: "1,650 m"
+          },
+          highPoint: {
+            label: "Nathula Pass",
+            elevation: "4,310 m"
+          },
+          advice: "Gangtok sits around 1,650 m; day trips climb swiftly to Tsomgo Lake (3,750 m) and Nathula Pass (4,310 m). Spend at least one night acclimatising in town before ascending."
         },
         sources: [
-          { label: 'Sikkim Tourism', url: 'https://sikkimtourism.gov.in/' },
+          {
+            label: "Sikkim Tourism",
+            url: "https://sikkimtourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Founded in 1958, the Namgyal Institute of Tibetology safeguards rare Lepcha, Tibetan, and Sanskrit manuscripts, thangkas, and ritual bronzes alongside neighbouring Do-drul Chorten and Rumtek Monastery."
+        },
+        sources: [
+          {
+            label: "Incredible India · Gangtok",
+            url: "https://www.incredibleindia.gov.in/en/sikkim/gangtok"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Sikkim enforces statewide organic agriculture and strict bans on single-use plastic water bottles across high-altitude routes such as Tsomgo Lake."
+        },
+        sources: [
+          {
+            label: "Sikkim Tourism",
+            url: "https://sikkimtourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Sikkimese kitchens blend Nepali, Bhutia, and Lepcha staples: steamed momos, fermented leafy gundruk soup, pork phagshapa with dried radish, nettle soup, and warm millet tongba."
+        },
+        sources: [
+          {
+            label: "Sikkim Tourism",
+            url: "https://sikkimtourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['sikkim-gangtok-view-of-gangtok-city-from-ropeway-74942168'],
+    images: [
+      "sikkim-gangtok-view-of-gangtok-city-from-ropeway-74942168"
+    ],
     gallery: [
-      'sikkim-gangtok-rumtek-monastery-05-77581213',
-      'sikkim-gangtok-tsomgo-lake-alias-tsongmo-lake-or-changgu-lake-in-east-sikkim-02-148880563',
+      "sikkim-gangtok-rumtek-monastery-05-77581213",
+      "sikkim-gangtok-tsomgo-lake-alias-tsongmo-lake-or-changgu-lake-in-east-sikkim-02-148880563",
+      "sikkim-gangtok-namgyal-institute-of-tibetology-front-panorama-69355556",
+      "sikkim-gangtok-kangchenjunga-from-gangtok-72645236"
     ],
     whyVisit: [
-      'Spilling across a misty eastern Himalayan ridge at 1,650 metres, Gangtok blends cosmopolitan hill-town warmth with centuries-old Sikkimese Buddhist tradition. Spend mornings at Rumtek Monastery and the Namgyal Institute of Tibetology, catch sunrise over Kangchenjunga from Tashi View Point, and follow winding mountain roads up to glacial Tsomgo Lake.',
+      "Spilling down a misty eastern Himalayan ridge at 1,650 metres, Gangtok unites walkable hill-town ease with centuries-old Sikkimese Buddhist learning. On clear autumn mornings the summit walls of Kangchenjunga glow amber above terraced cedar roofs, before clouds gather along the Teesta gorge.",
+      "Step off pedestrian-only MG Marg into quieter hillside sanctuaries: the carved red-and-timber facade of the Namgyal Institute of Tibetology, prayer wheels turning softly around Rumtek Monastery across the valley, and winding roads rising toward glacial Tsomgo Lake."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Visit Rumtek Monastery & Enchey Monastery', body: 'Explore one of Tibetan Buddhism’s great Karma Kagyu seats across the valley and Gangtok’s 19th-century hilltop gompa.' },
-        { title: 'Sunrise at Tashi View Point & MG Marg evenings', body: 'Catch early alpine light on Kangchenjunga before strolling the pedestrian-only MG Marg promenade.' },
-        { title: 'Excursion to Tsomgo Lake & Nathula', body: 'Ascend to the sacred glacial lake at 3,750 m with a pre-arranged permit through a registered operator.' },
+        {
+          title: "Explore the Namgyal Institute of Tibetology",
+          body: "Browse rare Himalayan manuscripts, thangkas, and ritual crafts in a striking traditional building set in forested grounds."
+        },
+        {
+          title: "Visit Rumtek Monastery & Do-drul Chorten",
+          body: "Cross the valley to Rumtek’s historic Karma Kagyu seat and walk clockwise past Do-drul’s 108 prayer wheels."
+        },
+        {
+          title: "Watch dawn light on Kangchenjunga",
+          body: "Head out early to Tashi View Point or clear ridge terraces before morning mist hides the snowline."
+        },
+        {
+          title: "Ascend to Tsomgo Lake (with PAP)",
+          body: "Arrange permits a day prior through a registered operator; skip plastic bottles in the alpine reserve."
+        },
+        {
+          title: "Stroll pedestrian-only MG Marg",
+          body: "Enjoy unhurried evening walks, bakeries, and Sikkimese kitchens without vehicle traffic."
+        }
       ],
       nearby: [
-        { id: 'rumtek', blurb: 'Historic Karma Kagyu monastery 23 km across the valley from Gangtok.' },
-        { id: 'darjeeling', blurb: 'Historic Himalayan tea town ~100 km southwest across the Teesta valley.' },
+        {
+          id: "rumtek",
+          blurb: "Major Karma Kagyu monastery across the Rani Khola valley (~23 km)."
+        },
+        {
+          id: "darjeeling",
+          blurb: "Historic tea ridge ~100 km southwest via the Teesta river corridor."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'MG Marg & Development Area ridge stays', body: 'Choose walkable central hotels or hillside homestays overlooking the Rumtek ridge.' }],
-        eat: [{ title: 'Phagshapa, thukpa & Sikkimese momos', body: 'Warm up with steamed Tibetan momos, nettle soup, gundruk, and fermented millet tongba.' }],
+        stay: [
+          {
+            title: "Development Area & ridge stays",
+            body: "Pick quieter hillside guesthouses overlooking the Rumtek slope or walkable central hotels near MG Marg."
+          }
+        ],
+        eat: [
+          {
+            title: "Phagshapa, gundruk & thukpa",
+            body: "Warm up with fermented mustard-green gundruk, nettle soup, handmade momos, and local buckwheat snacks."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Carry non-Aadhaar ID for high-altitude permits', body: 'Bring original Passport, Voter ID, or Driving Licence plus passport photos for Tsomgo and Nathula permits; Nathula is closed on Mondays and Tuesdays.' },
+        {
+          title: "Bring non-Aadhaar ID for Nathula permits",
+          body: "Carry original Passport, Voter ID, or Driving Licence plus passport photos; Nathula Pass is closed Mondays and Tuesdays."
+        },
+        {
+          title: "Skip single-use plastics",
+          body: "Sikkim strictly restricts packaged plastic water bottles—carry a refillable flask on high-altitude excursions."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Verify current PAP/RAP procedures and road status directly on sikkimtourism.gov.in before arranging high-pass drives.",
+        ferryRoutes: "Shared taxis and private vehicles link Bagdogra (IXB) and NJP to Gangtok via NH 10 along the Teesta gorge.",
+        acclimatisation: "Spend at least one calm night at 1,650 m before ascending to Tsomgo (3,750 m) or Nathula (4,310 m)."
+      }
     },
-    nearby: ['rumtek', 'darjeeling'],
+    nearby: [
+      "rumtek",
+      "darjeeling"
+    ]
   },
   {
     id: 'madurai',
@@ -5101,105 +5811,246 @@ destinations.push(
     nearby: ['golconda-fort', 'qutb-shahi-tombs', 'warangal'],
   },
   {
-    id: 'agartala',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Agartala',
-    name: 'Agartala',
-    state: 'tripura',
-    region: 'Northeast',
-    treasures: ['culture', 'places'],
-    treasureTags: ['culture', 'places'],
-    moods: ['Heritage', 'Offbeat'],
-    tagline: 'White royal domes, lakeside water palaces, and quiet Tripuri heritage.',
-    lastVerified: '2026-12-08',
+    id: "agartala",
+    status: "published",
+    tier: "standard",
+    title: "Agartala",
+    name: "Agartala",
+    state: "tripura",
+    region: "Northeast",
+    treasures: [
+      "culture",
+      "places"
+    ],
+    treasureTags: [
+      "culture",
+      "places"
+    ],
+    moods: [
+      "Heritage",
+      "Palaces",
+      "Offbeat"
+    ],
+    tagline: "White royal domes, lakeside water palaces, and quiet Tripuri heritage.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Maharaja Bir Bikram Airport (IXA)',
-      nearestRailway: 'Agartala (AGTL)',
-      languages: ['Bengali', 'Kokborok', 'Hindi', 'English'],
-      budget: { budget: '1100', mid: '2600', comfort: '5500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "October to March",
+      nearestAirport: "Maharaja Bir Bikram Airport (IXA)",
+      nearestRailway: "Agartala (AGTL)",
+      languages: [
+        "Bengali",
+        "Kokborok",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is ideal, with pleasant temperatures (10°C to 25°C) for touring Ujjayanta Palace gardens, taking boat rides to Neermahal, and visiting Unakoti’s rock reliefs. June to September brings heavy monsoon showers.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings mild, clear weather (10°C–25°C) suited to Ujjayanta Palace gardens, boat rides across Rudrasagar Lake to Neermahal, and woodland walks in Sepahijala. June–September brings heavy monsoon rain.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+          {
+            label: "Tripura Tourism",
+            url: "https://tripuratourism.gov.in/"
+          },
+          {
+            label: "Incredible India · Agartala",
+            url: "https://www.incredibleindia.gov.in/en/tripura/agartala"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Maharaja Bir Bikram Airport',
-          iata: 'IXA',
-          city: 'Agartala',
-          summary: 'Located ~12 km northwest of central Agartala (~25 to 30 minutes by taxi), operating direct flights to Kolkata, Guwahati, Bengaluru, and New Delhi.',
+          name: "Maharaja Bir Bikram Airport",
+          iata: "IXA",
+          city: "Agartala",
+          summary: "Located ~12 km northwest (~25–30 minutes by taxi) with direct flights to Kolkata, Guwahati, Bengaluru, and New Delhi."
         },
         sources: [
-          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+          {
+            label: "West Tripura District Administration",
+            url: "https://westtripura.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Agartala Railway Station (AGTL)',
-          summary: 'Broad-gauge terminus ~5 km south of the city centre, running express trains including the Tripura Sundari Express and Rajdhani links to Guwahati, Kolkata, and New Delhi.',
+          station: "Agartala Railway Station (AGTL)",
+          summary: "Broad-gauge terminal ~5 km south of central Agartala with express trains connecting Guwahati, Kolkata, and New Delhi."
         },
         sources: [
-          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+          {
+            label: "West Tripura District Administration",
+            url: "https://westtripura.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Connected to Assam via NH 8 across the hilly Baramura and Atharamura ranges, with smooth state highways linking Neermahal (~53 km south) and Sepahijala.',
+          summary: "Linked northeast to Assam via NH 8 across wooded hills, with smooth state roads reaching Sepahijala (~25 km), Udaipur (~55 km), and Neermahal (~53 km south)."
         },
         sources: [
-          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+          {
+            label: "Tripura Tourism",
+            url: "https://tripuratourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'No Inner Line Permit is required for Indian or foreign visitors to visit Agartala, Ujjayanta Palace, or Neermahal. Standard museum and boat entry tickets apply at heritage sites.',
+          summary: "No Inner Line Permit is required for Indian or foreign visitors travelling to Agartala, Ujjayanta Palace, Neermahal, Sepahijala, or Udaipur. Standard ticket counters operate at heritage sites and boat jetties."
         },
         sources: [
-          { label: 'Tripura Tourism', url: 'https://tripuratourism.gov.in/' },
+          {
+            label: "Tripura Tourism",
+            url: "https://tripuratourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Completed in 1901 by Maharaja Radha Kishore Manikya and named by Rabindranath Tagore, Ujjayanta Palace houses the Tripura State Museum, pairing Mughal-inspired water gardens with royal silverware and Kokborok textile collections."
+        },
+        sources: [
+          {
+            label: "West Tripura District Administration",
+            url: "https://westtripura.nic.in/"
+          },
+          {
+            label: "Tripura Tourism",
+            url: "https://tripuratourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "At Udaipur (~55 km south), the sixteenth-century Tripura Sundari (Matabari) temple stands beside Kalyan Sagar tank as one of the region’s most revered historic shrines, complementing northern Tripura’s rock-carved Unakoti reliefs."
+        },
+        sources: [
+          {
+            label: "Gomati District Administration",
+            url: "https://gomati.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Sepahijala Wildlife Sanctuary south of Agartala protects moist deciduous woodland, migratory wetland birds, and native primates including the Phayre’s leaf monkey."
+        },
+        sources: [
+          {
+            label: "Sepahijala District Administration",
+            url: "https://sepahijala.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Tripura blends indigenous Kokborok mui borok dishes—steamed greens, fresh bamboo shoots, and fermented berma condiments—with classic Bengali fish curries and local milk sweets."
+        },
+        sources: [
+          {
+            label: "Tripura Tourism",
+            url: "https://tripuratourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['tripura-agartala-right-facade-of-ujjayanta-palace-agartala-tripura-06-169021971'],
+    images: [
+      "tripura-agartala-right-facade-of-ujjayanta-palace-agartala-tripura-06-169021971"
+    ],
     gallery: [
-      'tripura-agartala-neer-mahal-the-water-palace-of-tripura-06-177638413',
-      'tripura-agartala-hindu-dieties-on-unakoti-hills-tripura-india-106572254',
+      "tripura-agartala-neer-mahal-the-water-palace-of-tripura-06-177638413",
+      "tripura-agartala-hindu-dieties-on-unakoti-hills-tripura-india-106572254",
+      "tripura-agartala-tripura-sundari-temple-45844262",
+      "tripura-agartala-forests-invoking-to-be-explored-37515970"
     ],
     whyVisit: [
-      'Graceful and unhurried, Agartala preserves the architectural legacy of the Manikya kings against lush Bengal-border plains. The gleaming white domes of Ujjayanta Palace—named by Rabindranath Tagore—anchor Mughal-inspired water gardens and the Tripura State Museum, while an hour south at Melaghar, the red-and-cream water palace of Neermahal floats serenely in the middle of Rudrasagar Lake.',
+      "Graceful and unhurried, Agartala preserves the architectural legacy of the Manikya dynasty across quiet tree-lined avenues. The gleaming white domes of Ujjayanta Palace—named by Rabindranath Tagore—anchor wide reflecting lawns and the Tripura State Museum, while short drives south lead to Neermahal floating in Rudrasagar Lake and the curved terracotta roof of Tripura Sundari Temple at Udaipur.",
+      "Give a full day to the forest canopy of Sepahijala or venture north toward Unakoti’s cliff-carved Shaivite reliefs; Tripura rewards travellers who prefer calm, deeply rooted cultural encounters over hurried itineraries."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Tour Ujjayanta Palace & Tripura State Museum', body: 'Walk the manicured palace lawns and explore royal silverware, terracotta art, and Kokborok tribal textiles inside.' },
-        { title: 'Take a boat to Neermahal Water Palace', body: 'Ride across Rudrasagar Lake (~53 km south) to India’s largest lake palace, blending Hindu and Islamic pavilions.' },
-        { title: 'Excursion to Tripura Sundari Temple & Sepahijala', body: 'Combine the historic Udaipur lakeside shrine with forested trails in Sepahijala Wildlife Sanctuary.' },
+        {
+          title: "Tour Ujjayanta Palace & State Museum",
+          body: "Stroll formal water gardens and explore royal artifacts, terracotta sculptures, and Kokborok handloom textiles."
+        },
+        {
+          title: "Boat across Rudrasagar Lake to Neermahal",
+          body: "Visit the 1930 red-and-cream water palace (~53 km south), blending Hindu and Islamic pavilions."
+        },
+        {
+          title: "Visit Tripura Sundari Temple at Udaipur",
+          body: "See the revered 1501 curved-roof terracotta shrine beside calm Kalyan Sagar waters."
+        },
+        {
+          title: "Walk Sepahijala Wildlife Sanctuary",
+          body: "Spot woodland canopy birds and primates along shaded forest roads 25 km south of town."
+        }
       ],
       nearby: [
-        { id: 'neermahal', blurb: '1930 lakeside water palace on Rudrasagar Lake, 53 km south of Agartala.' },
-        { id: 'unakoti', blurb: 'Monumental 7th–9th century cliff-carved Shaivite reliefs in northern Tripura, ~145 km northeast.' },
+        {
+          id: "neermahal",
+          blurb: "1930 royal lake palace on Rudrasagar Lake, 53 km south."
+        },
+        {
+          id: "unakoti",
+          blurb: "Monumental cliff-carved rock reliefs in northern Tripura (~145 km northeast)."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Central Agartala & Sagarmahal', body: 'Stay near Ujjayanta Palace or at Sagarmahal Tourist Lodge on the banks of Rudrasagar Lake.' }],
-        eat: [{ title: 'Mui Borok & Bengali-Tripuri cuisine', body: 'Taste traditional Tripuri bamboo-shoot dishes (mui borok, wahan mosdeng) alongside local sweets.' }],
+        stay: [
+          {
+            title: "Central Agartala & Sagarmahal",
+            body: "Choose city stays near Ujjayanta Palace or lakeside rooms at Sagarmahal near Neermahal."
+          }
+        ],
+        eat: [
+          {
+            title: "Mui borok & Bengali-Tripuri plates",
+            body: "Ask for traditional bamboo-shoot mui borok, seasonal greens, and fresh freshwater fish curries."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Check museum & Neermahal boat timings', body: 'Ujjayanta Palace Museum closes on Mondays; reach Melaghar before 4:30 PM for Rudrasagar boat crossings.' },
+        {
+          title: "Verify museum & ferry timings",
+          body: "Ujjayanta Palace Museum closes Mondays; aim to reach Melaghar before late afternoon for Rudrasagar boat crossings."
+        },
+        {
+          title: "Respect temple customs",
+          body: "Dress modestly and observe queue and photography rules at Tripura Sundari Temple."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Reach Melaghar well before late afternoon to catch official Rudrasagar Lake boat crossings to Neermahal.",
+        ferryRoutes: "Pre-arranged day taxis combine Sepahijala, Neermahal, and Udaipur comfortably in one loop from Agartala.",
+        acclimatisation: "Pace outdoor palace and sanctuary walks during milder morning and late-afternoon hours."
+      }
     },
-    nearby: ['neermahal', 'unakoti'],
+    nearby: [
+      "neermahal",
+      "unakoti"
+    ]
   },
   {
     id: "rishikesh",

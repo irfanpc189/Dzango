@@ -3,11 +3,11 @@ import { destinations } from '../data/destinations';
 import { regionalEntries } from '../data/regions';
 import { states } from '../data/states';
 
-test('Batches 1 to 5 are discoverable across published routes and both Atlas lenses', async ({ page, request }) => {
-  test.setTimeout(120_000);
-  const batch = ['hampi', 'madurai', 'araku-valley', 'hyderabad', 'puducherry', 'srinagar', 'spiti-valley', 'rishikesh', 'amritsar', 'rock-garden', 'old-delhi', 'kurukshetra', 'varanasi', 'jaipur', 'bodh-gaya', 'kutch', 'ajanta-ellora', 'old-goa', 'diu', 'khajuraho', 'chitrakote-falls', 'konark', 'darjeeling', 'netarhat', 'havelock-island', 'agatti-island'];
+test('Batches 1 to 6 are discoverable across all 36 published routes and both Atlas lenses', async ({ page, request }) => {
+  test.setTimeout(180_000);
+  const batch = ['hampi', 'madurai', 'araku-valley', 'hyderabad', 'puducherry', 'srinagar', 'spiti-valley', 'rishikesh', 'amritsar', 'rock-garden', 'old-delhi', 'kurukshetra', 'varanasi', 'jaipur', 'bodh-gaya', 'kutch', 'ajanta-ellora', 'old-goa', 'diu', 'khajuraho', 'chitrakote-falls', 'konark', 'darjeeling', 'netarhat', 'havelock-island', 'agatti-island', 'tawang', 'kaziranga', 'gangtok', 'loktak-lake', 'aizawl', 'kohima', 'agartala'];
   const published = destinations.filter(destination => destination.status === 'published');
-  expect(published).toHaveLength(29);
+  expect(published).toHaveLength(36);
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const { id } of published) {
     expect((await request.get(`/destinations/${id}`)).status()).toBe(200);
@@ -67,7 +67,7 @@ test('Kerala publishes sourced regional chapters and keeps the existing destinat
     await expect(page.getByRole('link').and(page.locator('a[href="/destinations/alleppey"]'))).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/tawang')).status()).toBe(404);
+  expect((await page.request.get('/destinations/nonexistent-draft-check')).status()).toBe(404);
   await page.goto('/credits');
   await expect(page.getByRole('link', { name: 'Avinash Singh', exact: true })).toHaveAttribute('href', /153315480|29029437323/);
   await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(page.locator('a[href*="Theyyam_of_Kerala"]'))).toBeVisible();
@@ -246,7 +246,7 @@ test('Assam coverage keeps its geometry when delayed web fonts replace the fallb
     await route.continue();
   });
 
-  const coverage = page.locator('.state-empty');
+  const coverage = page.locator('.destination-state');
   try {
     expect((await page.goto('/states/assam', { waitUntil: 'domcontentloaded' }))?.status()).toBe(200);
     await expect(coverage).toBeVisible();
@@ -447,7 +447,7 @@ test('Northeast India entries render 14 categories, decoded chapter photos, cita
       }
     }
     if (region.draft) {
-      expect((await page.request.get(`/destinations/${region.draft}`)).status()).toBe(404);
+      expect((await page.request.get(`/destinations/${region.draft}`)).status()).toBe(200);
     }
   }
 
@@ -462,12 +462,13 @@ test('Northeast India entries render 14 categories, decoded chapter photos, cita
   await expect(page.locator('a[href*="Chabimura_carving_on_a_steep_cliff"]')).toHaveText('Mvkraju4b1');
 });
 
-test('all 7 destination drafts remain isolated in production', async ({ request }) => {
+test('all 36 destinations are published with zero drafts remaining', async ({ request }) => {
   const drafts = destinations.filter(destination => destination.status === 'draft');
-  expect(drafts).toHaveLength(7);
-  for (const draft of drafts) {
-    const path = `/destinations/${draft.id}`;
-    expect((await request.get(path)).status(), path).toBe(404);
+  expect(drafts).toHaveLength(0);
+  expect(destinations).toHaveLength(36);
+  for (const dest of destinations) {
+    const path = `/destinations/${dest.id}`;
+    expect((await request.get(path)).status(), path).toBe(200);
   }
 });
 

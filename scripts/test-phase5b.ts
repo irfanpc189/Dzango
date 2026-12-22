@@ -7,11 +7,11 @@ import sitemap from '../app/sitemap';
 // 1. Publishing isolation & baseline data integrity
 const published = getPublishedDestinations();
 assert.equal(destinations.length, 36, 'Expected 36 total destinations');
-assert.equal(published.length, 29, 'Expected 29 published destinations');
+assert.equal(published.length, 36, 'Expected 36 published destinations');
 assert.deepEqual(
   published.map((d) => d.id).sort(),
-  ['agatti-island', 'ajanta-ellora', 'alleppey', 'amritsar', 'araku-valley', 'bodh-gaya', 'cherrapunji', 'chitrakote-falls', 'darjeeling', 'diu', 'hampi', 'havelock-island', 'hyderabad', 'jaipur', 'khajuraho', 'konark', 'kurukshetra', 'kutch', 'ladakh', 'madurai', 'netarhat', 'old-delhi', 'old-goa', 'puducherry', 'rishikesh', 'rock-garden', 'spiti-valley', 'srinagar', 'varanasi'],
-  'Published destination IDs must match the approved batches and references',
+  ['agartala', 'agatti-island', 'aizawl', 'ajanta-ellora', 'alleppey', 'amritsar', 'araku-valley', 'bodh-gaya', 'cherrapunji', 'chitrakote-falls', 'darjeeling', 'diu', 'gangtok', 'hampi', 'havelock-island', 'hyderabad', 'jaipur', 'kaziranga', 'khajuraho', 'kohima', 'konark', 'kurukshetra', 'kutch', 'ladakh', 'loktak-lake', 'madurai', 'netarhat', 'old-delhi', 'old-goa', 'puducherry', 'rishikesh', 'rock-garden', 'spiti-valley', 'srinagar', 'tawang', 'varanasi'],
+  'Published destination IDs must match all 36 approved chapters',
 );
 
 // 2. Credits production visibility parity (only published destination assets exposed)
@@ -30,7 +30,7 @@ for (const [id, img] of visibleInProdCredits) {
 // 3. Sitemap isolation (no draft destination routes)
 const sitemapEntries = sitemap();
 const urls = sitemapEntries.map((entry) => entry.url);
-assert.equal(urls.length, 4 + 29 + 36, 'Sitemap should contain 4 core + 29 published + 36 state routes');
+assert.equal(urls.length, 4 + 36 + 36, 'Sitemap should contain 4 core + 36 published + 36 state routes');
 for (const d of destinations) {
   if (d.status === 'draft') {
     assert.ok(
