@@ -6,10 +6,32 @@ const path = '/film-player-review';
 test('the film review surface is private by default', async ({ request }) => {
   test.skip(process.env.DZONGA_FILM_REVIEW === '1', 'Review server is explicitly enabled');
   expect((await request.get(path)).status()).toBe(404);
+  expect((await request.get(path + '?film=choora-ncf')).status()).toBe(404);
+  expect((await request.get(path + '?film=sewn-boats-kerala')).status()).toBe(404);
 });
 
 test.describe('film screening on the loopback review build', () => {
   test.skip(process.env.DZONGA_FILM_REVIEW !== '1', 'Requires the opt-in local review server');
+
+  test('candidate previews use their cleared covers and exact deferred embeds', async ({ page, request }) => {
+    expect((await request.get(path + '?film=unknown')).status()).toBe(404);
+    await page.route(provider, route => route.fulfill({ body: 'Mock review player' }));
+
+    for (const [id, title, videoId] of [
+      ['choora-ncf', 'Choora', '9zp16uMcqfU'],
+      ['sewn-boats-kerala', 'The Sewn Boats of Kerala', 'xtpZPvpRMr4'],
+    ]) {
+      await page.goto(path + '?film=' + id);
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+      await page.locator('.film-chapter figure img').evaluate((img: HTMLImageElement) => img.decode());
+      await expect(page.locator('iframe')).toHaveCount(0);
+      await page.getByRole('button', { name: 'Play film on YouTube' }).click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog.locator('iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/' + videoId);
+      await dialog.getByRole('button', { name: 'Close film' }).click();
+      await expect(page.locator('iframe')).toHaveCount(0);
+    }
+  });
 
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     test('intentional load, keyboard close and history at ' + viewport.width, async ({ page }, testInfo) => {

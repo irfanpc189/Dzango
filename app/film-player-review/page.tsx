@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import type { Film } from '../../data/films';
+import { films, type Film } from '../../data/films';
 import FilmChapter from '../../components/features/films/FilmChapter';
 
 export const dynamic = 'force-dynamic';
@@ -29,12 +29,22 @@ const fixture: Film = {
   availability: 'available',
 };
 
-export default function FilmPlayerReview() {
+export default async function FilmPlayerReview({
+  searchParams,
+}: {
+  searchParams: Promise<{ film?: string | string[] }>;
+}) {
   if (process.env.DZONGA_FILM_REVIEW !== '1') notFound();
+
+  const { film } = await searchParams;
+  const draft = films.find(candidate => candidate.id === film && candidate.status === 'draft');
+  if (film !== undefined && (!draft || draft.availability !== 'available' || draft.rights.embedding !== 'allowed')) notFound();
+
   return (
     <div style={{ width: 'min(90%, 90rem)', margin: 'clamp(6rem, 12vw, 10rem) auto' }}>
-      <p>Player review · sample metadata</p>
-      <FilmChapter film={fixture} />
+      <p>{draft ? 'Player review · unpublished documentary' : 'Player review · sample metadata'}</p>
+      {/* Use the existing playback gate for the opt-in render. The registry record remains a draft. */}
+      <FilmChapter film={draft ? { ...draft, status: 'published' } : fixture} />
       <p><a href="/credits">Leave review for Credits</a></p>
     </div>
   );

@@ -1,5 +1,15 @@
 # Phase 11C.1 documentary recovery and owner verification
 
+## Phase 11C.2 owner results
+
+The owner watched the two exact official uploads in full. For *Choora* (16:42), the owner confirmed playback and audio through the ending, English translation that adequately covers the crew's speech, relevance to Agatti and tuna fishing, and editorial suitability. For *The Sewn Boats of Kerala* (26:00), the owner confirmed playback and audio through the ending, understandable captions and boatbuilding terminology, coastal heritage relevance and editorial suitability. These are 12 owner-confirmed checks. Caption delivery mode and candidate-specific playback through the DZÖNGA embed are still open.
+
+The entries now have audited draft registry records. Source availability and the caption language are recorded separately from the pending on-site embed check. The exact local viewing links, credits and cover decisions are in the [first documentary clearance review](PHASE_11C_2_FIRST_DOCUMENTARY_CLEARANCE.md).
+
+For the remaining shortlist, view *Sankirtana* next (9:57), checking how subtitles convey the ritual, sung material and speech. Then view *Buddhist chanting of Ladakh, India* (10:05) and determine whether the copy has usable on-screen translation or an accessible alternative, since the public metadata advertised no captions. Leave *Hampi* (1:27:12) until the exact-cut production credits and editorial evidence can be reviewed. The official links and individual questions remain in the table below.
+
+## Original recovery handoff
+
 Baseline `602c338e8482db2f680a29a1b7c4e8753554a960` on `main`. This pass reviewed all 32 deferred records from the [nationwide inventory](../research/PHASE_11C_DOCUMENTARY_INVENTORY.md). Five can move to targeted owner viewing. All remain deferred until the applicable evidence is complete. The first two are the priority viewing queue.
 
 ## Owner viewing queue

@@ -40,3 +40,7 @@ The six research batches screened 36 distinct leads and exclusions across 36 reg
 ## 11C.1 release recovery
 
 All 32 deferred records were classified by blocker. The [owner verification packet](../reviews/PHASE_11C_1_OWNER_VERIFICATION.md) identifies five official uploads with matched metadata and provider-advertised embed eligibility. Start with Choora and The Sewn Boats of Kerala. The Choora producer explicitly identifies the fishers as from Agatti. Full editorial viewing, exact live accessibility and release-level playback checks remain open. Durga Puja retains a cut discrepancy, and the open-licence Ladakh alternate retains editorial and component-rights questions. No acceptance or publication changed. Phase 11D remains paused pending owner verification.
+
+## 11C.2 first documentary clearance
+
+The owner confirmed all 12 source-viewing and editorial checks for Choora and The Sewn Boats of Kerala. Both have typed draft registry records, with credited covers and exact published IDs. Choora is associated with Lakshadweep's tuna fishery chapter and Agatti. The Sewn Boats of Kerala is associated only with Kerala's coastal livelihoods chapter. Two of the 36 leads are owner-cleared editorially, 30 remain deferred before editorial clearance, and four are rejected. Both drafts remain on hold for candidate-specific embedded playback and caption delivery checks. No film is integration-cleared or published. See the [clearance review](../reviews/PHASE_11C_2_FIRST_DOCUMENTARY_CLEARANCE.md) for opt-in previews and the next three candidate checks.
