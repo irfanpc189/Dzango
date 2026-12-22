@@ -1317,4 +1317,8 @@ Both production distributions generated 82/82 routes, and all 113 Playwright tes
 
 The reusable film chapter and deferred screening dialog are available on the opt-in local fixture. The owner manually confirmed live playback on normal YouTube, Google's official embedded player and the DZÖNGA documentary player. Automated mocks separately passed lifecycle checks. The prior isolated Chrome live stall is suspected to be environment-specific, with its precise cause unconfirmed.
 
-The catalogue remains empty. Live captions, live audio cleanup, exact release duration and attribution, and final cinematic design approval remain open. Phase 11C awaits owner approval. See the [11B player review](docs/reviews/PHASE_11B_PLAYER_REVIEW.md) for evidence and local startup.
+The Phase 11C handover confirms final owner approval for the player design, opening and closing animation, and desktop and mobile layouts. The owner also confirmed live captions and immediate audio stop on closing. Candidate-specific verification remains required. See the [11B player review](docs/reviews/PHASE_11B_PLAYER_REVIEW.md) for the manual and automated evidence.
+
+## Phase 11C nationwide documentary research
+
+The [candidate inventory](docs/research/PHASE_11C_DOCUMENTARY_INVENTORY.md) and [coverage matrix](docs/research/PHASE_11C_DOCUMENTARY_COVERAGE.md) record research across all 36 regions and 36 destinations. The [research review](docs/reviews/PHASE_11C_DOCUMENTARY_RESEARCH_REVIEW.md) records deferred releases and verification priorities. The film registry remains empty and Phase 11D awaits owner approval.

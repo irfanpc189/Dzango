@@ -35,7 +35,7 @@ An isolated Chrome comparison used trusted clicks in the official privacy-enhanc
 | Kutiyattam, Sanskrit Theatre | Alternate UNESCO upload player reported 263.021 seconds. It reproduced the same stall. [Archive](https://ich.unesco.org/en/video/41572) · [Upload](https://www.youtube.com/watch?v=sHGfu-wdVfw) | Exact credits and captions remain open. |
 | Sankirtana, ritual singing, drumming and dancing of Manipur | Preliminary archive lead. UNESCO credits the listed version to Sangeet Natak Akademi, 2009. [Archive](https://ich.unesco.org/en/video/20499) | Match the exact upload and verify duration, credits, captions and playback. |
 
-The catalogue remains empty. Live caption functionality, live audio cleanup, exact documentary duration and attribution by release, and final cinematic design approval remain open. The owner playback checks do not clear individual documentary releases. Production-origin consent and availability remain separate release checks. Phase 11C awaits owner approval.
+The Phase 11C handover records the owner's final approval of the player design, opening and closing animations, and desktop and mobile layouts. The owner also confirmed live captions and that audio stopped immediately after closing on the reviewed player. These are manual checks in the owner's environment. Candidate-specific captions, exact release duration and attribution, and production-origin consent and availability still require documentary-level evidence. The cause of the isolated Chrome stall remains unconfirmed.
 
 ## Browser evidence
 

@@ -19,7 +19,7 @@ Phase 10.5 grouped the film audit under `scripts/audits/` and the film tests und
 
 Both privacy-enhanced embeds loaded and displayed their opening frame. After 30 seconds the playheads were at 0.04 seconds and zero respectively. The regular headed Chrome check of Durga Puja also remained at 0.04 seconds even though the player and media responses returned HTTP 200. This evidence does not establish a provider permissions denial. It prevents verification of usable playback and the caption content from this runner. The archival duration for Durga Puja differs from the YouTube duration, so the release-specific credits also need confirmation.
 
-Resume by playing the official embeds on a loopback runner that can sustain playback. Compare the Durga Puja cut with its archival release and verify its exact credits and caption language. The Yoga candidate may have no captions and still needs geographic review. Keep both candidates out of published playback until verified. Then build one reusable screening experience using the provider helper. Record any unavailable title and keep a legitimate source link available where appropriate. Do not start nationwide curation or integration before the representative playback check.
+At this recovery point the player had yet to be built. The release-specific Durga Puja and Yoga questions are carried forward in the Phase 11C inventory.
 
 - [Implementation sequence](PHASE_11_DOCUMENTARY_ROADMAP.md)
 - [Rights policy](../operations/DOCUMENTARY_RIGHTS_POLICY.md)
@@ -29,4 +29,10 @@ Resume by playing the official embeds on a loopback runner that can sustain play
 
 Owner approved resumption after Phase 10.5. The reusable film chapter and screening dialog are available on the opt-in loopback fixture. Three automated mock lifecycle checks passed. The owner subsequently confirmed manual live playback on normal YouTube, Google's official embedded player and the DZÖNGA documentary player. The earlier isolated Chrome stall is suspected to be environment-specific, with its exact cause unconfirmed.
 
-Live captions, live audio cleanup, release-specific duration and attribution, and final cinematic design approval remain open. No documentary was published. Phase 11C awaits owner approval. See the [11B player review](../reviews/PHASE_11B_PLAYER_REVIEW.md) for the separate manual and automated evidence.
+At the manual-playback checkpoint, captions, audio cleanup and final design approval were still open. The subsequent owner sign-off below closes those player checks. Release-specific duration and attribution remain open. No documentary was published. See the [11B player review](../reviews/PHASE_11B_PLAYER_REVIEW.md) for the separate manual and automated evidence.
+
+## 11C nationwide research
+
+The Phase 11C authorization records final owner approval of the Phase 11B player design, opening and closing animations, and desktop and mobile layouts. It also records successful owner-local live captions and immediate audio stop after dismissal, in addition to the three previously reported playback passes. These are manual owner confirmations. They leave the precise cause of the earlier isolated Chrome stall and each documentary's release-specific checks open.
+
+The six research batches screened 36 distinct leads and exclusions across 36 regions and 36 destinations. The [documentary inventory](../research/PHASE_11C_DOCUMENTARY_INVENTORY.md) records 32 deferred, four rejected and zero accepted. The [coverage matrix](../research/PHASE_11C_DOCUMENTARY_COVERAGE.md) records gaps separately for regions and destinations. The production film registry stays empty. The [Phase 11C review](../reviews/PHASE_11C_DOCUMENTARY_RESEARCH_REVIEW.md) records decisions, validation and the continuation order. Phase 11D awaits owner approval.
