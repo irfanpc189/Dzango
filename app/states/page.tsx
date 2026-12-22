@@ -3,11 +3,11 @@ import ChapterLink from '../../components/motion/ChapterLink';
 import { ChapterPlate, ChapterTitle, statePlateName } from '../../components/motion/ChapterCut';
 import { states } from '../../data/states';
 import { formatLicense, getImage } from '../../data/images';
-import SiteHeader from '../../components/layout/SiteHeader';
-import SiteFooter from '../../components/layout/SiteFooter';
-import RegistryImage from '../../components/images/RegistryImage';
-import ImageCreditLine from '../../components/images/ImageCreditLine';
-import RegionReader from '../../components/state/RegionReader';
+import SiteHeader from '../../components/ui/SiteHeader';
+import SiteFooter from '../../components/ui/SiteFooter';
+import RegistryImage from '../../components/ui/RegistryImage';
+import ImageCreditLine from '../../components/ui/ImageCreditLine';
+import RegionReader from '../../components/features/state/RegionReader';
 
 export const metadata: Metadata = {
   title: 'A Continent of Cultures — DZÖNGA',

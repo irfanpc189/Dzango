@@ -4,10 +4,10 @@ import { getDestination, getVisibleDestinations } from '../../data/destinations'
 import { formatLicense, images } from '../../data/images';
 import { regionalEntries } from '../../data/regions';
 import { getState } from '../../data/states';
-import SiteHeader from '../../components/layout/SiteHeader';
-import SiteFooter from '../../components/layout/SiteFooter';
+import SiteHeader from '../../components/ui/SiteHeader';
+import SiteFooter from '../../components/ui/SiteFooter';
 import { ChapterTitle } from '../../components/motion/ChapterCut';
-import RegistryImage from '../../components/images/RegistryImage';
+import RegistryImage from '../../components/ui/RegistryImage';
 import { getImageFocalPosition } from '../../lib/image-focus';
 
 export const metadata: Metadata = {

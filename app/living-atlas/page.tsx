@@ -3,12 +3,12 @@ import Image, { getImageProps } from 'next/image';
 import ChapterLink from '../../components/motion/ChapterLink';
 import { ChapterPlate, ChapterTitle } from '../../components/motion/ChapterCut';
 import { notFound } from 'next/navigation';
-import ImageCreditLine from '../../components/images/ImageCreditLine';
-import SiteFooter from '../../components/layout/SiteFooter';
-import SiteHeader from '../../components/layout/SiteHeader';
+import ImageCreditLine from '../../components/ui/ImageCreditLine';
+import SiteFooter from '../../components/ui/SiteFooter';
+import SiteHeader from '../../components/ui/SiteHeader';
 import { formatLicense, getImage } from '../../data/images';
-import AtlasScene from './AtlasScene';
-import { lenses, sites, type Lens } from './records';
+import AtlasScene from '../../components/features/atlas/AtlasScene';
+import { lenses, sites, type Lens } from '../../data/atlas/records';
 import './atlas.css';
 
 export const metadata: Metadata = {

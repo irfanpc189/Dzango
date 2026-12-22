@@ -6,8 +6,8 @@ import { SITE_URL, TREASURE_LINKS } from '../lib/site';
 import HomeClient, {
   type AtlasRegionGroup,
   type FeaturedHomeCard,
-} from '../components/home/HomeClient';
-import type { TreasureShowcaseItem } from '../components/home/FiveTreasuresSection';
+} from '../components/features/home/HomeClient';
+import type { TreasureShowcaseItem } from '../components/features/home/FiveTreasuresSection';
 
 const FEATURED_ORDER = ['ladakh', 'alleppey', 'cherrapunji'] as const;
 

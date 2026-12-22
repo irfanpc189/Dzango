@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import StatePage from '../../../components/state/StatePage';
+import StatePage from '../../../components/features/state/StatePage';
 import { getState, states } from '../../../data/states';
 export function generateStaticParams() { return states.map(({ slug }) => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

@@ -5,8 +5,8 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type Lenis from 'lenis';
-import { bindScrollEngine } from './scrollLock';
-import { setHomeReturn } from './homeReturn';
+import { bindScrollEngine } from '../../lib/motion/scroll-lock';
+import { setHomeReturn } from '../../lib/motion/home-return';
 import {
   bindSmoothScrollEngine,
   clearPendingCrossPageHash,
@@ -15,7 +15,7 @@ import {
   resolveCrossPageHashArrival,
   setSmoothScrollMotionEnabled,
   stopSmoothScroll,
-} from './smoothScroll';
+} from '../../lib/motion/smooth-scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 const MotionContext = createContext(false);

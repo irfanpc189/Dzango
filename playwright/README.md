@@ -13,6 +13,8 @@ npm run test:e2e
 
 Set `DZONGA_BASE_URL` to test another local preview address. The suite does not launch or stop a server.
 
+Specifications live in `playwright/specs/`. The manual production runner and its optional stabilization probe live in `scripts/tests/`.
+
 ## Coverage
 
 `phase6d.spec.ts` checks the homepage, Explore, States, Credits, and published Ladakh, Alleppey, and Cherrapunji routes at 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 430×932, 390×844, 360×800, and 320×640. It records viewport and main-content geometry, checks horizontal overflow and page errors, and verifies image loading at desktop and mobile reference sizes. Interaction checks cover gallery keyboard navigation, Escape close and focus restoration, Five Treasures keyboard selection, Lenis startup, and reduced motion.

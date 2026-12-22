@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
 import { useMotionEnabled } from './MotionProvider';
-import { setHomeReturn } from './homeReturn';
+import { setHomeReturn } from '../../lib/motion/home-return';
 
 export default function ChapterLink({
   back,

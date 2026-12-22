@@ -1306,3 +1306,9 @@ Batch 5 is checkpointed at `4eb4b5e` and Batch 6 (`tawang`, `kaziranga`, `gangto
 ## Phase 11 — India in Motion
 
 Phase 11 starts from the completed Phase 9+10 checkpoint `251e882` on `main`. The [documentary roadmap](docs/phases/PHASE_11_DOCUMENTARY_ROADMAP.md) defines the independent architecture, player, research, integration, archive and closure checkpoints. The [phase log](docs/phases/PHASE_11_PROGRESS.md) tracks evidence and coverage. Use the [rights policy](docs/operations/DOCUMENTARY_RIGHTS_POLICY.md) before adding any film to the registry. The approved cinematic and spatial experience remains the foundation, and public deployment remains held.
+
+## Phase 10.5 repository architecture
+
+Source organization now follows the [repository map](docs/architecture/REPOSITORY_STRUCTURE.md). The [restructuring review](docs/reviews/PHASE_10_5_ARCHITECTURE_REVIEW.md) records exact movements, preservation checks and the scoped local cleanup. Destination ordering and data are preserved through the compatibility entry point. Phase 11A remains intact. Phase 11B awaits owner approval after structure review.
+
+Both production distributions generated 82/82 routes, and all 113 Playwright tests passed on the final production preview. The normalized catalogue and route inventories matched the baseline, with 36 published destinations, 36 regional monographs, 936 facts and 530 cleared photographs. The owner-approved lab archival and generated-file cleanup are recorded in the restructuring review.

@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
-import './destination.css';
-import './destination-template.css';
-import './intro-transition.css';
-import './chapter-motion.css';
-import './verified-facts.css';
-import './image-fallback.css';
+import './styles/destination.css';
+import './styles/destination-template.css';
+import './styles/intro-transition.css';
+import './styles/chapter-motion.css';
+import './styles/verified-facts.css';
+import './styles/image-fallback.css';
 import { MotionProvider } from '../components/motion/MotionProvider';
 import { SITE_URL } from '../lib/site';
-import './states.css';
-import './explore.css';
-import './editorial-home.css';
+import './styles/states.css';
+import './styles/explore.css';
+import './styles/editorial-home.css';
 
 const switzer = localFont({
   src: './fonts/switzer/Switzer-Variable.woff2',

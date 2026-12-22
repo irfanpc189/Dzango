@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import SiteHeader from '../components/layout/SiteHeader';
-import SiteFooter from '../components/layout/SiteFooter';
+import SiteHeader from '../components/ui/SiteHeader';
+import SiteFooter from '../components/ui/SiteFooter';
 
 export default function NotFound() {
   return (

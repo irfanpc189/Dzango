@@ -4,7 +4,7 @@ import { getDestination, getVisibleDestinations } from '../../../data/destinatio
 import { getImage } from '../../../data/images';
 import { getState } from '../../../data/states';
 import { SITE_URL } from '../../../lib/site';
-import DestinationPage from '../../../components/destination/DestinationPage';
+import DestinationPage from '../../../components/features/destination/DestinationPage';
 
 export function generateStaticParams() {
   return getVisibleDestinations().map(({ id }) => ({ id }));

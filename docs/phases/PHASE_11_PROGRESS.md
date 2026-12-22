@@ -15,6 +15,8 @@ The registry starts empty. Two films entered preliminary research. Approved, rej
 
 ## 11B recovery point
 
+Phase 10.5 grouped the film audit under `scripts/audits/` and the film tests under `scripts/tests/`. The registry, provider allowlist, rights policy and playback findings remain intact. Keep 11B paused until owner approval following the repository restructuring review.
+
 Both privacy-enhanced embeds loaded and displayed their opening frame. After 30 seconds the playheads were at 0.04 seconds and zero respectively. The regular headed Chrome check of Durga Puja also remained at 0.04 seconds even though the player and media responses returned HTTP 200. This evidence does not establish a provider permissions denial. It prevents verification of usable playback and the caption content from this runner. The archival duration for Durga Puja differs from the YouTube duration, so the release-specific credits also need confirmation.
 
 Resume by playing the official embeds on a loopback runner that can sustain playback. Compare the Durga Puja cut with its archival release and verify its exact credits and caption language. The Yoga candidate may have no captions and still needs geographic review. Keep both candidates out of published playback until verified. Then build one reusable screening experience using the provider helper. Record any unavailable title and keep a legitimate source link available where appropriate. Do not start nationwide curation or integration before the representative playback check.

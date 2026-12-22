@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { getVisibleDestinations } from '../../data/destinations';
 import { formatLicense, getImage } from '../../data/images';
 import { getState, states } from '../../data/states';
-import ExploreClient, { type ExploreDestinationItem } from '../../components/explore/ExploreClient';
-import SiteHeader from '../../components/layout/SiteHeader';
-import SiteFooter from '../../components/layout/SiteFooter';
+import ExploreClient, { type ExploreDestinationItem } from '../../components/features/explore/ExploreClient';
+import SiteHeader from '../../components/ui/SiteHeader';
+import SiteFooter from '../../components/ui/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Explore Destinations — DZÖNGA',

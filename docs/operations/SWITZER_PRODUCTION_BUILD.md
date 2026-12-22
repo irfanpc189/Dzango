@@ -16,7 +16,7 @@ For the second Next.js production distribution, set `DZONGA_LOCAL_DIST=1` before
 
 ## Confirmed cause and integrity
 
-Vercel reports ENOENT for the ignored Switzer source file. The npm prebuild lifecycle calls [the prerequisite checker](../../scripts/check-switzer.mjs), which originally checked only the four-byte WOFF2 signature. The root layout uses the file through Next.js local font compilation. A clean Git checkout contains the license and requires an explicit provisioning step.
+Vercel reports ENOENT for the ignored Switzer source file. The npm prebuild lifecycle calls [the prerequisite checker](../../scripts/fonts/check-switzer.mjs), which originally checked only the four-byte WOFF2 signature. The root layout uses the file through Next.js local font compilation. A clean Git checkout contains the license and requires an explicit provisioning step.
 
 An isolated copy of the actual checker failed with ENOENT and exit 1 without the file, then passed with exit 0 when provisioned. The existing approved local file is 43,220 bytes. Its SHA-256 is `d1bf801ffb1a6096def70a7c532255722ad87d948b13a8a586e342f7091f8ee4`. That matches the project-context pin, the WOFF2 member of the existing Fontshare archive, and the font emitted by the current local production distribution. A fresh download was not accepted on the owner's behalf. The official page presents an explicit license agreement at download. The pinned byte identity is stronger evidence for visual reproducibility than either a filename or the current header check.
 

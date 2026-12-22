@@ -4,6 +4,8 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 
 ## Architecture
 
+- [Phase 10.5 restructuring review and movement matrix](reviews/PHASE_10_5_ARCHITECTURE_REVIEW.md)
+
 - [CINEMATIC 3D ARCHITECTURE](architecture/CINEMATIC_3D_ARCHITECTURE.md)
 - [MOTION](architecture/MOTION.md)
 
