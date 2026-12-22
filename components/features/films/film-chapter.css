@@ -1,0 +1,21 @@
+.film-chapter { display: grid; gap: clamp(1.5rem, 5vw, 5rem); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
+.film-chapter figure { margin: 0; }
+.film-chapter__cover { position: relative; aspect-ratio: 16 / 10; background: var(--sand); }
+.film-chapter__cover img { object-fit: cover; }
+.film-chapter figcaption { margin-block-start: .75rem; font-size: .875rem; }
+.film-chapter h2 { font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1; letter-spacing: -.04em; margin-block: .3em; }
+.film-chapter button { min-height: 44px; padding: .55rem 1rem; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.film-chapter :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.film-screening { width: min(60rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow: auto; padding: clamp(.75rem, 3vw, 2rem); border: 0; color: var(--ivory); background: var(--ink); opacity: 0; transform: scale(.97); transition: opacity 220ms ease, transform 340ms cubic-bezier(.2,.75,.25,1), display 340ms allow-discrete, overlay 340ms allow-discrete; }
+.film-screening:open { opacity: 1; transform: scale(1); }
+.film-screening::backdrop { background: rgb(24 27 26 / 85%); }
+.film-screening header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-block-end: 1rem; }
+.film-screening header h3 { margin: 0; }
+.film-screening header button { white-space: nowrap; }
+.film-screening__frame { aspect-ratio: 16 / 9; min-height: 200px; background: #111; display: grid; place-items: center; }
+.film-screening iframe { display: block; width: 100%; height: 100%; border: 0; }
+.film-screening footer { margin-block-start: 1rem; }
+.film-screening__notice { padding: 1rem; }
+@starting-style { .film-screening:open { opacity: 0; transform: scale(.97); } }
+@media (max-width: 760px) { .film-chapter { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .film-screening { transition: none; transform: none; } }

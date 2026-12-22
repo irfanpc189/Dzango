@@ -1312,3 +1312,7 @@ Phase 11 starts from the completed Phase 9+10 checkpoint `251e882` on `main`. Th
 Source organization now follows the [repository map](docs/architecture/REPOSITORY_STRUCTURE.md). The [restructuring review](docs/reviews/PHASE_10_5_ARCHITECTURE_REVIEW.md) records exact movements, preservation checks and the scoped local cleanup. Destination ordering and data are preserved through the compatibility entry point. Phase 11A remains intact. Phase 11B awaits owner approval after structure review.
 
 Both production distributions generated 82/82 routes, and all 113 Playwright tests passed on the final production preview. The normalized catalogue and route inventories matched the baseline, with 36 published destinations, 36 regional monographs, 936 facts and 530 cleared photographs. The owner-approved lab archival and generated-file cleanup are recorded in the restructuring review.
+
+## Phase 11B screening checkpoint
+
+The reusable film chapter and deferred screening dialog are implemented for owner review. The local fixture is opt-in and the catalogue remains empty. Mock lifecycle coverage passed. The live stall also reproduced on the official Google sample outside the app, so live playback and release-specific caption verification remain open. See the [11B player review](docs/reviews/PHASE_11B_PLAYER_REVIEW.md) for diagnostics, evidence locations and local startup. Keep nationwide integration paused.

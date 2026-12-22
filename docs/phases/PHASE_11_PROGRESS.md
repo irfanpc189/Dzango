@@ -24,3 +24,7 @@ Resume by playing the official embeds on a loopback runner that can sustain play
 - [Implementation sequence](PHASE_11_DOCUMENTARY_ROADMAP.md)
 - [Rights policy](../operations/DOCUMENTARY_RIGHTS_POLICY.md)
 - [Registry review](../reviews/PHASE_11_DOCUMENTARY_REVIEW.md)
+
+## 11B player review
+
+Owner approved resumption after Phase 10.5. The reusable film chapter and screening dialog are ready for review on the opt-in loopback fixture. Three mocked lifecycle checks passed. Live comparison reproduced the same near-zero playback stall on both UNESCO candidates and on the official Google control despite buffered media. An alternate Kutiyattam upload also stalled. No documentary was published. See the [11B player review](../reviews/PHASE_11B_PLAYER_REVIEW.md) for the local command, results and outstanding version-specific metadata checks. Nationwide integration awaits owner review and live verification.
