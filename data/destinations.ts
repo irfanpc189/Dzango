@@ -1080,83 +1080,267 @@ destinations.push(
     }
   },
   {
-    id: 'kutch',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Kutch',
-    name: 'Kutch',
-    state: 'gujarat',
-    treasureTags: ['places', 'culture', 'nature'],
-    images: ['gujarat-kutch-rann-utsav-01-146641330'],
-    gallery: [
-      'gujarat-kutch-view-of-ran-of-kachchh-from-kala-dungar-kachchh-panoramio-54415824',
-      'gujarat-kutch-maldhari-with-cattle-kutch-gujarat-148294956',
+    id: "kutch",
+    status: "published",
+    tier: "standard",
+    title: "Kutch",
+    name: "Kutch",
+    state: "gujarat",
+    region: "West",
+    treasures: [
+      "places",
+      "culture",
+      "nature"
     ],
+    treasureTags: [
+      "places",
+      "culture",
+      "nature"
+    ],
+    moods: [
+      "Salt Desert",
+      "Craft",
+      "Harappan"
+    ],
+    tagline: "Luminous salt flats, Harappan stone reservoirs, and living craft settlements across Kachchh.",
+    lastVerified: "2026-12-22",
+    quickFacts: {
+      idealDuration: "3 to 4 days",
+      bestSeason: "November to February",
+      nearestAirport: "Bhuj Airport (BHJ)",
+      nearestRailway: "Bhuj Railway Station (BHUJ)",
+      languages: [
+        "Kutchi",
+        "Gujarati",
+        "Hindi",
+        "English"
+      ]
+    },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to February is the usual window, and the white salt desert is described as best from mid-November to the end of February.',
-          months: [10, 11, 12, 1, 2],
+          summary: "November to February brings cool dry weather and firm exposed salt crusts across the Great Rann. Summer brings extreme heat, and monsoon floods submerge the salt desert.",
+          months: [
+            11,
+            12,
+            1,
+            2
+          ]
         },
         sources: [
-          { label: 'Dark Green Adventures - How to visit the Rann of Kutch', url: 'https://www.darkgreenadventures.com/how-to-visit-rann-of-kutch/' },
-          { label: 'India Imagine - Rann Utsav', url: 'https://www.indiaimagine.com/india/gujarat/rann-utsav-dates-prices-booking/' },
+          {
+            label: "Gujarat Tourism · Rann of Kutch",
+            url: "https://www.gujarattourism.com/"
+          },
+          {
+            label: "Kachchh District Administration",
+            url: "https://kachchh.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Bhuj Airport',
-          iata: 'BHJ',
-          summary: 'Bhuj is the gateway to the White Rann at Dhordo, about 80 to 85 km by road.',
+          name: "Bhuj Airport",
+          iata: "BHJ",
+          city: "Bhuj",
+          summary: "Main aviation gateway to western Kutch (~80–85 km south of Dhordo); Ahmedabad (AMD) offers wider national and international frequency."
         },
         sources: [
-          { label: 'Dark Green Adventures', url: 'https://www.darkgreenadventures.com/how-to-visit-rann-of-kutch/' },
-          { label: 'MyQuickTrippers - How to reach the Rann of Kutch', url: 'https://www.myquicktrippers.com/blog/how-to-reach-rann-of-kutch-dhordo' },
+          {
+            label: "Kachchh District Administration",
+            url: "https://kachchh.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Bhuj',
-          summary: 'Bhuj has its own railway station; Dhordo is about 80 to 85 km further by road.',
+          station: "Bhuj Railway Station (BHUJ)",
+          summary: "Terminal railhead linking Kutch to Ahmedabad and Mumbai; Gandhidham Junction adds broader national connections."
         },
         sources: [
-          { label: 'MyQuickTrippers', url: 'https://www.myquicktrippers.com/blog/how-to-reach-rann-of-kutch-dhordo' },
+          {
+            label: "Kachchh District Administration",
+            url: "https://kachchh.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
+      },
+      roads: {
+        value: {
+          summary: "Highway links radiate from Bhuj toward Dhordo (~80–85 km), Kala Dungar (~95 km), and Khadir Bet island’s Dholavira (~210–230 km via Bhachau and Rapar or the salt-flat causeway)."
+        },
+        sources: [
+          {
+            label: "Gujarat Tourism · Dholavira",
+            url: "https://www.gujarattourism.com/"
+          },
+          {
+            label: "Kachchh District Administration",
+            url: "https://kachchh.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Entering the White Rann at Dhordo needs an entry permit, because it is a border area. Sources say it can be arranged online through Gujarat Tourism or at the Bhirandiyara check post. Fees, process and festival dates change each season, so confirm on the official Gujarat Tourism portal before you travel.',
+          summary: "Entering the White Rann border zone at Dhordo requires an official entry permit, arranged online through the Gujarat permit portal or at the Bhirandiyara check post. Confirm current fees, ID requirements, and Rann Utsav dates before traveling."
         },
-        note: 'Do not show fee amounts or festival dates; sources disagree.',
         sources: [
-          { label: 'Outlook Traveller - Rann Utsav 2026-27', url: 'https://www.outlooktraveller.com/responsible-tourism/rann-utsav-2026-27-everything-you-need-to-know-before-visiting-kutch' },
-          { label: 'Dark Green Adventures', url: 'https://www.darkgreenadventures.com/how-to-visit-rann-of-kutch/' },
-          { label: 'MyQuickTrippers', url: 'https://www.myquicktrippers.com/blog/how-to-reach-rann-of-kutch-dhordo' },
+          {
+            label: "Gujarat Rann Permit Portal",
+            url: "https://rannpermit.gujarat.gov.in/"
+          },
+          {
+            label: "Kachchh District Administration",
+            url: "https://kachchh.nic.in/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Dholavira on Khadir Bet (UNESCO World Heritage Site #1645) preserves one of the best-preserved Harappan cities, famed for stepped stone water reservoirs and fortified gateways. In Bhuj, Prag Mahal and Aina Mahal reflect 19th-century Rao-era stonework."
+        },
+        sources: [
+          {
+            label: "UNESCO · Dholavira (1645)",
+            url: "https://whc.unesco.org/en/list/1645/"
+          },
+          {
+            label: "Gujarat Tourism",
+            url: "https://www.gujarattourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Communities across Banni and neighboring villages sustain distinct embroidery traditions, Ajrakh resist block-printing, Rogan painting, copper-bell forging, and pastoral music."
+        },
+        sources: [
+          {
+            label: "Gujarat Tourism",
+            url: "https://www.gujarattourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "The Great and Little Rann shift annually between shallow monsoon wetland and crystalline salt desert supporting pastoral grasslands, flamingoes, and migratory raptors. Keep vehicles strictly on authorized tracks."
+        },
+        sources: [
+          {
+            label: "Kachchh District Administration",
+            url: "https://kachchh.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Kutchi staples include spiced dabeli from Mandvi and Bhuj, bajra rotlo with garlic chutney and kadhi, sweet pakwan, and dairy-rich seasonal meals."
+        },
+        sources: [
+          {
+            label: "Gujarat Tourism",
+            url: "https://www.gujarattourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
+    images: [
+      "gujarat-kutch-rann-utsav-01-146641330"
+    ],
+    gallery: [
+      "gujarat-kutch-view-of-ran-of-kachchh-from-kala-dungar-kachchh-panoramio-54415824",
+      "gujarat-kutch-maldhari-with-cattle-kutch-gujarat-148294956",
+      "gujarat-kutch-water-reservoir-at-dholavira-site-72267386",
+      "gujarat-kutch-prag-mahal-bhuj-kutch-28736223"
+    ],
     whyVisit: [
-      'Kutch is a landscape of extremes: a white salt desert that glows under the winter sun and moon, grasslands, villages, and a long tradition of embroidery, block printing and weaving. The Great Rann is the draw, but the quieter settlements around it are where the region\'s crafts and daily life become visible. Come in the cooler months, with time to travel slowly, and with respect for the communities who live here.',
+      "Kutch meets the eye as a horizon stripped back to essentials: salt crust shimmering gold at sunset, Banni grasslands crossed by Maldhari herders and curved-horned cattle, and the sandstone escarpment of Kala Dungar opening north across the Great Rann. It is a landscape shaped equally by extreme seasonality—flooded wetland in monsoon, crisp white flat in winter—and by deep human resilience.",
+      "Beyond the Rann, Kutch rewards travellers who slow down for history and living craft. On Khadir Bet, the stepped Harappan stone reservoirs of Dholavira reveal four-thousand-year-old water engineering. Closer to Bhuj, Prag Mahal’s Gothic arches lead outward to workshops practicing Ajrakh block-printing, embroidery, and copper bell-making."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'See the White Rann at sunset', body: 'Watch the colour drain from the salt flats as the sun goes down.' },
-        { title: 'Spend a full-moon night there', body: 'Plan around the moon, and book transport well ahead.' },
-        { title: 'Visit craft villages', body: 'Meet block printers and weavers in places like Ajrakhpur.' },
-        { title: 'Explore Bhuj', body: 'Walk the old town and its markets before heading out to the desert.' },
-        { title: 'Climb Kala Dungar', body: 'Go up for a wide view over the Rann.' },
+        {
+          title: "Watch dusk settle over the White Rann",
+          body: "Arrange your border permit ahead of arrival and linger as winter twilight cools the horizon across the salt flat near Dhordo."
+        },
+        {
+          title: "Explore the Harappan city of Dholavira",
+          body: "Walk the fortified mounds and vast rock-cut water reservoirs of UNESCO Site #1645 on Khadir Bet island."
+        },
+        {
+          title: "Visit Bhuj’s Prag Mahal & old walled quarters",
+          body: "See the carved sandstone courtyard and clock tower of Prag Mahal alongside neighboring markets and historic stepwells."
+        },
+        {
+          title: "Meet craftspeople in Ajrakhpur, Bhujodi & Nirona",
+          body: "Call ahead or visit family cooperatives directly, ask permission before photographing work, and buy honestly from makers."
+        },
+        {
+          title: "Look north from Kala Dungar",
+          body: "Take in the elevated ridge overlooking the vast salt marsh basin and neighboring pastoral terrain."
+        }
       ],
       nearby: [
-        { id: 'bhuj', blurb: 'The usual gateway, with its own airport and railway station.' },
-        { id: 'kala-dungar', blurb: 'A hilltop viewpoint over the Rann.' },
-        { id: 'dholavira', blurb: 'An archaeological site in Kutch district.' },
+        {
+          id: "bhuj",
+          blurb: "Main rail and air gateway anchoring western Kachchh crafts and heritage palaces."
+        },
+        {
+          id: "dholavira",
+          blurb: "UNESCO Harappan archaeological site on Khadir Bet across the Great Rann."
+        },
+        {
+          id: "mandvi",
+          blurb: "Historic wooden shipbuilding town and coastal beach south of Bhuj."
+        }
       ],
+      stayAndEat: {
+        stay: [
+          {
+            title: "Bhuj heritage houses & village bhungas",
+            body: "Base in Bhuj for historic access or spend a night in locally run mud-walled bhunga homestays near Hodka and Dhordo."
+          }
+        ],
+        eat: [
+          {
+            title: "Kutchi dabeli & bajra rotlo",
+            body: "Pair Bhuj street-side dabeli with evening village meals of millet rotlo, roasted garlic chutney, butter, and warm kadhi."
+          }
+        ]
+      },
+      travellerNotes: [
+        {
+          title: "Carry ID & official White Rann permit",
+          body: "Border check posts at Bhirandiyara require valid original government photo ID alongside your online or counter permit. Note photography restrictions near defense airfields like Bhuj."
+        },
+        {
+          title: "Drive gently on fragile desert crusts",
+          body: "Never drive off marked roads onto the salt flats or grasslands, and keep plastic waste and litter out of pastoral and wetland zones."
+        },
+        {
+          title: "Pack for sharp desert swings",
+          body: "Winter afternoons feel bright and dry while dawn and moonlit nights turn cold across open flats; carry windproof layers and sun protection."
+        }
+      ],
+      practicalGuide: {
+        houseboatAccess: "Distances across Kachchh are wide; hire reliable local taxis from Bhuj for Dhordo, Kala Dungar, craft villages, and the Khadir Bet crossing to Dholavira.",
+        ferryRoutes: "Daily rail and flight services link Bhuj (BHJ/BHUJ) with Mumbai and Ahmedabad. Confirm seasonal causeway notices before crossing toward Dholavira.",
+        acclimatisation: "Split Bhuj/Dhordo and Dholavira across separate days rather than rushing 400+ km round-trips between dawn and dusk."
+      }
     },
-    nearby: ['bhuj', 'kala-dungar', 'dholavira'],
+    nearby: [
+      "bhuj",
+      "dholavira",
+      "mandvi"
+    ]
   },
   {
     id: 'araku-valley',
@@ -1992,287 +2176,512 @@ destinations.push(
     ]
   },
   {
-    id: 'chitrakote-falls',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Chitrakote Falls',
-    name: 'Chitrakote Falls',
-    state: 'chhattisgarh',
-    region: 'Central',
-    treasures: ['nature', 'places'],
-    treasureTags: ['nature', 'places'],
-    moods: ['Waterfalls', 'Nature'],
-    tagline: 'The roaring crescent cataract of the Indravati across the ancient forests of Bastar.',
-    lastVerified: '2026-11-27',
+    id: "chitrakote-falls",
+    status: "published",
+    tier: "standard",
+    title: "Chitrakote Falls",
+    name: "Chitrakote Falls",
+    state: "chhattisgarh",
+    region: "Central",
+    treasures: [
+      "nature",
+      "places",
+      "culture"
+    ],
+    treasureTags: [
+      "nature",
+      "places",
+      "culture"
+    ],
+    moods: [
+      "Waterfalls",
+      "Forests",
+      "Craft"
+    ],
+    tagline: "A wide crescent drop on the Indravati framed by sal forests and Bastar metalcraft.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'July to March',
-      nearestAirport: 'Jagdalpur (JGB) / Raipur (RPR)',
-      nearestRailway: 'Jagdalpur (JDB)',
-      languages: ['Hindi', 'Chhattisgarhi', 'Halbi', 'Gondi'],
-      budget: { budget: '1200', mid: '2800', comfort: '6000' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "July to March",
+      nearestAirport: "Jagdalpur (JGB) / Raipur (RPR)",
+      nearestRailway: "Jagdalpur Railway Station (JDB)",
+      languages: [
+        "Hindi",
+        "Chhattisgarhi",
+        "Halbi",
+        "Gondi"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'July to March provides the full spectrum of experiences. July to October (monsoon and post-monsoon) is the most awe-inspiring time to witness the waterfall in its roaring, muddy-red, 300-metre-wide horseshoe grandeur with vibrant rainbows arching across the spray. November to March brings pleasant winter weather (12°C to 28°C), crystal-clear cascades streaming over sandstone ledges, illuminated evening views, and boat rides at the plunge pool. April to June is hot and dry (exceeding 38°C to 42°C), with significantly reduced water flow.',
-          months: [7, 8, 9, 10, 11, 12, 1, 2, 3],
+          summary: "July to October showcases monsoon river power across the full horseshoe rim; November to March brings clearer cascades, cooler forest air, and calmer boat access. Summer brings high heat and lower flow.",
+          months: [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Bastar District Administration - Chitrakote Waterfall', url: 'https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/' },
-          { label: 'Chhattisgarh Tourism Board - Destinations', url: 'https://tourism.cg.gov.in/' },
+          {
+            label: "Bastar District · Chitrakote Waterfall",
+            url: "https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/"
+          },
+          {
+            label: "Chhattisgarh Tourism Board",
+            url: "https://tourism.cg.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Maa Danteshwari Airport (Jagdalpur) / Swami Vivekananda Airport (Raipur)',
-          iata: 'JGB',
-          city: 'Jagdalpur / Raipur',
-          summary: 'Maa Danteshwari Airport in Jagdalpur (JGB, ~42 km east) operates regional commercial flights connecting to Raipur and Hyderabad. Swami Vivekananda International Airport in Raipur (RPR, ~300 km north) is the primary major gateway with regular non-stop flights to New Delhi, Mumbai, Bengaluru, Kolkata, and Hyderabad.',
+          name: "Maa Danteshwari Airport (Jagdalpur) / Raipur (RPR)",
+          iata: "JGB",
+          city: "Jagdalpur / Raipur",
+          summary: "Jagdalpur (~42 km east) handles regional flights; Raipur (~300 km north) serves broad nationwide routes."
         },
         sources: [
-          { label: 'Bastar District Administration - Transport Guide', url: 'https://bastar.gov.in/' },
-          { label: 'Chhattisgarh Tourism Board - How to Reach', url: 'https://tourism.cg.gov.in/' },
+          {
+            label: "Bastar District Administration",
+            url: "https://bastar.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Jagdalpur Railway Station (JDB)',
-          summary: 'Jagdalpur Railway Station (~38 km east) is located on the historic Kothavalasa–Kirandul (KK) line of East Coast Railway, offering scenic train journeys through the Eastern Ghats from Visakhapatnam (VSKP), alongside regular express trains connecting to Raipur, Durg, and Rourkela.',
+          station: "Jagdalpur Railway Station (JDB)",
+          summary: "Roughly 38 km east on the scenic Kothavalasa–Kirandul Eastern Ghats rail line from Visakhapatnam, with links to Raipur and Durg."
         },
         sources: [
-          { label: 'Bastar District Administration - How to Reach', url: 'https://bastar.gov.in/' },
+          {
+            label: "Bastar District Administration",
+            url: "https://bastar.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Connected via the smooth Jagdalpur–Chitrakote road (~38 km, about 45 to 50 minutes drive from Jagdalpur). Jagdalpur is well-linked to Raipur via National Highway 30 (~290 km, about 5 to 6 hours drive via Kanker and Kondagaon) and to Visakhapatnam via NH 63 / NH 26 (~300 km). Regular state transport buses and private taxis ply daily from Jagdalpur bus stand.',
+          summary: "Jagdalpur–Chitrakote road (~38 km) connects directly via NH 30 from Raipur (~290 km). Check current local highway and weather advisories before monsoon journeys."
         },
         sources: [
-          { label: 'Bastar District Administration - Accessibility', url: 'https://bastar.gov.in/' },
+          {
+            label: "Bastar District Administration",
+            url: "https://bastar.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Indian and international travellers do not require permits to visit Chitrakote Falls or Bastar district. Access to the waterfall viewpoints and riverside promenade is open, while boat rides at the plunge pool basin are ticketed locally via boatman cooperatives.',
+          summary: "No travel permits are required for Chitrakote Falls or Jagdalpur. Kanger Valley National Park and plunge-pool boat cooperatives maintain separate local entry tickets and seasonal monsoon closures."
         },
         sources: [
-          { label: 'Bastar District Administration - Chitrakote Waterfall', url: 'https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/' },
+          {
+            label: "Bastar District · Chitrakote Waterfall",
+            url: "https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "The Bastar plateau weaves deep archaeological roots and living craft lineages—from ancient Dhokra lost-wax bell-metal casting to wrought-iron craft practiced around Kondagaon and Jagdalpur."
+        },
+        sources: [
+          {
+            label: "Chhattisgarh Tourism Board",
+            url: "https://tourism.cg.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Home to Gond, Maria, Muria, and Halba communities whose weekly haat markets, music, and bronze/iron craft traditions define Bastar’s identity beyond the waterfalls."
+        },
+        sources: [
+          {
+            label: "Bastar District Administration",
+            url: "https://bastar.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Indravati’s broad sandstone horseshoe sits adjacent to Kanger Valley’s sal forests, limestone caves, and habitat of the Bastar Hill Myna."
+        },
+        sources: [
+          {
+            label: "Bastar District · Chitrakote Waterfall",
+            url: "https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Regional cooking features bamboo-shoot vegetable broth (aamat), steamed chana-dal bafauri, kodo millet staples, dubki kadhi, and traditional forest condiments."
+        },
+        sources: [
+          {
+            label: "Chhattisgarh Tourism Board",
+            url: "https://tourism.cg.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['chhattisgarh-chitrakote-falls-citrakoot-chitar-kot-water-falls-at-bastar-chhattisgarh-98199675'],
+    images: [
+      "chhattisgarh-chitrakote-falls-citrakoot-chitar-kot-water-falls-at-bastar-chhattisgarh-98199675"
+    ],
     gallery: [
-      'chhattisgarh-chitrakote-falls-chitrakot-waterfall-56566787',
-      'chhattisgarh-chitrakote-falls-tirathgarh-jagdalpur-bastar-94065157',
+      "chhattisgarh-chitrakote-falls-chitrakot-waterfall-56566787",
+      "chhattisgarh-chitrakote-falls-tirathgarh-jagdalpur-bastar-94065157",
+      "chhattisgarh-chitrakote-falls-dokra-from-tribes-of-bastar-dscn1172-03-99941904",
+      "chhattisgarh-chitrakote-falls-chitrakot6-8482948"
     ],
     whyVisit: [
-      'Plunging nearly 30 metres over a sweeping horseshoe cliff on the Indravati River, Chitrakote Falls is Indias widest and most dramatic natural cataract. In the monsoon, the river swells to a thunderous expanse nearly 300 metres across, tossing up dense clouds of spray crowned by permanent rainbows. As the rains recede, the roar gentles into crystalline cascades streaming over tiered sandstone ledges against the ancient Sal forests of Bastar. Far from commercial tourist circuits, it is a landscape of untamed river power and rich tribal heritage.',
+      "Plunging nearly 30 metres across a sweeping horseshoe cliff on the Indravati River, Chitrakote Falls is India’s widest waterfall—shifting dramatically with the calendar. In full monsoon, amber water fills the rim nearly 300 metres wide in mist and roar; by winter, clear blue-green streams ribbon down the basalt ledges above calm sal-lined gorges.",
+      "Pair the falls with Bastar’s wider living landscape: tiered white cascades at Tirathgarh inside Kanger Valley, quiet forests protecting karst caves, and workshops in Kondagaon and Jagdalpur where artisans still cast intricate lost-wax brass Dhokra figures by hand."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Witness the horseshoe cataract from the cliff-edge promenade',
-          body: 'Walk along the paved viewpoint decks bordering the gorge rim to take in panoramic views of the 300-metre-wide horseshoe drop and cascading spray.',
+          title: "Read the full crescent from the upper viewpoints",
+          body: "Walk the railed cliff-edge decks at sunrise and late afternoon as mist catches changing light across the gorge."
         },
         {
-          title: 'Take a traditional wooden boat ride to the base of the falls',
-          body: 'Board a country boat operated by local fishermen at the river basin for an exhilarating close-up view of the roaring spray and foaming plunge pool.',
+          title: "Visit Tirathgarh Falls & Kanger Valley",
+          body: "Continue south of Jagdalpur to see the multi-tiered cascade dropping into forested limestone country; check monsoon cave closures locally."
         },
         {
-          title: 'Experience the evening illumination of the waterfall',
-          body: 'Watch the falls transform after dusk as dynamic multi-coloured floodlights illuminate the cascading water sheets against the dark river canyon.',
+          title: "Support certified Bastar Dhokra artisans",
+          body: "Visit established cooperatives in Kondagaon or Kumharpara to learn how beeswax coils and clay molds produce each unique brass casting."
         },
         {
-          title: 'Explore the prehistoric stalactite caves of Kanger Valley',
-          body: 'Take a day excursion into nearby Kanger Valley National Park to explore the deep subterranean limestone caverns of Kutumsar and Dandak.',
+          title: "Check boat-cooperative access at the base",
+          body: "In calmer post-monsoon and winter months, local boatmen run short basin crossings—confirm live river-safety notices and lifejacket use."
         },
         {
-          title: 'Discover Bastar Dhokra and wrought-iron craft',
-          body: 'Visit indigenous artisan hamlets in nearby Kondagaon and Kumharpara to witness traditional 4,000-year-old lost-wax bell metal casting (Dhokra) and iron smithing.',
-        },
+          title: "Approach weekly haat markets respectfully",
+          body: "Observe daily community trade calmly and always obtain clear consent before photographing individuals."
+        }
       ],
       nearby: [
         {
-          id: 'tirathgarh-falls',
-          blurb: 'A stunning multi-tiered white cataract dropping over 100 metres inside Kanger Valley National Park, roughly 35 km south of Jagdalpur.',
+          id: "tirathgarh-falls",
+          blurb: "Multi-tiered waterfall inside Kanger Valley south of Jagdalpur."
         },
         {
-          id: 'kanger-valley-national-park',
-          blurb: 'A dense biosphere reserve of sal forests, deep gorges, and subterranean limestone caves sheltering the Bastar Hill Myna.',
+          id: "kanger-valley-national-park",
+          blurb: "Dense sal forest and limestone cave biosphere reserve."
         },
         {
-          id: 'danteshwari-temple-dantewada',
-          blurb: 'An ancient 14th-century Shakti Peeth shrine situated at the confluence of the Shankini and Dhankini rivers, ~85 km from Jagdalpur.',
-        },
+          id: "araku-valley",
+          blurb: "Eastern Ghats coffee hills linked via the scenic K–K rail line east."
+        }
       ],
       stayAndEat: {
         stay: [
           {
-            title: 'Dandami Luxury Resort (Chhattisgarh Tourism)',
-            body: 'State-run luxury cottages and deluxe swiss tents perched directly along the cliff edge overlooking the waterfall, featuring private balconies, gardens, and dining.',
-          },
-          {
-            title: 'Hotels in Jagdalpur City',
-            body: 'A wide range of budget and mid-range business hotels, lodges, and guest houses situated 38 km away in Jagdalpur near the palace and bus stand.',
-          },
-          {
-            title: 'Eco-Cottages & Forest Rest Houses',
-            body: 'Rustic forest department rest houses and eco-camps nestled inside Kanger Valley National Park and Tirathgarh.',
-          },
+            title: "Cliff-edge cottages & Jagdalpur bases",
+            body: "State-run Dandami cottages sit directly above the river rim, while Jagdalpur city offers broader hotel options 38 km east."
+          }
         ],
         eat: [
           {
-            title: 'Aamat (Bastar Mixed Vegetable Soup)',
-            body: 'A traditional tribal soup prepared from tender bamboo shoots (karil), seasonal wild vegetables, and lentils, slow-cooked in earthenware pots.',
-          },
-          {
-            title: 'Bafauri & Chana Dal Delicacies',
-            body: 'Steamed spiced Bengal gram (chana dal) dumplings tossed with mustard seeds, curry leaves, and green chilies, served as an oil-free, healthy snack.',
-          },
-          {
-            title: 'Chaprah (Red Ant Chutney)',
-            body: 'A unique tribal culinary specialty prepared from wild red weaver ants and their eggs collected from forest canopies, crushed with ginger, garlic, and fiery chilies.',
-          },
-          {
-            title: 'Kodo Millet & Dubki Kadhi',
-            body: 'Nutritious local kodo millet porridge or steamed rice served with dubki kadhi—soft spiced lentil dumplings simmered in tangy buttermilk gravy.',
-          },
-        ],
+            title: "Aamat, bafauri & millet meals",
+            body: "Look for local Chhattisgarhi and Bastar kitchens serving steamed dal bafauri, bamboo-shoot broth, and dubki kadhi."
+          }
+        ]
       },
       travellerNotes: [
         {
-          title: 'Water safety & gorge ledge precautions',
-          body: 'The Indravati gorge has treacherous currents, submerged rocks, and sudden water level surges. Strictly stay behind safety railings at viewpoints and never attempt swimming near the plunge pool or wading into upper river currents during the monsoon.',
+          title: "Stay strictly behind gorge railings",
+          body: "Indravati currents and wet basalt ledges are dangerous year-round, especially during sudden upstream monsoon surges. Do not swim or wade near the rim."
         },
         {
-          title: 'Ethical tribal interaction & craft buying',
-          body: 'Bastar is home to indigenous Gond, Maria, and Muria tribal communities. Treat weekly haats (tribal village markets) with cultural sensitivity; always ask before photographing people. Support local craft by purchasing certified Dhokra bell-metal and wrought-iron artifacts directly from artisan cooperatives.',
+          title: "Practice respectful indigenous photography",
+          body: "Treat Bastar communities and weekly markets with dignity—ask permission before taking photographs and buy crafts directly from verified artisans."
         },
         {
-          title: 'Seasonal packing & insect protection',
-          body: 'During monsoon months (July–October), carry dependable raincoats, waterproof bags for electronic equipment, and sturdy anti-slip footwear for wet stone steps. Winter visits require light woolens for cool river evenings (12°C).',
-        },
+          title: "Prepare for spray & wet rock steps",
+          body: "Bring rain protection, waterproof pouches for electronics, and grip-soled shoes during monsoon and post-monsoon visits."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Hire taxis or local buses from Jagdalpur (38 km) for Chitrakote, Tirathgarh, and Kondagaon craft stops.",
+        ferryRoutes: "The K–K rail line via Araku Valley to Visakhapatnam offers one of India’s most scenic approaches; confirm regional JGB flights before booking.",
+        acclimatisation: "Give separate unhurried half-days to Chitrakote rim, Kanger Valley/Tirathgarh, and artisan cooperatives."
+      }
     },
-    nearby: ['tirathgarh-falls', 'kanger-valley-national-park', 'danteshwari-temple-dantewada'],
+    nearby: [
+      "tirathgarh-falls",
+      "kanger-valley-national-park",
+      "araku-valley"
+    ]
   },
   {
-    id: 'old-goa',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Old Goa',
-    name: 'Old Goa',
-    state: 'goa',
-    region: 'West',
-    treasures: ['culture', 'stories'],
-    treasureTags: ['culture', 'stories'],
-    moods: ['Heritage', 'Architecture'],
-    tagline: 'Laterite cathedrals and cloistered ruins beside the Mandovi.',
-    lastVerified: '2026-12-08',
+    id: "old-goa",
+    status: "published",
+    tier: "standard",
+    title: "Old Goa",
+    name: "Old Goa",
+    state: "goa",
+    region: "West",
+    treasures: [
+      "culture",
+      "stories"
+    ],
+    treasureTags: [
+      "culture",
+      "stories"
+    ],
+    moods: [
+      "Cathedrals",
+      "Laterite",
+      "Riverfront"
+    ],
+    tagline: "Whitewashed domes, unplastered laterite spires, and calm Mandovi bends upriver from Panaji.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '1 to 2 days',
-      bestSeason: 'November to February',
-      nearestAirport: 'Goa Dabolim (GOI) / Manohar Mopa (GOX)',
-      nearestRailway: 'Karmali (KRMI) / Madgaon (MAO)',
-      languages: ['Konkani', 'English', 'Marathi', 'Hindi'],
-      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+      idealDuration: "1 to 2 days",
+      bestSeason: "November to February",
+      nearestAirport: "Goa Dabolim (GOI) / Manohar Mopa (GOX)",
+      nearestRailway: "Karmali (KRMI) / Madgaon (MAO)",
+      languages: [
+        "Konkani",
+        "English",
+        "Marathi",
+        "Hindi"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'November to February is the ideal window, offering dry sunshine, comfortable breezes, and lower humidity for walking the open heritage lawns between churches. Early December coincides with the annual Feast of St. Francis Xavier on December 3, drawing large pilgrim crowds. June to October brings lush monsoon greenery over the laterite ruins with heavy rain, while March to May turns hot and humid.',
-          months: [11, 12, 1, 2],
+          summary: "November to February brings dry breezes and mild sun suited to walking between the churches and hill ruins. Early December includes the Feast of St. Francis Xavier; monsoon turns the laterite ruins deeply green with heavy rain.",
+          months: [
+            11,
+            12,
+            1,
+            2
+          ]
         },
         sources: [
-          { label: 'UNESCO World Heritage Centre - Churches and Convents of Goa', url: 'https://whc.unesco.org/en/list/234/' },
-          { label: 'Goa Tourism', url: 'https://goa-tourism.com/' },
+          {
+            label: "UNESCO · Churches and Convents of Goa (234)",
+            url: "https://whc.unesco.org/en/list/234/"
+          },
+          {
+            label: "Goa Tourism",
+            url: "https://goa-tourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Goa International Airport (Dabolim) / Manohar International Airport (Mopa)',
-          iata: 'GOI',
-          city: 'Dabolim / Mopa',
-          summary: 'Goa International Airport at Dabolim (GOI, ~26 km southwest) is the closest terminal, about 35 to 45 minutes by taxi. Manohar International Airport at Mopa (GOX, ~42 km north) also handles major domestic and international flights (~45 to 60 minutes drive).',
+          name: "Goa International Airport (Dabolim) / Manohar (Mopa)",
+          iata: "GOI",
+          city: "Dabolim / Mopa",
+          summary: "Dabolim (GOI, ~26 km southwest) is closest to Old Goa; Manohar Airport at Mopa (GOX, ~42 km north) adds major domestic and international routes."
         },
         sources: [
-          { label: 'North Goa District Administration', url: 'https://northgoa.gov.in/' },
-          { label: 'Goa Tourism', url: 'https://goa-tourism.com/' },
+          {
+            label: "North Goa District Administration",
+            url: "https://northgoa.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Karmali Railway Station (KRMI)',
-          summary: 'Karmali station on the Konkan Railway sits just 3 to 5 km from Old Goa, a 10-minute auto-rickshaw ride from the Basilica of Bom Jesus. Major express trains also halt at Madgaon Junction (MAO, ~33 km) and Thivim (THVM, ~36 km).',
+          station: "Karmali Railway Station (KRMI)",
+          summary: "Konkan Railway stop ~3–5 km from the heritage lawns; express services also halt at Madgaon (MAO) and Thivim (THVM)."
         },
         sources: [
-          { label: 'North Goa District Administration', url: 'https://northgoa.gov.in/' },
+          {
+            label: "North Goa District Administration",
+            url: "https://northgoa.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Located roughly 9 km east of Panaji along the Mandovi River corridor. Frequent Kadamba Transport buses, taxis, and rented two-wheelers connect Panaji and coastal North and South Goa to the Old Goa heritage precinct in 15 to 25 minutes.',
+          summary: "About 9 km east of Panaji along the Mandovi River. Regular state buses, ferries, and local taxis connect Panaji, Ribandar, and Divar Island smoothly."
         },
         sources: [
-          { label: 'North Goa District Administration', url: 'https://northgoa.gov.in/' },
+          {
+            label: "North Goa District Administration",
+            url: "https://northgoa.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. Entry to the Basilica of Bom Jesus, Se Cathedral, and Church of St. Cajetan is free during visiting hours (avoid service times for quiet sightseeing); modest attire is expected inside active churches. The ASI Archaeological Museum next to St. Francis of Assisi charges a nominal entry ticket and closes on Fridays.',
+          summary: "No travel permits are required. Active churches welcome visitors outside Mass schedules with modest attire; confirm ASI museum hours (historically closed Fridays) and current exhibition notices on arrival."
         },
         sources: [
-          { label: 'UNESCO World Heritage Centre - Churches and Convents of Goa', url: 'https://whc.unesco.org/en/list/234/' },
-          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
+          {
+            label: "UNESCO · Churches and Convents of Goa (234)",
+            url: "https://whc.unesco.org/en/list/234/"
+          },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Inscribed as UNESCO Site #234 in 1986, the Churches and Convents of Goa preserve 16th- and 17th-century Manueline, Mannerist, and Baroque monuments—including the Basilica of Bom Jesus, Se Cathedral, Church of St. Cajetan, and the ruined belfry of St. Augustine."
+        },
+        sources: [
+          {
+            label: "UNESCO · Churches and Convents of Goa (234)",
+            url: "https://whc.unesco.org/en/list/234/"
+          },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Once the bustling 16th-century river capital, Old Goa remains a living Catholic pilgrimage hub where Konkani choirs, seasonal feasts, and neighboring village ferries anchor daily rhythm."
+        },
+        sources: [
+          {
+            label: "Goa Tourism",
+            url: "https://goa-tourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "The Mandovi estuary, khazan bunds, and mangroves surrounding Ribandar and Divar Island support coastal fishing canoes and diverse riverine birdlife."
+        },
+        sources: [
+          {
+            label: "North Goa District Administration",
+            url: "https://northgoa.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Surrounding Panaji and Ribandar kitchens pair wood-fired Goan poi bread with coconut-based fish curries, sorpotel, vegetarian khatkhate, and layered bebinca."
+        },
+        sources: [
+          {
+            label: "Goa Tourism",
+            url: "https://goa-tourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['goa-old-goa-front-elevation-of-basilica-of-bom-jesus-152249538'],
+    images: [
+      "goa-old-goa-front-elevation-of-basilica-of-bom-jesus-152249538"
+    ],
     gallery: [
-      'goa-old-goa-old-goa-se-cathedral-2-101265562',
-      'goa-old-goa-old-goa-church-of-st-augustine-101265568',
+      "goa-old-goa-old-goa-se-cathedral-2-101265562",
+      "goa-old-goa-old-goa-church-of-st-augustine-101265568",
+      "goa-old-goa-church-of-st-cajetan-old-goa-goa-img-0192-82707888",
+      "goa-old-goa-panaji-goa-india-fishing-boats-mandovi-river-96460765"
     ],
     whyVisit: [
-      'A short drive upriver from Panaji, the former 16th-century capital of Portuguese India opens into a serene, palm-shaded parkland of monumental whitewashed and raw laterite churches. Here, the Baroque facade of the Basilica of Bom Jesus stands opposite the vast Manueline-Tuscan Se Cathedral and the ruined belfry of St. Augustine rising out of green lawns. Beyond Goa’s beaches, Old Goa preserves five centuries of Indo-Portuguese stonecraft, gilded altars, and quiet monastic cloisters.',
+      "A short drive upriver from Panaji, Goa’s quiet former capital shifts the tempo completely from coastal beaches to palm-framed lawns and monumental stone. Unplastered red laterite gives the Basilica of Bom Jesus its weathered warmth across from Se Cathedral’s broad whitewashed nave, while the soaring Corinthian dome of St. Cajetan catches bright coastal light inside.",
+      "Follow the hill path up to St. Augustine’s solitary ruined tower, then drop down to the Mandovi riverbank where small wooden canoes still cross beside Divar Island. Read together, these cloisters, ferries, and Konkani neighborhood bakeries reveal five centuries of Indo-Portuguese craft."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Step inside the Basilica of Bom Jesus', body: 'Admire the unplastered red laterite facade and the ornate silver casket and marble mausoleum holding the relics of St. Francis Xavier.' },
-        { title: 'Walk the vast nave of Se Cathedral', body: 'One of the largest churches in Asia, housing the famous Golden Bell and vaulted whitewashed chapels across the green square.' },
-        { title: 'Climb to the ruins of St. Augustine Tower', body: 'Stroll up Monte Santo to see the dramatic 46-metre laterite belfry standing alone above excavated convent walls.' },
-        { title: 'Visit the ASI Archaeological Museum & St. Francis of Assisi', body: 'Explore carved hero stones, Indo-Portuguese portraits, and gilded woodwork inside the adjacent convent galleries.' },
+        {
+          title: "Walk the Basilica of Bom Jesus & Se Cathedral",
+          body: "Start before mid-morning to read the carved laterite facade of Bom Jesus and the vaulted stillness across the lawn in Se Cathedral."
+        },
+        {
+          title: "Look up beneath St. Cajetan’s coffered dome",
+          body: "Step inside the quiet church north of the main square to see its sunlit white dome and serene geometric interior."
+        },
+        {
+          title: "Climb Monte Santo to St. Augustine’s Tower",
+          body: "Walk among excavated convent walls and the towering laterite belfry rising calmly above surrounding palms."
+        },
+        {
+          title: "Pause at the ASI Museum & St. Francis of Assisi",
+          body: "Explore carved hero stones, wooden paneling, and regional portraits adjacent to Se Cathedral."
+        },
+        {
+          title: "Cross the Mandovi toward Divar Island",
+          body: "Take the short public river ferry for unhurried views of traditional villas, paddy bunds, and canoe-lined banks."
+        }
       ],
       nearby: [
-        { id: 'panaji', blurb: 'Goa’s riverside capital, 9 km west, known for the Latin Quarter of Fontainhas.' },
-        { id: 'divar-island', blurb: 'A quiet river island across the Mandovi ferry, 4 km north, lined with old villas and paddy bunds.' },
+        {
+          id: "panaji",
+          blurb: "Goa’s riverside capital and Fontainhas quarter ~9 km west."
+        },
+        {
+          id: "divar-island",
+          blurb: "Quiet river island across the Mandovi ferry."
+        }
       ],
       stayAndEat: {
         stay: [
-          { title: 'Panaji & Fontainhas heritage stays', body: 'Restored Indo-Portuguese boutique houses 15 minutes west give easy morning access to Old Goa before tour buses arrive.' },
-          { title: 'Mandovi riverside retreats', body: 'Quiet villas around Ribandar and Divar Island offer breezy river views close to the heritage precinct.' },
+          {
+            title: "Panaji, Fontainhas & Ribandar stays",
+            body: "Boutique Indo-Portuguese houses west of Old Goa put morning visits within 15 minutes before day-tour buses arrive."
+          }
         ],
         eat: [
-          { title: 'Goan fish curry & Poi bakeries', body: 'Pair crisp wood-fired Goan poi bread with xitt-kodi, sorpotel, or prawn balchao in nearby Panaji and Ribandar.' },
-          { title: 'Bebinca & local confections', body: 'Look for layered coconut-jaggery bebinca and dodol from traditional Catholic bakeries around Old Goa and Panaji.' },
-        ],
+          {
+            title: "Goan poi, xitt-kodi & traditional bakeries",
+            body: "Stop at local Konkani kitchens and bakeries in Ribandar and Panaji for fresh fish curry, poi bread, and layered bebinca."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Arrive early at 9:00 AM', body: 'The heritage lawns and churches are calmest between 9:00 and 10:30 AM before midday heat and coach groups.' },
-        { title: 'Dress respectfully for active churches', body: 'Cover shoulders and knees when entering the Basilica of Bom Jesus and Se Cathedral, and keep voices low during Mass.' },
+        {
+          title: "Respect active worship & dress codes",
+          body: "Cover shoulders and knees inside active churches, keep voices low during Mass, and refrain from flash photography inside sanctuaries."
+        },
+        {
+          title: "Check December feast & museum schedules",
+          body: "The Feast of St. Francis Xavier in early December brings large pilgrim gatherings and road diversions; check ASI museum closure days beforehand."
+        },
+        {
+          title: "Walk slowly between midday shadows",
+          body: "Bring water, hats, and breathable clothing for crossing the wide open lawns between the hill tower and riverfront square."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Kadamba buses, metered taxis, and scooters connect Panaji and karmali station easily; public river ferries cross to Divar Island from Old Goa’s north wharf.",
+        ferryRoutes: "Check local ferry queue timings if taking a scooter across to Divar; pedestrians board easily.",
+        acclimatisation: "Pair a calm morning monument walk with afternoon Fontainhas lanes or a slow ferry loop."
+      }
     },
-    nearby: ['panaji', 'divar-island'],
+    nearby: [
+      "panaji",
+      "divar-island"
+    ]
   },
   {
     id: "kurukshetra",
@@ -2990,335 +3399,520 @@ destinations.push(
     nearby: ['betla-national-park'],
   },
   {
-    id: 'khajuraho',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Khajuraho',
-    name: 'Khajuraho',
-    state: 'madhya-pradesh',
-    region: 'Central',
-    treasures: ['places', 'culture', 'stories'],
-    treasureTags: ['places', 'culture', 'stories'],
-    moods: ['Heritage', 'Architecture'],
-    tagline: 'Stone carved into celestial celebration and stillness.',
-    lastVerified: '2026-11-24',
+    id: "khajuraho",
+    status: "published",
+    tier: "standard",
+    title: "Khajuraho",
+    name: "Khajuraho",
+    state: "madhya-pradesh",
+    region: "Central",
+    treasures: [
+      "places",
+      "culture",
+      "stories"
+    ],
+    treasureTags: [
+      "places",
+      "culture",
+      "stories"
+    ],
+    moods: [
+      "Nagara Spires",
+      "Sculpture",
+      "Canyon"
+    ],
+    tagline: "Clustered sandstone spires, quiet Jain precincts, and volcanic gorges across Bundelkhand.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Khajuraho Airport (HJR)',
-      nearestRailway: 'Khajuraho Railway Station (KURJ)',
-      languages: ['Hindi', 'Bundeli', 'English'],
-      budget: { budget: '1200', mid: '3000', comfort: '6500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "October to March",
+      nearestAirport: "Khajuraho Airport (HJR)",
+      nearestRailway: "Khajuraho Railway Station (KURJ)",
+      languages: [
+        "Hindi",
+        "Bundeli",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the ideal season, characterized by mild sunny days (15°C to 28°C) and cool evenings, perfect for exploring the open-air stone temples on foot. February features the renowned Khajuraho Dance Festival with illuminated monuments as backdrops. April to June brings intense summer heat with temperatures exceeding 42°C, while July to September sees monsoons and high humidity.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings mild sunny days suited to walking the open temple precincts; February hosts the Khajuraho Dance Festival. April to June is intensely hot.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Madhya Pradesh Tourism - Khajuraho Destination Guide', url: 'https://www.mptourism.com/destination-khajuraho.html' },
-          { label: 'UNESCO World Heritage Centre - Khajuraho Group of Monuments', url: 'https://whc.unesco.org/en/list/240/' },
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          },
+          {
+            label: "UNESCO · Khajuraho Group of Monuments (240)",
+            url: "https://whc.unesco.org/en/list/240/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Khajuraho Airport',
-          iata: 'HJR',
-          city: 'Khajuraho',
-          summary: 'Located just 5 km from Khajuraho town and the Western Group of Temples, offering domestic flight connectivity to Delhi and Varanasi. Taxis and auto-rickshaws connect the terminal to nearby hotels within 10 to 15 minutes.',
+          name: "Khajuraho Airport",
+          iata: "HJR",
+          city: "Khajuraho",
+          summary: "About 5 km from the Western Group with seasonal domestic flights connecting Delhi and Varanasi."
         },
         sources: [
-          { label: 'Madhya Pradesh Tourism - Khajuraho Guide', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Khajuraho Railway Station (KURJ)',
-          summary: 'Situated roughly 5 to 7 km from the temple precinct, with direct daily trains from New Delhi (UP Sampark Kranti Express), Jhansi, and Kanpur. Major alternate junction railheads include Mahoba Junction (~65 km), Satna Junction (~117 km), and VGL Jhansi Junction (~175 km) for broad-gauge express routes across India.',
+          station: "Khajuraho Railway Station (KURJ)",
+          summary: "Around 5–7 km from the temples with links to Jhansi, Delhi, and Kanpur; Mahoba, Satna, and Jhansi serve as broader rail junctions."
         },
         sources: [
-          { label: 'Madhya Pradesh Tourism - Transport & Access', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'National Highway 39 connects Khajuraho to Jhansi (175 km, approx. 4 hours), Orchha (170 km), Satna (117 km), and Panna (45 km). Regular Madhya Pradesh state transport and private buses operate daily connecting to Jhansi, Gwalior, and Bhopal, alongside private chauffeur-driven taxis.',
+          summary: "NH 39 links Khajuraho to Panna (~45 km), Satna (~117 km), Orchha (~170 km), and Jhansi (~175 km) by bus and taxi."
         },
         sources: [
-          { label: 'Madhya Pradesh Tourism - Khajuraho Road Connectivity', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'The Archaeological Survey of India (ASI) manages the ticketed Western Group of Temples, open daily from sunrise to sunset (approx. 6:00 AM to 6:00 PM). Entry is ₹40 for Indian citizens and SAARC/BIMSTEC visitors, and ₹600 for foreign tourists (free for children under 15), which includes same-day admission to the ASI Archaeological Museum. The Eastern and Southern temple groups are free to visit and require no tickets. Online e-tickets can be booked via the official ASI portal.',
+          summary: "The ASI manages the ticketed Western Group of Monuments (check current online ticketing and sunrise-to-sunset hours); Eastern Jain and Southern groups welcome visitors separately. Active worship continues at Matangeshwar Temple."
         },
         sources: [
-          { label: 'Archaeological Survey of India (ASI) - Bhopal Circle', url: 'https://asi.nic.in/' },
-          { label: 'Madhya Pradesh Tourism - Khajuraho Monuments', url: 'https://www.mptourism.com/destination-khajuraho.html' },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          },
+          {
+            label: "UNESCO · Khajuraho Group of Monuments (240)",
+            url: "https://whc.unesco.org/en/list/240/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Built largely between 950 and 1050 CE under the Chandela dynasty, the Khajuraho Group of Monuments (UNESCO #240) preserves Hindu and Jain Nagara temples celebrated for clustered shikharas and deeply sculpted friezes."
+        },
+        sources: [
+          {
+            label: "UNESCO · Khajuraho Group of Monuments (240)",
+            url: "https://whc.unesco.org/en/list/240/"
+          },
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Annual classical dance performances in February set Bharatanatyam, Kathak, and Odissi against illuminated stone terraces, highlighting Khajuraho’s enduring rhythmic link to Bundelkhand arts."
+        },
+        sources: [
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "East of town, the Ken River cuts through crystalline pink-and-dark volcanic granite at Raneh Falls beside the dry-deciduous forests of Panna."
+        },
+        sources: [
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Bundelkhandi meals feature roasted daal bafla, spiced buttermilk bara, broken-wheat maheri, and morning jalebi paired with rabri."
+        },
+        sources: [
+          {
+            label: "Madhya Pradesh Tourism · Khajuraho",
+            url: "https://www.mptourism.com/destination-khajuraho.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['madhya-pradesh-khajuraho-kandariya-mahadeva-temple-khajuraho-madhya-pradesh-india-002-186361431'],
+    images: [
+      "madhya-pradesh-khajuraho-kandariya-mahadeva-temple-khajuraho-madhya-pradesh-india-002-186361431"
+    ],
     gallery: [
-      'madhya-pradesh-khajuraho-western-group-of-temples-khajuraho-20-51930797',
-      'madhya-pradesh-khajuraho-lakshmana-temple-in-khajuraho-123588190',
+      "madhya-pradesh-khajuraho-western-group-of-temples-khajuraho-20-51930797",
+      "madhya-pradesh-khajuraho-lakshmana-temple-in-khajuraho-123588190",
+      "madhya-pradesh-khajuraho-raneh-falls-madhya-pradesh-32-126969576",
+      "madhya-pradesh-khajuraho-parsvanatha-temple-side-5-khajuraho-51642142"
     ],
     whyVisit: [
-      'Khajuraho is an open-air celebration of life in sandstone, rising from the tranquil scrub and agricultural plains of Bundelkhand. Between 950 and 1050 CE, Chandela rulers and master artisans raised upwards of eighty-five soaring Nagara-style temples, of which twenty-two survive today. What draws travellers across oceans is the sheer expressive vitality carved into their facades: celestial sura-sundaris applying kohl or plucking thorns, intricate bands of musicians, ascetics, mythic beasts, and frankly celebratory erotic friezes that balance spirituality and human desire with breathtaking sculptural poise. Come at dawn when the buff sandstone warms to amber under the first light, linger through the quiet unpaved lanes of the old village, and discover a world where stone breathes with human grace.',
+      "Rising from open fields in Bundelkhand, Khajuraho’s tenth- and eleventh-century temples are best understood as architecture in motion. Built under the Chandela rulers, cascading miniature towers lift Kandariya Mahadeva and Lakshmana upward like sandstone peaks, wrapped in bands of musicians, ascetics, celestial dancers, and everyday human craft.",
+      "Step beyond the ticketed Western lawns and the town rewards patience. The Eastern Group’s Jain Parsvanatha Temple displays extraordinary horizontal relief work in peaceful courtyards, and twenty kilometres away the Ken River drops cleanly into the multi-toned volcanic canyon of Raneh Falls."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Wander the Western Group at dawn',
-          body: 'Enter the main ticketed precinct as the gates open at sunrise to experience Kandariya Mahadeva, Lakshmana, and Devi Jagdambi in cool morning quiet when low sunlight brings out the deep relief of thousands of friezes.',
+          title: "Walk the Western Group in soft dawn light",
+          body: "Start at sunrise when angled light reveals deep relief across Kandariya Mahadeva, Lakshmana, and Devi Jagdambi."
         },
         {
-          title: 'Marvel at Kandariya Mahadeva\'s shikhara',
-          body: 'Gaze up at the 31-metre spire replicating Mount Meru, adorned with eighty-four miniature replicas cascading like mountain peaks, representing the pinnacle of Nagara temple architecture.',
+          title: "Explore the Eastern Group Jain temples",
+          body: "Cycle or take an e-rickshaw to Parsvanatha and Adinatha for calm courtyards and densely detailed sandstone tiers."
         },
         {
-          title: 'Explore the quiet Eastern and Southern Jain temples',
-          body: 'Take a bicycle or e-rickshaw to the uncrowded Eastern Group to admire the exquisite Parsvanatha and Adinatha temples, and head south to Duladeo and Chaturbhuj temples in rural fields.',
+          title: "Visit the Southern Group & ASI Museum",
+          body: "Pair Duladeo and Chaturbhuj temples with carved fragments archived inside the archaeological museum."
         },
         {
-          title: 'Attend the Khajuraho Dance Festival in February',
-          body: 'If travelling in late winter, experience world-class classical dancers performing Kathak, Bharatanatyam, and Odissi against the dramatic illuminated temple terraces under star-filled skies.',
+          title: "Take an afternoon run to Raneh Falls",
+          body: "See the Ken River canyon’s pink, grey, and dark granite walls ~20 km east of town; confirm seasonal water flow and forest gate timings."
         },
         {
-          title: 'Excursion to Raneh Falls and Ken River Canyon',
-          body: 'Take an afternoon drive 20 km east to witness the Ken River carve a 30-metre deep canyon through striking pink, green, and red volcanic granite rock.',
-        },
+          title: "Catch the February Dance Festival",
+          body: "Verify annual program dates if visiting late winter to experience classical dance staged against the illuminated temple precinct."
+        }
       ],
       nearby: [
         {
-          id: 'panna-national-park',
-          blurb: 'A dry deciduous tiger reserve and vulture sanctuary along the Ken River, located roughly 45 km from Khajuraho.',
+          id: "raneh-falls",
+          blurb: "Volcanic granite canyon along the Ken River ~20 km east."
         },
         {
-          id: 'raneh-falls',
-          blurb: 'A spectacular canyon of crystalline pink and grey granite rock formations carved by the Ken River, 20 km away.',
+          id: "panna-national-park",
+          blurb: "Dry deciduous tiger reserve and vulture habitat ~45 km away."
         },
         {
-          id: 'orchha',
-          blurb: 'A poetic medieval palace and cenotaph town along the Betwa River, roughly 170 km west and easily combined on a heritage circuit.',
+          id: "orchha",
+          blurb: "Medieval Betwa River palaces and cenotaphs ~170 km west."
+        }
+      ],
+      stayAndEat: {
+        stay: [
+          {
+            title: "MP Tourism gardens & village guesthouses",
+            body: "Choose quiet properties walking distance from the Western Group or family-run homestays in the old village."
+          }
+        ],
+        eat: [
+          {
+            title: "Bundelkhandi daal bafla & sweets",
+            body: "Try ghee-bathed wheat bafla with spiced lentils, savory bara, and warm bazaar jalebi."
+          }
+        ]
+      },
+      travellerNotes: [
+        {
+          title: "Preserve fragile sandstone carvings",
+          body: "Never touch, lean against, or climb carved plinths. Check ASI guidelines before using tripods or specialized camera gear."
         },
+        {
+          title: "Respect active worship at Matangeshwar",
+          body: "Remove shoes, dress modestly, and keep voices low inside the living Shiva temple."
+        },
+        {
+          title: "Pack sun gear & slip-on shoes",
+          body: "Exposed stone terraces heat quickly even in mild winter months; carry water and easy footwear for multiple temple thresholds."
+        }
       ],
       practicalGuide: {
-        houseboatAccess: 'Bicycle rentals, battery-operated e-rickshaws, and auto-rickshaws provide easy, low-carbon transportation between the Western, Eastern, and Southern temple groups.',
-        ferryRoutes: 'Daily government and private highway coaches connect Khajuraho with Jhansi, Orchha, Satna, and Chhatarpur; local taxis are readily hired from the town square.',
-        acclimatisation: 'Allow 2 to 3 days to explore all three temple groups leisurely, visit the ASI Archaeological Museum, and take a half-day excursion to Raneh Falls or Panna.',
-      },
-      stayAndEat: {
-        stay: [
-          {
-            title: 'MP Tourism heritage properties',
-            body: 'Well-maintained state-run retreats like MPT Payal and MPT Jhankar located walking distance from the Western Group, featuring serene gardens and clean amenities.',
-          },
-          {
-            title: 'Heritage hotels & boutique resorts',
-            body: 'Refined properties inspired by Bundelkhand architecture offering courtyards, swimming pools, and peaceful village views on the edge of town.',
-          },
-          {
-            title: 'Local guesthouses & homestays',
-            body: 'Family-operated guesthouses and rooftop homestays in Khajuraho village offering authentic local hospitality, bike rentals, and warm home cooking.',
-          },
-        ],
-        eat: [
-          {
-            title: 'Bundelkhandi Daal Bafla',
-            body: 'Crisp, roasted whole-wheat dumplings simmered then baked, broken open and bathed in pure desi ghee, served with spicy tuvar dal, garlic chutney, and potato chokha.',
-          },
-          {
-            title: 'Bara & Maheri',
-            body: 'Traditional Bundelkhand specialties including urad dal dumplings soaked in spiced buttermilk (bara) and comforting slow-cooked broken wheat porridge simmered with curd.',
-          },
-          {
-            title: 'Jalebi with Rabri & local sweets',
-            body: 'Fresh morning spirals of crisp saffron jalebi paired with rich thickened rabri, along with traditional milk-fudge mawa sweets from bazaar confectioners.',
-          },
-        ],
-      },
-      travellerNotes: [
-        {
-          title: 'Temple photography & monument care',
-          body: 'The temples are fragile sandstone treasures. Never touch, lean on, or climb upon carved plinths or statues. Professional tripod photography and drone usage require prior written ASI permits.',
-        },
-        {
-          title: 'Active worship & footwear etiquette',
-          body: 'The 10th-century Matangeshwar Temple remains an active place of daily Shiva worship. Remove shoes, dress respectfully covering knees and shoulders, and maintain silence during prayer rituals.',
-        },
-        {
-          title: 'Seasonal packing & sun protection',
-          body: 'Winter mornings and evenings are crisp, needing light sweaters or shawls. Days are bright; pack wide-brim hats, UV sunglasses, sunscreen, slip-on shoes for frequent temple entry, and refillable water bottles.',
-        },
-      ],
+        houseboatAccess: "Bicycles and e-rickshaws link the Western, Eastern, and Southern groups easily; hire a local taxi for Raneh Falls and Panna.",
+        ferryRoutes: "Verify seasonal HJR flight frequency and direct KURJ trains via Jhansi or Satna.",
+        acclimatisation: "Give two days across all three temple groups plus half a day at Raneh Falls canyon."
+      }
     },
-    practicalGuide: {
-      houseboatAccess: 'Bicycle rentals, battery-operated e-rickshaws, and auto-rickshaws provide easy, low-carbon transportation between the Western, Eastern, and Southern temple groups.',
-      ferryRoutes: 'Daily government and private highway coaches connect Khajuraho with Jhansi, Orchha, Satna, and Chhatarpur; local taxis are readily hired from the town square.',
-      acclimatisation: 'Allow 2 to 3 days to explore all three temple groups leisurely, visit the ASI Archaeological Museum, and take a half-day excursion to Raneh Falls or Panna.',
-    },
-    stayAndEat: {
-      stay: [
-        {
-          title: 'MP Tourism heritage properties',
-          body: 'Well-maintained state-run retreats like MPT Payal and MPT Jhankar located walking distance from the Western Group, featuring serene gardens and clean amenities.',
-        },
-        {
-          title: 'Heritage hotels & boutique resorts',
-          body: 'Refined properties inspired by Bundelkhand architecture offering courtyards, swimming pools, and peaceful village views on the edge of town.',
-        },
-        {
-          title: 'Local guesthouses & homestays',
-          body: 'Family-operated guesthouses and rooftop homestays in Khajuraho village offering authentic local hospitality, bike rentals, and warm home cooking.',
-        },
-      ],
-      eat: [
-        {
-          title: 'Bundelkhandi Daal Bafla',
-          body: 'Crisp, roasted whole-wheat dumplings simmered then baked, broken open and bathed in pure desi ghee, served with spicy tuvar dal, garlic chutney, and potato chokha.',
-        },
-        {
-          title: 'Bara & Maheri',
-          body: 'Traditional Bundelkhand specialties including urad dal dumplings soaked in spiced buttermilk (bara) and comforting slow-cooked broken wheat porridge simmered with curd.',
-        },
-        {
-          title: 'Jalebi with Rabri & local sweets',
-          body: 'Fresh morning spirals of crisp saffron jalebi paired with rich thickened rabri, along with traditional milk-fudge mawa sweets from bazaar confectioners.',
-        },
-      ],
-    },
-    travellerNotes: [
-      {
-        title: 'Temple photography & monument care',
-        body: 'The temples are fragile sandstone treasures. Never touch, lean on, or climb upon carved plinths or statues. Professional tripod photography and drone usage require prior written ASI permits.',
-      },
-      {
-        title: 'Active worship & footwear etiquette',
-        body: 'The 10th-century Matangeshwar Temple remains an active place of daily Shiva worship. Remove shoes, dress respectfully covering knees and shoulders, and maintain silence during prayer rituals.',
-      },
-      {
-        title: 'Seasonal packing & sun protection',
-        body: 'Winter mornings and evenings are crisp, needing light sweaters or shawls. Days are bright; pack wide-brim hats, UV sunglasses, sunscreen, slip-on shoes for frequent temple entry, and refillable water bottles.',
-      },
-    ],
-    nearby: ['panna-national-park', 'raneh-falls', 'orchha'],
+    nearby: [
+      "raneh-falls",
+      "panna-national-park",
+      "orchha"
+    ]
   },
   {
-    id: 'ajanta-ellora',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Ajanta and Ellora',
-    name: 'Ajanta and Ellora',
-    state: 'maharashtra',
-    region: 'West',
-    treasures: ['culture', 'stories', 'places'],
-    treasureTags: ['culture', 'stories', 'places'],
-    moods: ['Heritage', 'Architecture'],
-    tagline: 'Monolithic basalt cliffs carved into living sanctuaries of faith and frescoes.',
-    lastVerified: '2026-12-08',
+    id: "ajanta-ellora",
+    status: "published",
+    tier: "standard",
+    title: "Ajanta and Ellora",
+    name: "Ajanta and Ellora",
+    state: "maharashtra",
+    region: "West",
+    treasures: [
+      "culture",
+      "stories",
+      "places"
+    ],
+    treasureTags: [
+      "culture",
+      "stories",
+      "places"
+    ],
+    moods: [
+      "Rock-Cut",
+      "Murals",
+      "UNESCO"
+    ],
+    tagline: "Volcanic basalt cliffs hollowed into gilded fresco halls and monolithic temples.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Chhatrapati Sambhajinagar / Aurangabad (IXU)',
-      nearestRailway: 'Aurangabad (AWB) / Jalgaon (JL)',
-      languages: ['Marathi', 'Hindi', 'Urdu', 'English'],
-      budget: { budget: '1400', mid: '3200', comfort: '7500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "October to March",
+      nearestAirport: "Chhatrapati Sambhajinagar / Aurangabad (IXU)",
+      nearestRailway: "Aurangabad (AWB) / Jalgaon (JL)",
+      languages: [
+        "Marathi",
+        "Hindi",
+        "Urdu",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is ideal, with pleasant daytime temperatures (15°C to 28°C) for walking the exposed basalt amphitheatres. July to September turns the Waghora gorge at Ajanta emerald green with cascading seasonal waterfalls, though stone paths can be slick. April to June brings intense Deccan heat above 40°C.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings mild, clear weather suited to exposed basalt cliffs and staircases. July to September transforms Ajanta’s Waghora gorge green with seasonal falls, though rock surfaces can be slick. April to June brings intense Deccan heat.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'UNESCO World Heritage Centre - Ajanta Caves', url: 'https://whc.unesco.org/en/list/242/' },
-          { label: 'UNESCO World Heritage Centre - Ellora Caves', url: 'https://whc.unesco.org/en/list/243/' },
+          {
+            label: "UNESCO · Ajanta Caves (242)",
+            url: "https://whc.unesco.org/en/list/242/"
+          },
+          {
+            label: "UNESCO · Ellora Caves (243)",
+            url: "https://whc.unesco.org/en/list/243/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Chhatrapati Sambhajinagar (Aurangabad) Airport',
-          iata: 'IXU',
-          city: 'Chhatrapati Sambhajinagar',
-          summary: 'Aurangabad Airport (IXU) serves as the primary base, situated ~35 km southeast of Ellora and ~100 km southwest of Ajanta, with daily flights from Mumbai, New Delhi, and Hyderabad.',
+          name: "Chhatrapati Sambhajinagar (Aurangabad) Airport",
+          iata: "IXU",
+          city: "Chhatrapati Sambhajinagar",
+          summary: "Primary gateway ~35 km southeast of Ellora and ~100 km southwest of Ajanta, connected daily to Mumbai, Delhi, and Hyderabad."
         },
         sources: [
-          { label: 'Maharashtra Tourism (MTDC)', url: 'https://www.maharashtratourism.gov.in/' },
+          {
+            label: "Maharashtra Tourism (MTDC)",
+            url: "https://www.maharashtratourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Aurangabad (AWB) / Jalgaon Junction (JL)',
-          summary: 'Aurangabad station (AWB, ~30 km from Ellora) connects smoothly with Mumbai, Pune, and Hyderabad. For Ajanta alone, Jalgaon Junction (JL, ~58 km north) is the closest broad-gauge main-line railhead.',
+          station: "Aurangabad (AWB) / Jalgaon Junction (JL)",
+          summary: "Aurangabad serves both complexes smoothly; Jalgaon Junction (~58 km north of Ajanta) offers a closer broad-gauge railhead for Ajanta alone."
         },
         sources: [
-          { label: 'Maharashtra Tourism (MTDC)', url: 'https://www.maharashtratourism.gov.in/' },
+          {
+            label: "Maharashtra Tourism (MTDC)",
+            url: "https://www.maharashtratourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Ajanta and Ellora sit in opposite directions roughly 100 km apart via Chhatrapati Sambhajinagar. Ellora lies ~30 km northwest on the Daulatabad road, while Ajanta lies ~100 km northeast along NH 753F; MSRTC buses and day taxis run regularly from the city.',
+          summary: "Ellora lies ~30 km northwest of Chhatrapati Sambhajinagar past Daulatabad Fort, while Ajanta lies ~100 km northeast on NH 753F. State buses and day taxis link both reliably."
         },
         sources: [
-          { label: 'Maharashtra Tourism (MTDC)', url: 'https://www.maharashtratourism.gov.in/' },
+          {
+            label: "Maharashtra Tourism (MTDC)",
+            url: "https://www.maharashtratourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Both UNESCO complexes are ticketed by the Archaeological Survey of India (ASI): ₹40 for Indian/SAARC/BIMSTEC visitors and ₹600 for foreign nationals (free under age 15). Note weekly closures: Ajanta is closed on Mondays; Ellora is closed on Tuesdays. At Ajanta, private vehicles stop at Fardapur/T-Point and visitors take an official green shuttle bus to the caves.',
+          summary: "Both UNESCO sites are managed by the ASI. Check live ticket rates online prior to travel. Plan weekly closures carefully: Ajanta closes on Mondays and Ellora closes on Tuesdays. Private vehicles park at Ajanta T-Point/Fardapur for official shuttle transfers."
         },
         sources: [
-          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
-          { label: 'UNESCO World Heritage Centre - Ellora Caves', url: 'https://whc.unesco.org/en/list/243/' },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          },
+          {
+            label: "UNESCO · Ellora Caves (243)",
+            url: "https://whc.unesco.org/en/list/243/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Ajanta (UNESCO #242) comprises 30 Buddhist rock-cut caves carved between the 2nd century BCE and 6th century CE preserving fragile mineral murals. Ellora (UNESCO #243) gathers Buddhist, Hindu, and Jain shrines side by side, anchored by the monolithic Kailasa Temple (Cave 16)."
+        },
+        sources: [
+          {
+            label: "UNESCO · Ajanta Caves (242)",
+            url: "https://whc.unesco.org/en/list/242/"
+          },
+          {
+            label: "UNESCO · Ellora Caves (243)",
+            url: "https://whc.unesco.org/en/list/243/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "The surrounding Deccan city preserves Himroo brocade weaving, Paithani silk traditions, and historic Bidriware craft shops alongside centuries of Buddhist, Hindu, Jain, and Sufi heritage."
+        },
+        sources: [
+          {
+            label: "Maharashtra Tourism (MTDC)",
+            url: "https://www.maharashtratourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Both complexes sit inside sculpted Deccan trap basalt ravines and seasonal monsoon drainage basins; keep steps clear, avoid touching stone surfaces, and pack out all litter."
+        },
+        sources: [
+          {
+            label: "UNESCO · Ajanta Caves (242)",
+            url: "https://whc.unesco.org/en/list/242/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Chhatrapati Sambhajinagar kitchens are noted for slow-cooked naan qalia alongside regional Marathwada jowar bhakri, spiced peanut chutneys, and pithla."
+        },
+        sources: [
+          {
+            label: "Maharashtra Tourism (MTDC)",
+            url: "https://www.maharashtratourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['maharashtra-ajanta-ellora-courtyard-and-mahabharata-reliefs-at-the-kailasa-temple-ellora-01-175855418'],
+    images: [
+      "maharashtra-ajanta-ellora-courtyard-and-mahabharata-reliefs-at-the-kailasa-temple-ellora-01-175855418"
+    ],
     gallery: [
-      'maharashtra-ajanta-ellora-cave-26-ajanta-25862598',
-      'maharashtra-ajanta-ellora-ellora-caves-india-rock-cut-monastery-temple-caves-97156050',
+      "maharashtra-ajanta-ellora-cave-26-ajanta-25862598",
+      "maharashtra-ajanta-ellora-ellora-caves-india-rock-cut-monastery-temple-caves-97156050",
+      "maharashtra-ajanta-ellora-paintings-on-the-wall-of-cave-1-ajanta-caves-maharashtra-india-07-170727701",
+      "maharashtra-ajanta-ellora-buddhist-monks-inside-premises-of-ajanta-caves-maharashtra-india-22-171967961"
     ],
     whyVisit: [
-      'Nowhere else on earth is human devotion carved into volcanic stone on the scale of Ajanta and Ellora. In Ajanta’s horseshoe river gorge, Buddhist monks painted glowing narrative murals of Bodhisattvas and courtly life across 30 caves dating from the 2nd century BCE to 6th century CE. Across the Deccan plateau at Ellora, Hindu, Buddhist, and Jain shrines stand side by side—culminating in Cave 16, the astonishing Kailasa Temple, chiselled downward from a single living basalt mountain.',
+      "Ajanta and Ellora belong together as a single astonishing dialogue in basalt. At Ajanta, thirty Buddhist chaitya halls and monasteries hug a horseshoe bend of the Waghora gorge, sheltering two-thousand-year-old mineral murals of Bodhisattvas and Jataka narratives glowing softly in filtered cave light.",
+      "Cross the plateau toward Ellora and the discipline shifts from painting to monumental excavation: Buddhist, Hindu, and Jain sanctuaries share one unbroken cliff face, culminating in Cave 16—the Kailasa Temple, carved top-down from living rock without assembling a single separate stone block."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Stand before the Kailasa Temple (Cave 16) at Ellora', body: 'Explore the multi-storey monolithic temple carved top-down from solid basalt, then climb the cliff rim above for the full aerial perspective.' },
-        { title: 'View the Bodhisattva murals in Ajanta Caves 1, 2 & 17', body: 'Use soft ambient lighting inside the viharas and chaitya halls to study Padmapani, Vajrapani, and Jataka tales.' },
-        { title: 'Walk the Jain and Buddhist caves of Ellora', body: 'Pair Cave 10 (Vishvakarma carpenter’s cave) with the finely detailed Indra Sabha (Cave 32) at the quiet northern end.' },
-        { title: 'Stop at Daulatabad Fort & Bibi Ka Maqbara en route', body: 'Visit the hilltop Devagiri fortress on the drive back from Ellora for sweeping Deccan views.' },
+        {
+          title: "Stand inside the Kailasa Temple (Cave 16) at Ellora",
+          body: "Trace the Mahabharata relief panels around the courtyard base, then follow the upper rock trail for a bird’s-eye look into the monolithic pit."
+        },
+        {
+          title: "Study the Bodhisattva murals of Ajanta Caves 1 & 2",
+          body: "Give your eyes a moment to adapt to regulated low-lux lighting so Padmapani, Vajrapani, and ceiling motifs emerge without flash."
+        },
+        {
+          title: "Walk the vaulted rib-work of Ajanta Cave 26 & Ellora Cave 10",
+          body: "Compare how rock-cut carpenters reproduced wooden beams and stupas in solid volcanic stone."
+        },
+        {
+          title: "Continue north to Ellora’s Jain group (Indra Sabha)",
+          body: "Leave time for the quieter northern end of Ellora where intricate pillars and freestanding monolithic elephants remain remarkably crisp."
+        },
+        {
+          title: "Pair Ellora with Daulatabad Fort",
+          body: "Pause at the hilltop Devagiri citadel along the return road to Chhatrapati Sambhajinagar."
+        }
       ],
       nearby: [
-        { id: 'daulatabad-fort', blurb: 'Formidable medieval hilltop citadel 15 km from Chhatrapati Sambhajinagar on the Ellora road.' },
-        { id: 'lonar-crater', blurb: 'Ancient meteorite impact lake in Buldhana district, ~140 km east of Ajanta.' },
+        {
+          id: "daulatabad-fort",
+          blurb: "Steep medieval hilltop fortress on the Ellora road."
+        },
+        {
+          id: "lonar-crater",
+          blurb: "Basalt meteorite impact crater lake east in Buldhana district."
+        }
       ],
       stayAndEat: {
         stay: [
-          { title: 'Chhatrapati Sambhajinagar city hotels', body: 'Basing in the city splits the 30 km Ellora run and 100 km Ajanta day trip comfortably.' },
-          { title: 'MTDC Fardapur near Ajanta', body: 'Staying near the Ajanta T-Point lets you catch the very first morning shuttle into the quiet canyon.' },
+          {
+            title: "Chhatrapati Sambhajinagar hotels or MTDC Fardapur",
+            body: "City hotels balance both complexes comfortably; staying near Fardapur puts you at Ajanta’s earliest shuttle."
+          }
         ],
         eat: [
-          { title: 'Naan Qalia & Deccani Mughlai', body: 'Try Chhatrapati Sambhajinagar’s signature slow-cooked mutton qalia with tandoori naan, alongside local Maharashtrian thalis.' },
-        ],
+          {
+            title: "Naan qalia & Marathwada bhakri",
+            body: "Sample the city’s signature slow-simmered qalia and crisp jowar flatbreads after full cave days."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Plan around Monday/Tuesday closures', body: 'Ajanta is closed every Monday and Ellora every Tuesday; dedicate separate days to each complex.' },
-        { title: 'No flash photography inside Ajanta', body: 'Flash is strictly prohibited to protect the delicate natural-pigment murals; carry a small torch or use regulated cave lighting.' },
+        {
+          title: "Mind Monday & Tuesday closures",
+          body: "Ajanta is closed on Mondays and Ellora on Tuesdays. Plan consecutive days carefully (Ellora Monday, Ajanta Tuesday) and verify holiday notices online."
+        },
+        {
+          title: "No flash & zero touch on murals",
+          body: "Camera flash permanently degrades Ajanta’s ancient pigments. Never lean against painted plaster or touch fragile carved reliefs."
+        },
+        {
+          title: "Expect exposed rock steps",
+          body: "Bring breathable sun protection, generous drinking water, and easy-to-slip-off shoes with grip for active shrine cave interiors."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Private vehicles park at Ajanta T-Point/Fardapur and visitors board authorized shuttle buses to the caves. At Ellora, internal park shuttles connect distant Buddhist, Hindu, and Jain groups.",
+        ferryRoutes: "Daily flights (IXU) and trains (AWB/JL) feed the region cleanly; start Ajanta by 7:30 AM from Chhatrapati Sambhajinagar to cover the 100 km drive calmly.",
+        acclimatisation: "Give each UNESCO complex its own unhurried day rather than combining both in a single rushed circuit."
+      }
     },
-    nearby: ['daulatabad-fort', 'lonar-crater'],
+    nearby: [
+      "daulatabad-fort",
+      "lonar-crater"
+    ]
   },
   {
     id: 'loktak-lake',
@@ -5263,105 +5857,244 @@ destinations.push(
     ]
   },
   {
-    id: 'diu',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Diu',
-    name: 'Diu',
-    state: 'dadra-and-nagar-haveli-and-daman-and-diu',
-    region: 'West',
-    treasures: ['places', 'culture'],
-    treasureTags: ['places', 'culture'],
-    moods: ['Coast', 'Heritage', 'Offbeat'],
-    tagline: 'Arabian Sea sea-walls, hollowed limestone caves, and palm-lined island lanes.',
-    lastVerified: '2026-12-08',
+    id: "diu",
+    status: "published",
+    tier: "standard",
+    title: "Diu",
+    name: "Diu",
+    state: "dadra-and-nagar-haveli-and-daman-and-diu",
+    region: "West",
+    treasures: [
+      "places",
+      "culture"
+    ],
+    treasureTags: [
+      "places",
+      "culture"
+    ],
+    moods: [
+      "Sea Fort",
+      "Limestone Caves",
+      "Island"
+    ],
+    tagline: "Sandstone sea bastions, quarried limestone caverns, and quiet Arabian Sea coves.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'October to February',
-      nearestAirport: 'Diu Airport (DIU) / Rajkot (HSR)',
-      nearestRailway: 'Veraval (VRL) / Delvada (DVA)',
-      languages: ['Gujarati', 'Hindi', 'English'],
-      budget: { budget: '1300', mid: '2900', comfort: '6500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "October to February",
+      nearestAirport: "Diu Airport (DIU)",
+      nearestRailway: "Veraval Junction (VRL) / Delvada (DVA)",
+      languages: [
+        "Gujarati",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to February brings dry coastal breezes and mild days (15°C to 30°C) suited to walking Diu Fort’s sea ramparts and exploring Naida Caves. March to May turns hot and humid, while June to September brings Arabian Sea monsoons and suspended water sports.',
-          months: [10, 11, 12, 1, 2],
+          summary: "October to February offers dry breezes and mild coastal light across Diu Fort’s ramparts and Nagoa Beach. Summer turns hot and humid, and June–September brings heavy Arabian Sea monsoon swells.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2
+          ]
         },
         sources: [
-          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Diu Airport (DIU)',
-          iata: 'DIU',
-          city: 'Diu',
-          summary: 'Located near Nagoa Beach with regional flights connecting to Mumbai/Ahmedabad depending on schedule; Rajkot (HSR, ~220 km) and Ahmedabad (AMD, ~365 km) serve as larger flight alternatives.',
+          name: "Diu Airport",
+          iata: "DIU",
+          city: "Diu",
+          summary: "Compact island airstrip near Nagoa Beach with regional connections depending on airline schedule; Rajkot (HSR) and Ahmedabad (AMD) offer broader networks."
         },
         sources: [
-          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Veraval Junction (VRL) / Delvada (DVA)',
-          summary: 'Veraval Junction (~90 km west) is the most practical major broad-gauge railhead with express links to Ahmedabad, Rajkot, and Mumbai. Delvada (~8 km north on the mainland) handles limited regional trains.',
+          station: "Veraval Junction (VRL) / Delvada (DVA)",
+          summary: "Veraval (~90 km west) is the primary broad-gauge hub for trains from Ahmedabad and Mumbai; Delvada (~8 km on the mainland) handles limited regional services."
         },
         sources: [
-          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Linked to Gujarat’s Saurashtra coast via road bridges from Una (~12 km) and Veraval (~90 km). Renting bicycles or scooters is the easiest way to tour the 13 km island.',
+          summary: "Road bridges link Diu directly to Gujarat’s Saurashtra coast via Una and Veraval. Bicycles and scooters make exploring the compact island straightforward."
         },
         sources: [
-          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. Diu Fort, St. Paul’s Church, and Naida Caves are open to visitors daily without special clearances.',
+          summary: "No travel permits are required. Diu Fort, St. Paul’s Church, and Naida Caves welcome visitors daily; confirm current restoration or museum hours on arrival."
         },
         sources: [
-          { label: 'Diu District Administration', url: 'https://diu.gov.in/' },
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Sixteenth-century Diu Fort anchors the island’s maritime history alongside the carved Baroque facade of St. Paul’s Church, St. Thomas Museum, and historic havelis tucked inside the old walled town."
+        },
+        sources: [
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Gujarati coastal fishing traditions meet centuries of Indo-Portuguese architecture, visible from busy Vanakbara harbour mornings to quiet church squares and lime-washed alleys."
+        },
+        sources: [
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Limestone cliffs, tidal creeks, and sandy crescents like Nagoa sit directly on the open Arabian Sea; respect surf advisories and carry reusable bottles away from beaches and caves."
+        },
+        sources: [
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Harborfront kitchens serve fresh Saurashtra coastal seafood alongside Gujarati vegetarian thalis and simple island breakfast snacks."
+        },
+        sources: [
+          {
+            label: "Diu District Administration",
+            url: "https://diu.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['dadra-and-nagar-haveli-and-daman-and-diu-diu-diu-img-122681691'],
+    images: [
+      "dadra-and-nagar-haveli-and-daman-and-diu-diu-diu-img-122681691"
+    ],
     gallery: [
-      'dadra-and-nagar-haveli-and-daman-and-diu-diu-naida-caves-l-diu-60529821',
-      'dadra-and-nagar-haveli-and-daman-and-diu-diu-st-paul-church-diu-001-81967588',
+      "dadra-and-nagar-haveli-and-daman-and-diu-diu-naida-caves-l-diu-60529821",
+      "dadra-and-nagar-haveli-and-daman-and-diu-diu-st-paul-church-diu-001-81967588",
+      "dadra-and-nagar-haveli-and-daman-and-diu-diu-nagoa-beach-2-diu-60380872",
+      "dadra-and-nagar-haveli-and-daman-and-diu-diu-sea-of-diu-gujarat-49613982"
     ],
     whyVisit: [
-      'A tiny tidal island tucked off Gujarat’s Saurashtra coast, Diu pairs pastel Gujarati courtyard streets with four centuries of maritime Portuguese stone architecture. Walk the sea-facing cannon bastions of 16th-century Diu Fort, descend into sunlit shafts inside the quarried Naida Caves, and watch fishing trawlers slip past St. Paul’s Church at dusk.',
+      "A slender tidal island off Gujarat’s Saurashtra coast, Diu carries its maritime past lightly. Pastel Gujarati merchant lanes sit a short walk from the thick stone gates and sea-facing bastions of 16th-century Diu Fort, while St. Paul’s Church rises behind whitewashed Baroque relief work and carved timber doors.",
+      "Step outside the old wall and the island turns elemental: sunlight pours through the rock-cut chambers of Naida Caves, surf rolls across basalt shelves along Nagoa Beach at dusk, and seabirds ride wind currents above the open Arabian Sea."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Walk the sea ramparts of Diu Fort', body: 'Explore the 1535 coastal citadel, lighthouse views, and Panikotha sea fort across the channel.' },
-        { title: 'Descend into the Naida Caves', body: 'Follow sunbeams through interconnected limestone quarry chambers just outside the old town wall.' },
-        { title: 'Visit St. Paul’s Church & Diu Museum', body: 'See ornate whitewashed Baroque woodwork and carved stone relics inside St. Thomas Church.' },
+        {
+          title: "Walk Diu Fort’s eastern sea ramparts",
+          body: "Trace the sandstone archways, lighthouse flank, and cannon walls overlooking Panikotha sea fort across the channel."
+        },
+        {
+          title: "Visit Naida Caves in late morning light",
+          body: "Descend into interconnected quarried limestone caverns where shafts of overhead daylight illuminate textured walls."
+        },
+        {
+          title: "Step inside St. Paul’s Church & Diu Museum",
+          body: "Read the sculpted white facade of St. Paul’s and carved relics housed in neighboring St. Thomas Church."
+        },
+        {
+          title: "Catch sunset at Nagoa & open sea cliffs",
+          body: "Walk the crescent shoreline or limestone headlands in gentle evening light rather than peak midday glare."
+        },
+        {
+          title: "Watch morning fishing boats at Vanakbara",
+          body: "Observe wooden trawlers unloading coastal catches along the island’s western jetty, keeping work paths clear."
+        }
       ],
       nearby: [
-        { id: 'somnath', blurb: 'Historic coastal Jyotirlinga temple at Prabhas Patan near Veraval, ~85 km west.' },
-        { id: 'gir-national-park', blurb: 'Only wild habitat of the Asiatic lion at Sasan Gir, ~95 km northwest.' },
+        {
+          id: "somnath",
+          blurb: "Coastal temple precinct at Prabhas Patan near Veraval."
+        },
+        {
+          id: "gir-national-park",
+          blurb: "Forest sanctuary and Asiatic lion habitat at Sasan Gir."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Nagoa Beach & Old Diu town', body: 'Stay along calm palm-fringed Nagoa or inside heritage guesthouses in Diu town.' }],
-        eat: [{ title: 'Fresh Saurashtra seafood & coastal curries', body: 'Enjoy grilled pomfret, prawn curry, and Gujarati thalis along the harbourfront.' }],
+        stay: [
+          {
+            title: "Old Diu guesthouses & Nagoa coast",
+            body: "Stay inside the calm lanes of Diu town for walkability to the fort, or near palm-lined Nagoa for breezy evenings."
+          }
+        ],
+        eat: [
+          {
+            title: "Coastal seafood & Saurashtra thalis",
+            body: "Enjoy fresh grilled catch, light prawn curries, and Gujarati vegetarian meals near the waterfront."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Visit Naida Caves in late morning', body: 'Overhead light shafts look sharpest between 10:00 AM and noon before afternoon shadows deepen.' },
+        {
+          title: "Watch wet cave steps & surf",
+          body: "Wear sturdy shoes inside Naida Caves and heed posted sea-swimming warnings during breezy swells or monsoon months."
+        },
+        {
+          title: "Time Naida Caves before noon",
+          body: "Overhead sunbeams drop cleanly through the openings between roughly 10:00 AM and midday."
+        },
+        {
+          title: "Respect church & fishing harbour etiquette",
+          body: "Keep voices soft inside St. Paul’s Church and ask before photographing fisherfolk sorting nets at Vanakbara."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Bicycles, scooters, and auto-rickshaws cover the compact 13 km island comfortably between Diu town, Nagoa, and Vanakbara.",
+        ferryRoutes: "Verify regional DIU flight schedules in advance; Veraval Junction (VRL) provides dependable mainland train backup.",
+        acclimatisation: "Pair early fort and harbour walks with shaded afternoon museum stops and dusk coastal vistas."
+      }
     },
-    nearby: ['somnath', 'gir-national-park'],
+    nearby: [
+      "somnath",
+      "gir-national-park"
+    ]
   },
   {
     id: "old-delhi",

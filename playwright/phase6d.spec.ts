@@ -32,7 +32,7 @@ test('production preview is reachable and has expected build routes', async ({ p
     const result = await page.request.get(route);
     expect(result.status(), route).toBe(200);
   }
-  for (const route of ['/hero-lab', '/destinations/kutch']) {
+  for (const route of ['/hero-lab', '/destinations/konark']) {
     const result = await page.request.get(route);
     expect(result.status(), route).toBe(404);
   }

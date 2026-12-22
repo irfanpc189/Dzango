@@ -355,7 +355,19 @@
   .living-atlas:has(#map-jaipur-places:target) #record-jaipur-places,
   .living-atlas:has(#map-jaipur-nature:target) #record-jaipur-nature,
   .living-atlas:has(#map-bodh-gaya-places:target) #record-bodh-gaya-places,
-  .living-atlas:has(#map-bodh-gaya-nature:target) #record-bodh-gaya-nature { display: block; }
+  .living-atlas:has(#map-bodh-gaya-nature:target) #record-bodh-gaya-nature,
+  .living-atlas:has(#map-kutch-places:target) #record-kutch-places,
+  .living-atlas:has(#map-kutch-nature:target) #record-kutch-nature,
+  .living-atlas:has(#map-ajanta-ellora-places:target) #record-ajanta-ellora-places,
+  .living-atlas:has(#map-ajanta-ellora-nature:target) #record-ajanta-ellora-nature,
+  .living-atlas:has(#map-old-goa-places:target) #record-old-goa-places,
+  .living-atlas:has(#map-old-goa-nature:target) #record-old-goa-nature,
+  .living-atlas:has(#map-diu-places:target) #record-diu-places,
+  .living-atlas:has(#map-diu-nature:target) #record-diu-nature,
+  .living-atlas:has(#map-khajuraho-places:target) #record-khajuraho-places,
+  .living-atlas:has(#map-khajuraho-nature:target) #record-khajuraho-nature,
+  .living-atlas:has(#map-chitrakote-falls-places:target) #record-chitrakote-falls-places,
+  .living-atlas:has(#map-chitrakote-falls-nature:target) #record-chitrakote-falls-nature { display: block; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-places { display: none; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-nature { display: block; }
   .living-atlas:has(:target[data-atlas-site='ladakh']) .atlas-marker[data-atlas-select='ladakh'] i,
@@ -375,7 +387,13 @@
   .living-atlas:has(:target[data-atlas-site='kurukshetra']) .atlas-marker[data-atlas-select='kurukshetra'] i,
   .living-atlas:has(:target[data-atlas-site='varanasi']) .atlas-marker[data-atlas-select='varanasi'] i,
   .living-atlas:has(:target[data-atlas-site='jaipur']) .atlas-marker[data-atlas-select='jaipur'] i,
-  .living-atlas:has(:target[data-atlas-site='bodh-gaya']) .atlas-marker[data-atlas-select='bodh-gaya'] i {
+  .living-atlas:has(:target[data-atlas-site='bodh-gaya']) .atlas-marker[data-atlas-select='bodh-gaya'] i,
+  .living-atlas:has(:target[data-atlas-site='kutch']) .atlas-marker[data-atlas-select='kutch'] i,
+  .living-atlas:has(:target[data-atlas-site='ajanta-ellora']) .atlas-marker[data-atlas-select='ajanta-ellora'] i,
+  .living-atlas:has(:target[data-atlas-site='old-goa']) .atlas-marker[data-atlas-select='old-goa'] i,
+  .living-atlas:has(:target[data-atlas-site='diu']) .atlas-marker[data-atlas-select='diu'] i,
+  .living-atlas:has(:target[data-atlas-site='khajuraho']) .atlas-marker[data-atlas-select='khajuraho'] i,
+  .living-atlas:has(:target[data-atlas-site='chitrakote-falls']) .atlas-marker[data-atlas-select='chitrakote-falls'] i {
     background: var(--saffron);
     box-shadow: 0 0 0 2px var(--ivory);
   }

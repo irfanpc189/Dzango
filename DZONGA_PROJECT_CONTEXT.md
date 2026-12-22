@@ -1290,3 +1290,7 @@ Owner-approved Batch 2 destinations (`srinagar`, `spiti-valley`, `rishikesh`, `a
 ## Destination Batch 3 local publication
 
 Batch 2 is checkpointed at `eb79cf7`. Under autonomous nationwide completion authorization, Batch 3 (`old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, `bodh-gaya`) is published locally with institutional HTTPS citations (`0` secondary sources), `+10` cleared Commons plates (`1` hero + `4` gallery each), and clean hover/focus/active-only Living Atlas markers (`18` sites / `36` lens targets, `bad: []` at `1440`/`390`). Totals: **`18` published**, **`18` drafts**, **`866` facts**, **`494` cleared photos**, **`64/64` static routes** in both builds, Pixel 7 medians **`1,072–1,300 ms`** (`max CLS 0.000260`). Proceeding to Batch 4 after checkpointing Batch 3.
+
+## Destination Batch 4 local publication
+
+Batch 3 is checkpointed at `949c342`. Batch 4 (`kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls`) is published locally with institutional HTTPS citations (`0` secondary sources), `+12` cleared Commons plates (`1` hero + `4` gallery each), and `/living-atlas` markers (`24` sites / `48` lens targets, `bad: []`). Totals: **`24` published**, **`12` drafts**, **`891` facts**, **`506` cleared photos**, **`70/70` static routes** in both builds, Pixel 7 medians **`1,108–2,132 ms`** (`max CLS 0.000485`). Proceeding to Batch 5 after checkpointing Batch 4.

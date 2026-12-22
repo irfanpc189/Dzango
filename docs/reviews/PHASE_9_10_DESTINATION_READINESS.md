@@ -19,8 +19,8 @@
 | Reference | `ladakh`, `alleppey`, `cherrapunji` (`3`) | Published baseline | Published (`3/3`) |
 | **Batch 1** | `hampi`, `madurai`, `araku-valley`, `hyderabad`, `puducherry` (`5`) | South Mainland | Published (`5/5` · `366b96e`) |
 | **Batch 2** | `srinagar`, `spiti-valley`, `rishikesh`, `amritsar`, `rock-garden` (`5`) | Himalayan North & Foothills | Published (`5/5` · `eb79cf7`) |
-| **Batch 3** | `old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, `bodh-gaya` (`5`) | Northern Plains & Capital | **Published (`5/5`) · autonomous run** |
-| **Batch 4** | `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls` (`6`) | Western & Central India | Audited (`draft`) |
+| **Batch 3** | `old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, `bodh-gaya` (`5`) | Northern Plains & Capital | Published (`5/5` · `949c342`) |
+| **Batch 4** | `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls` (`6`) | Western & Central India | **Published (`6/6`) · autonomous run** |
 | **Batch 5** | `konark`, `darjeeling`, `netarhat`, `havelock-island`, `agatti-island` (`5`) | Eastern India & Island Territories | Audited (`draft`) |
 | **Batch 6** | `tawang`, `kaziranga`, `gangtok`, `loktak-lake`, `aizawl`, `kohima`, `agartala` (`7`) | Northeast Frontier | Audited (`draft`) |
 
@@ -209,3 +209,11 @@ Batch 2 was checkpointed on `main` at `eb79cf7`. All five Batch 3 destinations �
 - **Living Atlas 18–36 marker refinement:** Updated `app/living-atlas/atlas.css` so pins render as crisp ivory micro-dots (`7px`, `44×44` hit box) with labels appearing cleanly on hover, keyboard focus, or active selection (`pointer-events: none` on labels, `Ladakh` label above pin). Post-fix check confirmed `bad: []` at both `1440×900` and `390×844` across all `36` lens markers.
 - **Validation & performance (`.cache/batch3/publication/results.json`):** `18` HTTP `200` / `18` HTTP `404`, `5/5` Explore shared-element passages (`shared: "true"`, `backFocus: true`), `45/45` viewport geometry checks (`1920..320`, `0` overflow, `0` clipped H1s, `0` broken images), `10/10` galleries (`4` decoded plates, `focusRestored: true`), `10/10` targeted `axe-core` scans (`0` violations, `0` hidden reveals), `tsc`/`eslint`/`npm test` (`4/4`) green, and `112/113` full Playwright tests passed with the single mismatch (`phase6d.spec.ts` expecting published `/destinations/varanasi` to return `404`) updated to `/destinations/kutch` and verified separately.
 - **Production Pixel 7 throttled telemetry (`390×844`, `4×` CPU, `150 ms`, `1.6 Mbps`, `3` runs each):** `old-delhi` median **`1,092 ms`** (`max CLS 0.000085`), `kurukshetra` **`1,188 ms`** (`0.000076`), `varanasi` **`1,072 ms`** (`0.000260`), `jaipur` **`1,204 ms`** (`0.000003`), `bodh-gaya` **`1,300 ms`** (`0.000004`).
+
+## Batch 4 local publication (`949c342` → Batch 4 checkpoint)
+
+Batch 3 was checkpointed on `main` at `949c342`. All six Batch 4 destinations — `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, and `chitrakote-falls` — are upgraded with institutional HTTPS citations (`0` secondary sources, replacing all 4 legacy blogs on Kutch), `1` hero + `4` gallery plates each (`+12` Commons photos archived in `_originals/` with SHA-256 records in `.cache/batch4/asset-manifest.json`), integrated into `/living-atlas` (`24` sites / `48` lens targets, `bad: []` at `1440` and `390`), and published locally.
+
+- **Catalogue totals:** **`24` published destinations**, **`12` unpublished drafts**, **`891` registered facts** (`0` errors), **`506` cleared photographs** (`0` errors), **`70/70` static production routes** in both builds, **`64` sitemap URLs** (`4 + 24 + 36`).
+- **Validation & performance (`.cache/batch4/publication/results.json`):** `24` HTTP `200` / `12` HTTP `404`, `6/6` Explore passages, `54/54` viewport checks (`1920..320`), `12/12` galleries, `12/12` `axe-core` scans (`0` violations), `112/113` full Playwright tests passed with the single alphabetical assertion update (`ajanta-ellora` sorts before `alleppey` in `phase8d2-explore.spec.ts`) verified separately.
+- **Production Pixel 7 throttled telemetry (`3` runs each, parallel Playwright load):** `kutch` median **`1,500 ms`** (`max CLS 0.000091`), `ajanta-ellora` **`2,132 ms`** (`0.000004`), `old-goa` **`1,152 ms`** (`0.000003`), `diu` **`1,108 ms`** (`0.000485`), `khajuraho` **`1,676 ms`** (`0.000221`), `chitrakote-falls` **`1,576 ms`** (`0.000006`).

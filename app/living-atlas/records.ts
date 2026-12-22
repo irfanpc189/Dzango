@@ -170,6 +170,48 @@ const definitions: SiteDefinition[] = [
       nature: { title: 'Bakraur’s brick stupa & canopy', note: 'Across the Niranjana River, a lone tree crowns the terraced earth-and-brick mound of Sujata Stupa.', image: 'bihar-bodh-gaya-sujata-stupa-3-137997800' },
     },
   },
+  {
+    id: 'kutch', locator: 'Dhordo · Gujarat', coordinates: [69.67, 23.83],
+    observations: {
+      places: { title: 'Across the White Rann', note: 'Winter light settles over the vast seasonal salt desert of western Kachchh.', image: 'gujarat-kutch-rann-utsav-01-146641330' },
+      nature: { title: 'Pastoral dusk in Banni', note: 'Maldhari herders guide Kankrej cattle through rising evening dust across the grasslands.', image: 'gujarat-kutch-maldhari-with-cattle-kutch-gujarat-148294956' },
+    },
+  },
+  {
+    id: 'ajanta-ellora', shortTitle: 'Ajanta & Ellora', locator: 'Sahyadri · Maharashtra', coordinates: [75.18, 20.03],
+    observations: {
+      places: { title: 'Kailasa carved from one cliff', note: 'Courtyard walls and narrative stone reliefs rise inside Ellora’s monolithic Cave 16.', image: 'maharashtra-ajanta-ellora-courtyard-and-mahabharata-reliefs-at-the-kailasa-temple-ellora-01-175855418' },
+      nature: { title: 'The basalt escarpment at Ellora', note: 'Multi-storey rock-cut sanctuaries follow the volcanic ridge overlooking the Deccan plain.', image: 'maharashtra-ajanta-ellora-ellora-caves-india-rock-cut-monastery-temple-caves-97156050' },
+    },
+  },
+  {
+    id: 'old-goa', locator: 'Mandovi · Goa', coordinates: [73.91, 15.50],
+    observations: {
+      places: { title: 'Basilica of Bom Jesus', note: 'Unplastered red laterite gives the Baroque facade its weathered coastal depth.', image: 'goa-old-goa-front-elevation-of-basilica-of-bom-jesus-152249538' },
+      nature: { title: 'Ruined belfry among palms', note: 'St. Augustine’s solitary tower stands above quiet lawns and monsoon greenery.', image: 'goa-old-goa-old-goa-church-of-st-augustine-101265568' },
+    },
+  },
+  {
+    id: 'diu', locator: 'Saurashtra Coast · DNH & DD', coordinates: [70.98, 20.71],
+    observations: {
+      places: { title: 'Bastions of Diu Fort', note: 'Sixteenth-century masonry archways anchor the island citadel above the Arabian Sea.', image: 'dadra-and-nagar-haveli-and-daman-and-diu-diu-diu-img-122681691' },
+      nature: { title: 'Light inside Naida Caves', note: 'Midday sun drops straight through quarried limestone openings onto warm rock walls.', image: 'dadra-and-nagar-haveli-and-daman-and-diu-diu-naida-caves-l-diu-60529821' },
+    },
+  },
+  {
+    id: 'khajuraho', locator: 'Bundelkhand · Madhya Pradesh', coordinates: [79.92, 24.83],
+    observations: {
+      places: { title: 'Kandariya Mahadeva shikhara', note: 'Cascading miniature sandstone spires lift the Nagara tower cleanly skyward.', image: 'madhya-pradesh-khajuraho-kandariya-mahadeva-temple-khajuraho-madhya-pradesh-india-002-186361431' },
+      nature: { title: 'Lawns around Lakshmana Temple', note: 'Open Bundelkhand trees frame the Western Group’s raised stone plinth.', image: 'madhya-pradesh-khajuraho-lakshmana-temple-in-khajuraho-123588190' },
+    },
+  },
+  {
+    id: 'chitrakote-falls', shortTitle: 'Chitrakote', locator: 'Bastar · Chhattisgarh', coordinates: [81.70, 19.21],
+    observations: {
+      places: { title: 'Horseshoe rim of the Indravati', note: 'Twin winter drops spill over broad stratified basalt ledges across Bastar.', image: 'chhattisgarh-chitrakote-falls-citrakoot-chitar-kot-water-falls-at-bastar-chhattisgarh-98199675' },
+      nature: { title: 'Tirathgarh in Kanger Valley', note: 'Clear forest water drops cleanly down sandstone shelves inside sal woodland.', image: 'chhattisgarh-chitrakote-falls-tirathgarh-jagdalpur-bastar-94065157' },
+    },
+  },
 ];
 
 const published = new Map(getPublishedDestinations().map((destination) => [destination.id, destination]));

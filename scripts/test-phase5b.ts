@@ -7,10 +7,10 @@ import sitemap from '../app/sitemap';
 // 1. Publishing isolation & baseline data integrity
 const published = getPublishedDestinations();
 assert.equal(destinations.length, 36, 'Expected 36 total destinations');
-assert.equal(published.length, 18, 'Expected 18 published destinations');
+assert.equal(published.length, 24, 'Expected 24 published destinations');
 assert.deepEqual(
   published.map((d) => d.id).sort(),
-  ['alleppey', 'amritsar', 'araku-valley', 'bodh-gaya', 'cherrapunji', 'hampi', 'hyderabad', 'jaipur', 'kurukshetra', 'ladakh', 'madurai', 'old-delhi', 'puducherry', 'rishikesh', 'rock-garden', 'spiti-valley', 'srinagar', 'varanasi'],
+  ['ajanta-ellora', 'alleppey', 'amritsar', 'araku-valley', 'bodh-gaya', 'cherrapunji', 'chitrakote-falls', 'diu', 'hampi', 'hyderabad', 'jaipur', 'khajuraho', 'kurukshetra', 'kutch', 'ladakh', 'madurai', 'old-delhi', 'old-goa', 'puducherry', 'rishikesh', 'rock-garden', 'spiti-valley', 'srinagar', 'varanasi'],
   'Published destination IDs must match the approved batches and references',
 );
 
@@ -30,7 +30,7 @@ for (const [id, img] of visibleInProdCredits) {
 // 3. Sitemap isolation (no draft destination routes)
 const sitemapEntries = sitemap();
 const urls = sitemapEntries.map((entry) => entry.url);
-assert.equal(urls.length, 4 + 18 + 36, 'Sitemap should contain 4 core + 18 published + 36 state routes');
+assert.equal(urls.length, 4 + 24 + 36, 'Sitemap should contain 4 core + 24 published + 36 state routes');
 for (const d of destinations) {
   if (d.status === 'draft') {
     assert.ok(
