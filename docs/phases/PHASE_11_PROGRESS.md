@@ -1,0 +1,24 @@
+# Phase 11 progress
+
+## 11A architecture and rights policy
+
+Starting checkpoint is `251e882a29ce7f29f372df2189d1a6ce932ab66c` on `main`. Catalogue inspection verified 36 published destinations, zero drafts, 478 destination source references, 36 regional entries with 404 chapters, 530 cleared photos, 76 sitemap URLs and 72 Atlas lens marker targets. Phase 9+10 closed with 936 facts, 82 production routes and 113 passing browser regressions.
+
+Source inspection found no existing film registry, documentary section or video playback component. Reuse destination and regional IDs and chapter IDs for associations, and the existing image registry for cleared covers. App Router delivery, photography credit rendering, motion preferences and the existing route transitions remain available to 11B. The 11A changes do not add a route, iframe or content security policy change.
+
+The registry starts empty. Two films entered preliminary research. Approved, rejected, published and caption-verified counts are all zero. Coverage remains zero of 36 destinations and zero of 36 regions. No title may become playable until its official release, intended rights, availability, exact metadata and cover are reviewed.
+
+| Candidate | Association under review | Evidence and next check |
+| --- | --- | --- |
+| Durga Puja in Kolkata | West Bengal and the Kolkata context | UNESCO’s archive identifies the documentary, its directors, rights holders and approximate duration. Confirm that the official YouTube cut matches the archival credits, then verify exact duration, captions and playback. [Archive](https://www.unesco.org/archives/multimedia/document-5613) · [Official upload](https://www.youtube.com/watch?v=Az8SGiqk9-o) |
+| Yoga, India | India-wide subject. Use only if a particular chapter can support the actual film’s content. | UNESCO identifies the film as part of the intangible heritage programme. Verify credits, footage locations, exact duration, captions and playback before assigning geography. [Archive](https://ich.unesco.org/en/video/36562) · [Official upload](https://www.youtube.com/watch?v=NN7TtWOkA1g) |
+
+## 11B recovery point
+
+Both privacy-enhanced embeds loaded and displayed their opening frame. After 30 seconds the playheads were at 0.04 seconds and zero respectively. The regular headed Chrome check of Durga Puja also remained at 0.04 seconds even though the player and media responses returned HTTP 200. This evidence does not establish a provider permissions denial. It prevents verification of usable playback and the caption content from this runner. The archival duration for Durga Puja differs from the YouTube duration, so the release-specific credits also need confirmation.
+
+Resume by playing the official embeds on a loopback runner that can sustain playback. Compare the Durga Puja cut with its archival release and verify its exact credits and caption language. The Yoga candidate may have no captions and still needs geographic review. Keep both candidates out of published playback until verified. Then build one reusable screening experience using the provider helper. Record any unavailable title and keep a legitimate source link available where appropriate. Do not start nationwide curation or integration before the representative playback check.
+
+- [Implementation sequence](PHASE_11_DOCUMENTARY_ROADMAP.md)
+- [Rights policy](../operations/DOCUMENTARY_RIGHTS_POLICY.md)
+- [Registry review](../reviews/PHASE_11_DOCUMENTARY_REVIEW.md)

@@ -20,6 +20,8 @@ Use `npm run dev` for development. `npm run build` runs publication, fact and im
 
 ## Future ecosystem boundaries
 
+Phase 11 centralizes film records in `data/films.ts`. Film audit and tests sit in `scripts/`; the allowlisted embed URL helper is in `lib/film-providers.ts`. Existing destination, region and image registries remain the owners of geographic content and cleared covers. See the [documentary rights policy](../operations/DOCUMENTARY_RIGHTS_POLICY.md).
+
 Keep the App Router as the delivery layer. When approved, add cohesive route families and colocated feature components for accounts and traveller profiles, editorial and documentary publishing, community stories and photography, social interactions, groups and messaging, travel planning, the Digital Travel Passport, and Personal Living Atlas. Keep authorization, moderation, privacy, persistence and the AI travel companion's server-side orchestration behind explicit server-side boundaries. Share presentation through existing components only when the same contract fits. The [ecosystem roadmap](../roadmap/PHASE_12_ECOSYSTEM_EXPANSION_ROADMAP.md) defines sequencing.
 
 Design a future media boundary around originals, provenance, attribution, renditions and delivery. External storage is a future architecture decision. The current local asset paths and credits workflow remain the source of truth.

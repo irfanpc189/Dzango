@@ -13,6 +13,10 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 
 ## Phases
 
+- [Phase 11 documentary roadmap](phases/PHASE_11_DOCUMENTARY_ROADMAP.md)
+- [Phase 11 progress](phases/PHASE_11_PROGRESS.md)
+- [Documentary rights and attribution](operations/DOCUMENTARY_RIGHTS_POLICY.md)
+
 - [PHASE 9 10 PROGRESS](phases/PHASE_9_10_PROGRESS.md)
 - [PHASE CINEMATIC EXPERIENCE PROGRESS](phases/PHASE_CINEMATIC_EXPERIENCE_PROGRESS.md)
 
