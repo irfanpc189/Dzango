@@ -16,6 +16,16 @@ Open [the local screening review](http://127.0.0.1:3357/film-player-review). Cov
 
 ## Live playback
 
+The owner manually confirmed three live playback passes on the Phase 11B baseline `a42784cc1ec32a00582751f84cba812aacd06ee9`.
+
+| Manual check | Owner result |
+| --- | --- |
+| Normal YouTube playback | PASS |
+| Google's official embedded player | PASS |
+| DZÖNGA documentary player | PASS |
+
+These results establish live playback in the owner's environment. The automated browser evidence still consists of mock lifecycle passes and the earlier stalled live probes. The stall is suspected to be specific to the isolated Chrome environment. Its exact cause remains unconfirmed.
+
 An isolated Chrome comparison used trusted clicks in the official privacy-enhanced iframe, a loopback referrer, and Google's API reference upload as the control. Embed and media requests succeeded. All three initial uploads had an unpaused media element at readyState 4 and about 20–23 seconds buffered. Across three samples their playheads stayed near 0.02 seconds. Chrome reported VP9 and AVC support. This reproduces the stall independently of DZÖNGA and on a non-UNESCO upload. It does not isolate the host media clock, automation configuration or a provider-side cause. The additional mute-control attempt did not change the sampled mute state and is inconclusive. No restrictions, consent pages or entitlement checks were bypassed. [Official YouTube API reference](https://developers.google.com/youtube/iframe_api_reference)
 
 | Upload | Verified from provider or archive | Open |
@@ -25,7 +35,7 @@ An isolated Chrome comparison used trusted clicks in the official privacy-enhanc
 | Kutiyattam, Sanskrit Theatre | Alternate UNESCO upload player reported 263.021 seconds. It reproduced the same stall. [Archive](https://ich.unesco.org/en/video/41572) · [Upload](https://www.youtube.com/watch?v=sHGfu-wdVfw) | Exact credits and captions remain open. |
 | Sankirtana, ritual singing, drumming and dancing of Manipur | Preliminary archive lead. UNESCO credits the listed version to Sangeet Natak Akademi, 2009. [Archive](https://ich.unesco.org/en/video/20499) | Match the exact upload and verify duration, credits, captions and playback. |
 
-The catalogue remains empty. Confirm a representative film's sustained playback, real captions and audio cleanup on an independent owner-local browser before integration. Production-origin consent and availability remain separate release checks.
+The catalogue remains empty. Live caption functionality, live audio cleanup, exact documentary duration and attribution by release, and final cinematic design approval remain open. The owner playback checks do not clear individual documentary releases. Production-origin consent and availability remain separate release checks. Phase 11C awaits owner approval.
 
 ## Browser evidence
 

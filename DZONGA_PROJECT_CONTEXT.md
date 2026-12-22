@@ -1315,4 +1315,6 @@ Both production distributions generated 82/82 routes, and all 113 Playwright tes
 
 ## Phase 11B screening checkpoint
 
-The reusable film chapter and deferred screening dialog are implemented for owner review. The local fixture is opt-in and the catalogue remains empty. Mock lifecycle coverage passed. The live stall also reproduced on the official Google sample outside the app, so live playback and release-specific caption verification remain open. See the [11B player review](docs/reviews/PHASE_11B_PLAYER_REVIEW.md) for diagnostics, evidence locations and local startup. Keep nationwide integration paused.
+The reusable film chapter and deferred screening dialog are available on the opt-in local fixture. The owner manually confirmed live playback on normal YouTube, Google's official embedded player and the DZÖNGA documentary player. Automated mocks separately passed lifecycle checks. The prior isolated Chrome live stall is suspected to be environment-specific, with its precise cause unconfirmed.
+
+The catalogue remains empty. Live captions, live audio cleanup, exact release duration and attribution, and final cinematic design approval remain open. Phase 11C awaits owner approval. See the [11B player review](docs/reviews/PHASE_11B_PLAYER_REVIEW.md) for evidence and local startup.

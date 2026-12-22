@@ -13,7 +13,7 @@ The registry starts empty. Two films entered preliminary research. Approved, rej
 | Durga Puja in Kolkata | West Bengal and the Kolkata context | UNESCO’s archive identifies the documentary, its directors, rights holders and approximate duration. Confirm that the official YouTube cut matches the archival credits, then verify exact duration, captions and playback. [Archive](https://www.unesco.org/archives/multimedia/document-5613) · [Official upload](https://www.youtube.com/watch?v=Az8SGiqk9-o) |
 | Yoga, India | India-wide subject. Use only if a particular chapter can support the actual film’s content. | UNESCO identifies the film as part of the intangible heritage programme. Verify credits, footage locations, exact duration, captions and playback before assigning geography. [Archive](https://ich.unesco.org/en/video/36562) · [Official upload](https://www.youtube.com/watch?v=NN7TtWOkA1g) |
 
-## 11B recovery point
+## 11B recovery point before the player checkpoint
 
 Phase 10.5 grouped the film audit under `scripts/audits/` and the film tests under `scripts/tests/`. The registry, provider allowlist, rights policy and playback findings remain intact. Keep 11B paused until owner approval following the repository restructuring review.
 
@@ -27,4 +27,6 @@ Resume by playing the official embeds on a loopback runner that can sustain play
 
 ## 11B player review
 
-Owner approved resumption after Phase 10.5. The reusable film chapter and screening dialog are ready for review on the opt-in loopback fixture. Three mocked lifecycle checks passed. Live comparison reproduced the same near-zero playback stall on both UNESCO candidates and on the official Google control despite buffered media. An alternate Kutiyattam upload also stalled. No documentary was published. See the [11B player review](../reviews/PHASE_11B_PLAYER_REVIEW.md) for the local command, results and outstanding version-specific metadata checks. Nationwide integration awaits owner review and live verification.
+Owner approved resumption after Phase 10.5. The reusable film chapter and screening dialog are available on the opt-in loopback fixture. Three automated mock lifecycle checks passed. The owner subsequently confirmed manual live playback on normal YouTube, Google's official embedded player and the DZÖNGA documentary player. The earlier isolated Chrome stall is suspected to be environment-specific, with its exact cause unconfirmed.
+
+Live captions, live audio cleanup, release-specific duration and attribution, and final cinematic design approval remain open. No documentary was published. Phase 11C awaits owner approval. See the [11B player review](../reviews/PHASE_11B_PLAYER_REVIEW.md) for the separate manual and automated evidence.
