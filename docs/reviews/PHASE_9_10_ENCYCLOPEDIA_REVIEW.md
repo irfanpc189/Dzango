@@ -556,4 +556,40 @@ Post-edit validation on the production build (`npx next build` and `node .cache/
 
 For local review after building/starting (`npx next build` and `npx next start -H 127.0.0.1 -p 3070`), open `/states/andaman-and-nicobar-islands`, `/states/lakshadweep`, `/states/kerala`, `/states/ladakh`, `/states/meghalaya`, `/states`, and `/credits`.
 
-**Scope & remaining work:** Island Territories are owner-approved and included in the scoped local checkpoint (`feat: complete nationwide regional encyclopedia coverage`) completing the **36/36** nationwide regional encyclopedia scope (`404` chapters, `612` regional claim records inside `797` registered facts, `358` chapter plates inside `464` cleared site photographs). Do not treat all of Phase 9 + 10 as closed until pending destination-level editorial enrichment and publication readiness across the **33** draft destinations have been reviewed and completed; do not begin Phase 11 documentary integration, and keep public deployment blocked pending security clearance, physical-device checks, manual screen-reader verification, and field RUM telemetry.
+**Historical milestone note:** The Island Territories validation block above records the `a26b2dc` boundary when all `36/36` regional monographs were complete and the `33` destination chapters remained unpublished drafts. The final closure record below supersedes those interim destination/route counts.
+
+## Final Nationwide Phase 9 + 10 Closure (`2026-12-22`)
+
+All **36 of 36** regional encyclopedia monographs and all **36 of 36** destination chapters are now locally published on `main` (`0` drafts remaining), built across **`82/82`** static production routes, and backed by **`530`** cleared photographs and **`936`** audited facts (`612` regional claims + `324` destination facts).
+
+### Reconciled nationwide totals (agreed across all four Phase 9 + 10 records)
+
+| Metric | Final Verified Value |
+| --- | --- |
+| Published destinations / drafts | **`36` / `0`** (`audit:publish: 36 published destinations, 0 errors`) |
+| Regional encyclopedia monographs | **`36/36`** (`28` states + `8` UTs, `404` editorial chapters, `14/14` categories, `>= 9` cleared photos each) |
+| Registered facts (`audit:facts`) | **`936` facts, `0` errors** (`612` regional claims + `324` destination facts) |
+| Destination source quality | **`478` HTTPS source refs**: **`0` commercial travel blogs**, `11` reliable encyclopaedic Wikipedia refs (corroborated alongside institutional portals on `ladakh`, `alleppey`, `cherrapunji`), `1` dated regional newspaper report (`theshillongtimes.com`) |
+| Cleared photographs (`audit:images`) | **`530` total, `530` cleared, `0` errors, `0` warnings** (`cc0=18`, `public-domain=6`, `cc-by=88`, `cc-by-sa=418`; `credits:sync --dry-run`: `530 unchanged, Changed: no`) |
+| Production routes / sitemap | **`82/82`** static routes (`.next` & `.cache/phase7-local`) / **`76`** sitemap URLs (`4 + 36 + 36`) |
+| Living Atlas | **`36` sites / `72` lens targets**; `0` overlap/clipping, `44×44` hit boxes, `withinMap: true` at `1440×900` & `390×844` (including `3px` `gangtok`/`darjeeling` separation, verified keyboard label reveal + Places↔Nature focus flow) |
+| Consolidated contact sheets | `.cache/phase9-10-final-closure/contact-sheet-desktop-36.jpg` (`1440×900`, `6×6`) & `contact-sheet-mobile-36.jpg` (`390×844`, `6×6`) |
+| Final Playwright regression | **`113/113` passed (`5.5m`)** on `.cache/phase7-local` (includes all `36` destinations, all `36` monographs, `72/72` Atlas markers across `9` viewports, and zero drafts) |
+
+### Local checkpoint chain (`main`)
+
+`366b96e` (B1 South Mainland, `8/36`) → `eb79cf7` (B2 Himalayan North & Foothills, `13/36`) → `949c342` (B3 Northern Plains & Capital, `18/36`) → `0af4715` (B4 Western & Central India, `24/36`) → `4eb4b5e` (B5 Eastern India & Islands, `29/36`) → `c9bf81a` (B6 Northeast Frontier, `36/36`) → final closure checkpoint (reference citation upgrades & reconciled closure docs).
+
+### Legacy reference citation closure (`ladakh`, `alleppey`, `cherrapunji`)
+
+Replaced all weak commercial travel blogs across the three original reference chapters with live `200`-verified official institutional sources (`aai.aero.in`, `leh.nic.in`, `iiap.res.in`, `nehrutrophy.nic.in`, `keralatourism.org`, `meghalayatourism.in`, `eastkhasihills.gov.in`, `incredibleindia.gov.in`), removed the unverified blog-only `27 March 2026` avalanche wording on `ladakh`, and preserved reliable Wikipedia encyclopaedic citations and the dated `The Shillong Times` virtual-ILP report (`blogRefs: 0` across all `478` destination source references).
+
+### Pre-launch limitations (separate from Phase 9 + 10 local completion)
+
+- Physical-device performance telemetry, extended memory soak testing, and manual screen-reader review (NVDA/VoiceOver/TalkBack) remain open.
+- Live pre-launch rechecks are required for dated travel advisories (`srinagar`, `loktak-lake`), permit portals (`tawang`, `gangtok`, `aizawl`, `kohima`, `agatti-island`, `havelock-island`, `spiti-valley`, `ladakh`, `cherrapunji`), road/ferry/bridge status, and seasonal venue/safari schedules.
+- Regional/destination scholarship depth notes in the 36-region matrix above (community-authored accounts, district-level detail, active craft process plates) remain long-term enrichment items.
+- Inherited `eslint` warning in `app/_hero-lab/HeroMotionLab.tsx` (`no-img-element`).
+- Public launch remains held pending Vercel prebuilt artifact verification, security clearance, and Phase 11 documentary rights/research work.
+
+See [PHASE_9_10_DESTINATION_READINESS.md](PHASE_9_10_DESTINATION_READINESS.md), [PHASE_9_10_PROGRESS.md](../phases/PHASE_9_10_PROGRESS.md), and [DZONGA_PROJECT_CONTEXT.md](../../DZONGA_PROJECT_CONTEXT.md) for matching totals and batch telemetry.
