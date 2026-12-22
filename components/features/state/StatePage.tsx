@@ -14,6 +14,8 @@ import DestinationArrivalStage from '../destination/DestinationArrivalStage';
 import { Reveal } from '../../ui/Primitives';
 import SiteHeader from '../../ui/SiteHeader';
 import SiteFooter from '../../ui/SiteFooter';
+import FilmChapter from '../films/FilmChapter';
+import { getPublishedFilms, type Film } from '../../../data/films';
 
 type RegionalSection = RegionalEntry['sections'][number];
 
@@ -254,7 +256,11 @@ function ChapterPhotograph({
   );
 }
 
-function RegionalChapter({ layout, totalChapters }: { layout: ChapterLayout; totalChapters: number }) {
+function RegionalChapter({ layout, totalChapters, films }: {
+  layout: ChapterLayout;
+  totalChapters: number;
+  films: readonly Film[];
+}) {
   const { section, index, numberLabel, categoryLabel, variant, surface } = layout;
   const { id, title, claims, photograph } = section;
   const image = photograph ? getImage(photograph.imageId) : undefined;
@@ -437,10 +443,17 @@ function RegionalChapter({ layout, totalChapters }: { layout: ChapterLayout; tot
     );
   };
 
+  const screening = films.length > 0 && (
+    <div className="regional-container regional-screening">
+      {films.map(film => <FilmChapter key={film.id} film={film} placement="regional" context="Coastal livelihoods" />)}
+    </div>
+  );
+
   if (revealWrap) {
     return (
       <Reveal className={`regional-chapter regional-chapter--${variant} ${surfaceClass}`} id={undefined}>
         {renderContent()}
+        {screening}
       </Reveal>
     );
   }
@@ -448,11 +461,13 @@ function RegionalChapter({ layout, totalChapters }: { layout: ChapterLayout; tot
   return (
     <section className={`regional-chapter regional-chapter--${variant} ${surfaceClass}`}>
       {renderContent()}
+      {screening}
     </section>
   );
 }
 
 export default function StatePage({ state }: { state: StateRecord }) {
+  const regionalFilms = getPublishedFilms().filter(film => film.regions.includes(state.slug));
   const isProd = process.env.NODE_ENV === 'production';
   const destinations = state.destinations
     .map(getDestination)
@@ -802,6 +817,9 @@ export default function StatePage({ state }: { state: StateRecord }) {
                 key={layout.section.id}
                 layout={layout}
                 totalChapters={chaptersCount}
+                films={regionalFilms.filter(film => film.regionalChapters?.some(
+                  chapter => chapter.region === state.slug && chapter.chapter === layout.section.id,
+                ))}
               />
             ))}
           </section>

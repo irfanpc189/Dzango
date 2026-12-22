@@ -1,5 +1,9 @@
 # Phase 11C.1 documentary recovery and owner verification
 
+## Phase 11D.1 manual embed sign-off
+
+The owner confirmed all eight candidate-specific checks in the approved DZÖNGA preview. For both Choora and The Sewn Boats of Kerala, the embedded playback advanced with sound, seeking worked, English captions or translation worked, and audio stopped immediately on close. These are manual checks on the two exact releases in the owner's browser. They do not establish the caption delivery mechanism, automated live verification or universal compatibility. See the [pilot review](PHASE_11D_1_DOCUMENTARY_PILOT_REVIEW.md) for local publication and placement verification.
+
 ## Phase 11C.2 owner results
 
 The owner watched the two exact official uploads in full. For *Choora* (16:42), the owner confirmed playback and audio through the ending, English translation that adequately covers the crew's speech, relevance to Agatti and tuna fishing, and editorial suitability. For *The Sewn Boats of Kerala* (26:00), the owner confirmed playback and audio through the ending, understandable captions and boatbuilding terminology, coastal heritage relevance and editorial suitability. These are 12 owner-confirmed checks. Caption delivery mode and candidate-specific playback through the DZÖNGA embed are still open.

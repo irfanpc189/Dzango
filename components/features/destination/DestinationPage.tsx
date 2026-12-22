@@ -14,6 +14,8 @@ import DestinationArrivalStage from './DestinationArrivalStage';
 import { Reveal } from '../../ui/Primitives';
 import SiteHeader from '../../ui/SiteHeader';
 import SiteFooter from '../../ui/SiteFooter';
+import FilmChapter from '../films/FilmChapter';
+import { getPublishedFilms } from '../../../data/films';
 
 type AltitudeFactValue = {
   base?: AltitudeMetric;
@@ -645,6 +647,7 @@ function DestinationContinue({ d }: { d: Destination }) {
 }
 
 export default function DestinationPage({ destination }: { destination: Destination }) {
+  const films = getPublishedFilms().filter(film => film.destinations.includes(destination.id));
   return (
     <>
       <SiteHeader variant="light" />
@@ -664,6 +667,11 @@ export default function DestinationPage({ destination }: { destination: Destinat
         <WhyVisit d={destination} />
         <Gallery d={destination} />
         <ThingsToDo d={destination} />
+        {films.length > 0 && (
+          <div className="destination-screening">
+            {films.map(film => <FilmChapter key={film.id} film={film} placement="destination" context="Island livelihoods" />)}
+          </div>
+        )}
         <DestinationInterlude d={destination} />
         <StayAndEat d={destination} />
         <VerifiedFacts d={destination} />

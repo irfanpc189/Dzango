@@ -1326,3 +1326,7 @@ The [candidate inventory](docs/research/PHASE_11C_DOCUMENTARY_INVENTORY.md) and 
 Phase 11C.1 classified all 32 deferred candidates and prepared a [five-film owner viewing queue](docs/reviews/PHASE_11C_1_OWNER_VERIFICATION.md). The first checks are Choora and The Sewn Boats of Kerala. Public provider metadata confirms the exact upload durations and embed flags. Owner viewing and release-specific acceptance remain pending. The approved player is unchanged.
 
 Phase 11C.2 records full owner viewing and editorial clearance for Choora and The Sewn Boats of Kerala. Their audited records are drafts, with zero published films. The opt-in review route uses the approved player for candidate-specific embed and caption verification. The [clearance review](docs/reviews/PHASE_11C_2_FIRST_DOCUMENTARY_CLEARANCE.md) records both source and provider evidence and the review links. Phase 11D awaits owner approval.
+
+### Phase 11D.1 documentary pilot
+
+Following the owner's eight manual candidate-specific embed checks, two films are published locally in three placements. Choora appears in the Lakshadweep tuna fishery chapter and Agatti's field encounters. The Sewn Boats of Kerala appears only in Kerala's coastal livelihoods chapter. The [pilot review](docs/reviews/PHASE_11D_1_DOCUMENTARY_PILOT_REVIEW.md) documents the surrounding photographic aperture, evidence and test results. The approved screening dialog, player lifecycle and protected site experiences remain in place. Nationwide film coverage and integration are still open.

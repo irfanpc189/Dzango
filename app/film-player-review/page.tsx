@@ -37,14 +37,14 @@ export default async function FilmPlayerReview({
   if (process.env.DZONGA_FILM_REVIEW !== '1') notFound();
 
   const { film } = await searchParams;
-  const draft = films.find(candidate => candidate.id === film && candidate.status === 'draft');
-  if (film !== undefined && (!draft || draft.availability !== 'available' || draft.rights.embedding !== 'allowed')) notFound();
+  const candidate = films.find(entry => entry.id === film);
+  if (film !== undefined && (!candidate || candidate.availability !== 'available' || candidate.rights.embedding !== 'allowed')) notFound();
 
   return (
     <div style={{ width: 'min(90%, 90rem)', margin: 'clamp(6rem, 12vw, 10rem) auto' }}>
-      <p>{draft ? 'Player review · unpublished documentary' : 'Player review · sample metadata'}</p>
+      <p>{candidate ? 'Player review · documentary' : 'Player review · sample metadata'}</p>
       {/* Use the existing playback gate for the opt-in render. The registry record remains a draft. */}
-      <FilmChapter film={draft ? { ...draft, status: 'published' } : fixture} />
+      <FilmChapter film={candidate ? { ...candidate, status: 'published' } : fixture} />
       <p><a href="/credits">Leave review for Credits</a></p>
     </div>
   );

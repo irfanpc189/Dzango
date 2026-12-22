@@ -57,7 +57,7 @@ test('Kerala publishes sourced regional chapters and keeps the existing destinat
       await expect(claim.getByRole('link').first()).toHaveAttribute('href', /^https:/);
       await expect(claim.locator('time')).toHaveAttribute('datetime', /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
     }
-    const images = knowledge.getByRole('img');
+    const images = knowledge.getByRole('img').and(knowledge.locator('img:not([data-documentary] img)'));
     await expect(images).toHaveCount(9);
     for (const image of await images.all()) {
       await expect(image).toHaveAttribute('loading', 'lazy');
@@ -488,7 +488,7 @@ test('Island territories render 14 categories, decoded chapter photos, citations
       const identity = knowledge.locator(`#${region.identity}`).locator('..');
       await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
       await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-      const images = knowledge.getByRole('img');
+      const images = knowledge.getByRole('img').and(knowledge.locator('img:not([data-documentary] img)'));
       await expect(images).toHaveCount(region.photos);
       const sources = new Set<string>();
       for (const photo of await images.all()) {

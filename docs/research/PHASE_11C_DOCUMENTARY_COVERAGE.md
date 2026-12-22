@@ -1,6 +1,6 @@
 # Phase 11C regional and destination coverage
 
-36 regional monographs and 36 published destinations reviewed in catalogue pairs. A named candidate appears under the geography it can substantively support, with the region and destination columns counted independently. An exclusion or an unassigned lead never counts as accepted coverage. Candidate-level publisher, category, rights, caption, source, playback and proposed section evidence live in the [single inventory](PHASE_11C_DOCUMENTARY_INVENTORY.md). Owner editorial clearance covers two regions (Lakshadweep and Kerala) and one destination (Agatti). All 36 regions and all 36 destinations still have zero integration-cleared or published film coverage.
+36 regional monographs and 36 published destinations reviewed in catalogue pairs. A named candidate appears under the geography it can substantively support, with the region and destination columns counted independently. An exclusion or an unassigned lead never counts as accepted coverage. Candidate-level publisher, category, rights, caption, source, playback and proposed section evidence live in the [single inventory](PHASE_11C_DOCUMENTARY_INVENTORY.md). Local published coverage is two regions (Lakshadweep and Kerala) and one destination (Agatti), with two unique films across three placements. The other 34 regions and 35 destinations have no published film coverage.
 
 ## Southern India
 
@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `andhra-pradesh` | `araku-cup-change` (deferred) | `araku-valley` | `araku-cup-change` (deferred) | Seek independent grower perspectives on coffee, and coverage of Borra’s karst beyond tourism footage. |
 | `karnataka` | `hampi-valley-kings` (deferred) | `hampi` | `hampi-valley-kings` (deferred) | Separate conservation from architectural interpretation. Films Division’s 2012 Hampi screening announcement helps identify a heritage cut but gives no current playable release. |
-| `kerala` | `sewn-boats-kerala` (editorial clearance, draft), `kutiyattam-unesco` (deferred), `have-you-seen-the-arana` (deferred) | `alleppey` | No suitable film established | Verify Alleppey filming locations before using the backwater boatbuilding lead. IGNCA’s Kerala fishing documentary listings are a second avenue. |
+| `kerala` | `sewn-boats-kerala` (local pilot), `kutiyattam-unesco` (deferred), `have-you-seen-the-arana` (deferred) | `alleppey` | No suitable film established | Verify Alleppey filming locations before using the backwater boatbuilding lead. IGNCA’s Kerala fishing documentary listings are a second avenue. |
 | `tamil-nadu` | `madurai-fascination-faith` (rejected) | `madurai` | `madurai-fascination-faith` (rejected) | The NDLI Meenakshi Thirukalyanam material is archival documentation. Establish whether a complete public documentary and its credits are available. |
 | `telangana` | `golconda-charminar-archive` (deferred) | `hyderabad` | `golconda-charminar-archive` (deferred) | Search remains open for a source-led Charminar urban film and Telangana weaving or food coverage. The NDLI listing alone does not establish reuse rights. |
 | `puducherry` | No suitable film established | `puducherry` | No suitable film established | INTACH supplies heritage walks and conservation context. No suitably attributable full regional or old-town film was established. Seek Tamil town and working port perspectives. |
@@ -53,7 +53,7 @@
 | `west-bengal` | `durga-puja-kolkata` (deferred), `darjeeling-epic-train` (deferred) | `darjeeling` | `darjeeling-epic-train` (deferred) | PBS transcript shows strong Darjeeling relevance but its video was unavailable, and the Kolkata cut needs reconciliation. Separate railway, ceremonial and Sundarbans topics. |
 | `jharkhand` | `jharkhand-kal` (deferred) | `netarhat` | No suitable film established | Statewide history lead is deferred. The branded Jharkhand tourism series did not establish Netarhat-specific editorial substance. Seek locally produced plateau or forest coverage. |
 | `andaman-and-nicobar-islands` | No suitable film established | `havelock-island` | No suitable film established | ANET and regional conservation sources were screened for locality. No verified Swaraj Dweep film was established. Seek reef stewardship with appropriate community consent. |
-| `lakshadweep` | `choora-ncf` (editorial clearance, draft) | `agatti-island` | `choora-ncf` (editorial clearance, draft) | The producer identifies the featured fishers as from Agatti. The exact-release owner viewing, subtitles and playback remain open. Minicoy shipwreck documentary is a separate producer lead. |
+| `lakshadweep` | `choora-ncf` (local pilot) | `agatti-island` | `choora-ncf` (local pilot) | The producer identifies the featured fishers as from Agatti. The exact-release owner viewing, subtitles and playback remain open. Minicoy shipwreck documentary is a separate producer lead. |
 
 ## Northeast India
 

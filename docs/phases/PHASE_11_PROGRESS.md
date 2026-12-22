@@ -44,3 +44,7 @@ All 32 deferred records were classified by blocker. The [owner verification pack
 ## 11C.2 first documentary clearance
 
 The owner confirmed all 12 source-viewing and editorial checks for Choora and The Sewn Boats of Kerala. Both have typed draft registry records, with credited covers and exact published IDs. Choora is associated with Lakshadweep's tuna fishery chapter and Agatti. The Sewn Boats of Kerala is associated only with Kerala's coastal livelihoods chapter. Two of the 36 leads are owner-cleared editorially, 30 remain deferred before editorial clearance, and four are rejected. Both drafts remain on hold for candidate-specific embedded playback and caption delivery checks. No film is integration-cleared or published. See the [clearance review](../reviews/PHASE_11C_2_FIRST_DOCUMENTARY_CLEARANCE.md) for opt-in previews and the next three candidate checks.
+
+## 11D.1 local documentary pilot
+
+The owner confirmed playback with sound, seeking, English caption or translation usability, and immediate audio stop at close on both exact DZÖNGA embeds. The two film records are published locally for three placements: Choora in the Lakshadweep tuna chapter and Agatti field encounters, and The Sewn Boats of Kerala in the Kerala coastal livelihoods chapter. The [pilot review](../reviews/PHASE_11D_1_DOCUMENTARY_PILOT_REVIEW.md) records rights, the context-specific layouts, evidence, and technical results. Thirty candidates remain deferred and four rejected. Await creative approval before expanding the pilot.

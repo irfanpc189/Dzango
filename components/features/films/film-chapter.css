@@ -1,6 +1,7 @@
 .film-chapter { display: grid; gap: clamp(1.5rem, 5vw, 5rem); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
 .film-chapter figure { margin: 0; }
 .film-chapter__cover { position: relative; aspect-ratio: 16 / 10; background: var(--sand); }
+.film-chapter__aperture { position: absolute; inset: 0; }
 .film-chapter__cover img { object-fit: cover; }
 .film-chapter figcaption { margin-block-start: .75rem; font-size: .875rem; }
 .film-chapter h2 { font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1; letter-spacing: -.04em; margin-block: .3em; }
@@ -19,3 +20,51 @@
 @starting-style { .film-screening:open { opacity: 0; transform: scale(.97); } }
 @media (max-width: 760px) { .film-chapter { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .film-screening { transition: none; transform: none; } }
+
+.regional-screening { margin-block-start: clamp(2rem, 4vw, 4.5rem); }
+.regional-band-obsidian > .regional-screening { width: calc(100% - 2 * var(--gutter-page)); }
+.destination-screening {
+  width: min(calc(100% - 2 * var(--gutter-page)), var(--container-max));
+  margin: 0 auto clamp(2rem, 4vw, 4.5rem);
+}
+.film-chapter[data-documentary] {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  border-block-start: 1px solid var(--line);
+  padding-block-start: clamp(1.5rem, 3vw, 3.25rem);
+}
+.film-chapter[data-documentary] .film-chapter__editorial { min-width: 0; max-width: 58ch; }
+.film-chapter[data-documentary] :is(h2, h4) {
+  font-size: clamp(2rem, 3.5vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  margin: .3em 0 .55em;
+  text-wrap: balance;
+}
+.film-chapter[data-documentary] .film-chapter__editorial > p { margin-block: .65rem; }
+.film-chapter[data-documentary] .film-chapter__metadata { font-weight: 550; }
+.film-chapter[data-documentary] :is(figcaption, .film-chapter__source) a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.film-chapter[data-documentary] .film-chapter__credit { font-size: .875rem; color: var(--muted); }
+.film-chapter[data-documentary] .film-chapter__editorial > button {
+  margin-block-start: .55rem;
+  font-weight: 600;
+}
+.film-chapter[data-documentary] .film-chapter__editorial > button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (min-width: 761px) {
+  .film-chapter--destination[data-documentary] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+  .film-chapter--destination[data-documentary] > figure { grid-area: 1 / 2; }
+  .film-chapter--destination[data-documentary] > .film-chapter__editorial { grid-area: 1 / 1; }
+}
+@media (max-width: 760px) {
+  .film-chapter[data-documentary] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .film-chapter[data-documentary] .film-screening header { align-items: start; flex-direction: column-reverse; }
+}

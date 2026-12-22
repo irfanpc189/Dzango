@@ -44,7 +44,7 @@ export type Film = {
   availability: 'available' | 'restricted' | 'unavailable' | 'unverified';
 };
 
-// Owner-reviewed source releases stay in draft until their local embeds are verified.
+// The local pilot exposes only owner-verified exact releases.
 export const films: readonly Film[] = [
   {
     id: 'choora-ncf',
@@ -81,7 +81,7 @@ export const films: readonly Film[] = [
     geographicRelevance: 'The publisher identifies the featured fishers as from Agatti, Lakshadweep.',
     editorialRelevance: 'The crew’s perspective connects fishing methods and local knowledge to the regional tuna fishery chapter.',
     verifiedOn: '2026-12-22',
-    status: 'draft',
+    status: 'published',
     availability: 'available',
   },
   {
@@ -119,7 +119,7 @@ export const films: readonly Film[] = [
     geographicRelevance: 'The institutional release documents boatbuilding in Kerala. It does not establish a specific Alleppey association.',
     editorialRelevance: 'The filmed practice adds a close view of skilled work to the coastal livelihoods chapter and a comparative lens for maritime history.',
     verifiedOn: '2026-12-22',
-    status: 'draft',
+    status: 'published',
     availability: 'available',
   },
 ];
