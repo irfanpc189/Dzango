@@ -2,12 +2,24 @@ import { expect, test } from '@playwright/test';
 
 const provider = 'https://www.youtube-nocookie.com/**';
 const path = '/film-player-review';
+const draftPreviews = [
+  ['mon-shugu-habitats-trust', "Mon Shugu: Northeast India's 1000-Year-Old Paper Craft | THT Films", 'lzPhkKGnqQI', 'arunachal-pradesh'],
+  ['sankirtana-unesco', 'Sankirtana, ritual singing, drumming and dancing of Manipur', 'TaIr4jvY9vE', 'manipur'],
+  ['buddhist-chanting-ladakh', 'Buddhist chanting of Ladakh, India', '0CvWZvoIqws', 'ladakh'],
+  ['sohrai-murals-ichcap', 'India_Sohrai: Murals of Memory', 'R4OsFwSAp-c', 'jharkhand'],
+] as const;
 
 test('the film review surface is private by default', async ({ request }) => {
   test.skip(process.env.DZONGA_FILM_REVIEW === '1', 'Review server is explicitly enabled');
   expect((await request.get(path)).status()).toBe(404);
   expect((await request.get(path + '?film=choora-ncf')).status()).toBe(404);
   expect((await request.get(path + '?film=sewn-boats-kerala')).status()).toBe(404);
+  for (const [id, , videoId, region] of draftPreviews) {
+    expect((await request.get(path + '?film=' + id)).status()).toBe(404);
+    const page = await request.get('/states/' + region);
+    expect(page.status()).toBe(200);
+    expect(await page.text()).not.toContain(videoId);
+  }
 });
 
 test.describe('film screening on the loopback review build', () => {
@@ -20,10 +32,13 @@ test.describe('film screening on the loopback review build', () => {
     for (const [id, title, videoId] of [
       ['choora-ncf', 'Choora', '9zp16uMcqfU'],
       ['sewn-boats-kerala', 'The Sewn Boats of Kerala', 'xtpZPvpRMr4'],
+      ...draftPreviews,
     ]) {
       await page.goto(path + '?film=' + id);
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
-      await page.locator('.film-chapter figure img').evaluate((img: HTMLImageElement) => img.decode());
+      const cover = page.locator('.film-chapter figure img');
+      await cover.scrollIntoViewIfNeeded();
+      await cover.evaluate((img: HTMLImageElement) => img.decode());
       await expect(page.locator('iframe')).toHaveCount(0);
       await page.getByRole('button', { name: 'Play film on YouTube' }).click();
       const dialog = page.getByRole('dialog');

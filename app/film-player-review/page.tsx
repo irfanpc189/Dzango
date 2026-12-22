@@ -38,13 +38,14 @@ export default async function FilmPlayerReview({
 
   const { film } = await searchParams;
   const candidate = films.find(entry => entry.id === film);
-  if (film !== undefined && (!candidate || candidate.availability !== 'available' || candidate.rights.embedding !== 'allowed')) notFound();
+  if (film !== undefined && (!candidate || candidate.rights.embedding !== 'allowed'
+    || candidate.availability === 'restricted' || candidate.availability === 'unavailable')) notFound();
 
   return (
     <div style={{ width: 'min(90%, 90rem)', margin: 'clamp(6rem, 12vw, 10rem) auto' }}>
-      <p>{candidate ? 'Player review · documentary' : 'Player review · sample metadata'}</p>
-      {/* Use the existing playback gate for the opt-in render. The registry record remains a draft. */}
-      <FilmChapter film={candidate ? { ...candidate, status: 'published' } : fixture} />
+      <p>{candidate?.status === 'draft' ? 'Player review · unpublished documentary' : candidate ? 'Player review · documentary' : 'Player review · sample metadata'}</p>
+      {/* The opt-in render exercises playback without changing the record's clearance or availability. */}
+      <FilmChapter film={candidate ? { ...candidate, status: 'published', availability: 'available' } : fixture} />
       <p><a href="/credits">Leave review for Credits</a></p>
     </div>
   );

@@ -1330,3 +1330,7 @@ Phase 11C.2 records full owner viewing and editorial clearance for Choora and Th
 ### Phase 11D.1 documentary pilot
 
 Following the owner's eight manual candidate-specific embed checks, two films are published locally in three placements. Choora appears in the Lakshadweep tuna fishery chapter and Agatti's field encounters. The Sewn Boats of Kerala appears only in Kerala's coastal livelihoods chapter. The [pilot review](docs/reviews/PHASE_11D_1_DOCUMENTARY_PILOT_REVIEW.md) documents the surrounding photographic aperture, evidence and test results. The approved screening dialog, player lifecycle and protected site experiences remain in place. Nationwide film coverage and integration are still open.
+
+### Phase 11D.2 expansion drafts (private review only)
+
+Four audited **draft** records (`mon-shugu-habitats-trust`, `sankirtana-unesco`, `buddhist-chanting-ladakh`, `sohrai-murals-ichcap`) are staged in `data/films.ts` (`6` total records, **`2` published**, `4` drafts/`unverified`) and accessible solely on the opt-in loopback `/film-player-review?film=<id>` preview (`DZONGA_FILM_REVIEW=1`; HTTP `404` by default). Zero draft `videoId`s appear on public state/destination pages. Validation passed (`audit:films`, `npm test` `5/5`, `credits:sync` `530` unchanged, both `82/82` + `ƒ /film-player-review` builds, default Playwright `121 passed, 4 skipped`, opt-in review Playwright `4 passed, 1 skipped`). See [Phase 11D.2 review](docs/reviews/PHASE_11D_2_EXPANSION_SHORTLIST_REVIEW.md) for owner viewing links and 8 additional metadata-screened leads.
