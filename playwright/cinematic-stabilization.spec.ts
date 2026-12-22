@@ -171,7 +171,7 @@ test('script-disabled discovery uses native destination, region and gallery link
     await expect(page.getByRole('group', { name: 'Preview a destination' })).toBeHidden();
     await page.getByRole('link', { name: 'Browse results' }).click();
     await expect(page).toHaveURL(/#explore-results$/);
-    await expect(page.getByRole('navigation', { name: 'Expedition chapters' }).getByRole('link')).toHaveCount(13);
+    await expect(page.getByRole('navigation', { name: 'Expedition chapters' }).getByRole('link')).toHaveCount(18);
 
     await page.goto('/states');
     await expect(page.getByRole('search', { name: 'Find a region' })).toBeHidden();

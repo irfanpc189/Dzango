@@ -135,6 +135,41 @@ const definitions: SiteDefinition[] = [
       nature: { title: 'Dusk across Sukhna Lake', note: 'Calm reservoir water mirrors the sky and lower Shivalik ridge beside Sector 1.', image: 'chandigarh-rock-garden-sukhna-lake-chandigarh-evening-98017247' },
     },
   },
+  {
+    id: 'old-delhi', locator: 'Shahjahanabad · Delhi', coordinates: [77.24, 28.66],
+    observations: {
+      places: { title: 'Courtyard of Jama Masjid', note: 'Red sandstone arcades and marble domes open across the elevated congregational terrace.', image: 'delhi-old-delhi-20191203-jama-masjid-delhi-0707-6468-dxo-86924108' },
+      nature: { title: 'Spice harvests at Khari Baoli', note: 'Whole pods, seeds, and dried teas fill trays along Old Delhi’s historic wholesale lane.', image: 'delhi-old-delhi-shop-selling-spices-at-khari-baoli-old-delhi-16471940' },
+    },
+  },
+  {
+    id: 'kurukshetra', locator: 'Thanesar · Haryana', coordinates: [76.84, 29.97],
+    observations: {
+      places: { title: 'Sheikh Chilli’s Tomb', note: 'A marble Mughal dome rises beside brick madrasa courtyards in old Thanesar.', image: 'haryana-kurukshetra-sheikh-chilli-tomb-kurukshetra-haryana-india-40162544' },
+      nature: { title: 'The banyan shade at Jyotisar', note: 'Broad spreading fig boughs arch over the quiet sacred tank west of the town.', image: 'haryana-kurukshetra-banyan-tree-at-jyotisar-34604121' },
+    },
+  },
+  {
+    id: 'varanasi', locator: 'Kashi · Uttar Pradesh', coordinates: [83.01, 25.31],
+    observations: {
+      places: { title: 'Sandstone tiers at Munshi Ghat', note: 'Layered balconies and bastions drop directly into moored rowboats on the Ganga.', image: 'uttar-pradesh-varanasi-varanasi-munshi-ghat3-14647396' },
+      nature: { title: 'Open lawns around Dhamek Stupa', note: 'Monumental brickwork meets quiet tree-lined grounds on the northeast edge of the city.', image: 'uttar-pradesh-varanasi-14-dhamek-stupa-sarnath-73246669' },
+    },
+  },
+  {
+    id: 'jaipur', locator: 'Dhundhar · Rajasthan', coordinates: [75.82, 26.92],
+    observations: {
+      places: { title: 'The lattice of Hawa Mahal', note: 'Five tiers of sandstone jharokhas rise directly above the east-facing bazaar avenue.', image: 'rajasthan-jaipur-hawa-mahal-in-jaipur-india-140798068' },
+      nature: { title: 'First light across Man Sagar Lake', note: 'Birds cross the golden basin around Jal Mahal beneath the Aravalli silhouette.', image: 'rajasthan-jaipur-water-palace-jaipur-62587209' },
+    },
+  },
+  {
+    id: 'bodh-gaya', locator: 'Magadha · Bihar', coordinates: [84.99, 24.70],
+    observations: {
+      places: { title: 'Mahabodhi Temple spire', note: 'Gupta-era pyramidal brickwork rises above gardens and stone votive stupas.', image: 'bihar-bodh-gaya-mahabodhi-temple-complex-bodhgaya-23-138059160' },
+      nature: { title: 'Bakraur’s brick stupa & canopy', note: 'Across the Niranjana River, a lone tree crowns the terraced earth-and-brick mound of Sujata Stupa.', image: 'bihar-bodh-gaya-sujata-stupa-3-137997800' },
+    },
+  },
 ];
 
 const published = new Map(getPublishedDestinations().map((destination) => [destination.id, destination]));

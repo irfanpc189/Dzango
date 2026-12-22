@@ -18,8 +18,8 @@
 | --- | --- | --- | --- |
 | Reference | `ladakh`, `alleppey`, `cherrapunji` (`3`) | Published baseline | Published (`3/3`) |
 | **Batch 1** | `hampi`, `madurai`, `araku-valley`, `hyderabad`, `puducherry` (`5`) | South Mainland | Published (`5/5` · `366b96e`) |
-| **Batch 2** | `srinagar`, `spiti-valley`, `rishikesh`, `amritsar`, `rock-garden` (`5`) | Himalayan North & Foothills | **Published locally (`5/5`) · owner checkpoint pending** |
-| **Batch 3** | `old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, `bodh-gaya` (`5`) | Northern Plains & Capital | Audited (`draft`) |
+| **Batch 2** | `srinagar`, `spiti-valley`, `rishikesh`, `amritsar`, `rock-garden` (`5`) | Himalayan North & Foothills | Published (`5/5` · `eb79cf7`) |
+| **Batch 3** | `old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, `bodh-gaya` (`5`) | Northern Plains & Capital | **Published (`5/5`) · autonomous run** |
 | **Batch 4** | `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls` (`6`) | Western & Central India | Audited (`draft`) |
 | **Batch 5** | `konark`, `darjeeling`, `netarhat`, `havelock-island`, `agatti-island` (`5`) | Eastern India & Island Territories | Audited (`draft`) |
 | **Batch 6** | `tawang`, `kaziranga`, `gangtok`, `loktak-lake`, `aizawl`, `kohima`, `agartala` (`7`) | Northeast Frontier | Audited (`draft`) |
@@ -199,4 +199,13 @@ The owner approved all five Batch 2 review checks (hero photography, gallery pho
   - `rishikesh`: `1,084 / 1,092 / 1,156 ms`, median **`1,092 ms`**, max CLS **`0.000004`**
   - `amritsar`: `1,080 / 1,188 / 1,288 ms`, median **`1,188 ms`**, max CLS **`0.000004`**
   - `rock-garden`: `1,076 / 1,080 / 1,112 ms`, median **`1,080 ms`**, max CLS **`0.000088`**
-- **Remaining limitations:** Physical-device performance, manual screen-reader review, and live rechecks of travel advisories, permits, bridge closures, and seasonal venue schedules remain open prior to public deployment. No commit, push, Vercel deploy, or Batch 3 work has started; awaiting owner review of the local production preview.
+- **Remaining limitations:** Physical-device performance, manual screen-reader review, and live rechecks of travel advisories, permits, bridge closures, and seasonal venue schedules remain open prior to public deployment.
+
+## Batch 3 local publication (`eb79cf7` → Batch 3 checkpoint)
+
+Batch 2 was checkpointed on `main` at `eb79cf7`. All five Batch 3 destinations — `old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, and `bodh-gaya` — are enriched with institutional HTTPS citations (`0` secondary sources, replacing legacy blogs on Varanasi and Jaipur), upgraded to `1` hero + `4` gallery plates each (`+10` Commons photos archived untouched in `_originals/` with SHA-256 records in `.cache/batch3/asset-manifest.json`), integrated into `/living-atlas` (`18` sites / `36` lens targets), and published locally (`status: 'published'`).
+
+- **Catalogue totals:** **`18` published destinations**, **`18` unpublished drafts**, **`866` registered facts** (`0` errors), **`494` cleared photographs** (`cc0=17, public-domain=6, cc-by=82, cc-by-sa=389`, `0` errors), **`64/64` static production routes** in both distributions (`.next` and `.cache/phase7-local`), **`58` sitemap URLs** (`4 + 18 + 36`).
+- **Living Atlas 18–36 marker refinement:** Updated `app/living-atlas/atlas.css` so pins render as crisp ivory micro-dots (`7px`, `44×44` hit box) with labels appearing cleanly on hover, keyboard focus, or active selection (`pointer-events: none` on labels, `Ladakh` label above pin). Post-fix check confirmed `bad: []` at both `1440×900` and `390×844` across all `36` lens markers.
+- **Validation & performance (`.cache/batch3/publication/results.json`):** `18` HTTP `200` / `18` HTTP `404`, `5/5` Explore shared-element passages (`shared: "true"`, `backFocus: true`), `45/45` viewport geometry checks (`1920..320`, `0` overflow, `0` clipped H1s, `0` broken images), `10/10` galleries (`4` decoded plates, `focusRestored: true`), `10/10` targeted `axe-core` scans (`0` violations, `0` hidden reveals), `tsc`/`eslint`/`npm test` (`4/4`) green, and `112/113` full Playwright tests passed with the single mismatch (`phase6d.spec.ts` expecting published `/destinations/varanasi` to return `404`) updated to `/destinations/kutch` and verified separately.
+- **Production Pixel 7 throttled telemetry (`390×844`, `4×` CPU, `150 ms`, `1.6 Mbps`, `3` runs each):** `old-delhi` median **`1,092 ms`** (`max CLS 0.000085`), `kurukshetra` **`1,188 ms`** (`0.000076`), `varanasi` **`1,072 ms`** (`0.000260`), `jaipur` **`1,204 ms`** (`0.000003`), `bodh-gaya` **`1,300 ms`** (`0.000004`).

@@ -3,10 +3,10 @@ import { destinations } from '../data/destinations';
 import { regionalEntries } from '../data/regions';
 import { states } from '../data/states';
 
-test('Batch 1 and Batch 2 are discoverable across published routes and both Atlas lenses', async ({ page, request }) => {
-  const batch = ['hampi', 'madurai', 'araku-valley', 'hyderabad', 'puducherry', 'srinagar', 'spiti-valley', 'rishikesh', 'amritsar', 'rock-garden'];
+test('Batches 1 to 3 are discoverable across published routes and both Atlas lenses', async ({ page, request }) => {
+  const batch = ['hampi', 'madurai', 'araku-valley', 'hyderabad', 'puducherry', 'srinagar', 'spiti-valley', 'rishikesh', 'amritsar', 'rock-garden', 'old-delhi', 'kurukshetra', 'varanasi', 'jaipur', 'bodh-gaya'];
   const published = destinations.filter(destination => destination.status === 'published');
-  expect(published).toHaveLength(13);
+  expect(published).toHaveLength(18);
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const { id } of published) {
     expect((await request.get(`/destinations/${id}`)).status()).toBe(200);
@@ -66,7 +66,7 @@ test('Kerala publishes sourced regional chapters and keeps the existing destinat
     await expect(page.getByRole('link').and(page.locator('a[href="/destinations/alleppey"]'))).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/varanasi')).status()).toBe(404);
+  expect((await page.request.get('/destinations/kutch')).status()).toBe(404);
   await page.goto('/credits');
   await expect(page.getByRole('link', { name: 'Avinash Singh', exact: true })).toHaveAttribute('href', /153315480|29029437323/);
   await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(page.locator('a[href*="Theyyam_of_Kerala"]'))).toBeVisible();
@@ -236,7 +236,7 @@ test('Himalayan North entries render cited chapters, decoded photos, Credits and
   }
 });
 
-test('Haryana coverage keeps its geometry when delayed web fonts replace the fallback', async ({ page }) => {
+test('Gujarat coverage keeps its geometry when delayed web fonts replace the fallback', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 839 });
   let releaseFonts!: () => void;
   const fontGate = new Promise<void>(resolve => { releaseFonts = resolve; });
@@ -247,7 +247,7 @@ test('Haryana coverage keeps its geometry when delayed web fonts replace the fal
 
   const coverage = page.locator('.state-empty');
   try {
-    expect((await page.goto('/states/haryana', { waitUntil: 'domcontentloaded' }))?.status()).toBe(200);
+    expect((await page.goto('/states/gujarat', { waitUntil: 'domcontentloaded' }))?.status()).toBe(200);
     await expect(coverage).toBeVisible();
     const before = await coverage.boundingBox();
     expect(before).not.toBeNull();
@@ -271,11 +271,11 @@ test('Northern Plains entries render cited chapters, decoded photos, Credits and
   const cases = [
     { slug: 'punjab', name: 'Punjab', chapters: 11, photos: 10, claimId: '#punjab-1966-reorganisation', expected: '1 November 1966', destCheck: '/destinations/amritsar', expectedStatus: 200 },
     { slug: 'chandigarh', name: 'Chandigarh', chapters: 10, photos: 9, claimId: '#chandigarh-ut-1966-status', expected: '1 November 1966', destCheck: '/destinations/rock-garden', expectedStatus: 200 },
-    { slug: 'haryana', name: 'Haryana', chapters: 10, photos: 9, claimId: '#haryana-statehood-1966', expected: '1 November 1966', destCheck: '/destinations/kurukshetra', expectedStatus: 404 },
-    { slug: 'delhi', name: 'Delhi', chapters: 10, photos: 9, claimId: '#delhi-nct-constitutional-frame', expected: 'Article 239AA', destCheck: '/destinations/old-delhi', expectedStatus: 404 },
-    { slug: 'uttar-pradesh', name: 'Uttar Pradesh', chapters: 11, photos: 10, claimId: '#up-1950-state-reorganisation', expected: '24 January 1950', destCheck: '/destinations/varanasi', expectedStatus: 404 },
-    { slug: 'bihar', name: 'Bihar', chapters: 11, photos: 10, claimId: '#bihar-1912-to-2000-identity', expected: '22 March 1912', destCheck: '/destinations/bodh-gaya', expectedStatus: 404 },
-    { slug: 'rajasthan', name: 'Rajasthan', chapters: 11, photos: 10, claimId: '#rajasthan-1949-state-formation', expected: '30 March 1949', destCheck: '/destinations/jaipur', expectedStatus: 404 },
+    { slug: 'haryana', name: 'Haryana', chapters: 10, photos: 9, claimId: '#haryana-statehood-1966', expected: '1 November 1966', destCheck: '/destinations/kurukshetra', expectedStatus: 200 },
+    { slug: 'delhi', name: 'Delhi', chapters: 10, photos: 9, claimId: '#delhi-nct-constitutional-frame', expected: 'Article 239AA', destCheck: '/destinations/old-delhi', expectedStatus: 200 },
+    { slug: 'uttar-pradesh', name: 'Uttar Pradesh', chapters: 11, photos: 10, claimId: '#up-1950-state-reorganisation', expected: '24 January 1950', destCheck: '/destinations/varanasi', expectedStatus: 200 },
+    { slug: 'bihar', name: 'Bihar', chapters: 11, photos: 10, claimId: '#bihar-1912-to-2000-identity', expected: '22 March 1912', destCheck: '/destinations/bodh-gaya', expectedStatus: 200 },
+    { slug: 'rajasthan', name: 'Rajasthan', chapters: 11, photos: 10, claimId: '#rajasthan-1949-state-formation', expected: '30 March 1949', destCheck: '/destinations/jaipur', expectedStatus: 200 },
   ];
 
   for (const entry of cases) {
@@ -461,9 +461,9 @@ test('Northeast India entries render 14 categories, decoded chapter photos, cita
   await expect(page.locator('a[href*="Chabimura_carving_on_a_steep_cliff"]')).toHaveText('Mvkraju4b1');
 });
 
-test('all 23 destination drafts remain isolated in production', async ({ request }) => {
+test('all 18 destination drafts remain isolated in production', async ({ request }) => {
   const drafts = destinations.filter(destination => destination.status === 'draft');
-  expect(drafts).toHaveLength(23);
+  expect(drafts).toHaveLength(18);
   for (const draft of drafts) {
     const path = `/destinations/${draft.id}`;
     expect((await request.get(path)).status(), path).toBe(404);

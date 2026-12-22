@@ -89,138 +89,541 @@ destinations.push(
   { id: 'alleppey', status: 'published', tier: 'standard', title: 'Alleppey', state: 'kerala', region: 'South', treasures: ['places', 'nature', 'food'], moods: ['Backwaters', 'Green'], tagline: 'Backwaters, paddy canals and quiet village mornings in Kerala.', lastVerified: '2026-11-11', quickFacts: { idealDuration: '', bestSeason: '', nearestAirport: '', nearestRailway: '', languages: [], budget: { budget: '', mid: '', comfort: '' } }, facts: { bestSeason: { value: { summary: 'October to March is the best time, when the weather is cool and pleasant. The monsoon (June to September) brings heavy rain that may limit some activities.', months: [10,11,12,1,2,3] }, sources: [{ label: 'Kerala Tourism - Alappuzha', url: 'https://www.keralatourism.org/destination/alappuzha-beach/60' }], lastVerified: '2026-11-11' }, nearestAirport: { value: { name: 'Cochin International Airport', iata: 'COK', city: 'Alappuzha', summary: 'Roughly 85 km north of Alappuzha; pre-paid taxis and highway coaches connect the airport directly to the backwaters.' }, sources: [{ label: 'Kerala Tourism - Alappuzha aqua tourism', url: 'https://keralatourism.org/destination/alappuzha-aquatourism/292' }], lastVerified: '2026-11-11', note: 'Roughly 85 km from Alappuzha.' }, nearestRailway: { value: { station: 'Alappuzha (APL / ALLP)', summary: 'Direct rail connections connect Alappuzha station directly to Kochi, Trivandrum, and major South Indian junctions.' }, sources: [{ label: 'Kerala Tourism - Alappuzha aqua tourism', url: 'https://keralatourism.org/destination/alappuzha-aquatourism/292' }], lastVerified: '2026-11-11' }, agriculture: { value: { summary: 'Kuttanad Below Sea Level Farming System (FAO GIAHS, 2013) cultivates Puncha Vayal paddy polders 0.6 to 2.2 metres below Mean Sea Level.' }, sources: [{ label: 'FAO GIAHS - Kuttanad Below Sea Level Farming System', url: 'https://www.fao.org/giahs/giahsaroundtheworld/designated-sites/asia-and-the-pacific/kuttanad-below-sea-level-farming-system/en/' }], lastVerified: '2026-12-14' }, heritage: { value: { summary: 'Alappuzha Lighthouse dates to 1862; traditional kettuvallam cargo barges were stitched with coir rope without iron nails, and the International Coir Museum documents Kerala coir heritage.' }, sources: [{ label: 'Directorate General of Lighthouses and Lightships · Alappuzha Lighthouse', url: 'https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/alappuzha-lighthouse' }, { label: 'Kerala Tourism · Houseboat making', url: 'https://www.keralatourism.org/kerala-article/2012/houseboat-making-kerala/191' }, { label: 'Coir Board · International Coir Museum', url: 'https://coirboard.gov.in/?page_id=1731' }], lastVerified: '2026-12-14' }, culture: { value: { summary: 'Punnamada Lake hosts the annual Nehru Trophy Boat Race (Vallam Kali), instituted in 1952 with Chundan Vallam snake boats.' }, sources: [{ label: 'Wikipedia - Nehru Trophy Boat Race', url: 'https://en.wikipedia.org/wiki/Nehru_Trophy_Boat_Race' }], lastVerified: '2026-12-14' }, cuisine: { value: { summary: 'Backwater dishes include karimeen pollichathu, appam, puttu and kadala, kappa (tapioca), Kuttanad duck curry, and palm toddy.' }, sources: [{ label: 'Kerala Tourism · Kuttanadan cuisine', url: 'https://www.keralatourism.org/kerala-article/2019/kuttanadan-cuisine/972' }, { label: 'Kerala Tourism · Breakfast recipes', url: 'https://www.keralatourism.org/kerala-food/breakfast-recipes/' }, { label: 'Kerala Tourism · Kuttanad and local toddy', url: 'https://www.keralatourism.org/destination/kuttanad-alappuzha/59/' }], lastVerified: '2026-12-14' } }, images:['kerala-alleppey-backwaters'], gallery:['kerala-alleppey-alleppey-boat-houses-90449257','kerala-alleppey-kuttanad-beauty-68898630'], treasureTags:['places','nature','food'], whyVisit: ['Alleppey (Alappuzha) moves at the speed of water. Canals, lagoons, and Vembanad Lake thread past the below-sea-level polders of Kuttanad—recognized as a Globally Important Agricultural Heritage System for farming rice 0.6 to 2.2 metres below sea level behind earthen bunds. Here, waterways serve as the primary road: children board wooden ferries for school, coir workers ret coconut husks along shaded banks, and fishermen cast nets before dawn.', 'Historically a coastal hub for Kerala’s “Golden Fiber” coir trade and still the home of Punnamada Lake’s Nehru Trophy Boat Race (Vallam Kali, instituted in 1952 with 100-foot Chundan Vallam snake boats), Alleppey rewards travellers who slow down. Step off the main jetty onto a narrow shikara canoe or walk a village bund at dusk to feel the living rhythm between rice, water, and sky.'], editorial: { thingsToDo: [{ title: 'Drift narrow backwater canals', body: 'Pair a classic kettuvallam cruise across Vembanad Lake with an early-morning wooden canoe or shikara into quiet Kuttanad tributaries.' }, { title: 'Walk a Kuttanad paddy bund', body: 'Follow raised earthen footpaths separating emerald Puncha Vayal rice fields from the canal network and watch daily water-bus commutes.' }, { title: 'Trace the coir heritage', body: 'Visit the International Coir Museum or village spinning yards around Alappuzha to see how retted coconut husk is spun into golden yarn and matting.' }, { title: 'Watch dusk at Alappuzha Beach', body: 'Walk along the weathered 19th-century pier pillars and historic 1862 lighthouse as Arabian Sea light fades over the coast.' }, { title: 'Ride a public SWTD ferry', body: 'Join local commuters on a State Water Transport Department wooden boat from Alleppey jetty for an unhurried, unscripted view of lakeside life.' }], nearby: [{ id: 'kumarakom', blurb: 'Birdlife and quiet lake edges across Vembanad Lake, a softer extension of the same backwater world.' }, { id: 'marari-beach', blurb: 'A calmer stretch of palm-fringed coast north of town, for unhurried sand after days on the water.' }, { id: 'kochi', blurb: 'Where many journeys begin or end, with historic Fort Kochi lanes, spice warehouses and harbour views.' }], practicalGuide: { houseboatAccess: 'Board houseboats across the Kerala Backwaters from major jetties including Punnamada and Finishing Point, cruising along Vembanad Lake and quiet rural tributaries.', ferryRoutes: 'State Water Transport Department (SWTD) water buses and ferries operate regular, affordable passenger routes connecting Kochi, Kottayam, and Changanassery into Alleppey boat jetty.', acclimatisation: 'Plan 3–4 days for houseboat stays and backwater journeys to gently adjust to the unhurried rhythm of life on the water.' }, stayAndEat: { stay: [{ title: 'Houseboats', body: 'Traditional converted kettuvallam rice barges—historically stitched with coir rope without iron nails—now outfitted with private viewing decks and dedicated on-board cooks.' }, { title: 'Waterside homestays', body: 'Family-run homes along Kuttanad canal banks and paddy borders offering serene verandas, home-cooked Keralan breakfasts, and direct canoe access.' }], eat: [{ title: 'Karimeen pollichathu', body: 'Fresh backwater pearl spot fish marinated in shallots, curry leaves, and black pepper, wrapped in banana leaf and slow-seared over coconut oil.' }, { title: 'Appam & Kuttanad duck curry', body: 'Lacy fermented rice-and-coconut hoppers paired with gently spiced vegetable stew or slow-simmered Kuttanad duck roast.' }, { title: 'Puttu, kadala & palm toddy', body: 'Steamed rice-flour cylinders with black chickpea curry for breakfast, or traditional toddy-parlour plates of kappa (tapioca) and freshwater fish.' }] }, travellerNotes: [{ title: 'Kerala tourism rules', body: 'Kerala Backwaters strictly enforces a ban on single-use plastics and prohibits discharging waste into canals. Houseboats and visitors must retain all solid refuse for shore disposal.' }, { title: 'Backwater etiquette', body: 'The waterways are active community spaces where villagers bathe, wash, and commute. Maintain quiet, respect local privacy when passing village houses on canoes, and refrain from littering.' }, { title: 'What to pack', body: 'Pack lightweight and breathable cotton clothing for tropical humidity, dependable rain gear or an umbrella for sudden coastal showers, sunscreen, mosquito repellent, and easy slip-on sandals.' }] }, practicalGuide: { houseboatAccess: 'Board houseboats across the Kerala Backwaters from major jetties including Punnamada and Finishing Point, cruising along Vembanad Lake and quiet rural tributaries.', ferryRoutes: 'State Water Transport Department (SWTD) water buses and ferries operate regular, affordable passenger routes connecting Kochi, Kottayam, and Changanassery into Alleppey boat jetty.', acclimatisation: 'Plan 3–4 days for houseboat stays and backwater journeys to gently adjust to the unhurried rhythm of life on the water.' }, stayAndEat: { stay: [{ title: 'Houseboats', body: 'Traditional converted kettuvallam rice barges—historically stitched with coir rope without iron nails—now outfitted with private viewing decks and dedicated on-board cooks.' }, { title: 'Waterside homestays', body: 'Family-run homes along Kuttanad canal banks and paddy borders offering serene verandas, home-cooked Keralan breakfasts, and direct canoe access.' }], eat: [{ title: 'Karimeen pollichathu', body: 'Fresh backwater pearl spot fish marinated in shallots, curry leaves, and black pepper, wrapped in banana leaf and slow-seared over coconut oil.' }, { title: 'Appam & Kuttanad duck curry', body: 'Lacy fermented rice-and-coconut hoppers paired with gently spiced vegetable stew or slow-simmered Kuttanad duck roast.' }, { title: 'Puttu, kadala & palm toddy', body: 'Steamed rice-flour cylinders with black chickpea curry for breakfast, or traditional toddy-parlour plates of kappa (tapioca) and freshwater fish.' }] }, travellerNotes: [{ title: 'Kerala tourism rules', body: 'Kerala Backwaters strictly enforces a ban on single-use plastics and prohibits discharging waste into canals. Houseboats and visitors must retain all solid refuse for shore disposal.' }, { title: 'Backwater etiquette', body: 'The waterways are active community spaces where villagers bathe, wash, and commute. Maintain quiet, respect local privacy when passing village houses on canoes, and refrain from littering.' }, { title: 'What to pack', body: 'Pack lightweight and breathable cotton clothing for tropical humidity, dependable rain gear or an umbrella for sudden coastal showers, sunscreen, mosquito repellent, and easy slip-on sandals.' }], nearby: [] },
   { id: 'cherrapunji', status: 'published', tier: 'standard', title: 'Cherrapunji', altName: 'Sohra', state: 'meghalaya', region: 'Northeast', treasures: ['places', 'nature', 'culture'], moods: ['Rain', 'Living roots'], tagline: 'Plateau waterfalls, cloud valleys and Khasi living root bridges.', lastVerified: '2026-11-11', quickFacts: { idealDuration: '', bestSeason: '', nearestAirport: '', nearestRailway: '', languages: [], budget: { budget: '', mid: '', comfort: '' } }, facts: { bestSeason: { value: { summary: 'November to February is the driest and clearest season, good for views, treks and caves. June to September brings the waterfalls to full flow, with heavy rain, possible delays and cloud-hidden views.', months: [11,12,1,2,6,7,8,9] }, sources: [{ label: 'Incredible India - Cherrapunjee', url: 'https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee' }, { label: 'WanderOn - Best time to visit Cherrapunji', url: 'https://wanderon.in/india-trips/meghalaya/best-time-to-visit-cherrapunji' }], lastVerified: '2026-11-11', note: 'The best season depends on whether you want clear views or full waterfalls.' }, nearestAirport: { value: { name: 'Shillong Airport', iata: 'SHL', alternative: { name: 'Lokpriya Gopinath Bordoloi International Airport, Guwahati', iata: 'GAU' }, city: 'Shillong' }, sources: [{ label: 'Incredible India - Cherrapunjee', url: 'https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/meghalaya/cherrapunjee.html' }, { label: 'India Guide - Cherrapunji', url: 'https://notify.india-guide.in/plan-a-trip/cherrapunji' }], lastVerified: '2026-11-11', note: "Shillong's airport is small with limited flights; many travellers fly into Guwahati. Cherrapunji is about 55 km from Shillong by road. Confirm flight availability before booking." }, nearestRailway: { value: { station: 'Guwahati (GHY)', summary: 'There is no railway station in Meghalaya; Guwahati is the nearest major railhead, followed by a road journey via Shillong.' }, sources: [{ label: 'Incredible India - Cherrapunjee', url: 'https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/meghalaya/cherrapunjee.html' }], lastVerified: '2026-11-11' }, permits: { value: { summary: 'Meghalaya visitor registration rules are changing. Check Meghalaya Tourism for current requirements before travel.' }, sources: [{ label: 'The Shillong Times - virtual ILP (11 Jul 2026)', url: 'https://theshillongtimes.com/2026/07/11/meghalaya-all-set-to-introduce-virtual-ilp-for-tourists-visitors/' }, { label: 'Discover with Dheeraj - Meghalaya travel guide 2026', url: 'https://discoverwithdheeraj.com/meghalaya-travel-guide-2026/' }], lastVerified: '2026-11-11', note: 'Rules are in flux; this does not state whether a permit is required.' }, heritage: { value: { summary: 'Known indigenously as Sohra; Khasi communities grow Jingkieng Jri living root bridges by guiding Ficus elastica aerial roots through hollowed betel-nut trunks over 10 to 30 years.' }, sources: [{ label: 'UNESCO Tentative List - Jingkieng Jri', url: 'https://whc.unesco.org/en/tentativelists/6606/' }, { label: 'Wikipedia - Cherrapunji', url: 'https://en.wikipedia.org/wiki/Cherrapunji' }], lastVerified: '2026-12-14' }, culture: { value: { summary: 'Khasi society follows a matrilineal lineage (Ka Khadduh) and preserves Law Kyntang sacred forest groves.' }, sources: [{ label: 'Wikipedia - Khasi people', url: 'https://en.wikipedia.org/wiki/Khasi_people' }], lastVerified: '2026-12-14' }, ecology: { value: { summary: 'East Khasi Hills escarpment hosts karst limestone caves (Mawsmai, Arwah) and plateau waterfalls (Nohkalikai, Wei Sawdong).' }, sources: [{ label: 'Wikipedia - Cherrapunji', url: 'https://en.wikipedia.org/wiki/Cherrapunji' }], lastVerified: '2026-12-14' }, cuisine: { value: { summary: 'Traditional Khasi cuisine features Jadoh (rice cooked in meat stock), Dohneiiong (pork with black sesame), Tungrymbai (fermented soybeans), Pumaloi, and Pu Tharo.' }, sources: [{ label: 'Wikipedia - Khasi people', url: 'https://en.wikipedia.org/wiki/Khasi_people' }], lastVerified: '2026-12-14' } }, images:['meghalaya-cherrapunji-powerful-nohkalikai-waterfall-106143241'], gallery:['meghalaya-cherrapunji-living-root-bridges-of-nongriat-village-in-east-khasi-hills-district-meg-56351901','meghalaya-cherrapunji-nohkalikai-falls-v2-wiki-103764866'], treasureTags:['places','nature','culture'], whyVisit: ['Known locally as Sohra (“land of oranges”), Cherrapunji sits along the southern escarpment of the East Khasi Hills where monsoon clouds rising from the Bangladesh plains collide with sheer sandstone cliffs. Waterfalls such as Nohkalikai and Wei Sawdong plunge into deep emerald gorges, while centuries-old Khasi communities safeguard sacred groves (Law Kyntang) and pass heritage down through a matrilineal lineage led by the youngest daughter (Ka Khadduh).', 'Across the valleys below Sohra, Khasi villagers have spent generations practising living bio-engineering: guiding aerial roots of Ficus elastica rubber figs through hollowed betel-nut trunks over 10 to 30 years to grow Jingkieng Jri—living root bridges that strengthen with every monsoon flood. Walk these stone staircases at an unhurried pace, listen to the mist move across the canyon, and let the weather set the day.'], editorial: { thingsToDo: [{ title: 'Stand at Nohkalikai & Wei Sawdong', body: 'Watch monsoon mist part and close around Nohkalikai’s plunge pool and the multi-tiered limestone cascades tucked beneath Sohra’s rim.' }, { title: 'Walk to Nongriat’s Jingkieng Jri', body: 'Descend thousands of stone steps from Tyrna to cross the Umshiang Double-Decker Living Root Bridge, woven from living Ficus elastica roots over decades.' }, { title: 'Explore karst limestone caves', body: 'Walk illuminated and natural fossil-bearing chambers inside Mawsmai and Arwah caves carved through ancient marine limestone.' }, { title: 'Visit Sohra village markets', body: 'Browse weekly Khasi stalls for wild Sohra honey, cinnamon bark, betel leaf, and seasonal Khasi mandarin oranges.' }, { title: 'Pause at Mawkdok & plateau overlooks', body: 'On clear winter mornings, cliffside viewpoints open across deep green canyons toward the distant plains of Bangladesh.' }], nearby: [{ id: 'shillong', blurb: 'The hill capital 55 km north, known for pine ridges, Police Bazar markets, Khasi cafés and a vibrant live music scene.' }, { id: 'nongriat', blurb: 'A forested valley village reached on foot from Tyrna, home to the celebrated double-decker living root bridge.' }, { id: 'mawsmai', blurb: 'A plateau village surrounded by limestone caves, sacred forest groves and seasonal cliff waterfalls.' }], stayAndEat: { stay: [{ title: 'Village homestays', body: 'Simple, welcoming family-run guesthouses in Sohra, Tyrna, and Nongriat that put you within walking distance of trailheads and local kitchens.' }, { title: 'Plateau lodges', body: 'Stone-and-timber retreats perched along the Cherrapunji escarpment with wide canyon views when the clouds clear.' }], eat: [{ title: 'Jadoh', body: 'The signature Khasi meal of aromatic short-grain red or white rice cooked with turmeric, onions, ginger, and seasoned pork or chicken stock.' }, { title: 'Dohneiiong & Tungrymbai', body: 'Slow-cooked pork in nutty roasted black sesame paste (dohneiiong), alongside tungrymbai—fermented soybeans stir-fried with herbs and ginger.' }, { title: 'Pumaloi & Pu Tharo', body: 'Warm steamed powdered-rice cakes served from roadside stalls and village hearths with sweet black tea after wet valley climbs.' }] }, travellerNotes: [{ title: 'Sacred groves & root stewardship', body: 'Respect Law Kyntang sacred forest boundaries and village council notices. Never step off marked bridge planks, carve bark, or pull at aerial Ficus elastica roots.' }, { title: 'Plastic-free trails & local guides', body: 'Carry every wrapper back up from Nongriat and waterfall gorges; hiring certified local Khasi village guides directly supports trail and bridge maintenance.' }, { title: 'Monsoon & mist readiness', body: 'From June to September, expect sudden downpours, dense fog, and slick moss-covered stone steps. Pack high-grip trekking shoes, a breathable rain shell, and dry bags for electronics.' }] }, nearby: [] },
   {
-    id: 'varanasi',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Varanasi',
-    name: 'Varanasi',
-    state: 'uttar-pradesh',
-    treasureTags: ['culture', 'stories'],
-    images: ['uttar-pradesh-varanasi-varanasi-2010-ghats3-14647377'],
-    gallery: [
-      'uttar-pradesh-varanasi-varanasi-munshi-ghat3-14647396',
-      'uttar-pradesh-varanasi-morning-aarti-at-assi-ghat-varanasi-1-146311170',
+    id: "varanasi",
+    status: "published",
+    tier: "standard",
+    title: "Varanasi",
+    name: "Varanasi",
+    state: "uttar-pradesh",
+    region: "North",
+    treasures: [
+      "culture",
+      "stories",
+      "food"
     ],
+    treasureTags: [
+      "culture",
+      "stories",
+      "food"
+    ],
+    moods: [
+      "River Ghats",
+      "Spirituality",
+      "Silk Craft"
+    ],
+    tagline: "Dawn oars on the Ganga, layered sandstone ghats, and handloom alleys behind the river.",
+    lastVerified: "2026-12-22",
+    quickFacts: {
+      idealDuration: "3 to 4 days",
+      bestSeason: "October to March",
+      nearestAirport: "Lal Bahadur Shastri International Airport (VNS)",
+      nearestRailway: "Varanasi Junction (BSB)",
+      languages: [
+        "Hindi",
+        "Bhojpuri",
+        "Urdu",
+        "English"
+      ]
+    },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the most comfortable season, with cool, dry weather. April to June is very hot, and in the monsoon the Ganges rises and can flood the lower ghats.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings cool, dry walking weather suited to dawn river outings and exploring the ghats and Sarnath. December–January mornings can see heavy fog affecting flights and trains. Summer is very hot, and monsoon swells submerge lower ghat steps and restrict boats.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Lonely Planet - Guide to Varanasi', url: 'https://www.lonelyplanet.com/articles/guide-to-varanasi' },
-          { label: 'Audley Travel - Varanasi', url: 'https://www.audleytravel.com/us/india/places-to-go/varanasi' },
-          { label: 'Skyscanner - Places to visit in Varanasi', url: 'https://www.skyscanner.co.in/news/places-to-visit-in-varanasi' },
+          {
+            label: "Incredible India · Varanasi",
+            url: "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi"
+          },
+          {
+            label: "Varanasi District · How to Reach",
+            url: "https://varanasi.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Lal Bahadur Shastri International Airport',
-          iata: 'VNS',
-          summary: 'Roughly 22 to 25 km from the city centre.',
+          name: "Lal Bahadur Shastri International Airport",
+          iata: "VNS",
+          city: "Babatpur, Varanasi",
+          summary: "Located ~22 to 25 km northwest of the city center and ~30 km from Sarnath, with regular domestic flights to major Indian hubs."
         },
         sources: [
-          { label: 'Incredible India - Varanasi', url: 'https://incredibleindia.gov.in/en/uttar-pradesh/varanasi' },
-          { label: 'Uttar Pradesh Tourism - Varanasi', url: 'https://upstdc.co.in/website/varanasi_tourism.aspx' },
+          {
+            label: "Varanasi District · How to Reach",
+            url: "https://varanasi.nic.in/how-to-reach/"
+          },
+          {
+            label: "UP Tourism · Varanasi",
+            url: "https://upstdc.co.in/website/varanasi_tourism.aspx"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Varanasi Junction (BSB)',
-          summary: 'Varanasi Junction is the main railhead.',
+          station: "Varanasi Junction (BSB)",
+          summary: "Main Cantonment railhead (~5–6 km from the central ghats), supplemented by Banaras (BSBS) and Pandit Deen Dayal Upadhyaya Junction (DDU) across the river."
         },
         sources: [
-          { label: 'Incredible India - Varanasi', url: 'https://incredibleindia.gov.in/en/uttar-pradesh/varanasi' },
+          {
+            label: "Varanasi District · How to Reach",
+            url: "https://varanasi.nic.in/how-to-reach/"
+          },
+          {
+            label: "Incredible India · Varanasi",
+            url: "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
+      roads: {
+        value: {
+          summary: "Taxis and auto-rickshaws stop at perimeter drop points such as Godowlia and Maidagin because pedestrian lanes surround the ghats and Kashi Vishwanath Dham. Continue on foot from the drop point."
+        },
+        sources: [
+          {
+            label: "Varanasi District · How to Reach",
+            url: "https://varanasi.nic.in/how-to-reach/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      permits: {
+        value: {
+          summary: "No travel permits are required. Boat operations follow local river-safety and monsoon water-level notices. Check current ASI hours for Sarnath ruins and museum (historically closed Fridays for the museum)."
+        },
+        sources: [
+          {
+            label: "Varanasi District · Sarnath",
+            url: "https://varanasi.nic.in/tourist-place/sarnath/"
+          },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      heritage: {
+        value: {
+          summary: "Over eighty stone ghats line the western bank of the Ganga, linking residences, akharas, and shrines. Ten kilometres northeast lies Sarnath, where the monumental Dhamek Stupa marks the Buddha’s first sermon."
+        },
+        sources: [
+          {
+            label: "Varanasi District · Sarnath",
+            url: "https://varanasi.nic.in/tourist-place/sarnath/"
+          },
+          {
+            label: "Incredible India · Varanasi",
+            url: "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Banaras Brocades and Sarees hold Geographical Indication registration (GI #99, certified 2009), recognizing silk handloom weaving with intricate zari motifs practiced across family workshops in and around Varanasi and Sarnath."
+        },
+        sources: [
+          {
+            label: "IP India · GI #99 Banaras Brocades & Sarees",
+            url: "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "River levels swing dramatically between dry winter months and peak monsoon floods when lower steps go underwater. Avoid single-use plastics along the steps and follow river-safety advisories on licensed boats."
+        },
+        sources: [
+          {
+            label: "Incredible India · Varanasi",
+            url: "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Old-city kitchens specialize in crisp kachori sabzi mornings, sweet milk-based malaiyyo in deep winter, spiced chaats, lassi poured in clay kulhads, and traditional Banarasi paan."
+        },
+        sources: [
+          {
+            label: "Incredible India · Varanasi",
+            url: "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
+    images: [
+      "uttar-pradesh-varanasi-varanasi-2010-ghats3-14647377"
+    ],
+    gallery: [
+      "uttar-pradesh-varanasi-varanasi-munshi-ghat3-14647396",
+      "uttar-pradesh-varanasi-morning-aarti-at-assi-ghat-varanasi-1-146311170",
+      "uttar-pradesh-varanasi-14-dhamek-stupa-sarnath-73246669",
+      "uttar-pradesh-varanasi-dashashwamedh-ghat-varanasi-76575567"
+    ],
     whyVisit: [
-      'Varanasi is a city you experience at the river. Stone steps run down to the Ganga, and the day is organised around it: bathing and prayer at dawn, boats drifting past in the soft light, music and ritual as evening arrives. Behind the ghats, the old lanes twist through temples, silk workshops and tea stalls, and nothing about the pace is hurried. Come to watch more than to tick off sights, and treat it as a living place of worship as much as a destination.',
+      "Varanasi is understood best from the curve of the Ganga. Stone ghats rise in continuous tiers along the western bank, shaping every hour of the day—morning bathing and quiet oars at Assi, palaces and pavilions catching amber light at Munshi Ghat, and brass lamps gathered at Dashashwamedh as dusk settles over the river.",
+      "Step behind those stairs and the mood turns inward into narrow galis threaded with shrines, tea stalls, music schools, and wooden jacquard looms weaving GI-registered Banarasi silk. Ten kilometres beyond the dense riverfront, Sarnath opens into lawns, carved brick ruins, and the serene mass of Dhamek Stupa—a quiet counterpoint to the living city."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Watch the river at dawn', body: 'Take a boat or simply sit on the steps as the light changes and the day begins.' },
-        { title: 'Walk the old lanes', body: 'Follow the narrow streets behind the ghats and let the sounds and smells lead the way.' },
-        { title: 'Attend the evening aarti', body: 'Join the crowd by the river for the lamp ceremony, and arrive early to find a place.' },
-        { title: 'Visit Sarnath', body: 'Spend a quieter half day among the ruins and the museum on the edge of the city.' },
-        { title: 'Taste the local snacks', body: 'Sit at a small stall for tea, sweets and street food in the old city.' },
+        {
+          title: "Trace the riverfront by boat at dawn",
+          body: "Hire a licensed rowboat or walk south-to-north along the ghats as soft daylight picks out stone balconies and morning bathers."
+        },
+        {
+          title: "Spend a quiet morning at Assi & Munshi Ghats",
+          body: "Compare the calmer southern steps and morning music at Assi with the dramatic riverfront masonry of Darbhanga and Munshi Ghats."
+        },
+        {
+          title: "Witness evening lamps at Dashashwamedh Ghat",
+          body: "Arrive early to sit respectfully back from the ritual platforms as synchronized lamp ceremonies light the riverfront."
+        },
+        {
+          title: "Travel out to Sarnath & Dhamek Stupa",
+          body: "Set aside half a day for the monumental stupa, excavated monastery ruins, and ASI museum holding the polished Ashokan Lion Capital."
+        },
+        {
+          title: "Visit a registered Banarasi handloom workshop",
+          body: "Where invited, learn how silk warps and zari jacquards sustain family weaving traditions; check GI authenticity marks when purchasing textiles."
+        }
       ],
       nearby: [
-        { id: 'sarnath', blurb: 'A quieter site on the edge of the city, with ruins and a museum.' },
-        { id: 'assi-ghat', blurb: 'The southern ghat, known for calm mornings.' },
-        { id: 'bharat-kala-bhavan', blurb: 'A museum of art and archaeology inside the Banaras Hindu University campus.' },
+        {
+          id: "sarnath",
+          blurb: "Buddhist pilgrimage precinct and ASI archaeological museum ~10 km northeast."
+        },
+        {
+          id: "ramnagar-fort",
+          blurb: "Eighteenth-century sandstone fort palace across the river from Tulsi Ghat."
+        },
+        {
+          id: "bodh-gaya",
+          blurb: "Mahabodhi Temple and enlightenment precinct further east across the Gangetic plain."
+        }
       ],
+      stayAndEat: {
+        stay: [
+          {
+            title: "Riverfront heritage houses or Assi / Cantt stays",
+            body: "Staying near Assi offers calmer morning access to the ghats, while heritage mansions near central ghats require walking from vehicle drop points."
+          }
+        ],
+        eat: [
+          {
+            title: "Morning kachori, winter malaiyyo & chaats",
+            body: "Eat where turnover is steady—steaming kachori sabzi early, clay-cup lassi midday, and crisp tamatar chaat after sunset."
+          }
+        ]
+      },
+      travellerNotes: [
+        {
+          title: "Photograph with dignity along the ghats",
+          body: "Never photograph cremation rituals, private bathing, or grieving families. Treat every ghat and shrine as a working place of worship and grief rather than a stage set."
+        },
+        {
+          title: "Follow water-level & licensed-boat guidance",
+          body: "Use licensed boats with lifejackets and respect seasonal flood restrictions during the monsoon, when strong currents submerge lower steps."
+        },
+        {
+          title: "Allow pedestrian buffer times",
+          body: "Vehicles stop at perimeter points like Godowlia and Maidagin; keep footwear comfortable and allow extra time during winter fog or major festivals like Dev Deepawali."
+        }
+      ],
+      practicalGuide: {
+        houseboatAccess: "Vehicles drop visitors at Godowlia, Maidagin, or Assi crossings; lanes to central ghats and Kashi Vishwanath Dham are traversed on foot.",
+        ferryRoutes: "Verify live river-boat rules, lifejacket availability, and flight/rail winter-fog advisories before dawn departures.",
+        acclimatisation: "Pace central ghat walks in early mornings and late afternoons, balancing dense old-city energy with half a quiet day at Sarnath."
+      }
     },
-    nearby: ['sarnath', 'assi-ghat', 'bharat-kala-bhavan'],
+    nearby: [
+      "sarnath",
+      "ramnagar-fort",
+      "bodh-gaya"
+    ]
   },
   {
-    id: 'jaipur',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Jaipur',
-    name: 'Jaipur',
-    state: 'rajasthan',
-    treasureTags: ['places', 'culture', 'food'],
-    images: ['rajasthan-jaipur-water-palace-jaipur-62587209'],
-    gallery: [
-      'rajasthan-jaipur-hawa-mahal-in-jaipur-india-140798068',
-      'rajasthan-jaipur-20191219-fort-amber-amer-jaipur-0955-9481-87589351',
+    id: "jaipur",
+    status: "published",
+    tier: "standard",
+    title: "Jaipur",
+    name: "Jaipur",
+    state: "rajasthan",
+    region: "North",
+    treasures: [
+      "places",
+      "culture",
+      "food"
     ],
+    treasureTags: [
+      "places",
+      "culture",
+      "food"
+    ],
+    moods: [
+      "Palaces",
+      "Observatory",
+      "Craft"
+    ],
+    tagline: "Pink-lime geometric bazaars, hilltop sandstone forts, and monumental stone astronomy.",
+    lastVerified: "2026-12-22",
+    quickFacts: {
+      idealDuration: "3 days",
+      bestSeason: "October to March",
+      nearestAirport: "Jaipur International Airport (JAI)",
+      nearestRailway: "Jaipur Junction (JP)",
+      languages: [
+        "Hindi",
+        "Rajasthani (Dhundhari)",
+        "English"
+      ]
+    },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the most comfortable season. Summers are very hot, so April to June is best avoided.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings clear sunny days ideal for hilltop forts, courtyards, and bazaar walks, with cool winter evenings. April to June brings intense desert-fringe heat; monsoon greens the surrounding Aravalli ridges.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Bajaj Finserv - Best time to visit Jaipur', url: 'https://www.bajajfinserv.in/insurance/best-time-to-visit-jaipur' },
-          { label: 'Way to India - Jaipur', url: 'https://www.waytoindia.com/travel-guide/rajasthan/jaipur' },
+          {
+            label: "Rajasthan Tourism · Jaipur",
+            url: "https://www.tourism.rajasthan.gov.in/jaipur.html"
+          },
+          {
+            label: "Incredible India · Jaipur",
+            url: "https://www.incredibleindia.gov.in/en/rajasthan/jaipur"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Jaipur International Airport',
-          iata: 'JAI',
-          summary: 'In Sanganer, roughly 12 km from the city centre.',
+          name: "Jaipur International Airport",
+          iata: "JAI",
+          city: "Jaipur (Sanganer)",
+          summary: "Situated in Sanganer (~12 km south of the old walled city) with regular domestic and regional international routes."
         },
         sources: [
-          { label: 'Incredible India - Jaipur', url: 'https://www.incredibleindia.gov.in/en/rajasthan/jaipur' },
-          { label: 'MakeMyTrip - Jaipur quick travel guide', url: 'https://www.makemytrip.com/blog/jaipur-quick-travel-guide' },
+          {
+            label: "Incredible India · Jaipur",
+            url: "https://www.incredibleindia.gov.in/en/rajasthan/jaipur"
+          },
+          {
+            label: "Rajasthan Tourism · Jaipur",
+            url: "https://www.tourism.rajasthan.gov.in/jaipur.html"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Jaipur Junction (JP)',
+          station: "Jaipur Junction (JP)",
+          summary: "Major North Western Railway hub linked by superfast and Shatabdi/Vande Bharat corridors to Delhi, Agra, Jodhpur, Udaipur, and Mumbai."
         },
         sources: [
-          { label: 'Incredible India - Jaipur', url: 'https://www.incredibleindia.gov.in/en/rajasthan/jaipur' },
+          {
+            label: "Incredible India · Jaipur",
+            url: "https://www.incredibleindia.gov.in/en/rajasthan/jaipur"
+          }
         ],
-        lastVerified: '2026-11-24',
+        lastVerified: "2026-12-22"
       },
+      roads: {
+        value: {
+          summary: "Connected to Delhi and western Rajasthan via multi-lane highways. Inside the walled city, Jaipur Metro and auto-rickshaws navigate crowded bazaars more easily than large private cars."
+        },
+        sources: [
+          {
+            label: "Rajasthan Tourism · Jaipur",
+            url: "https://www.tourism.rajasthan.gov.in/jaipur.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      permits: {
+        value: {
+          summary: "No travel permits are required. State-run monuments (Amber Fort, Hawa Mahal, Jantar Mantar) use separate or composite Rajasthan Department of Archaeology tickets; confirm current schedules and City Palace admission online."
+        },
+        sources: [
+          {
+            label: "Rajasthan Tourism · Jaipur",
+            url: "https://www.tourism.rajasthan.gov.in/jaipur.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      heritage: {
+        value: {
+          summary: "Jaipur anchors three distinct UNESCO World Heritage inscriptions: the walled Jaipur City plan (#1605), the 18th-century astronomical instruments of Jantar Mantar (#1338), and Amber Fort within the Hill Forts of Rajasthan (#247)."
+        },
+        sources: [
+          {
+            label: "UNESCO · Jaipur City",
+            url: "https://whc.unesco.org/en/list/1605/"
+          },
+          {
+            label: "UNESCO · The Jantar Mantar, Jaipur",
+            url: "https://whc.unesco.org/en/list/1338/"
+          },
+          {
+            label: "UNESCO · Hill Forts of Rajasthan",
+            url: "https://whc.unesco.org/en/list/247/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Planned along a Vedic-inspired grid by Maharaja Sawai Jai Singh II in 1727, the walled city still groups artisans by bazaar—block-printing, gem cutting, lacquer bangles, blue pottery, and brassware."
+        },
+        sources: [
+          {
+            label: "UNESCO · Jaipur City",
+            url: "https://whc.unesco.org/en/list/1605/"
+          },
+          {
+            label: "Rajasthan Tourism · Jaipur",
+            url: "https://www.tourism.rajasthan.gov.in/jaipur.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Aravalli hill ridges and historic stepwells/lakes such as Maota and Man Sagar buffer the semi-arid basin; carry reusable water bottles and stay on marked fort rampart trails."
+        },
+        sources: [
+          {
+            label: "Incredible India · Jaipur",
+            url: "https://www.incredibleindia.gov.in/en/rajasthan/jaipur"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Dhundhari and broader Rajasthani cooking highlights dal baati churma, ker sangri, pyaz kachori, slow-cooked regional curries, and cardamom-rich ghevar sweets."
+        },
+        sources: [
+          {
+            label: "Rajasthan Tourism · Jaipur",
+            url: "https://www.tourism.rajasthan.gov.in/jaipur.html"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
+    images: [
+      "rajasthan-jaipur-water-palace-jaipur-62587209"
+    ],
+    gallery: [
+      "rajasthan-jaipur-hawa-mahal-in-jaipur-india-140798068",
+      "rajasthan-jaipur-20191219-fort-amber-amer-jaipur-0955-9481-87589351",
+      "rajasthan-jaipur-doors-of-jantar-mantar-123141114",
+      "rajasthan-jaipur-courtyard-city-palace-jaipur-21573228"
+    ],
     whyVisit: [
-      'Jaipur is a city of palaces, bazaars and rose-pink walls. Forts rise on the hills around it, and the old city fills with the sound of shopkeepers, textile printers and metalworkers. It is a place for slow looking: carved balconies, painted gateways, courtyards that open without warning. Come for the architecture and stay for the food and the craft markets.',
+      "Few Indian cities announce their geometry as unmistakably as Jaipur. Founded in 1727 by Sawai Jai Singh II, its walled grid pairs uniform terracotta-pink colonnades with three UNESCO World Heritage layers: the planned city itself, the sandstone astronomical instruments of Jantar Mantar, and Amber Fort stepping down the Aravalli hills above Maota Lake.",
+      "Between sunrise across Man Sagar Lake at Jal Mahal and afternoon shadows inside City Palace courtyards, the city stays unmistakably alive. Artisans cut gemstones, carve woodblocks, and glaze blue pottery just lanes away from Hawa Mahal’s breezy latticework. Give Jaipur three unhurried days to read both its monumental precision and its neighborhood craft workshops."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Walk the old city', body: 'Follow the bazaars and gateways in the morning, before the streets fill up.' },
-        { title: 'Visit a hill fort', body: 'Climb or ride up to a fort and look back over the city.' },
-        { title: 'See the observatory', body: 'Spend time among the huge stone instruments of the Jantar Mantar.' },
-        { title: 'Browse the craft markets', body: 'Look for block-printed textiles, jewellery and handmade shoes.' },
-        { title: 'Eat at a local kitchen', body: 'Try regional Rajasthani dishes and sweets, ideally somewhere locals go.' },
+        {
+          title: "Catch sunrise light over Jal Mahal & Hawa Mahal",
+          body: "View Man Sagar Lake at first light before heading into the walled city as east-facing sun illuminates Hawa Mahal’s honeycomb facade."
+        },
+        {
+          title: "Walk Amber Fort above Maota Lake",
+          body: "Start early to explore the courtyards, mirrored Sheesh Mahal, and ramparts rising above the Aravalli ridge; opt for walking or authorized shuttles rather than animal rides."
+        },
+        {
+          title: "Study the stone instruments of Jantar Mantar",
+          body: "Hire an accredited guide to see how the Samrat Yantra and companion masonry devices track solar time and planetary angles."
+        },
+        {
+          title: "Step through City Palace courtyards",
+          body: "Read the blend of Rajput and Mughal stonework across Mubarak Mahal, Pitam Niwas Chowk, and museum galleries."
+        },
+        {
+          title: "Browse Sanganeri textiles & walled-city bazaars",
+          body: "Ask workshops about natural dyes, hand-carved wooden blocks, and craft provenance rather than rushed commission stops."
+        }
       ],
       nearby: [
-        { id: 'sariska', blurb: 'A tiger reserve in the Aravalli hills, reached by road.' },
-        { id: 'sambhar-lake', blurb: 'A large salt lake, usually visited as a day trip.' },
-        { id: 'alwar', blurb: 'A fort town on the way between Jaipur and Delhi.' },
+        {
+          id: "sariska",
+          blurb: "Aravalli dry-deciduous forest reserve northeast toward Alwar."
+        },
+        {
+          id: "sambhar-lake",
+          blurb: "Broad inland saline wetland west of Jaipur attracting migratory waterbirds."
+        },
+        {
+          id: "alwar",
+          blurb: "Historic Aravalli fort town midway toward Delhi."
+        }
       ],
+      stayAndEat: {
+        stay: [
+          {
+            title: "Heritage havelis & quiet residential areas",
+            body: "Restored family mansions in Bani Park, Civil Lines, and near the walled city balance architectural character with calm evenings."
+          }
+        ],
+        eat: [
+          {
+            title: "Dal baati churma, kachoris & ghevar",
+            body: "Seek out busy family-run kitchens for spiced pyaz kachori mornings, traditional Rajasthani thalis, and seasonal sweets."
+          }
+        ]
+      },
+      travellerNotes: [
+        {
+          title: "Skip elephant rides at Amber Fort",
+          body: "For animal welfare and visitor safety, walk the paved ramparts or use licensed battery/shuttle vehicles instead of elephant rides up the fort incline."
+        },
+        {
+          title: "Confirm composite tickets & museum hours",
+          body: "Rajasthan’s official portal publishes consolidated monument packages and occasional free-entry heritage days; verify live rates and night-viewing timings before travel."
+        },
+        {
+          title: "Plan shaded breaks inside the grid",
+          body: "Courtyards and fort ramps absorb strong sun from late morning onward; carry water, head protection, and footwear with grip on polished sandstone."
+        }
+      ],
+      practicalGuide: {
+        houseboatAccess: "Use Jaipur Metro, app-cabs, or metered auto-rickshaws between the walled city, railway station, and Sanganer; allow extra travel time for Amber Road peak traffic.",
+        ferryRoutes: "Daily flights (JAI) and frequent trains (JP) make Jaipur an easy rail link to Delhi, Jodhpur, and Agra.",
+        acclimatisation: "Pair early hilltop Amber Fort climbs with flatter afternoon museum and bazaar circuits inside the old city grid."
+      }
     },
-    nearby: ['sariska', 'sambhar-lake', 'alwar'],
+    nearby: [
+      "sariska",
+      "sambhar-lake",
+      "alwar"
+    ]
   },
   {
     id: 'hampi',
@@ -1323,175 +1726,270 @@ destinations.push(
     nearby: ['kakochang-waterfalls', 'majuli-island', 'panbari-reserve-forest'],
   },
   {
-    id: 'bodh-gaya',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Bodh Gaya',
-    name: 'Bodh Gaya',
-    state: 'bihar',
-    region: 'East',
-    treasures: ['culture', 'stories'],
-    treasureTags: ['culture', 'stories'],
-    moods: ['Spiritual', 'Heritage'],
-    tagline: 'The sacred Bodhi tree, prayer bells, and the cradle of enlightenment.',
-    lastVerified: '2026-11-27',
+    id: "bodh-gaya",
+    status: "published",
+    tier: "standard",
+    title: "Bodh Gaya",
+    name: "Bodh Gaya",
+    state: "bihar",
+    region: "East",
+    treasures: [
+      "culture",
+      "stories"
+    ],
+    treasureTags: [
+      "culture",
+      "stories"
+    ],
+    moods: [
+      "Pilgrimage",
+      "Architecture",
+      "Stillness"
+    ],
+    tagline: "Pyramidal brickwork, the living Bodhi canopy, and quiet pilgrim pathways across Magadha.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Gaya (GAY) / Patna (PAT)',
-      nearestRailway: 'Gaya Junction (GAYA)',
-      languages: ['Hindi', 'Magahi', 'English'],
-      budget: { budget: '1200', mid: '2800', comfort: '6500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "October to March",
+      nearestAirport: "Gaya International Airport (GAY) / Patna (PAT)",
+      nearestRailway: "Gaya Junction (GAYA)",
+      languages: [
+        "Hindi",
+        "Magahi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the prime pilgrimage and travel window. Winter days are cool, dry, and mild (12°C to 24°C), with chilly mornings and evenings (dropping to 7°C to 10°C in December and January) suited to quiet meditation and visiting international monasteries. This period coincides with major Buddhist prayer assemblies and monastic discourses. April to June is scorching with dry heat frequently exceeding 42°C, while July to September brings heavy monsoon rains and high humidity.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March offers mild, dry weather suited to meditation gardens, outdoor votive stupas, and monastic walks, coinciding with major prayer assemblies. December–January mornings can be chilly. April to June brings intense dry heat; July–September is humid monsoon.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Gaya District Administration - Tourism', url: 'https://gaya.nic.in/' },
-          { label: 'Bihar Tourism - Bodh Gaya Guide', url: 'https://tourism.bihar.gov.in/' },
+          {
+            label: "Gaya District Administration",
+            url: "https://gaya.nic.in/"
+          },
+          {
+            label: "Bihar Tourism",
+            url: "https://tourism.bihar.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Gaya International Airport / Jayprakash Narayan International Airport (Patna)',
-          iata: 'GAY',
-          city: 'Gaya / Patna',
-          summary: 'Gaya International Airport (GAY) is located roughly 10 to 12 km north of Bodh Gaya, operating domestic flights and seasonal international charters from Buddhist capitals including Bangkok, Colombo, and Paro. Jayprakash Narayan International Airport in Patna (PAT, ~115 km north) operates round-the-year high-frequency flights connecting all major Indian metropolitan cities.',
+          name: "Gaya International Airport",
+          iata: "GAY",
+          city: "Gaya",
+          summary: "Roughly 10–12 km north of Bodh Gaya with domestic and seasonal international pilgrim flights; Patna (PAT, ~115 km north) offers wider year-round domestic frequency."
         },
         sources: [
-          { label: 'Gaya District Administration - How to Reach', url: 'https://gaya.nic.in/' },
-          { label: 'Bihar Tourism - Transportation', url: 'https://tourism.bihar.gov.in/' },
+          {
+            label: "Gaya District Administration · How to Reach",
+            url: "https://gaya.nic.in/how-to-reach/"
+          },
+          {
+            label: "Bihar Tourism",
+            url: "https://tourism.bihar.gov.in/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Gaya Junction (GAYA)',
-          summary: 'Gaya Junction is situated roughly 16 km north of Bodh Gaya on the Grand Chord route of East Central Railway. It is one of the premier railheads in Bihar, with frequent Rajdhani, Vande Bharat, and express train services connecting to New Delhi, Kolkata, Varanasi, and Mumbai.',
+          station: "Gaya Junction (GAYA)",
+          summary: "Major Grand Chord railhead ~16 km north of Bodh Gaya, connecting directly to New Delhi, Varanasi, Kolkata, and Patna."
         },
         sources: [
-          { label: 'Gaya District Administration - How to Reach', url: 'https://gaya.nic.in/' },
+          {
+            label: "Gaya District Administration · How to Reach",
+            url: "https://gaya.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Well-connected by a smooth four-lane highway corridor along NH 22 and the Grand Trunk Road (NH 19). The drive from Patna takes roughly 3 to 3.5 hours (~115 km). Frequent air-conditioned tourist coaches, Bihar State Road Transport buses, and pre-paid taxis connect Gaya Junction and Patna to Bodh Gaya.',
+          summary: "Connected to Patna (~115 km) and Gaya Junction via four-lane highway corridors (NH 22 / NH 19). Pre-paid taxis, state buses, and local auto-rickshaws serve the temple town."
         },
         sources: [
-          { label: 'Gaya District Administration - Accessibility', url: 'https://gaya.nic.in/' },
+          {
+            label: "Gaya District Administration · How to Reach",
+            url: "https://gaya.nic.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Indian and international travellers do not require special travel permits to visit Bodh Gaya or the Mahabodhi Temple complex. Entry into the UNESCO World Heritage temple precinct is free; however, mobile phones and electronic devices are strictly prohibited inside the inner complex and must be checked at the entrance cloakroom. Camera permits apply for permitted photography equipment in the outer courtyard.',
+          summary: "No travel permits are required. Entry to the UNESCO-inscribed Mahabodhi Temple precinct is free, with strict security screening: mobile phones and electronics must be deposited at entrance cloakrooms. Confirm current camera-fee rules on arrival."
         },
         sources: [
-          { label: 'Gaya District Administration - Mahabodhi Temple', url: 'https://gaya.nic.in/tourist-place/mahabodhi-temple/' },
+          {
+            label: "UNESCO · Mahabodhi Temple Complex (1056)",
+            url: "https://whc.unesco.org/en/list/1056/"
+          },
+          {
+            label: "Bodhgaya Temple Management Committee",
+            url: "https://www.bodhgayatemple.com/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Inscribed as UNESCO World Heritage Site #1056 in 2002, the Mahabodhi Temple Complex marks the enlightenment seat of the Buddha; first founded by Emperor Ashoka in the 3rd century BCE, its principal brick tower largely reflects the Gupta era (5th–6th century CE)."
+        },
+        sources: [
+          {
+            label: "UNESCO · Mahabodhi Temple Complex (1056)",
+            url: "https://whc.unesco.org/en/list/1056/"
+          },
+          {
+            label: "Ministry of Culture · Mahabodhi",
+            url: "https://www.asi.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Alongside the ancient stone railings and votive stupas, national Buddhist monasteries built by Tibetan, Thai, Bhutanese, Japanese, Sri Lankan, and other communities make Bodh Gaya a living cross-cultural sanctuary."
+        },
+        sources: [
+          {
+            label: "Bodhgaya Temple Management Committee",
+            url: "https://www.bodhgayatemple.com/"
+          },
+          {
+            label: "Gaya District Administration",
+            url: "https://gaya.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "The sacred Bodhi Tree is a living peepal protected inside the walled precinct; never pluck leaves or disturb nesting birds, and keep the Niranjana (Phalgu) riverbed free of litter."
+        },
+        sources: [
+          {
+            label: "Bodhgaya Temple Management Committee",
+            url: "https://www.bodhgayatemple.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Local Bihar tables feature roasted-flour litti chokha, steamed dal pitha, cooling sattu sharbat, and nearby Silao khaja alongside vegetarian Tibetan momos and noodle soups around the monastery quarter."
+        },
+        sources: [
+          {
+            label: "Bihar Tourism",
+            url: "https://tourism.bihar.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['bihar-bodh-gaya-mahabodhi-temple-complex-bodhgaya-23-138059160'],
+    images: [
+      "bihar-bodh-gaya-mahabodhi-temple-complex-bodhgaya-23-138059160"
+    ],
     gallery: [
-      'bihar-bodh-gaya-mahabodhi-temple-south-wall-2-153202578',
-      'bihar-bodh-gaya-votive-stupas-mahabodhi-temple-complex-bodh-gaya-13-153188870',
+      "bihar-bodh-gaya-mahabodhi-temple-south-wall-2-153202578",
+      "bihar-bodh-gaya-votive-stupas-mahabodhi-temple-complex-bodh-gaya-13-153188870",
+      "bihar-bodh-gaya-great-buddha-statue-bodh-gaya-38723428",
+      "bihar-bodh-gaya-sujata-stupa-3-137997800"
     ],
     whyVisit: [
-      'Bodh Gaya is the spiritual heart of the Buddhist world—the sacred ground where Prince Siddhartha Gautama meditated beneath the Bodhi tree and attained supreme enlightenment over 2,500 years ago. Today, the majestic pyramidal spire of the Mahabodhi Temple rises above serene meditation gardens, ancient stone votive stupas, and the living descendant of the sacred peepal tree. Pilgrims in maroon, saffron, and grey robes from across Asia mingle in quiet circumambulation, chanting sutras amidst the scent of incense, butter lamps, and profound stillness.',
+      "Bodh Gaya holds an unusual stillness for a town visited by pilgrims from across the world. Inside the walled precinct of the Mahabodhi Temple, centuries-old brick architecture and carved votive stupas gather around the Vajrasana and the living canopy of the Bodhi Tree—where chanting moves softly between stone walkways and quiet meditation lawns.",
+      "Step outward and the town opens into a living atlas of Buddhist traditions: the 80-foot seated Great Buddha Statue facing east down a stone promenade, international monasteries built in distinct Himalayan, Southeast Asian, and Japanese idioms, and across the wide sandy channel of the Niranjana River, the brick mound of Sujata Stupa rising beside rural Bakraur."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Meditate beneath the sacred Bodhi Tree',
-          body: 'Sit in the peaceful stone courtyard beneath the spreading branches of the sacred peepal tree where Buddha attained enlightenment, listening to the gentle rustle of leaves and low monastic chanting.',
+          title: "Sit in stillness beneath the Bodhi Tree",
+          body: "Visit at dawn or dusk when chanting settles across the lower courtyard around the Vajrasana and living peepal canopy."
         },
         {
-          title: 'Explore the architectural marvel of Mahabodhi Temple',
-          body: 'Marvel at the 50-metre-high 5th-century brick temple tower, the Vajrasana (diamond throne) marking the enlightenment seat, and the gilded Buddha statue in the earth-touching posture.',
+          title: "Study the Mahabodhi tower & carved votive stupas",
+          body: "Walk the outer circumambulation path noting the Gupta-era pyramidal shikhara, carved southern reliefs, and clusters of miniature stone stupas."
         },
         {
-          title: 'Tour the multicultural international monasteries',
-          body: 'Walk through diverse national Buddhist monasteries flanking the temple town, including the multi-tiered Thai Monastery, the Bhutanese temple with clay reliefs, the Japanese Indosan Nipponji, and the Tibetan Gompas.',
+          title: "Walk up to the 80-Foot Great Buddha Statue",
+          body: "Follow the axial walkway flanked by sculpted disciple statues, keeping voices low around active prayer visitors."
         },
         {
-          title: 'Stand before the colossal 80-Foot Great Buddha Statue',
-          body: 'Visit the striking 80-foot stone statue of Buddha seated in dhyana mudra upon a lotus pedestal, surrounded by sculpted statues of his primary disciples.',
+          title: "Cross the Niranjana River to Sujata Stupa",
+          body: "Take a morning excursion to Bakraur to see the ancient terraced red-brick stupa commemorating Sujata’s offering."
         },
         {
-          title: 'Cross the Niranjana River to Sujata Stupa',
-          body: 'Travel across the sandy Niranjana (Phalgu) River to the ancient brick stupa commemorating Sujata, the village maiden who offered milk-rice to Buddha, ending his harsh ascetic trials.',
-        },
+          title: "Visit neighboring international monasteries",
+          body: "Compare painted timber, gilded roofs, and mural traditions across the Thai, Bhutanese, Japanese, and Tibetan temples along the quiet town lanes."
+        }
       ],
       nearby: [
         {
-          id: 'sujata-stupa',
-          blurb: 'An ancient earthen-and-brick mound across the Niranjana River marking the home and offering of maiden Sujata.',
+          id: "rajgir",
+          blurb: "Ancient Magadha hill capital with Gridhakuta (Vulture’s Peak) and hot springs."
         },
         {
-          id: 'rajgir',
-          blurb: 'An ancient Magadha capital ~70 km away, famed for Gridhakuta (Vultures Peak), the Japanese Peace Pagoda, and natural hot springs.',
+          id: "nalanda",
+          blurb: "UNESCO archaeological ruins of the ancient monastic university northeast of Gaya."
         },
         {
-          id: 'nalanda',
-          blurb: 'The UNESCO-inscribed ruins of the ancient 5th-century monastic university, located roughly 85 km northeast of Bodh Gaya.',
-        },
+          id: "varanasi",
+          blurb: "Companion Buddhist and river heritage destination linking naturally to Sarnath."
+        }
       ],
       stayAndEat: {
         stay: [
           {
-            title: 'International Monastic Guesthouses',
-            body: 'Several monasteries including the Mahabodhi Society of Sri Lanka, Bhutanese Temple, and Tibetan guest houses offer serene, simple pilgrim lodging with disciplined quiet environments.',
-          },
-          {
-            title: 'State Tourism Hotels (BSTDC)',
-            body: 'Bihar State Tourism Development Corporation operates Hotel Siddharth, Hotel Sujata, and Hotel Buddha Vihar, offering comfortable rooms, gardens, and dining.',
-          },
-          {
-            title: 'Boutique Hotels & Heritage Retreats',
-            body: 'A growing selection of modern 3-star and 4-star hotels situated along the Bodh Gaya–Gaya road, featuring air conditioning, multi-cuisine restaurants, and meditation halls.',
-          },
+            title: "Monastery guesthouses & quiet town hotels",
+            body: "Choose serene Pilgrim/monastic guestrooms (confirming simple quiet-hour expectations) or modern hotels along the Gaya–Bodh Gaya road."
+          }
         ],
         eat: [
           {
-            title: 'Bihari Litti Chokha',
-            body: 'The quintessential regional staple: roasted whole-wheat balls stuffed with spiced roasted gram flour (sattu), dipped in pure desi ghee, and served with spicy mashed roasted brinjal, tomatoes, and garlic chokha.',
-          },
-          {
-            title: 'Silao Khaja',
-            body: 'A GI-tagged traditional confection from nearby Silao, composed of multi-layered, delicate, crispy wheat sheets fried in pure ghee and lightly coated in warm sugar syrup.',
-          },
-          {
-            title: 'Dal Pitha & Sattu Delicacies',
-            body: 'Steamed rice-flour dumplings stuffed with seasoned spiced lentils (dal pitha) and refreshing roasted gram flour drinks (sattu sharbat) seasoned with roasted cumin and mint.',
-          },
-          {
-            title: 'Monastic Pan-Asian Vegetarian Fare',
-            body: 'Local Tibetan and pilgrim cafés serving wholesome vegetarian fare including steamed vegetable momos, vegetable thukpa, fried wontons, and mild Asian noodle bowls.',
-          },
-        ],
+            title: "Bihari staples & monastic vegetarian cafés",
+            body: "Pair roasted litti chokha and sattu drinks with warming bowls of vegetable thukpa and steamed momos around the monastery lanes."
+          }
+        ]
       },
       travellerNotes: [
         {
-          title: 'Mahabodhi security & mobile phone ban',
-          body: 'Mobile phones, digital smartwatches, and all wireless communication devices are strictly banned inside the Mahabodhi Temple complex following security protocols. Free, secure cloakrooms operate outside the security gate; deposit all electronics before queueing for frisking.',
+          title: "Leave phones & smartwatches at the cloakroom",
+          body: "Mobile phones, wireless devices, and smartwatches are prohibited inside the Mahabodhi Temple security perimeter. Deposit them at official free cloakrooms before joining the queue."
         },
         {
-          title: 'Temple dress code & sacred conduct',
-          body: 'Wear clothing that covers shoulders and knees. Shoes and leather sandals must be removed at the footwear counters outside the entrance. Maintain a quiet, reverent demeanor; do not disturb meditating monks or attempt to pluck sacred leaves directly from the Bodhi tree.',
+          title: "Dress modestly & protect the sacred tree",
+          body: "Cover shoulders and knees, remove footwear at designated counters, keep voices low around meditating groups, and never pluck leaves directly from the Bodhi Tree."
         },
         {
-          title: 'Winter chill & summer heat management',
-          body: 'Between December and February, early morning and evening temperatures can fall below 8°C; carry warm shawls or fleece jackets for pre-dawn meditations. Conversely, summer (April–June) is harsh with temperatures exceeding 42°C; carry umbrellas and sun hats.',
-        },
+          title: "Pack for sharp winter dawns",
+          body: "Early morning meditation temperatures fall sharply in December and January; carry warm shawls or fleece layers even when midday sun feels mild."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "E-rickshaws and bicycles connect the Mahabodhi complex, Great Buddha Statue, and monastery lanes effortlessly; hire a local taxi for Sujata Stupa and Rajgir/Nalanda day trips.",
+        ferryRoutes: "Gaya Junction (GAYA) offers fast nationwide rail links; verify seasonal winter-fog advisories when booking GAY or PAT flights.",
+        acclimatisation: "Give the Mahabodhi complex both a quiet dawn and an evening visit, spacing international monasteries and Bakraur across a calm two-to-three-day stay."
+      }
     },
-    nearby: ['sujata-stupa', 'rajgir', 'nalanda'],
+    nearby: [
+      "rajgir",
+      "nalanda",
+      "varanasi"
+    ]
   },
   {
     id: 'chitrakote-falls',
@@ -1777,112 +2275,258 @@ destinations.push(
     nearby: ['panaji', 'divar-island'],
   },
   {
-    id: 'kurukshetra',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Kurukshetra',
-    name: 'Kurukshetra',
-    state: 'haryana',
-    region: 'North',
-    treasures: ['culture', 'stories'],
-    treasureTags: ['culture', 'stories'],
-    moods: ['Spiritual', 'Heritage'],
-    tagline: 'Sacred temple tanks, ancient banyans, and the mythic plains of the Gita.',
-    lastVerified: '2026-12-08',
+    id: "kurukshetra",
+    status: "published",
+    tier: "standard",
+    title: "Kurukshetra",
+    name: "Kurukshetra",
+    state: "haryana",
+    region: "North",
+    treasures: [
+      "culture",
+      "stories"
+    ],
+    treasureTags: [
+      "culture",
+      "stories"
+    ],
+    moods: [
+      "Sacred Tanks",
+      "Heritage",
+      "Plains"
+    ],
+    tagline: "Red-sandstone bathing ghats, ancient banyans, and Mughal domes across the plains of Thanesar.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '1 to 2 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Chandigarh (IXC) / New Delhi (DEL)',
-      nearestRailway: 'Kurukshetra Junction (KKDE)',
-      languages: ['Hindi', 'Haryanvi', 'Punjabi', 'English'],
-      budget: { budget: '1000', mid: '2500', comfort: '5500' },
+      idealDuration: "1 to 2 days",
+      bestSeason: "October to March",
+      nearestAirport: "Shaheed Bhagat Singh International Airport, Chandigarh (IXC)",
+      nearestRailway: "Kurukshetra Junction (KKDE)",
+      languages: [
+        "Hindi",
+        "Haryanvi",
+        "Punjabi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March offers crisp, sunny winter days ideal for circumambulating Brahma Sarovar and visiting open-air heritage sites. Late November to December brings the annual International Gita Mahotsav, illuminating the ghats with evening lamps, classical performances, and crafts fairs. April to June is intensely hot across the northern plains.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings mild sunny days suited to walking Brahma Sarovar and Thanesar’s open-air heritage grounds. Late November to December hosts the annual International Gita Mahotsav. April to June brings intense northern-plains heat.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Haryana Tourism - Kurukshetra', url: 'https://haryanatourism.gov.in/' },
-          { label: 'Kurukshetra District Administration', url: 'https://kurukshetra.gov.in/' },
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          },
+          {
+            label: "Haryana Government Portal",
+            url: "https://haryana.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Shaheed Bhagat Singh International Airport (Chandigarh)',
-          iata: 'IXC',
-          city: 'Chandigarh',
-          summary: 'Chandigarh International Airport (IXC, ~95 km north) is the nearest commercial airport, about 1.5 to 2 hours via NH 44 / NH 152. Indira Gandhi International Airport in New Delhi (DEL, ~170 km south) offers wider international and domestic connections.',
+          name: "Shaheed Bhagat Singh International Airport",
+          iata: "IXC",
+          city: "Chandigarh",
+          summary: "Nearest commercial airport (~95 km north), with wider domestic and international connections through New Delhi (DEL, ~170 km south)."
         },
         sources: [
-          { label: 'Kurukshetra District Administration - How to Reach', url: 'https://kurukshetra.gov.in/' },
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Kurukshetra Junction (KKDE)',
-          summary: 'Located right in the city (~3 km from Brahma Sarovar) on the Delhi–Ambala main broad-gauge line, served by Shatabdi, Vande Bharat, and express trains from New Delhi and Chandigarh.',
+          station: "Kurukshetra Junction (KKDE)",
+          summary: "Sits on the main Delhi–Ambala rail corridor (~3 km from Brahma Sarovar), served by regular express and intercity trains."
         },
         sources: [
-          { label: 'Kurukshetra District Administration - How to Reach', url: 'https://kurukshetra.gov.in/' },
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Sits directly beside National Highway 44 (Grand Trunk Road) between New Delhi (~160 km, 3 to 3.5 hours) and Chandigarh (~95 km, 1.5 to 2 hours). Frequent Haryana Roadways buses stop at Pipli Bus Stand on NH 44 and New Kurukshetra Bus Stand.',
+          summary: "Lies directly off NH 44 (Grand Trunk Road) between New Delhi and Chandigarh, with frequent state bus services stopping at Pipli and Kurukshetra city stands."
         },
         sources: [
-          { label: 'Kurukshetra District Administration - Accessibility', url: 'https://kurukshetra.gov.in/' },
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. Brahma Sarovar and Jyotisar are open to visitors daily free of charge. Nominal entry tickets apply at the Sri Krishna Museum, Panorama & Science Centre, and ASI-protected Sheikh Chilli’s Tomb.',
+          summary: "No travel permits are required. Brahma Sarovar, Sannihit Sarovar, and Jyotisar grounds welcome visitors daily; confirm current ASI ticketed entry rules for Sheikh Chilli’s Tomb and museum timings locally."
         },
         sources: [
-          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
-          { label: 'Haryana Tourism', url: 'https://haryanatourism.gov.in/' },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          },
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Revered in epic tradition as the setting of the Bhagavad Gita discourse at Jyotisar, Kurukshetra and neighbouring Thanesar also preserve the ASI-protected 17th-century Mughal tomb of Abd-ur-Rahim (Sheikh Chilli), adjacent madrasa courtyards, and historic brick mansions."
+        },
+        sources: [
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Sacred water tanks—Brahma Sarovar and Sannihit Sarovar—anchor regional pilgrimage observances on new-moon days, solar eclipses, and the annual International Gita Mahotsav gathering."
+        },
+        sources: [
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "The broad open basins of Brahma Sarovar and neighbouring wetlands sit within fertile Doab alluvial plains; keep plastics, offerings, and soap away from tank waters."
+        },
+        sources: [
+          {
+            label: "Kurukshetra District Administration",
+            url: "https://kurukshetra.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Local kitchens serve classic Haryanvi and northern-plains vegetarian fare—millet (bajra) and whole-wheat breads, slow-simmered lentils, kadhi pakora, seasonal greens, and thick dairy lassi."
+        },
+        sources: [
+          {
+            label: "Haryana Government Portal",
+            url: "https://haryana.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['haryana-kurukshetra-brahma-sarovar-kurukshetra-2-66384330'],
+    images: [
+      "haryana-kurukshetra-brahma-sarovar-kurukshetra-2-66384330"
+    ],
     gallery: [
-      'haryana-kurukshetra-banyan-tree-at-jyotisar-34604121',
-      'haryana-kurukshetra-sheikh-chilli-tomb-kurukshetra-haryana-india-40162544',
+      "haryana-kurukshetra-banyan-tree-at-jyotisar-34604121",
+      "haryana-kurukshetra-sheikh-chilli-tomb-kurukshetra-haryana-india-40162544",
+      "haryana-kurukshetra-nabha-house-inside-view-27978422",
+      "haryana-kurukshetra-sthaneshwar-mahadev-temple-thanesar-175344461"
     ],
     whyVisit: [
-      'Known across Indian tradition as Dharmakshetra, Kurukshetra is a quiet pilgrimage city anchored by the vast red-sandstone steps of Brahma Sarovar and the ancient banyan shade of Jyotisar, where the Bhagavad Gita was spoken. Beyond its epic resonance, the town also preserves unexpected Mughal-era heritage at Sheikh Chilli’s Tomb and serene lakeside walks at dusk when temple bells echo across the water.',
+      "Spread calmly across the flat alluvial plains of Haryana, Kurukshetra moves at a reflective pace built around stone water tanks and shaded shrines. Its emotional centre is Brahma Sarovar, a vast stepped basin framed by red sandstone colonnades where dusk lamps reflect across quiet water, paired with Jyotisar—the ancient banyan grove revered as the place where the Bhagavad Gita was spoken.",
+      "Look past the pilgrimage circuit and Thanesar reveals layered centuries in close proximity. The Persian-inspired marble dome of Sheikh Chilli’s Tomb rises beside a brick madrasa and archaeological mounds managed by the ASI, while Sthaneshwar Mahadev Temple and historic brick courtyards like Nabha House give the town an understated architectural depth."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Walk the ghats of Brahma Sarovar at dusk', body: 'Stroll the expansive stone colonnade around the sacred tank and stay for the evening Ganga-style aarti and reflecting lamps.' },
-        { title: 'Visit Jyotisar, birthplace of the Bhagavad Gita', body: 'Sit beneath the sacred banyan grove 8 km west of town and catch the evening light-and-sound narration.' },
-        { title: 'Explore Sheikh Chilli’s Tomb & Harsh Ka Tila', body: 'Admire the 17th-century Persian-marble dome and excavated Kushana-era mound managed by the ASI in Thanesar.' },
-        { title: 'Tour the Sri Krishna Museum & Panorama', body: 'View regional manuscripts, Chola bronzes, and historical exhibits tracing the Mahabharata tradition.' },
+        {
+          title: "Walk Brahma Sarovar’s sandstone perimeter at dusk",
+          body: "Circle the stepped bathing ghats in late afternoon light as temple lamps and quiet evening prayers gather along the central causeway."
+        },
+        {
+          title: "Pause beneath the banyan grove at Jyotisar",
+          body: "Visit the sacred tank and banyan tree west of town; verify evening sound-and-light timings locally on arrival."
+        },
+        {
+          title: "Explore Sheikh Chilli’s Tomb & Thanesar heritage",
+          body: "Pair the white-marble Mughal dome and madrasa courtyard with the adjacent archaeological museum and Sthaneshwar Mahadev Temple."
+        },
+        {
+          title: "See Nabha House and old Thanesar lanes",
+          body: "Step away from the main highway to read the regional arched brickwork and quiet lawns of Kurukshetra’s princely-era architecture."
+        },
+        {
+          title: "Observe festival craft at International Gita Mahotsav",
+          body: "If visiting in late November or December, allow extra time for regional crafts, book fairs, and classical performances along the tank."
+        }
       ],
       nearby: [
-        { id: 'pehowa', blurb: 'An ancient Saraswati tirtha town 27 km west, noted for heritage ghats and temples.' },
-        { id: 'chandigarh', blurb: 'Le Corbusier’s planned capital city 95 km north along NH 44.' },
+        {
+          id: "pehowa",
+          blurb: "Historic Saraswati pilgrimage town with older ghats west of Kurukshetra."
+        },
+        {
+          id: "rock-garden",
+          blurb: "Chandigarh’s planned sectors and Nek Chand’s reclaimed sculpture gardens along NH 44 north."
+        }
       ],
       stayAndEat: {
         stay: [
-          { title: 'Brahma Sarovar & Pipli stays', body: 'Haryana Tourism’s Parakeet Motel at Pipli and city hotels near Brahma Sarovar provide clean, convenient bases.' },
+          {
+            title: "Pipli highway stays & city hotels",
+            body: "Choose quiet city guesthouses near Brahma Sarovar for walking access to dusk prayers, or transit-friendly hotels beside NH 44 at Pipli."
+          }
         ],
         eat: [
-          { title: 'North Indian vegetarian thalis & lassi', body: 'Local dhabas around Thanesar and Pipli serve hearty Haryanvi bajra rotis, kadhi pakora, and thick sweet lassi.' },
-        ],
+          {
+            title: "Haryanvi thalis & dairy stops",
+            body: "Look for simple vegetarian dhabas serving seasonal millet rotis, spiced curd curries, pickles, and freshly churned sweet or salted lassi."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Respect tank sanctity at Brahma Sarovar', body: 'Remove footwear before stepping onto the inner shrine bridges and avoid leather items near sacred temple sanctums.' },
+        {
+          title: "Respect sacred water & temple rules",
+          body: "Remove footwear before inner shrine walkways, keep leather items outside designated sanctums, and keep plastic waste and offerings out of the tank basins."
+        },
+        {
+          title: "Plan around major pilgrimage days",
+          body: "Solar eclipses, new-moon gatherings, and the Gita Mahotsav bring large crowds and road diversions around Brahma Sarovar and Sannihit Sarovar; confirm local traffic advisories."
+        },
+        {
+          title: "Dress for bright plains sun & winter chill",
+          body: "Carry sun protection across exposed marble terraces and warm layers during foggy December–January mornings and evenings."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Auto-rickshaws and local taxis link Kurukshetra Junction, Brahma Sarovar, Jyotisar, and Thanesar easily. Confirm fares beforehand on short hops.",
+        ferryRoutes: "Frequent trains on the Delhi–Ambala route and NH 44 buses connect Kurukshetra cleanly to Chandigarh and New Delhi.",
+        acclimatisation: "Allow a half-day each for the sacred tanks and Thanesar’s Mughal and temple precinct; check museum and ASI monument opening hours on arrival."
+      }
     },
-    nearby: ['pehowa', 'chandigarh'],
+    nearby: [
+      "pehowa",
+      "rock-garden"
+    ]
   },
   {
     id: "spiti-valley",
@@ -4720,107 +5364,264 @@ destinations.push(
     nearby: ['somnath', 'gir-national-park'],
   },
   {
-    id: 'old-delhi',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Old Delhi',
-    name: 'Old Delhi',
-    state: 'delhi',
-    region: 'North',
-    treasures: ['culture', 'food', 'stories'],
-    treasureTags: ['culture', 'food', 'stories'],
-    moods: ['Heritage', 'Food', 'City'],
-    tagline: 'Sandstone battlements, spice-scented galis, and Mughal domes of Shahjahanabad.',
-    lastVerified: '2026-12-08',
+    id: "old-delhi",
+    status: "published",
+    tier: "standard",
+    title: "Old Delhi",
+    name: "Old Delhi",
+    state: "delhi",
+    region: "North",
+    treasures: [
+      "culture",
+      "food",
+      "stories"
+    ],
+    treasureTags: [
+      "culture",
+      "food",
+      "stories"
+    ],
+    moods: [
+      "Heritage",
+      "Markets",
+      "Cuisine"
+    ],
+    tagline: "Red sandstone ramparts, spice-laden lanes, and living kitchens of Shahjahanabad.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '1 to 2 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Indira Gandhi International Airport (DEL)',
-      nearestRailway: 'Old Delhi (DLI) / New Delhi (NDLS)',
-      languages: ['Hindi', 'Urdu', 'Punjabi', 'English'],
-      budget: { budget: '1400', mid: '3400', comfort: '8500' },
+      idealDuration: "1 to 2 days",
+      bestSeason: "October to March",
+      nearestAirport: "Indira Gandhi International Airport (DEL)",
+      nearestRailway: "Old Delhi Junction (DLI) / New Delhi (NDLS)",
+      languages: [
+        "Hindi",
+        "Urdu",
+        "Punjabi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March offers cool, walkable weather (10°C to 25°C) across unshaded Mughal courtyards and Chandni Chowk’s lanes, though late November to January often brings winter haze/smog. April to June exceeds 42°C.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March brings cool, walkable days across exposed Mughal courtyards and the lanes of Chandni Chowk, though late autumn and winter mornings can experience heavy haze and cold fog. April to June brings intense daytime heat.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
-          { label: 'UNESCO World Heritage Centre - Red Fort Complex', url: 'https://whc.unesco.org/en/list/231/' },
+          {
+            label: "Incredible India · Delhi",
+            url: "https://www.incredibleindia.gov.in/en/delhi/delhi"
+          },
+          {
+            label: "UNESCO · Red Fort Complex",
+            url: "https://whc.unesco.org/en/list/231/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Indira Gandhi International Airport',
-          iata: 'DEL',
-          city: 'New Delhi',
-          summary: 'Connected to Old Delhi in ~35 to 45 minutes via the Delhi Metro Airport Express (Orange Line) to New Delhi station, transferring to the Yellow Line (Chandni Chowk / Chawri Bazar) or Violet Line (Lal Qila / Jama Masjid).',
+          name: "Indira Gandhi International Airport",
+          iata: "DEL",
+          city: "New Delhi",
+          summary: "Linked via the Delhi Metro Airport Express Line to New Delhi, connecting onward via Yellow Line (Chandni Chowk, Chawri Bazar) and Violet Line (Lal Qila, Jama Masjid)."
         },
         sources: [
-          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+          {
+            label: "Delhi Metro Rail Corporation",
+            url: "https://www.delhimetrorail.com/"
+          },
+          {
+            label: "Incredible India · Delhi",
+            url: "https://www.incredibleindia.gov.in/en/delhi/delhi"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Old Delhi Junction (DLI) / New Delhi (NDLS)',
-          summary: 'Old Delhi Junction (DLI) sits right beside Chandni Chowk, while New Delhi (NDLS, ~3 km south) handles Rajdhani, Shatabdi, and Vande Bharat services nationwide.',
+          station: "Old Delhi Junction (DLI) / New Delhi (NDLS)",
+          summary: "Old Delhi Junction borders Chandni Chowk directly; New Delhi station lies ~3 km south and handles major national rail corridors."
         },
         sources: [
-          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+          {
+            label: "Incredible India · Delhi",
+            url: "https://www.incredibleindia.gov.in/en/delhi/delhi"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Delhi Metro (Yellow Line: Chandni Chowk, Chawri Bazar; Violet Line: Lal Qila, Jama Masjid) is the fastest way to bypass Old Delhi street traffic; inside the walled city, walk or take cycle-rickshaws.',
+          summary: "Inside the walled city, pedestrian density and handcarts make rail transit faster than cabs. Use Delhi Metro stations at Lal Qila, Jama Masjid, Chandni Chowk, or Chawri Bazar, then continue on foot or by licensed cycle-rickshaw."
         },
         sources: [
-          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+          {
+            label: "Delhi Metro Rail Corporation",
+            url: "https://www.delhimetrorail.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'No travel permits are required. The ASI-managed Red Fort (Lal Qila) is open Tuesday to Sunday (closed Mondays) with standard entry tickets; Jama Masjid is free to enter outside prayer times (modest attire required; camera fee applies).',
+          summary: "No travel permits are required. Check current Archaeological Survey of India (ASI) opening days and online ticketing for the Red Fort Complex before visiting; Jama Masjid welcomes visitors outside scheduled prayer hours with modest dress."
         },
         sources: [
-          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
-          { label: 'Delhi Tourism', url: 'https://delhitourism.gov.in/' },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          },
+          {
+            label: "UNESCO · Red Fort Complex",
+            url: "https://whc.unesco.org/en/list/231/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Founded in the 17th century by Emperor Shah Jahan, the walled capital of Shahjahanabad aligns the Red Fort Complex (UNESCO #231), Jama Masjid, and the central commercial spine of Chandni Chowk along one historic axial plan."
+        },
+        sources: [
+          {
+            label: "UNESCO · Red Fort Complex",
+            url: "https://whc.unesco.org/en/list/231/"
+          },
+          {
+            label: "Ministry of Culture · Red Fort",
+            url: "https://www.asi.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Old Delhi’s bazaars preserve distinct guild neighborhoods—wholesale spices at Khari Baoli, silver and borders at Kinari Bazaar, and devotional sites spanning mosques, gurudwaras, Jain temples, and churches along one continuous avenue."
+        },
+        sources: [
+          {
+            label: "Incredible India · Delhi",
+            url: "https://www.incredibleindia.gov.in/en/delhi/delhi"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Seasonal air quality drops noticeably in late autumn and winter; check daily official air-quality bulletins before scheduling long outdoor walks, and carry reusable water bottles to minimize street-side plastic waste."
+        },
+        sources: [
+          {
+            label: "Incredible India · Delhi",
+            url: "https://www.incredibleindia.gov.in/en/delhi/delhi"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Shahjahanabad’s living culinary heritage spans Mughlai slow-cooked stews and kebabs around Matia Mahal, vegetarian kachoris and jalebis along Chandni Chowk, and seasonal winter desserts prepared early in the morning."
+        },
+        sources: [
+          {
+            label: "Incredible India · Delhi",
+            url: "https://www.incredibleindia.gov.in/en/delhi/delhi"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['delhi-old-delhi-20191203-naubat-khana-red-fort-delhi-0456-6348-dxo-85834631'],
+    images: [
+      "delhi-old-delhi-20191203-naubat-khana-red-fort-delhi-0456-6348-dxo-85834631"
+    ],
     gallery: [
-      'delhi-old-delhi-20191203-jama-masjid-delhi-0707-6468-dxo-86924108',
-      'delhi-old-delhi-20191203-moti-masjid-red-fort-delhi-0502-6354-dxo-86332930',
+      "delhi-old-delhi-20191203-jama-masjid-delhi-0707-6468-dxo-86924108",
+      "delhi-old-delhi-20191203-moti-masjid-red-fort-delhi-0502-6354-dxo-86332930",
+      "delhi-old-delhi-20191203-diwan-i-khas-red-fort-delhi-0506-6365-dxo-86572950",
+      "delhi-old-delhi-shop-selling-spices-at-khari-baoli-old-delhi-16471940"
     ],
     whyVisit: [
-      'Laid out by Emperor Shah Jahan in 1639 as the walled capital of Shahjahanabad, Old Delhi compresses four centuries of Mughal architecture, merchant havelis, and living culinary craft into a dense web of lanes. Step from the red sandstone ramparts of the Red Fort into the marble courtyard of Jama Masjid, wander Khari Baoli’s aromatic spice sacks, and taste centuries-old kachoris, parathas, and kebabs.',
+      "Laid out by Emperor Shah Jahan in the seventeenth century as the walled capital of Shahjahanabad, Old Delhi reads like a cross-section of urban history still in daily use. From the ceremonial sandstone gates and pietra dura marble halls of the Red Fort, the eye follows a straight commercial spine past Jama Masjid’s elevated courtyard into neighborhoods still organized by craft, grain, and spice.",
+      "Away from the monument lawns, Old Delhi rewards slow walking and quiet curiosity. In Khari Baoli, open sacks of cardamom, chillies, and dried fruit spill into sunlit arcades while handcarts move past centuries-old shrines and courtyards. Treat mosques, temples, and gurudwaras as active places of worship, keep lanes clear for working traders, and start early before midday crowds and traffic tighten the grid."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Walk the Red Fort (Lal Qila) pavilions', body: 'Enter through Lahori Gate to see Diwan-i-Aam, Diwan-i-Khas, and the Moti Masjid.' },
-        { title: 'Visit Jama Masjid & climb its southern minaret', body: 'Take in sweeping views across Old Delhi’s rooftops and sandstone domes.' },
-        { title: 'Explore Chandni Chowk & Khari Baoli Spice Market', body: 'Ride a cycle-rickshaw past Sis Ganj Gurudwara, Kinari Bazaar, and Asia’s largest wholesale spice market.' },
+        {
+          title: "Walk the pavilions of the Red Fort (Lal Qila)",
+          body: "Enter through Lahori Gate to read the sequence from the vaulted market arcade to Diwan-i-Aam, the inlaid piers of Diwan-i-Khas, and the compact marble Moti Masjid."
+        },
+        {
+          title: "Read the courtyard scale of Jama Masjid",
+          body: "Cross the elevated sandstone terrace outside prayer times to take in the striped marble domes, open courtyard, and surrounding rooftops of the walled city."
+        },
+        {
+          title: "Step into Khari Baoli wholesale spice market",
+          body: "Arrive in the morning to watch sacks of whole spices, nuts, and dried tea move through one of South Asia’s oldest active spice lanes."
+        },
+        {
+          title: "Trace Chandni Chowk’s shared sacred avenue",
+          body: "Follow the pedestrian promenade linking Jain shrines, Sis Ganj Sahib, historic churches, and merchant havelis along Shah Jahan’s original axis."
+        },
+        {
+          title: "Sample breakfast and evening dishes in working lanes",
+          body: "Join a local walk or choose busy neighborhood kitchens serving nihari, stuffed parathas, kachoris, and crisp jalebi."
+        }
       ],
       nearby: [
-        { id: 'humayuns-tomb', blurb: '16th-century Mughal garden tomb in Nizamuddin East, 8 km south.' },
-        { id: 'qutb-minar', blurb: 'UNESCO medieval brick-and-sandstone tower complex in Mehrauli, 18 km south.' },
+        {
+          id: "humayuns-tomb",
+          blurb: "Sixteenth-century Mughal charbagh garden tomb in Nizamuddin East."
+        },
+        {
+          id: "qutb-minar",
+          blurb: "Early Delhi Sultanate sandstone tower complex in Mehrauli."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Connaught Place, Civil Lines & Haveli Dharampura', body: 'Stay inside a restored 19th-century Old Delhi haveli or two Metro stops south in Connaught Place.' }],
-        eat: [{ title: 'Paranthe Wali Gali, Karim’s & Old Famous Jalebi', body: 'Follow a guided morning or evening food walk for nihari, seekh kebabs, stuffed parathas, and jalebi.' }],
+        stay: [
+          {
+            title: "Restored havelis & nearby central stays",
+            body: "Choose between heritage courtyard guesthouses inside the walled city—confirming luggage access through narrow lanes—or quieter stays a short Metro ride south in Civil Lines or Connaught Place."
+          }
+        ],
+        eat: [
+          {
+            title: "Neighborhood kitchens of Shahjahanabad",
+            body: "Follow local meal rhythms: early morning breads and sweet jalebi along Chandni Chowk, midday thalis in narrow side streets, and charcoal kebabs around Jama Masjid after dusk."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Use the Metro and start by 8:30 AM', body: 'Red Fort closes on Mondays; mornings offer open views of the monuments before wholesale market carts fill the lanes.' },
+        {
+          title: "Check live monument days & prayer breaks",
+          body: "Confirm current ASI opening days and online tickets for Red Fort before traveling. Jama Masjid restricts tourist entry during daily prayer hours and Friday congregational prayers; dress modestly and leave footwear at attended counters."
+        },
+        {
+          title: "Watch winter air quality & lane etiquette",
+          body: "Late autumn and winter bring cold mornings and haze; check air-quality advisories before long walks. Step aside for loaded handcarts and ask consent before photographing merchants or worshippers."
+        },
+        {
+          title: "Keep transit light inside the walled city",
+          body: "Travel by Metro rather than car, wear closed comfortable shoes for uneven stone steps and market lanes, and carry small cash notes for refreshments and rickshaws."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Use Delhi Metro (Yellow Line: Chandni Chowk, Chawri Bazar; Violet Line: Lal Qila, Jama Masjid) to bypass surface congestion; inside the lanes, walk or hire cycle-rickshaws.",
+        ferryRoutes: "Regional rail and Airport Express links converge cleanly at New Delhi (NDLS) and Old Delhi Junction (DLI). Check live platform and Metro feeder notices on arrival.",
+        acclimatisation: "Pair unshaded morning monument visits with afternoon pauses indoors. Red Fort and Jama Masjid involve stone steps and broad courtyards; check accessibility notices individually."
+      }
     },
-    nearby: ['humayuns-tomb', 'qutb-minar'],
+    nearby: [
+      "humayuns-tomb",
+      "qutb-minar"
+    ]
   },
   {
     id: "srinagar",
