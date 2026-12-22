@@ -53,7 +53,7 @@
 | `west-bengal` | `durga-puja-kolkata` (deferred), `darjeeling-epic-train` (deferred) | `darjeeling` | `darjeeling-epic-train` (deferred) | PBS transcript shows strong Darjeeling relevance but its video was unavailable, and the Kolkata cut needs reconciliation. Separate railway, ceremonial and Sundarbans topics. |
 | `jharkhand` | `jharkhand-kal` (deferred) | `netarhat` | No suitable film established | Statewide history lead is deferred. The branded Jharkhand tourism series did not establish Netarhat-specific editorial substance. Seek locally produced plateau or forest coverage. |
 | `andaman-and-nicobar-islands` | No suitable film established | `havelock-island` | No suitable film established | ANET and regional conservation sources were screened for locality. No verified Swaraj Dweep film was established. Seek reef stewardship with appropriate community consent. |
-| `lakshadweep` | `choora-ncf` (deferred) | `agatti-island` | No suitable film established | NCF fishing series is a regional lead. Its exact island locations need confirmation before assigning Agatti. Minicoy shipwreck documentary is a separate producer lead. |
+| `lakshadweep` | `choora-ncf` (deferred) | `agatti-island` | `choora-ncf` (deferred) | The producer identifies the featured fishers as from Agatti. The exact-release owner viewing, subtitles and playback remain open. Minicoy shipwreck documentary is a separate producer lead. |
 
 ## Northeast India
 

@@ -1322,3 +1322,5 @@ The Phase 11C handover confirms final owner approval for the player design, open
 ## Phase 11C nationwide documentary research
 
 The [candidate inventory](docs/research/PHASE_11C_DOCUMENTARY_INVENTORY.md) and [coverage matrix](docs/research/PHASE_11C_DOCUMENTARY_COVERAGE.md) record research across all 36 regions and 36 destinations. The [research review](docs/reviews/PHASE_11C_DOCUMENTARY_RESEARCH_REVIEW.md) records deferred releases and verification priorities. The film registry remains empty and Phase 11D awaits owner approval.
+
+Phase 11C.1 classified all 32 deferred candidates and prepared a [five-film owner viewing queue](docs/reviews/PHASE_11C_1_OWNER_VERIFICATION.md). The first checks are Choora and The Sewn Boats of Kerala. Public provider metadata confirms the exact upload durations and embed flags. Owner viewing and release-specific acceptance remain pending. The approved player is unchanged.
