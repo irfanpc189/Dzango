@@ -1294,3 +1294,7 @@ Batch 2 is checkpointed at `eb79cf7`. Under autonomous nationwide completion aut
 ## Destination Batch 4 local publication
 
 Batch 3 is checkpointed at `949c342`. Batch 4 (`kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls`) is published locally with institutional HTTPS citations (`0` secondary sources), `+12` cleared Commons plates (`1` hero + `4` gallery each), and `/living-atlas` markers (`24` sites / `48` lens targets, `bad: []`). Totals: **`24` published**, **`12` drafts**, **`891` facts**, **`506` cleared photos**, **`70/70` static routes** in both builds, Pixel 7 medians **`1,108–2,132 ms`** (`max CLS 0.000485`). Proceeding to Batch 5 after checkpointing Batch 4.
+
+## Destination Batch 5 local publication
+
+Batch 4 is checkpointed at `0af4715`. Batch 5 (`konark`, `darjeeling`, `netarhat`, `havelock-island`, `agatti-island`) is published locally with institutional HTTPS citations (`0` secondary sources), `+10` cleared Commons plates (`1` hero + `4` gallery each), and `/living-atlas` markers (`29` sites / `58` lens targets, `bad: []`). Totals: **`29` published**, **`7` drafts**, **`911` facts**, **`516` cleared photos**, **`75/75` static routes** in both builds, Pixel 7 medians **`1,260–1,556 ms`** (`max CLS 0.000434`), `111/113` Playwright + `2/2` retest passed. Proceeding to final Batch 6 (`36/36`) after checkpointing Batch 5.

@@ -39,7 +39,7 @@ test('atlas geometry, photograph loading, and marker targets at all nine viewpor
     }));
     expect(layout.overflow, `${width} × ${height}`).toBe(0);
     expect(layout.gutters.every((gutter) => gutter >= 19)).toBe(true);
-    expect(layout.targets).toHaveLength(48);
+    expect(layout.targets).toHaveLength(58);
     for (const target of layout.targets) expect(target).toMatchObject({ height: 44, withinMap: true, hittable: true });
     expect(layout.targets.every((target) => target.width >= 44)).toBe(true);
 

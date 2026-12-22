@@ -367,7 +367,17 @@
   .living-atlas:has(#map-khajuraho-places:target) #record-khajuraho-places,
   .living-atlas:has(#map-khajuraho-nature:target) #record-khajuraho-nature,
   .living-atlas:has(#map-chitrakote-falls-places:target) #record-chitrakote-falls-places,
-  .living-atlas:has(#map-chitrakote-falls-nature:target) #record-chitrakote-falls-nature { display: block; }
+  .living-atlas:has(#map-chitrakote-falls-nature:target) #record-chitrakote-falls-nature,
+  .living-atlas:has(#map-konark-places:target) #record-konark-places,
+  .living-atlas:has(#map-konark-nature:target) #record-konark-nature,
+  .living-atlas:has(#map-darjeeling-places:target) #record-darjeeling-places,
+  .living-atlas:has(#map-darjeeling-nature:target) #record-darjeeling-nature,
+  .living-atlas:has(#map-netarhat-places:target) #record-netarhat-places,
+  .living-atlas:has(#map-netarhat-nature:target) #record-netarhat-nature,
+  .living-atlas:has(#map-havelock-island-places:target) #record-havelock-island-places,
+  .living-atlas:has(#map-havelock-island-nature:target) #record-havelock-island-nature,
+  .living-atlas:has(#map-agatti-island-places:target) #record-agatti-island-places,
+  .living-atlas:has(#map-agatti-island-nature:target) #record-agatti-island-nature { display: block; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-places { display: none; }
   .living-atlas:has(:target[data-atlas-lens='nature']) .atlas-field-nature { display: block; }
   .living-atlas:has(:target[data-atlas-site='ladakh']) .atlas-marker[data-atlas-select='ladakh'] i,
@@ -393,7 +403,12 @@
   .living-atlas:has(:target[data-atlas-site='old-goa']) .atlas-marker[data-atlas-select='old-goa'] i,
   .living-atlas:has(:target[data-atlas-site='diu']) .atlas-marker[data-atlas-select='diu'] i,
   .living-atlas:has(:target[data-atlas-site='khajuraho']) .atlas-marker[data-atlas-select='khajuraho'] i,
-  .living-atlas:has(:target[data-atlas-site='chitrakote-falls']) .atlas-marker[data-atlas-select='chitrakote-falls'] i {
+  .living-atlas:has(:target[data-atlas-site='chitrakote-falls']) .atlas-marker[data-atlas-select='chitrakote-falls'] i,
+  .living-atlas:has(:target[data-atlas-site='konark']) .atlas-marker[data-atlas-select='konark'] i,
+  .living-atlas:has(:target[data-atlas-site='darjeeling']) .atlas-marker[data-atlas-select='darjeeling'] i,
+  .living-atlas:has(:target[data-atlas-site='netarhat']) .atlas-marker[data-atlas-select='netarhat'] i,
+  .living-atlas:has(:target[data-atlas-site='havelock-island']) .atlas-marker[data-atlas-select='havelock-island'] i,
+  .living-atlas:has(:target[data-atlas-site='agatti-island']) .atlas-marker[data-atlas-select='agatti-island'] i {
     background: var(--saffron);
     box-shadow: 0 0 0 2px var(--ivory);
   }

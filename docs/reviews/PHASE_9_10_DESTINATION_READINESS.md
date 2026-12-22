@@ -20,8 +20,8 @@
 | **Batch 1** | `hampi`, `madurai`, `araku-valley`, `hyderabad`, `puducherry` (`5`) | South Mainland | Published (`5/5` · `366b96e`) |
 | **Batch 2** | `srinagar`, `spiti-valley`, `rishikesh`, `amritsar`, `rock-garden` (`5`) | Himalayan North & Foothills | Published (`5/5` · `eb79cf7`) |
 | **Batch 3** | `old-delhi`, `kurukshetra`, `varanasi`, `jaipur`, `bodh-gaya` (`5`) | Northern Plains & Capital | Published (`5/5` · `949c342`) |
-| **Batch 4** | `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls` (`6`) | Western & Central India | **Published (`6/6`) · autonomous run** |
-| **Batch 5** | `konark`, `darjeeling`, `netarhat`, `havelock-island`, `agatti-island` (`5`) | Eastern India & Island Territories | Audited (`draft`) |
+| **Batch 4** | `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, `chitrakote-falls` (`6`) | Western & Central India | Published (`6/6` · `0af4715`) |
+| **Batch 5** | `konark`, `darjeeling`, `netarhat`, `havelock-island`, `agatti-island` (`5`) | Eastern India & Island Territories | **Published (`5/5`) · autonomous run** |
 | **Batch 6** | `tawang`, `kaziranga`, `gangtok`, `loktak-lake`, `aizawl`, `kohima`, `agartala` (`7`) | Northeast Frontier | Audited (`draft`) |
 
 ---
@@ -217,3 +217,11 @@ Batch 3 was checkpointed on `main` at `949c342`. All six Batch 4 destinations �
 - **Catalogue totals:** **`24` published destinations**, **`12` unpublished drafts**, **`891` registered facts** (`0` errors), **`506` cleared photographs** (`0` errors), **`70/70` static production routes** in both builds, **`64` sitemap URLs** (`4 + 24 + 36`).
 - **Validation & performance (`.cache/batch4/publication/results.json`):** `24` HTTP `200` / `12` HTTP `404`, `6/6` Explore passages, `54/54` viewport checks (`1920..320`), `12/12` galleries, `12/12` `axe-core` scans (`0` violations), `112/113` full Playwright tests passed with the single alphabetical assertion update (`ajanta-ellora` sorts before `alleppey` in `phase8d2-explore.spec.ts`) verified separately.
 - **Production Pixel 7 throttled telemetry (`3` runs each, parallel Playwright load):** `kutch` median **`1,500 ms`** (`max CLS 0.000091`), `ajanta-ellora` **`2,132 ms`** (`0.000004`), `old-goa` **`1,152 ms`** (`0.000003`), `diu` **`1,108 ms`** (`0.000485`), `khajuraho` **`1,676 ms`** (`0.000221`), `chitrakote-falls` **`1,576 ms`** (`0.000006`).
+
+## Batch 5 local publication (`0af4715` → Batch 5 checkpoint)
+
+Batch 4 was checkpointed on `main` at `0af4715`. All five Batch 5 destinations — `konark`, `darjeeling`, `netarhat`, `havelock-island`, and `agatti-island` — are upgraded with institutional HTTPS citations (`9` facts each, `0` secondary sources), `1` hero + `4` gallery plates each (`+10` Commons photos archived in `_originals/` with SHA-256 records in `.cache/batch5/asset-manifest.json`), integrated into `/living-atlas` (`29` sites / `58` lens targets, `bad: []` at `1440` and `390`), and published locally.
+
+- **Catalogue totals:** **`29` published destinations**, **`7` unpublished drafts**, **`911` registered facts** (`0` errors), **`516` cleared photographs** (`0` errors), **`75/75` static production routes** in both distributions (`.next` and `.cache/phase7-local`), **`69` sitemap URLs** (`4 + 29 + 36`).
+- **Validation & performance (`.cache/batch5/publication/results.json`):** `29` HTTP `200` / `7` HTTP `404`, `5/5` Explore passages (`shared: "true"`, `backFocus: true`), `45/45` viewport geometry checks (`1920..320`, `0` overflow, `0` clipped H1s, `0` broken images), `10/10` galleries (`4` decoded plates, `focusRestored: true`), `10/10` targeted `axe-core` scans (`0` violations, `0` hidden reveals), `tsc`/`eslint`/`npm test` (`4/4`) green, and `111/113` full Playwright tests passed with the two stale assertions in `playwright/phase9-10-regional.spec.ts` (26-destination timeout bumped to `120_000`; Island Territories draft check updated from `404` to `200`) passing `2/2` separately (`37.7s`).
+- **Production Pixel 7 throttled telemetry (`390×844`, `4×` CPU, `150 ms`, `1.6 Mbps`, `3` runs each):** `konark` median **`1,448 ms`** (`max CLS 0.000085`), `darjeeling` **`1,336 ms`** (`0.00013`), `netarhat` **`1,260 ms`** (`0.000085`), `havelock-island` **`1,556 ms`** (`0.000434`), `agatti-island` **`1,276 ms`** (`0.000006`).

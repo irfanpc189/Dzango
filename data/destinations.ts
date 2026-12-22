@@ -3298,105 +3298,245 @@ destinations.push(
     ]
   },
   {
-    id: 'netarhat',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Netarhat',
-    name: 'Netarhat',
-    state: 'jharkhand',
-    region: 'East',
-    treasures: ['nature', 'places'],
-    treasureTags: ['nature', 'places'],
-    moods: ['Hills', 'Offbeat'],
-    tagline: 'Pine-scented plateau ridges and amber sunsets over the Chotanagpur hills.',
-    lastVerified: '2026-12-08',
+    id: "netarhat",
+    status: "published",
+    tier: "standard",
+    title: "Netarhat",
+    name: "Netarhat",
+    state: "jharkhand",
+    region: "East",
+    treasures: [
+      "nature",
+      "places"
+    ],
+    treasureTags: [
+      "nature",
+      "places"
+    ],
+    moods: [
+      "Pine Plateau",
+      "Waterfalls",
+      "Offbeat"
+    ],
+    tagline: "Misty pine avenues, red-laterite sunsets, and sal-shaded cascades across the Pat plateau.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '2 to 3 days',
-      bestSeason: 'October to March',
-      nearestAirport: 'Birsa Munda Airport, Ranchi (IXR)',
-      nearestRailway: 'Ranchi (RNC) / Lohardaga (LAD)',
-      languages: ['Hindi', 'Nagpuri', 'Kurukh', 'English'],
-      budget: { budget: '1100', mid: '2500', comfort: '5500' },
+      idealDuration: "2 to 3 days",
+      bestSeason: "October to March",
+      nearestAirport: "Birsa Munda Airport, Ranchi (IXR)",
+      nearestRailway: "Ranchi (RNC) / Lohardaga (LAD)",
+      languages: [
+        "Hindi",
+        "Nagpuri",
+        "Kurukh",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the prime season, offering crisp plateau air, clear sunrise and sunset horizons, and cool winter nights at ~1,100 m elevation. July to September turns the surrounding forests and Upper Ghaghri and Lodh waterfalls lush green, though ghat roads require caution.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March offers crisp plateau mornings, bright skies for sunrise/sunset horizons, and cool nights at ~1,100 m. Monsoon turns surrounding waterfalls lush while demanding care on wet ghat bends.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Jharkhand Tourism - Netarhat', url: 'https://tourism.jharkhand.gov.in/' },
-          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+          {
+            label: "Jharkhand Tourism",
+            url: "https://tourism.jharkhand.gov.in/"
+          },
+          {
+            label: "Latehar District Administration",
+            url: "https://latehar.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Birsa Munda Airport',
-          iata: 'IXR',
-          city: 'Ranchi',
-          summary: 'Located in Ranchi ~155 km southeast of Netarhat (~4 to 5 hours by road via Lohardaga or Gumla), with regular flights connecting to New Delhi, Mumbai, Bengaluru, and Kolkata.',
+          name: "Birsa Munda Airport",
+          iata: "IXR",
+          city: "Ranchi",
+          summary: "Roughly 155 km southeast (~4–5 hours via Lohardaga or Gumla) with regular national flights."
         },
         sources: [
-          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+          {
+            label: "Latehar District Administration",
+            url: "https://latehar.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Ranchi Junction (RNC) / Lohardaga (LAD)',
-          summary: 'Ranchi Junction (~153 km) is the main broad-gauge hub; Lohardaga (~85 km) and Tori (~70 km) are closer regional railheads with limited passenger services.',
+          station: "Ranchi Junction (RNC) / Lohardaga (LAD)",
+          summary: "Ranchi (~153 km) handles broad-gauge express trains; Lohardaga (~85 km) is a closer regional line stop."
         },
         sources: [
-          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+          {
+            label: "Latehar District Administration",
+            url: "https://latehar.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Reached via Ranchi–Lohardaga–Ghaghra–Netarhat (~155 km) climbing forested ghat bends onto the Pat plateau. JTDC coaches and private taxis ply from Ranchi daily.',
+          summary: "Climbs forested ghat bends from Ranchi via Lohardaga and Ghaghra onto the Chotanagpur Pat plateau; daytime driving is strongly preferred."
         },
         sources: [
-          { label: 'Jharkhand Tourism', url: 'https://tourism.jharkhand.gov.in/' },
+          {
+            label: "Jharkhand Tourism",
+            url: "https://tourism.jharkhand.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'No travel permits are required for Indian or international visitors to visit Netarhat, Magnolia Point, or Upper Ghaghri Falls.',
+          summary: "No travel permits are required for Netarhat, Magnolia Point, or Upper Ghaghri. Separate Forest Department entry tickets apply for Betla National Park."
         },
         sources: [
-          { label: 'Latehar District Administration', url: 'https://latehar.nic.in/' },
+          {
+            label: "Latehar District Administration",
+            url: "https://latehar.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Long associated with Munda, Oraon, and Asur communities across the Pat plateau, Netarhat also retains historic pine plantations and a noted residential school campus founded after independence."
+        },
+        sources: [
+          {
+            label: "Latehar District Administration",
+            url: "https://latehar.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Quiet forested hamlets around Latehar celebrate seasonal Sarhul and Karma harvest gatherings rooted in sacred sal groves and communal drum rhythms."
+        },
+        sources: [
+          {
+            label: "Jharkhand Tourism",
+            url: "https://tourism.jharkhand.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Sitting on a high laterite mesa overlooking the North Koel basin, the plateau connects sal woodland corridors toward Betla National Park and dramatic granite escarpment waterfalls including Lodh and Hundru."
+        },
+        sources: [
+          {
+            label: "Latehar District Administration",
+            url: "https://latehar.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Simple Jharkhandi meals pair wood-fired rotis and steamed rice with crispy dhuska, lentil stews, and seasonal monsoon forest mushrooms (rugra)."
+        },
+        sources: [
+          {
+            label: "Jharkhand Tourism",
+            url: "https://tourism.jharkhand.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['jharkhand-netarhat-netarhat-pine-forest-197728550'],
+    images: [
+      "jharkhand-netarhat-netarhat-pine-forest-197728550"
+    ],
     gallery: [
-      'jharkhand-netarhat-sunset-in-netarhatt-jharkhand-51928531',
-      'jharkhand-netarhat-beautyfull-scene-of-betla-park-jharkhand-51928529',
+      "jharkhand-netarhat-sunset-in-netarhatt-jharkhand-51928531",
+      "jharkhand-netarhat-beautyfull-scene-of-betla-park-jharkhand-51928529",
+      "jharkhand-netarhat-hundru-falls-jharkhand-india-5-153645060",
+      "jharkhand-netarhat-koel-river-at-betla-park-59740161"
     ],
     whyVisit: [
-      'Known across eastern India as the Queen of Chotanagpur, Netarhat crowns a forested laterite plateau at 1,100 metres where sal groves meet quiet, colonial-era pine avenues. Travellers come for unhurried dawn views over valley mist, glowing amber evenings at Magnolia Sunset Point, and short forest walks to Upper Ghaghri and Lodh Falls—far from crowded Himalayan hill stations.',
+      "Far removed from crowded Himalayan circuits, Netarhat rests calmly atop a forested laterite mesa in western Jharkhand. Morning fog drifts straight through planted pine avenues, and at dusk the horizon from Magnolia Point peels open in layered blue and amber silhouettes across the Chotanagpur hills.",
+      "Pair the plateau’s stillness with surrounding river country: quiet woodland trails toward Upper Ghaghri, the wide sandy bend of the North Koel River bordering Betla National Park, and granite-ledge waterfalls like Lodh and Hundru scattered across the Ranchi–Latehar plateau."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Watch sunset from Magnolia Point', body: 'Look out 10 km west of town across unbroken forested ridges bathed in evening light.' },
-        { title: 'Sunrise & pine forest walk', body: 'Greet early light near Hotel Prabhat Vihar before wandering quiet planted pine trails.' },
-        { title: 'Visit Upper Ghaghri & Lodh Falls', body: 'Combine the nearby 4 km woodland stream at Upper Ghaghri with a day excursion to Lodh Falls (~60 km).' },
+        {
+          title: "Walk the pine forest avenues at dawn",
+          body: "Start early before valley fog lifts from the tall straight trunks and red-earth paths along the plateau rim."
+        },
+        {
+          title: "Watch dusk from Magnolia Sunset Point",
+          body: "Head 10 km west in late afternoon for clear layered views over the valley escarpment."
+        },
+        {
+          title: "Follow the trail to Upper Ghaghri & Lodh Falls",
+          body: "Combine the shaded forest stream near town with longer day runs toward Lodh Falls or Hundru Falls."
+        },
+        {
+          title: "Visit Betla & the North Koel riverbed",
+          body: "Check current Forest Department safari timings and closed monsoon months before visiting Betla National Park."
+        },
+        {
+          title: "Travel respectfully past tribal hamlets",
+          body: "Move quietly, keep music off, and seek clear permission before photographing people in local villages."
+        }
       ],
       nearby: [
-        { id: 'betla-national-park', blurb: 'Palamau tiger reserve and forest trails ~95 km north in Latehar district.' },
+        {
+          id: "betla-national-park",
+          blurb: "Palamau forested sanctuary and North Koel riverbank ~95 km north."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'JTDC Prabhat Vihar & plateau cottages', body: 'Stay along the eastern rim for direct sunrise access and quiet forest air.' }],
-        eat: [{ title: 'Jharkhandi homestyle thalis & rugra', body: 'Try local seasonal forest mushrooms (rugra), dhuska, and wood-fired rotis at plateau lodges.' }],
+        stay: [
+          {
+            title: "JTDC Prabhat Vihar & plateau lodges",
+            body: "Book ahead for winter weekends—rim cottages offer direct sunrise light and peaceful forest evenings."
+          }
+        ],
+        eat: [
+          {
+            title: "Homestyle Jharkhandi thalis & dhuska",
+            body: "Order freshly cooked lodge meals featuring local greens, lentils, dhuska, and seasonal rugra."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Pack warm layers even in autumn', body: 'Plateau nights drop sharply after sunset compared to Ranchi and the plains below.' },
+        {
+          title: "Drive in daylight & carry cash",
+          body: "Mobile coverage and ATM availability thin out above the ghats; travel from Ranchi before dark and check local weather notices."
+        },
+        {
+          title: "Pack layers for cool plateau nights",
+          body: "Temperatures drop markedly after dusk compared to Ranchi—bring sweaters or light jackets from October through February."
+        },
+        {
+          title: "Leave forests spotless",
+          body: "Pack out all bottles and food wrappers from pine avenues, viewpoints, and waterfall rocks."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Hiring a dedicated car from Ranchi makes exploring Magnolia Point, Upper Ghaghri, and Betla effortless.",
+        ferryRoutes: "Ranchi airport (IXR) and rail junction (RNC) offer the most reliable nationwide connections.",
+        acclimatisation: "Allow two calm nights on the plateau to soak up both mist-filled dawns and sunset horizons."
+      }
     },
-    nearby: ['betla-national-park'],
+    nearby: [
+      "betla-national-park"
+    ]
   },
   {
     id: "khajuraho",
@@ -4220,112 +4360,254 @@ destinations.push(
     nearby: ['khonoma', 'dzukou-valley'],
   },
   {
-    id: 'konark',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Konark',
-    name: 'Konark',
-    state: 'odisha',
-    region: 'East',
-    treasures: ['culture', 'stories', 'places'],
-    treasureTags: ['culture', 'stories', 'places'],
-    moods: ['Heritage', 'Architecture'],
-    tagline: 'A colossal stone chariot of the sun poised beside the Bay of Bengal.',
-    lastVerified: '2026-12-08',
+    id: "konark",
+    status: "published",
+    tier: "standard",
+    title: "Konark",
+    name: "Konark",
+    state: "odisha",
+    region: "East",
+    treasures: [
+      "culture",
+      "stories",
+      "places"
+    ],
+    treasureTags: [
+      "culture",
+      "stories",
+      "places"
+    ],
+    moods: [
+      "Kalinga Stone",
+      "Sun Chariot",
+      "Craft"
+    ],
+    tagline: "A colossal stone solar chariot poised beside Bay of Bengal breezes and Pattachitra villages.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '1 to 2 days',
-      bestSeason: 'October to February',
-      nearestAirport: 'Bhubaneswar (BBI)',
-      nearestRailway: 'Puri (PURI) / Bhubaneswar (BBS)',
-      languages: ['Odia', 'Hindi', 'English'],
-      budget: { budget: '1200', mid: '2800', comfort: '6500' },
+      idealDuration: "1 to 2 days",
+      bestSeason: "October to February",
+      nearestAirport: "Bhubaneswar (BBI)",
+      nearestRailway: "Puri (PURI) / Bhubaneswar (BBS)",
+      languages: [
+        "Odia",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to February is the prime season, bringing dry coastal breezes and mild days (15°C to 28°C) ideal for exploring the open khondalite stone complex. Early December hosts the open-air Konark Dance Festival against the illuminated temple backdrop. April to June is very hot and humid, while monsoon cyclones can affect coastal Odisha between July and October.',
-          months: [10, 11, 12, 1, 2],
+          summary: "October to February brings dry coastal breezes and mild light suited to the exposed khondalite stone precinct; December hosts the Konark Dance Festival. Summers are hot and humid; July–October carries cyclone and monsoon risks.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2
+          ]
         },
         sources: [
-          { label: 'Odisha Tourism - Konark Sun Temple', url: 'https://odishatourism.gov.in/' },
-          { label: 'UNESCO World Heritage Centre - Sun Temple, Konârak', url: 'https://whc.unesco.org/en/list/246/' },
+          {
+            label: "Odisha Tourism · Konark",
+            url: "https://odishatourism.gov.in/"
+          },
+          {
+            label: "UNESCO · Sun Temple, Konârak (246)",
+            url: "https://whc.unesco.org/en/list/246/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Biju Patnaik International Airport',
-          iata: 'BBI',
-          city: 'Bhubaneswar',
-          summary: 'Located in Bhubaneswar approximately 65 km northwest of Konark (about 1.5 hours by taxi via Pipili and Gop), with direct domestic flights across major Indian cities.',
+          name: "Biju Patnaik International Airport",
+          iata: "BBI",
+          city: "Bhubaneswar",
+          summary: "Roughly 65 km northwest via Pipili and Gop with regular domestic routes across India."
         },
         sources: [
-          { label: 'Odisha Tourism - Konark', url: 'https://odishatourism.gov.in/' },
+          {
+            label: "Odisha Tourism",
+            url: "https://odishatourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Puri Railway Station (PURI)',
-          summary: 'Puri (35 km southwest) is the closest major railhead, connected by scenic coastal Marine Drive buses and taxis in 45 to 60 minutes. Bhubaneswar Junction (BBS, ~65 km) handles wider express and Vande Bharat connections.',
+          station: "Puri Railway Station (PURI)",
+          summary: "Closest major railhead (~35 km southwest along Marine Drive); Bhubaneswar (BBS, ~65 km) serves wider express corridors."
         },
         sources: [
-          { label: 'Odisha Tourism - Konark', url: 'https://odishatourism.gov.in/' },
+          {
+            label: "Odisha Tourism",
+            url: "https://odishatourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Connected smoothly to Puri via the 35 km Puri–Konark Marine Drive and to Bhubaneswar via NH 316 and State Highway 13 (~65 km). Regular OSRTC buses and tourist cabs complete Odisha’s Golden Triangle circuit daily.',
+          summary: "Linked to Puri along the scenic Puri–Konark Marine Drive (~35 km) and to Bhubaneswar via NH 316 and SH 13."
         },
         sources: [
-          { label: 'Odisha Tourism - Konark', url: 'https://odishatourism.gov.in/' },
+          {
+            label: "Odisha Tourism",
+            url: "https://odishatourism.gov.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'No special permits are needed. The ASI-managed Sun Temple opens daily from 6:00 AM to 8:00 PM; entry is ₹40 for Indian/SAARC/BIMSTEC visitors (₹35 online) and ₹600 for foreign nationals (₹550 online), free under age 15. The nearby ASI Museum closes on Fridays.',
+          summary: "No travel permits are required. Check current ASI online ticketing and sunrise-to-sunset hours for the Sun Temple; verify museum closure days (historically Fridays) locally."
         },
         sources: [
-          { label: 'Archaeological Survey of India (ASI)', url: 'https://asi.nic.in/' },
-          { label: 'UNESCO World Heritage Centre - Sun Temple, Konârak', url: 'https://whc.unesco.org/en/list/246/' },
+          {
+            label: "Archaeological Survey of India (ASI)",
+            url: "https://www.asi.nic.in/"
+          },
+          {
+            label: "UNESCO · Sun Temple, Konârak (246)",
+            url: "https://whc.unesco.org/en/list/246/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Built in the 13th century under King Narasimhadeva I, Konark Sun Temple (UNESCO #246) renders Surya’s cosmic chariot in khondalite stone on twenty-four carved wheels pulled by seven stone horses."
+        },
+        sources: [
+          {
+            label: "UNESCO · Sun Temple, Konârak (246)",
+            url: "https://whc.unesco.org/en/list/246/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Nearby heritage craft villages preserve Odia Pattachitra cloth scroll painting (Raghurajpur) and appliqué textile work (Pipili), while classical Odissi dance anchors December’s festival season."
+        },
+        sources: [
+          {
+            label: "Odisha Tourism",
+            url: "https://odishatourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Casuarina shelterbelts and coastal dune systems line Chandrabhaga Beach and the Balukhand–Konark Wildlife Sanctuary; observe cyclone warnings and keep coastal dunes plastic-free."
+        },
+        sources: [
+          {
+            label: "Odisha Tourism",
+            url: "https://odishatourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Coastal Odia kitchens prepare vegetable dalma, mustard-spiced fish curries, pakhala fermented rice in warm months, and caramelized baked chhena poda."
+        },
+        sources: [
+          {
+            label: "Odisha Tourism",
+            url: "https://odishatourism.gov.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['odisha-konark-konark-sun-temple-puri-district-odisha-india-178873944'],
+    images: [
+      "odisha-konark-konark-sun-temple-puri-district-odisha-india-178873944"
+    ],
     gallery: [
-      'odisha-konark-wheel-engraved-in-the-13th-century-built-konark-sun-temple-in-orissa-ind-178874997',
-      'odisha-konark-13th-century-stone-curvings-at-konark-sun-temple-puri-district-odisha-in-187732649',
+      "odisha-konark-wheel-engraved-in-the-13th-century-built-konark-sun-temple-in-orissa-ind-178874997",
+      "odisha-konark-13th-century-stone-curvings-at-konark-sun-temple-puri-district-odisha-in-187732649",
+      "odisha-konark-raghurajpur-pattachitra-odisha-46794539",
+      "odisha-konark-remnants-of-chariot-horses-at-konark-sun-temple-28028170"
     ],
     whyVisit: [
-      'Raised in the 13th century by King Narasimhadeva I, the Sun Temple of Konark was conceived as a cosmic stone chariot for Surya, rolling on twenty-four intricately carved wheels pulled by seven galloping horses. Even without its collapsed main sanctum tower, the soaring Jagamohana porch, Natamandira dance pavilion, and crisp sandstone reliefs of musicians, celestial dancers, and solar sundials rank among the supreme achievements of Kalinga architecture.',
+      "Raised in the thirteenth century by King Narasimhadeva I of the Eastern Ganga dynasty, Konark imagines the Sun Temple as a monumental sandstone chariot poised to roll east toward the Bay of Bengal. Even with its main sanctum fallen, the soaring Jagamohana hall, twenty-four intricately carved sundial wheels, and stone war horses standing guard hold extraordinary architectural gravity.",
+      "Give the coast around Konark room to breathe beyond the monument lawn: Chandrabhaga Beach greets dawn three kilometres east, and inland toward Puri the heritage lanes of Raghurajpur shelter chitrakars painting fine natural-pigment Pattachitra scrolls."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Arrive at sunrise over the eastern Natamandira', body: 'Watch first light strike the eastern axis of the chariot temple as the carved wheels cast sharp diagonal shadows.' },
-        { title: 'Decode the twenty-four chariot wheels', body: 'Examine the spoke-and-axle sundials, seasonal medallions, and delicate stone lacework along the plinth.' },
-        { title: 'Walk Chandrabhaga Beach at dawn', body: 'Just 3 km from the temple, the quiet sandy shore marks the traditional coastal sunrise and Magha Saptami pilgrimage site.' },
-        { title: 'Visit the ASI Archaeological Museum & Raghurajpur', body: 'See recovered chlorite sculptures at the museum before stopping at Raghurajpur’s pattachitra craft village toward Puri.' },
+        {
+          title: "Arrive at dawn along the eastern axis",
+          body: "First light hits the Natamandira steps and chariot wheels cleanly before midday glare flattens the khondalite reliefs."
+        },
+        {
+          title: "Read the twenty-four carved wheels & horses",
+          body: "Look closely at axle medallions, musicians, seasonal motifs, and the sandstone war-horse plinths guarding the stairs."
+        },
+        {
+          title: "Walk Chandrabhaga Beach at sunrise",
+          body: "Take a quiet morning stroll along the casuarina-lined shoreline 3 km from the temple precinct."
+        },
+        {
+          title: "Visit Raghurajpur Pattachitra village",
+          body: "Meet family painters working on treated cotton cloth and palm leaves along the lane toward Puri; ask before photographing artworks."
+        },
+        {
+          title: "Explore the ASI Archaeological Museum",
+          body: "View finely carved chlorite fragments and sculptures recovered from the site (verify current weekly closure day)."
+        }
       ],
       nearby: [
-        { id: 'puri', blurb: 'Sacred coastal town 35 km southwest along Marine Drive, home to the Jagannath Temple.' },
-        { id: 'bhubaneswar', blurb: 'Odisha’s temple city 65 km northwest, anchored by Lingaraja and Mukteswar temples.' },
+        {
+          id: "puri",
+          blurb: "Coastal temple town ~35 km southwest along Marine Drive."
+        },
+        {
+          id: "bhubaneswar",
+          blurb: "State capital and Kalinga temple heritage ~65 km northwest."
+        }
       ],
       stayAndEat: {
         stay: [
-          { title: 'Konark & Marine Drive eco-camps / OTDC', body: 'Stay near Chandrabhaga or along Marine Drive for sunrise temple access, or base in Puri or Bhubaneswar.' },
+          {
+            title: "Konark & Marine Drive coastal stays",
+            body: "Staying near Chandrabhaga or Konark grants quiet dawn access; Puri and Bhubaneswar expand hotel choice."
+          }
         ],
         eat: [
-          { title: 'Odia coastal thalis & chhena poda', body: 'Sample dalma, mustard-spiced Macha Besara, and caramelised baked cottage cheese chhena poda.' },
-        ],
+          {
+            title: "Odia dalma, mustard fish & chhena poda",
+            body: "Order home-style coastal Odia thalis alongside fresh baked chhena poda from local confectioners."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Pair early morning visit with evening illumination', body: 'Midday sun reflects harshly off the stone plaza; dawn offers the best photography and cool air.' },
+        {
+          title: "Never climb carved plinths",
+          body: "Salt-weathered khondalite is fragile; keep hands off intricate wheel spokes and relief carvings."
+        },
+        {
+          title: "Check coastal cyclone & surf notices",
+          body: "Bay of Bengal weather shifts swiftly between late monsoon and autumn; heed posted swimming restrictions at Chandrabhaga."
+        },
+        {
+          title: "Pair early temple light with inland craft",
+          body: "Visit the open stone plaza at dawn and spend hotter midday hours indoors at the museum or Raghurajpur verandas."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "OSRTC buses, shared autos, and taxis link Konark cleanly to Puri and Bhubaneswar; Raghurajpur is a short detour off the Puri road.",
+        ferryRoutes: "Bhubaneswar airport (BBI) and Puri railhead (PURI) anchor Odisha’s Golden Triangle circuit smoothly.",
+        acclimatisation: "Allow one calm overnight to catch both sunrise light on the chariot and an unhurried visit to Raghurajpur."
+      }
     },
-    nearby: ['puri', 'bhubaneswar'],
+    nearby: [
+      "puri",
+      "bhubaneswar"
+    ]
   },
   {
     id: 'gangtok',
@@ -5272,337 +5554,503 @@ destinations.push(
     ]
   },
   {
-    id: 'darjeeling',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Darjeeling',
-    name: 'Darjeeling',
-    state: 'west-bengal',
-    region: 'East',
-    treasures: ['places', 'nature', 'food'],
-    treasureTags: ['places', 'nature', 'food'],
-    moods: ['Mountains', 'Heritage', 'Culinary'],
-    tagline: 'The Queen of the Hills, steeped in emerald tea and Himalayan vistas.',
-    lastVerified: '2026-11-27',
+    id: "darjeeling",
+    status: "published",
+    tier: "standard",
+    title: "Darjeeling",
+    name: "Darjeeling",
+    state: "west-bengal",
+    region: "East",
+    treasures: [
+      "places",
+      "nature",
+      "food"
+    ],
+    treasureTags: [
+      "places",
+      "nature",
+      "food"
+    ],
+    moods: [
+      "Kangchenjunga",
+      "Tea Ridges",
+      "Heritage Rail"
+    ],
+    tagline: "Narrow-gauge steam whistles, muscatel tea slopes, and dawn alpenglow on Kangchenjunga.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '3 to 4 days',
-      bestSeason: 'March to May & October to December',
-      nearestAirport: 'Bagdogra Airport (IXB)',
-      nearestRailway: 'New Jalpaiguri (NJP) / Darjeeling (DHR)',
-      languages: ['Nepali', 'Bengali', 'Hindi', 'English'],
-      budget: { budget: '1500', mid: '3500', comfort: '7500' },
+      idealDuration: "3 to 4 days",
+      bestSeason: "March to May & October to December",
+      nearestAirport: "Bagdogra Airport (IXB)",
+      nearestRailway: "New Jalpaiguri (NJP) / DHR",
+      languages: [
+        "Nepali",
+        "Bengali",
+        "Hindi",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'March to May and October to December are the prime travel seasons. Spring (March to May) brings mild daytime temperatures (11°C to 19°C), blooming rhododendrons, and fresh tea garden flushes. Autumn into early winter (October to December) offers crisp mountain air, deep blue skies, and the clearest panoramic views of Mount Kangchenjunga. January and February are cold (2°C to 10°C) with occasional frost, while June to September brings heavy monsoon rains, thick mountain mist, and potential road delays.',
-          months: [3, 4, 5, 10, 11, 12],
+          summary: "October to December brings crisp blue skies and the clearest views of Kangchenjunga; March to May brings flowering hills and first-flush tea plucking. Monsoon brings dense mist and landslide risk.",
+          months: [
+            3,
+            4,
+            5,
+            10,
+            11,
+            12
+          ]
         },
         sources: [
-          { label: 'Incredible India - Darjeeling', url: 'https://www.incredibleindia.gov.in/en/west-bengal/darjeeling' },
-          { label: 'District Administration Darjeeling - Tourism', url: 'https://darjeeling.gov.in/tourist-places/' },
+          {
+            label: "Darjeeling District · Tourism",
+            url: "https://darjeeling.gov.in/tourist-places/"
+          },
+          {
+            label: "Incredible India · Darjeeling",
+            url: "https://www.incredibleindia.gov.in/en/west-bengal/darjeeling"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Bagdogra Airport',
-          iata: 'IXB',
-          city: 'Siliguri',
-          summary: 'Located in the plains near Siliguri, approximately 90 km south of Darjeeling via National Highway 110 (roughly 3 to 3.5 hours drive by hill taxi or shared vehicle). Operates regular domestic flights to Kolkata, New Delhi, Bengaluru, Mumbai, and Guwahati, with international connections to Paro and Bangkok. Pre-paid taxi counters and shared jeeps operate outside the arrival terminal.',
+          name: "Bagdogra Airport",
+          iata: "IXB",
+          city: "Siliguri",
+          summary: "Situated in the Terai plains (~90 km south via NH 110 / Rohini / Pankhabari hill roads) with frequent domestic flights."
         },
         sources: [
-          { label: 'District Administration Darjeeling - How to Reach', url: 'https://darjeeling.gov.in/how-to-reach/' },
-          { label: 'Incredible India - Darjeeling', url: 'https://www.incredibleindia.gov.in/en/west-bengal/darjeeling' },
+          {
+            label: "Darjeeling District · How to Reach",
+            url: "https://darjeeling.gov.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'New Jalpaiguri Junction (NJP) / Darjeeling Himalayan Railway (DHR)',
-          summary: 'New Jalpaiguri Junction (NJP, ~88 km away) in Siliguri is the primary broad-gauge railhead connecting express, Rajdhani, and Vande Bharat trains across India. From NJP, travelers reach Darjeeling in 3 to 3.5 hours by road. In addition, the historic narrow-gauge Darjeeling Himalayan Railway (Toy Train) connects NJP to Darjeeling along an 88 km mountain track, and operates popular steam joyrides between Darjeeling and Ghum.',
+          station: "New Jalpaiguri (NJP) / Darjeeling Himalayan Railway",
+          summary: "NJP (~88 km south) handles nationwide trains; the narrow-gauge DHR connects NJP upward and runs Darjeeling–Ghum joyrides."
         },
         sources: [
-          { label: 'District Administration Darjeeling - How to Reach', url: 'https://darjeeling.gov.in/how-to-reach/' },
-          { label: 'UNESCO World Heritage Centre - Mountain Railways of India', url: 'https://whc.unesco.org/en/list/944/' },
+          {
+            label: "Darjeeling District · How to Reach",
+            url: "https://darjeeling.gov.in/how-to-reach/"
+          },
+          {
+            label: "UNESCO · Mountain Railways of India (944)",
+            url: "https://whc.unesco.org/en/list/944/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'Connected from Siliguri (~77 to 88 km) via multiple scenic hill highways including NH 110 (via Kurseong), the Rohini road, and the Pankhabari route. Regular state transport buses (NBSTC) and private shared jeeps depart continuously from Tenzing Norgay Bus Terminus in Siliguri, alongside private tourist cabs.',
+          summary: "Multiple hill routes climb from Siliguri (NH 110 via Kurseong, Rohini, Pankhabari). Check landslide and traffic advisories during monsoon."
         },
         sources: [
-          { label: 'District Administration Darjeeling - How to Reach', url: 'https://darjeeling.gov.in/how-to-reach/' },
-          { label: 'District Administration Darjeeling - Tourist Places', url: 'https://darjeeling.gov.in/tourist-places/' },
+          {
+            label: "Darjeeling District · How to Reach",
+            url: "https://darjeeling.gov.in/how-to-reach/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Neither Indian citizens nor foreign nationals require any permit to visit Darjeeling town, Kurseong, or Mirik (foreign visitors require only a valid Indian visa and passport). However, trekking into protected high-altitude border wilderness such as Singalila National Park (Sandakphu–Phalut trek) requires entry permits from the Forest Department obtained at Manebhanjan, where foreign trekkers must also register with local police authorities.',
+          summary: "No permits are required for Darjeeling town or Kurseong. Treks inside Singalila National Park (Sandakphu–Phalut) require Forest Department entry permits and registered guides at Manebhanjan."
         },
         sources: [
-          { label: 'District Administration Darjeeling - Tourist Places', url: 'https://darjeeling.gov.in/tourist-places/' },
-          { label: 'Incredible India - Darjeeling', url: 'https://www.incredibleindia.gov.in/en/west-bengal/darjeeling' },
+          {
+            label: "Darjeeling District · Tourist Places",
+            url: "https://darjeeling.gov.in/tourist-places/"
+          }
         ],
-        lastVerified: '2026-11-27',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "The Darjeeling Himalayan Railway (UNESCO #944), opened in the 1880s, loops steeply through hill bazaars and Batasia Loop using historic steam and diesel locomotives."
+        },
+        sources: [
+          {
+            label: "UNESCO · Mountain Railways of India (944)",
+            url: "https://whc.unesco.org/en/list/944/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Nepali, Bhutia, Lepcha, Tibetan, and Bengali traditions shape Chowrasta Mall, hillside gompas, bakeries, and renowned GI-protected Darjeeling tea estates."
+        },
+        sources: [
+          {
+            label: "Incredible India · Darjeeling",
+            url: "https://www.incredibleindia.gov.in/en/west-bengal/darjeeling"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Sitting above 2,000 m on Eastern Himalayan ridges supporting red panda conservation at Padmaja Naidu Park and adjacent Singalila cloud forests. Strict bans apply to single-use plastics."
+        },
+        sources: [
+          {
+            label: "Darjeeling District · Tourist Places",
+            url: "https://darjeeling.gov.in/tourist-places/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Known worldwide for aromatic first- and second-flush muscatel teas alongside hand-crimped momos, hot thukpa broth, sel roti with alu dum, and churpee cheese."
+        },
+        sources: [
+          {
+            label: "Incredible India · Darjeeling",
+            url: "https://www.incredibleindia.gov.in/en/west-bengal/darjeeling"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['west-bengal-darjeeling-morning-sunlight-on-kangchenjunga-summit-view-from-darjeeling-west-benga-49409435'],
+    images: [
+      "west-bengal-darjeeling-morning-sunlight-on-kangchenjunga-summit-view-from-darjeeling-west-benga-49409435"
+    ],
     gallery: [
-      'west-bengal-darjeeling-batasia-loop-in-the-mist-134477650',
-      'west-bengal-darjeeling-darjeeling-india-tea-plantations-in-mountains-106327124',
+      "west-bengal-darjeeling-batasia-loop-in-the-mist-134477650",
+      "west-bengal-darjeeling-darjeeling-india-tea-plantations-in-mountains-106327124",
+      "west-bengal-darjeeling-toy-train-by-paramanu-sarkar-01-166949830",
+      "west-bengal-darjeeling-the-sultan-of-tea-49334545"
     ],
     whyVisit: [
-      'Darjeeling clings to a high mountain ridge in the Eastern Himalayas at over 2,000 metres, where emerald tea gardens tumble down mist-laden valleys beneath the towering white ramparts of Mount Kangchenjunga. The town preserves a singular hill-station rhythm: the whistle of century-old steam locomotives climbing through street markets on the Darjeeling Himalayan Railway, early morning crowds watching the sunrise turn the world\'s third-highest peak to rose gold from Tiger Hill, and the warm aroma of fresh-baked pastries and first-flush tea at heritage cafes on Chowrasta Mall. Here, Victorian colonial stone churches stand beside Tibetan Buddhist gompas fluttering with prayer flags, while Nepali, Bhutia, and Lepcha traditions shape vibrant street bazaars. Come for the majesty of the high mountain views, linger for the timeless heritage of its tea estates, and leave with the cool mountain quiet of the Himalayan foothills.',
+      "Clinging to a steep Eastern Himalayan ridge above two thousand metres, Darjeeling rewards dawn risers with rose-gold light sweeping across Kangchenjunga’s massive flank. Downhill, manicured tea gardens drop into layered valleys of cloud while the narrow-gauge Darjeeling Himalayan Railway threads cheerfully through hillside villages and Batasia Loop.",
+      "Beyond viewpoints, Darjeeling is a layered living hill town where Nepali, Lepcha, Bhutia, Tibetan, and colonial histories share Chowrasta’s pedestrian promenade. Walk an established tea estate during plucking season, pause inside quiet hilltop monasteries, and linger over unadorned first-flush tea."
     ],
     editorial: {
       thingsToDo: [
         {
-          title: 'Watch dawn light strike Kangchenjunga from Tiger Hill',
-          body: 'Drive before sunrise to 2,590 metres at Tiger Hill to witness the morning sun illuminate the towering snowy summits of Kangchenjunga and the Himalayan range in brilliant shades of pink and gold.',
+          title: "Catch Kangchenjunga dawn from Tiger Hill",
+          body: "Check overnight sky clarity and dress warmly before heading to the high ridge overlook for first mountain light."
         },
         {
-          title: 'Ride the historic DHR Toy Train across Batasia Loop',
-          body: 'Board a vintage British-built steam engine for a UNESCO World Heritage joyride from Darjeeling to Ghum, looping around the panoramic memorial gardens of Batasia Loop with mountain views.',
+          title: "Ride the DHR Toy Train around Batasia Loop",
+          body: "Book UNESCO-listed Darjeeling–Ghum joyrides early via IRCTC during peak spring and autumn seasons."
         },
         {
-          title: 'Tour the Happy Valley Tea Estate',
-          body: 'Walk through terraced emerald slopes at one of Darjeeling\'s oldest organic tea plantations (established in 1854), watching tea pluckers at work and learning the artisanal processing of muscatel teas.',
+          title: "Walk a historic tea estate & tasting room",
+          body: "Visit working gardens such as Happy Valley or estate bungalows to trace plucking, withering, and muscatel processing."
         },
         {
-          title: 'Visit Padmaja Naidu Himalayan Zoological Park & HMI',
-          body: 'Explore dedicated high-altitude conservation enclosures home to red pandas and snow leopards, followed by the historic Everest exhibits at the Himalayan Mountaineering Institute.',
+          title: "Visit Padmaja Naidu Park & HMI Museum",
+          body: "Learn about Eastern Himalayan red panda and snow leopard conservation alongside mountaineering history."
         },
         {
-          title: 'Stroll Chowrasta and enjoy high tea at Glenary\'s',
-          body: 'Amble along the pedestrian-only promenade of The Mall at Chowrasta, browse local woolen stalls, and settle into a heritage veranda for Darjeeling black tea and warm apple strudel.',
-        },
+          title: "Stroll Chowrasta Mall at dusk",
+          body: "Follow the pedestrian ridge promenade past bookshops, wool stalls, and heritage bakeries as valley lights brighten."
+        }
       ],
       nearby: [
         {
-          id: 'kurseong',
-          blurb: 'A quieter hill town 30 km south, famous for misty pine forests, historic schools, and sprawling tea estates like Makaibari.',
+          id: "kurseong",
+          blurb: "Misty tea ridge and historic schools ~30 km south."
         },
         {
-          id: 'mirik',
-          blurb: 'A scenic valley town built around the peaceful waters of Sumendu Lake, surrounded by cardamom groves and orange orchards, 45 km away.',
+          id: "kalimpong",
+          blurb: "Botanical nurseries and monasteries above the Teesta ~50 km east."
         },
         {
-          id: 'kalimpong',
-          blurb: 'A historic Himalayan trade post 50 km east, renowned for horticulture nurseries, Tibetan monasteries, and views over the Teesta River.',
-        },
+          id: "gangtok",
+          blurb: "Sikkim’s ridge capital linked across the Teesta valley."
+        }
       ],
-      practicalGuide: {
-        houseboatAccess: 'Shared taxis, walking paths, and local jeeps connect Chowrasta Mall, the DHR railway station, and valley tea estates; the central town promenade is pedestrian-only.',
-        ferryRoutes: 'Frequent shared jeeps and private cabs connect Darjeeling to Siliguri (Tenzing Norgay Bus Stand), NJP station, Gangtok, and Kalimpong from the central Lebong and Club Side taxi stands.',
-        acclimatisation: 'Pacing advisory: Plan 3 to 4 days to comfortably experience the early-morning Tiger Hill sunrise, take a DHR joyride, tour historic tea gardens, and explore Himalayan wildlife sanctuaries.',
-      },
       stayAndEat: {
         stay: [
           {
-            title: 'Colonial heritage hotels',
-            body: 'Atmospheric Raj-era retreats on Observatory Hill and Gandhi Road featuring vintage wood paneling, open fireplaces, afternoon high tea, and landscaped gardens overlooking the mountains.',
-          },
-          {
-            title: 'Tea estate planter bungalows',
-            body: 'Restored colonial heritage bungalows set amidst working tea gardens in surrounding valleys, offering immersive tea tastings, estate walks, and tranquil hillside seclusion.',
-          },
-          {
-            title: 'Town guesthouses & homestays',
-            body: 'Welcoming family-run stays and modern boutique lodges clustered within easy walking distance of Chowrasta Mall, providing warm mountain hospitality and valley views.',
-          },
+            title: "Ridge heritage hotels, estate bungalows & homestays",
+            body: "Choose walkable town guesthouses near Chowrasta or quiet tea-garden bungalows lower in the valleys."
+          }
         ],
         eat: [
           {
-            title: 'First-Flush Darjeeling Tea',
-            body: 'Delicate, floral, and amber-hued artisanal teas from century-old Himalayan estates, brewed unadorned to appreciate nuanced muscatel flavors.',
-          },
-          {
-            title: 'Steaming Momos & Thukpa',
-            body: 'Hand-crimped dumplings stuffed with seasonal vegetables or minced chicken, paired with fiery dalle khursani chili paste and rich hot noodle broth (thukpa).',
-          },
-          {
-            title: 'Sel Roti & Churpee',
-            body: 'Traditional ring-shaped crisp fermented rice bread paired with spicy mountain potato curry (alu dum), alongside traditional local Himalayan cheese (churpee).',
-          },
-        ],
+            title: "Muscatel teas, momos & thukpa",
+            body: "Taste single-estate first-flush teas straight alongside steamed momos, spiced dalle khursani, and warming noodle soup."
+          }
+        ]
       },
       travellerNotes: [
         {
-          title: 'Toy Train reservation & safety',
-          body: 'DHR steam joyrides between Darjeeling and Ghum book out weeks in advance during peak spring and autumn seasons; reserve early via IRCTC. Never lean out of open doorways or attempt to board while the train is in motion along hill roads.',
+          title: "No single-use plastics in the hills",
+          body: "Carry refillable bottles and cloth bags; strict local rules restrict disposable plastics across Darjeeling and Singalila."
         },
         {
-          title: 'Protected area rules & trekking permits',
-          body: 'While Darjeeling town has open entry, high-altitude treks into Singalila National Park (Sandakphu route) require official entry permits at Manebhanjan, mandatory local guides, and foreigner passport registration at border checkpoints.',
+          title: "Keep clear of moving DHR tracks",
+          body: "The toy train shares mountain road edges—never step onto rails or lean out of open doorways for photographs."
         },
         {
-          title: 'Strict plastic ban in the hills',
-          body: 'Single-use plastic carry bags and non-biodegradable disposable plastics are strictly prohibited across Darjeeling municipality and hill areas. Carry reusable cloth bags and refillable water bottles to protect the fragile hill ecology.',
-        },
-        {
-          title: 'Mountain packing & altitude essentials',
-          body: 'Situated at 2,042 metres, mountain weather changes rapidly. Pack fleece jackets, warm thermal layers for cold mornings and nights (especially at Tiger Hill), a windproof rain jacket, sturdy walking shoes for steep cobblestone streets, and high-SPF sunscreen.',
-        },
+          title: "Pack layered mountain gear",
+          body: "Pre-dawn Tiger Hill temperatures drop sharply even in sunny months; carry warm fleece, wind shell, and walking shoes with grip."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "The town center is compact and best walked; shared jeeps and local taxis connect distant estates and Tiger Hill.",
+        ferryRoutes: "Pre-paid taxis and NBSTC buses climb from Bagdogra (IXB) and NJP in roughly 3 to 3.5 hours depending on road flow.",
+        acclimatisation: "Pace early mornings gently across 3 to 4 days, reserving buffer time for hill weather."
+      }
     },
-    practicalGuide: {
-      houseboatAccess: 'Shared taxis, walking paths, and local jeeps connect Chowrasta Mall, the DHR railway station, and valley tea estates; the central town promenade is pedestrian-only.',
-      ferryRoutes: 'Frequent shared jeeps and private cabs connect Darjeeling to Siliguri (Tenzing Norgay Bus Stand), NJP station, Gangtok, and Kalimpong from the central Lebong and Club Side taxi stands.',
-      acclimatisation: 'Pacing advisory: Plan 3 to 4 days to comfortably experience the early-morning Tiger Hill sunrise, take a DHR joyride, tour historic tea gardens, and explore Himalayan wildlife sanctuaries.',
-    },
-    stayAndEat: {
-      stay: [
-        {
-          title: 'Colonial heritage hotels',
-          body: 'Atmospheric Raj-era retreats on Observatory Hill and Gandhi Road featuring vintage wood paneling, open fireplaces, afternoon high tea, and landscaped gardens overlooking the mountains.',
-        },
-        {
-          title: 'Tea estate planter bungalows',
-          body: 'Restored colonial heritage bungalows set amidst working tea gardens in surrounding valleys, offering immersive tea tastings, estate walks, and tranquil hillside seclusion.',
-        },
-        {
-          title: 'Town guesthouses & homestays',
-          body: 'Welcoming family-run stays and modern boutique lodges clustered within easy walking distance of Chowrasta Mall, providing warm mountain hospitality and valley views.',
-        },
-      ],
-      eat: [
-        {
-          title: 'First-Flush Darjeeling Tea',
-          body: 'Delicate, floral, and amber-hued artisanal teas from century-old Himalayan estates, brewed unadorned to appreciate nuanced muscatel flavors.',
-        },
-        {
-          title: 'Steaming Momos & Thukpa',
-          body: 'Hand-crimped dumplings stuffed with seasonal vegetables or minced chicken, paired with fiery dalle khursani chili paste and rich hot noodle broth (thukpa).',
-        },
-        {
-          title: 'Sel Roti & Churpee',
-          body: 'Traditional ring-shaped crisp fermented rice bread paired with spicy mountain potato curry (alu dum), alongside traditional local Himalayan cheese (churpee).',
-        },
-      ],
-    },
-    travellerNotes: [
-      {
-        title: 'Toy Train reservation & safety',
-        body: 'DHR steam joyrides between Darjeeling and Ghum book out weeks in advance during peak spring and autumn seasons; reserve early via IRCTC. Never lean out of open doorways or attempt to board while the train is in motion along hill roads.',
-      },
-      {
-        title: 'Protected area rules & trekking permits',
-        body: 'While Darjeeling town has open entry, high-altitude treks into Singalila National Park (Sandakphu route) require official entry permits at Manebhanjan, mandatory local guides, and foreigner passport registration at border checkpoints.',
-      },
-      {
-        title: 'Strict plastic ban in the hills',
-        body: 'Single-use plastic carry bags and non-biodegradable disposable plastics are strictly prohibited across Darjeeling municipality and hill areas. Carry reusable cloth bags and refillable water bottles to protect the fragile hill ecology.',
-      },
-      {
-        title: 'Mountain packing & altitude essentials',
-        body: 'Situated at 2,042 metres, mountain weather changes rapidly. Pack fleece jackets, warm thermal layers for cold mornings and nights (especially at Tiger Hill), a windproof rain jacket, sturdy walking shoes for steep cobblestone streets, and high-SPF sunscreen.',
-      },
-    ],
-    nearby: ['kurseong', 'mirik', 'kalimpong'],
+    nearby: [
+      "kurseong",
+      "kalimpong",
+      "gangtok"
+    ]
   },
   {
-    id: 'havelock-island',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Havelock Island',
-    name: 'Havelock Island (Swaraj Dweep)',
-    state: 'andaman-and-nicobar-islands',
-    region: 'Islands',
-    treasures: ['places', 'nature'],
-    treasureTags: ['places', 'nature'],
-    moods: ['Coast', 'Islands'],
-    tagline: 'White crescent beaches, mahua rainforests, and coral-fringed Andaman lagoons.',
-    lastVerified: '2026-12-08',
+    id: "havelock-island",
+    status: "published",
+    tier: "standard",
+    title: "Havelock Island",
+    name: "Havelock Island (Swaraj Dweep)",
+    state: "andaman-and-nicobar-islands",
+    region: "Islands",
+    treasures: [
+      "places",
+      "nature"
+    ],
+    treasureTags: [
+      "places",
+      "nature"
+    ],
+    moods: [
+      "Coral Reefs",
+      "Rainforest Coast",
+      "Island"
+    ],
+    tagline: "Rainforest-backed white crescents, tidal mangroves, and living Andaman coral shelves.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '3 to 4 days',
-      bestSeason: 'November to April (window Oct–May)',
-      nearestAirport: 'Port Blair / Sri Vijaya Puram (IXZ)',
-      nearestRailway: 'None (air & sea only)',
-      languages: ['Bengali', 'Hindi', 'Tamil', 'English'],
-      budget: { budget: '1800', mid: '4200', comfort: '9500' },
+      idealDuration: "3 to 4 days",
+      bestSeason: "November to April",
+      nearestAirport: "Sri Vijaya Puram / Port Blair (IXZ)",
+      nearestRailway: "None (air & sea only)",
+      languages: [
+        "Bengali",
+        "Hindi",
+        "Tamil",
+        "English"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'November to April is peak season with calm seas, sunny days (24°C to 30°C), clear underwater visibility for scuba diving, and reliable ferry schedules. October and May are warm shoulder months, while June to September brings heavy southwest monsoon swells and frequent ferry disruptions.',
-          months: [11, 12, 1, 2, 3, 4],
+          summary: "November to April brings calm seas, reliable inter-island catamarans, and clear reef visibility. June to September brings strong southwest monsoon swells and frequent ferry disruptions.",
+          months: [
+            11,
+            12,
+            1,
+            2,
+            3,
+            4
+          ]
         },
         sources: [
-          { label: 'Andaman & Nicobar Administration - Tourism', url: 'https://www.and.nic.in/' },
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Veer Savarkar International Airport',
-          iata: 'IXZ',
-          city: 'Sri Vijaya Puram (Port Blair)',
-          summary: 'Located in Port Blair (~55 km southwest across the sea), connected by direct domestic flights to Chennai, Kolkata, New Delhi, Bengaluru, and Hyderabad, followed by a 1.5 to 2.5 hour ferry crossing to Swaraj Dweep.',
+          name: "Veer Savarkar International Airport",
+          iata: "IXZ",
+          city: "Sri Vijaya Puram (Port Blair)",
+          summary: "Connected directly to major Indian cities; continue onward to Swaraj Dweep (Havelock) via a 90–150 minute ferry."
         },
         sources: [
-          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'None on the islands',
-          summary: 'The Andaman and Nicobar archipelago has no rail network; all mainland visitors arrive by air into Port Blair (IXZ) or passenger ship before boarding inter-island ferries.',
+          station: "None on the archipelago",
+          summary: "The islands have no rail link; visitors arrive via IXZ flights or mainland passenger vessels before boarding inter-island ferries."
         },
         sources: [
-          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'High-speed private catamarans (Makruzz, Nautika, Green Ocean) and government ferries link Haddo/Phoenix Bay jetties in Port Blair with Havelock Jetty in 90 to 150 minutes; book tickets well ahead in winter. On the island, paved roads connect Govind Nagar, Vijaynagar, and Radhanagar by scooter or taxi.',
+          summary: "State DSS ferries and private catamarans link Sri Vijaya Puram with Swaraj Dweep Jetty; book ahead in peak winter. Paved island roads serve Govind Nagar, Vijaynagar, and Radhanagar."
         },
         sources: [
-          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Indian citizens do not need a permit for Port Blair, Swaraj Dweep (Havelock), or Shaheed Dweep (Neil), though valid government photo ID (not PAN) is required for ferries. Most foreign nationals are exempt from Restricted Area Permits (RAP) across 30 inhabited tourist islands with a valid passport and Indian visa (nationals of Afghanistan, China, and Pakistan require prior clearance). Entry into designated Tribal Reserves (such as Jarawa and Sentinelese areas and the Nicobar Islands) is strictly prohibited under the Protection of Aboriginal Tribes Regulation.',
+          summary: "Indian citizens carry valid photo ID (not PAN) for ferries; most foreign nationals are exempt from Restricted Area Permits for Swaraj Dweep with a valid visa (check current nationality exclusions). Entry to Tribal Reserves and Nicobar Islands is strictly prohibited."
         },
         sources: [
-          { label: 'Andaman & Nicobar Administration', url: 'https://www.and.nic.in/' },
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Renamed Swaraj Dweep, the island sits across the channel from Sri Vijaya Puram’s historic Cellular Jail and coastal heritage sites marking the archipelago’s modern history."
+        },
+        sources: [
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Settler communities of Bengali, Tamil, Telugu, and Ranchi origins shape island fishing jetties, markets, and cuisine alongside strictly protected indigenous reserves elsewhere in the archipelago."
+        },
+        sources: [
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Tall mahua and gurjan rainforest canopies meet mangrove tidal fringes and fragile hard-coral gardens. Never stand on coral, touch marine life, or leave plastic along shorelines."
+        },
+        sources: [
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Small local kitchens pair freshly landed reef fish and crab curries with coconut, Bengali-influenced lentils, and tropical fruit."
+        },
+        sources: [
+          {
+            label: "Andaman & Nicobar Administration",
+            url: "https://www.and.nic.in/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['andaman-and-nicobar-islands-havelock-island-havelock-island-radhanagar-beach-before-sunset-andaman-islands-102119668'],
+    images: [
+      "andaman-and-nicobar-islands-havelock-island-havelock-island-radhanagar-beach-before-sunset-andaman-islands-102119668"
+    ],
     gallery: [
-      'andaman-and-nicobar-islands-havelock-island-havelock-island-mangrove-tree-on-the-beach-andaman-islands-102119646',
-      'andaman-and-nicobar-islands-havelock-island-kalapathar-beach-50667938-71366814',
+      "andaman-and-nicobar-islands-havelock-island-havelock-island-mangrove-tree-on-the-beach-andaman-islands-102119646",
+      "andaman-and-nicobar-islands-havelock-island-kalapathar-beach-50667938-71366814",
+      "andaman-and-nicobar-islands-havelock-island-elephant-beach-havelock-island-20154918",
+      "andaman-and-nicobar-islands-havelock-island-natural-bridge-neil-island-andaman-india-47892668"
     ],
     whyVisit: [
-      'Officially renamed Swaraj Dweep, Havelock Island pairs towering tropical rainforest canopies with some of the clearest turquoise water in the Bay of Bengal. Watch the sun drop over the wide white arc of Radhanagar Beach, paddle through quiet mangrove creeks at dawn, and dive vibrant hard-coral reefs off Elephant Beach and Nemo Reef.',
+      "Known officially as Swaraj Dweep, Havelock meets the Bay of Bengal where towering rainforest literally touches pale sand. At sunset, Radhanagar opens into a wide clean arc backed by mahua trees; at dawn, lone coastal mangroves and bright wooden boats anchor quiet shallow bays along the eastern shore.",
+      "Just beneath the surface, coral gardens off Elephant Beach and nearby Shaheed Dweep reveal living reefs and natural limestone sea arches shaped by tidal surge. Travel lightly—refill water bottles, respect reef-safe buoyancy, and leave protected tribal reserve laws completely unchallenged."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Sunset walk along Radhanagar Beach', body: 'Stroll two kilometres of powdery sand backed by tall mahua and gurjan forest.' },
-        { title: 'Snorkel or dive at Elephant Beach & Nemo Reef', body: 'Explore shallow staghorn coral gardens and clear Andaman reef drop-offs.' },
-        { title: 'Sunrise at Kalapathar Beach', body: 'Catch early morning light over black basalt outcrops and quiet palm-lined coves.' },
+        {
+          title: "Walk Radhanagar Beach before sunset",
+          body: "Follow the pale crescent arc past tall coastal trees, leaving time to exit designated swim zones before dusk whistles."
+        },
+        {
+          title: "Snorkel or dive responsibly off Elephant Beach",
+          body: "Use licensed dive operators practicing no-touch buoyancy and reef-safe sunscreen."
+        },
+        {
+          title: "Greet sunrise along Kalapathar shoreline",
+          body: "Quiet early light catches black rock outcrops and yellow wooden fishing boats in shallow turquoise water."
+        },
+        {
+          title: "Take a morning excursion to Shaheed Dweep",
+          body: "Combine the 45-minute catamaran south with low-tide walks to the Natural Coral Bridge."
+        },
+        {
+          title: "Paddle mangrove creeks at high tide",
+          body: "Guided early kayaks move quietly through sheltered tidal roots without disturbing coastal wildlife."
+        }
       ],
       nearby: [
-        { id: 'neil-island', blurb: 'Quieter sister island (Shaheed Dweep) 45 minutes south by catamaran, noted for Natural Bridge.' },
-        { id: 'port-blair', blurb: 'Capital gateway (Sri Vijaya Puram) 90 minutes southwest, home to Cellular Jail.' },
+        {
+          id: "neil-island",
+          blurb: "Quieter sister island (Shaheed Dweep) ~45 min south by ferry."
+        },
+        {
+          id: "port-blair",
+          blurb: "Capital gateway (Sri Vijaya Puram) ~90 min southwest."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Govind Nagar & Vijaynagar beach cottages', body: 'Eco-cottages and dive resorts line the eastern beaches within easy scooter reach of Radhanagar.' }],
-        eat: [{ title: 'Island seafood & fresh coconut', body: 'Sample grilled reef fish, crab masala, and fresh tropical fruit at beachside shacks.' }],
+        stay: [
+          {
+            title: "Govind Nagar & Vijaynagar eco-cottages",
+            body: "Stay along the calm east coast for easy jetty transfers and quick scooter access to Radhanagar."
+          }
+        ],
+        eat: [
+          {
+            title: "Fresh reef catch & local cafés",
+            body: "Favor seasonal local fish curries, Bengali home meals, and tender coconuts."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Pre-book ferries & respect tribal reserve laws', body: 'Catamaran seats sell out weeks ahead in December–January; never attempt to enter or photograph restricted tribal territories.' },
+        {
+          title: "Buffer ferry & flight connections",
+          body: "Sea weather shifts unexpectedly; never book tight same-day flights out of IXZ right after returning from the islands."
+        },
+        {
+          title: "Protect living corals & mangroves",
+          body: "Never stand on corals, collect shells, or discard plastic bottles on beaches or jetties."
+        },
+        {
+          title: "Observe Tribal Reserve prohibitions",
+          body: "Entry, contact, and photography involving protected indigenous communities are strictly illegal under Andaman regulations."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Book DSS or private catamarans early in winter; scooters and local autos cover paved island roads easily.",
+        ferryRoutes: "Check live sea-weather advisories and jetty reporting times the evening prior to sailing.",
+        acclimatisation: "Reserve at least three nights so transfers never crowd reef mornings and unhurried sunsets."
+      }
     },
-    nearby: ['neil-island', 'port-blair'],
+    nearby: [
+      "neil-island",
+      "port-blair"
+    ]
   },
   {
     id: "rock-garden",
@@ -6646,105 +7094,244 @@ destinations.push(
     ]
   },
   {
-    id: 'agatti-island',
-    status: 'draft',
-    tier: 'standard',
-    title: 'Agatti Island',
-    name: 'Agatti Island',
-    state: 'lakshadweep',
-    region: 'Islands',
-    treasures: ['nature', 'places'],
-    treasureTags: ['nature', 'places'],
-    moods: ['Coast', 'Islands', 'Offbeat'],
-    tagline: 'A slender coral atoll ringed by luminous turquoise Lakshadweep lagoons.',
-    lastVerified: '2026-12-08',
+    id: "agatti-island",
+    status: "published",
+    tier: "standard",
+    title: "Agatti Island",
+    name: "Agatti Island",
+    state: "lakshadweep",
+    region: "Islands",
+    treasures: [
+      "nature",
+      "places"
+    ],
+    treasureTags: [
+      "nature",
+      "places"
+    ],
+    moods: [
+      "Coral Atoll",
+      "Lagoon",
+      "Marine Life"
+    ],
+    tagline: "An eight-kilometre coral ribbon bordered by luminous turquoise lagoons and living reefs.",
+    lastVerified: "2026-12-22",
     quickFacts: {
-      idealDuration: '3 to 4 days',
-      bestSeason: 'October to March (clear seas to mid-May)',
-      nearestAirport: 'Agatti Airport (AGX)',
-      nearestRailway: 'Ernakulam / Kochi (via COK flights)',
-      languages: ['Malayalam (Jaseri)', 'English', 'Hindi'],
-      budget: { budget: '2500', mid: '5500', comfort: '11000' },
+      idealDuration: "3 to 4 days",
+      bestSeason: "October to March",
+      nearestAirport: "Agatti Airport (AGX)",
+      nearestRailway: "Ernakulam / Kochi (via COK flights)",
+      languages: [
+        "Malayalam (Jeseri)",
+        "English",
+        "Hindi"
+      ]
     },
     facts: {
       bestSeason: {
         value: {
-          summary: 'October to March is the prime season, offering calm turquoise lagoons, 24°C to 31°C breezes, and full scuba, kayaking, and reef boat operations. April to mid-May stays clear and warm before late-May to September monsoon swells suspend water sports and boat transfers.',
-          months: [10, 11, 12, 1, 2, 3],
+          summary: "October to March offers calm turquoise lagoons, clear dive visibility, and reliable flights and boats. Late May to September monsoon swells halt most water sports and reef crossings.",
+          months: [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
         },
         sources: [
-          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestAirport: {
         value: {
-          name: 'Agatti Airport',
-          iata: 'AGX',
-          city: 'Agatti Island',
-          summary: 'Lakshadweep’s sole civil airport sits right on the southern tip of Agatti, connected by ~90-minute commercial flights from Cochin International Airport (COK) in Kochi.',
+          name: "Agatti Airport",
+          iata: "AGX",
+          city: "Agatti Island",
+          summary: "Lakshadweep’s sole civil airstrip on the southern coral spit, served by short commercial flights from Kochi (COK)."
         },
         sources: [
-          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       nearestRailway: {
         value: {
-          station: 'Ernakulam Junction / Town (ERS / ERN) via Kochi',
-          summary: 'Lakshadweep has no railway; mainland rail travellers disembark at Ernakulam/Kochi in Kerala before taking flights from COK or passenger vessels from Kochi Port.',
+          station: "Ernakulam / Kochi (ERS / ERN)",
+          summary: "Lakshadweep has no railway; rail travellers disembark in Kochi before boarding AGX flights or authorized passenger ships."
         },
         sources: [
-          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       roads: {
         value: {
-          summary: 'A single palm-lined 8 km island road runs the length of Agatti; bicycles, auto-rickshaws, and resort jeeps connect the jetty, town, and lagoon beaches, while boats link Bangaram and Thinnakara.',
+          summary: "One flat palm-shaded road runs the length of Agatti (~8 km), best explored by bicycle, auto-rickshaw, or on foot. Authorized lagoon boats cross to Bangaram and Thinnakara."
         },
         sources: [
-          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
       permits: {
         value: {
-          summary: 'Every non-native visitor (including Indian citizens) MUST obtain an official Lakshadweep Entry Permit (ePermit) online at lak.e-permit.utl.gov.in before travel; airlines deny boarding at Kochi without an approved permit. Apply at least 14 days ahead, list every island to be visited (Agatti, Bangaram, Thinnakara), and wait for ePermit approval before booking non-refundable tickets.',
+          summary: "Every visitor (including Indian citizens) must obtain an official Lakshadweep Entry Permit (ePermit) online at lak.e-permit.utl.gov.in before boarding; airlines deny check-in without it. List every island to visit and await approval before buying non-refundable fares."
         },
         sources: [
-          { label: 'Lakshadweep ePermit Official Portal', url: 'https://lak.e-permit.utl.gov.in/' },
-          { label: 'Lakshadweep Tourism (SPORTS)', url: 'https://lakshadweeptourism.com/' },
+          {
+            label: "Lakshadweep ePermit Portal",
+            url: "https://lak.e-permit.utl.gov.in/"
+          },
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
         ],
-        lastVerified: '2026-12-08',
+        lastVerified: "2026-12-22"
       },
+      heritage: {
+        value: {
+          summary: "Centuries-old Arabian Sea coral-masonry mosques, wooden boatbuilding, and traditional pole-and-line tuna fisheries connect Agatti to wider Malabar maritime history."
+        },
+        sources: [
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      culture: {
+        value: {
+          summary: "Jeseri-speaking island households maintain close-knit maritime community life; modest clothing away from resort beaches and respect for island prayer rhythms are deeply appreciated."
+        },
+        sources: [
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      ecology: {
+        value: {
+          summary: "Agatti’s shallow lagoon shelters seagrass beds, sea turtles, crinoid feather stars, and fragile coral shelves. Strictly avoid touching corals, anchoring on reefs, or bringing single-use plastics."
+        },
+        sources: [
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      },
+      cuisine: {
+        value: {
+          summary: "Fresh pole-and-line skipjack tuna (mas), grated coconut curries, crisp flatbreads, and sweet island rice dishes define everyday coastal tables."
+        },
+        sources: [
+          {
+            label: "Lakshadweep Tourism (SPORTS)",
+            url: "https://lakshadweeptourism.com/"
+          }
+        ],
+        lastVerified: "2026-12-22"
+      }
     },
-    images: ['lakshadweep-agatti-island-lakshadweep-agatti-islands-59924868'],
+    images: [
+      "lakshadweep-agatti-island-lakshadweep-agatti-islands-59924868"
+    ],
     gallery: [
-      'lakshadweep-agatti-island-anthan-beach-in-agatti-130102807',
-      'lakshadweep-agatti-island-bangaram-island-lakshadweep-20160325-dsc1780-60464005',
+      "lakshadweep-agatti-island-anthan-beach-in-agatti-130102807",
+      "lakshadweep-agatti-island-bangaram-island-lakshadweep-20160325-dsc1780-60464005",
+      "lakshadweep-agatti-island-agatti-island-lakshadweep-188184036",
+      "lakshadweep-agatti-island-feather-star-coral-reef-58610900"
     ],
     whyVisit: [
-      'A slender 8-kilometre ribbon of white coral sand framed by coconut palms and a shallow, neon-turquoise lagoon, Agatti is the air gateway to India’s Lakshadweep coral archipelago. Spend quiet days snorkelling over sea-grass beds with green turtles, kayaking across glass-calm reef flats, and taking wooden-boat excursions to uninhabited sandbars at Bangaram and Thinnakara.',
+      "A slender ribbon of white coral sand framed by coconut groves and luminous shallow turquoise water, Agatti is the quiet gateway to India’s Arabian Sea atolls. Every horizon stays low and elemental: thatched palm edges by morning, clear seagrass beds and living reef drop-offs beneath the surface, and weathered timber jetty pilings silhouetted against pastel twilight.",
+      "Moving slowly matches the scale of an eight-kilometre island. Cycle from airstrip to harbor jetty, join licensed guides over coral heads and turtle habitats, and cross by wooden boat to uninhabited sandbars at Bangaram and Thinnakara—always carrying your approved ePermit and leaving fragile reef ecosystems untouched."
     ],
     editorial: {
       thingsToDo: [
-        { title: 'Snorkel & dive the Agatti coral lagoon', body: 'Glide over shallow coral gardens and turtle habitats in crystal-clear sheltered water.' },
-        { title: 'Day boat to Bangaram & Thinnakara sandbars', body: 'Cross the turquoise channel by boat to uninhabited atoll sandbanks (ensure islands are named on your ePermit).' },
-        { title: 'Cycle the palm-lined island road at dusk', body: 'Ride quietly from the airstrip tip toward the northern lagoon jetty as fishing boats return.' },
+        {
+          title: "Snorkel & dive the sheltered coral lagoon",
+          body: "Spot feather stars, shoaling reef fish, and grazing green turtles with licensed local dive guides practicing strict no-touch ethics."
+        },
+        {
+          title: "Cycle the palm-shaded island lane",
+          body: "Pedal peacefully from the southern tip toward the lagoon jetty as pole-and-line tuna boats return toward dusk."
+        },
+        {
+          title: "Cross to Bangaram & Thinnakara sandbars",
+          body: "Book lagoon day boats only for islands explicitly approved on your issued ePermit."
+        },
+        {
+          title: "Pause at the lagoon jetty for twilight",
+          body: "Weathered timber pilings and glassy western horizons catch calm purple-amber dusk light across the reef flat."
+        },
+        {
+          title: "Respect working tuna-drying & boatyards",
+          body: "Observe local maritime craft quietly and ask permission before photographing islanders or homes."
+        }
       ],
       nearby: [
-        { id: 'bangaram', blurb: 'Uninhabited teardrop coral island 45 minutes north across the lagoon by boat.' },
+        {
+          id: "bangaram",
+          blurb: "Uninhabited teardrop coral island ~45 min north across the lagoon."
+        }
       ],
       stayAndEat: {
-        stay: [{ title: 'Agatti Island Beach Resort & homestays', body: 'Book registered beach cottages or SPORTS-approved packages well ahead of winter.' }],
-        eat: [{ title: 'Fresh lagoon tuna & coconut-milk curries', body: 'Enjoy grilled tuna, Malabar-style fish curry, and tender coconut water.' }],
+        stay: [
+          {
+            title: "Registered cottages & SPORTS packages",
+            body: "Book official approved accommodations well ahead; sponsorship details are tied to your ePermit application."
+          }
+        ],
+        eat: [
+          {
+            title: "Skipjack tuna & coconut curries",
+            body: "Enjoy freshly caught local tuna, mild Malabar-style curries, and simple rice breakfasts."
+          }
+        ]
       },
       travellerNotes: [
-        { title: 'Carry approved ePermit printout before COK check-in', body: 'Keep printed and digital copies of your ePermit and ID ready at Cochin Airport boarding.' },
+        {
+          title: "No boarding without an approved ePermit",
+          body: "Carry printed and digital copies of your issued ePermit and valid ID at Cochin Airport check-in—airlines deny boarding otherwise."
+        },
+        {
+          title: "Protect seagrass & live corals",
+          body: "Do not collect dead or live corals, shells, or sand; use biodegradable reef-safe sun protection and refill bottles rather than discarding plastic."
+        },
+        {
+          title: "Dress modestly in village lanes",
+          body: "Agatti is a conservative, close-knit community; cover shoulders and knees when walking beyond beach cottages, and note alcohol restrictions on inhabited islands."
+        }
       ],
+      practicalGuide: {
+        houseboatAccess: "Bicycles, walks, and local autos cover the 8 km island cleanly; arrange lagoon boat transfers through your registered host.",
+        ferryRoutes: "Small turboprop flights from Kochi (COK) carry tight baggage caps—confirm airline allowances and weather buffers before travel.",
+        acclimatisation: "Plan three to four unhurried nights so island rhythms settle well beyond transit days."
+      }
     },
-    nearby: ['bangaram'],
+    nearby: [
+      "bangaram"
+    ]
   },
   {
     id: 'puducherry',

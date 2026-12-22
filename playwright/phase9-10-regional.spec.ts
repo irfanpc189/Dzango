@@ -3,10 +3,11 @@ import { destinations } from '../data/destinations';
 import { regionalEntries } from '../data/regions';
 import { states } from '../data/states';
 
-test('Batches 1 to 4 are discoverable across published routes and both Atlas lenses', async ({ page, request }) => {
-  const batch = ['hampi', 'madurai', 'araku-valley', 'hyderabad', 'puducherry', 'srinagar', 'spiti-valley', 'rishikesh', 'amritsar', 'rock-garden', 'old-delhi', 'kurukshetra', 'varanasi', 'jaipur', 'bodh-gaya', 'kutch', 'ajanta-ellora', 'old-goa', 'diu', 'khajuraho', 'chitrakote-falls'];
+test('Batches 1 to 5 are discoverable across published routes and both Atlas lenses', async ({ page, request }) => {
+  test.setTimeout(120_000);
+  const batch = ['hampi', 'madurai', 'araku-valley', 'hyderabad', 'puducherry', 'srinagar', 'spiti-valley', 'rishikesh', 'amritsar', 'rock-garden', 'old-delhi', 'kurukshetra', 'varanasi', 'jaipur', 'bodh-gaya', 'kutch', 'ajanta-ellora', 'old-goa', 'diu', 'khajuraho', 'chitrakote-falls', 'konark', 'darjeeling', 'netarhat', 'havelock-island', 'agatti-island'];
   const published = destinations.filter(destination => destination.status === 'published');
-  expect(published).toHaveLength(24);
+  expect(published).toHaveLength(29);
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const { id } of published) {
     expect((await request.get(`/destinations/${id}`)).status()).toBe(200);
@@ -66,7 +67,7 @@ test('Kerala publishes sourced regional chapters and keeps the existing destinat
     await expect(page.getByRole('link').and(page.locator('a[href="/destinations/alleppey"]'))).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
-  expect((await page.request.get('/destinations/konark')).status()).toBe(404);
+  expect((await page.request.get('/destinations/tawang')).status()).toBe(404);
   await page.goto('/credits');
   await expect(page.getByRole('link', { name: 'Avinash Singh', exact: true })).toHaveAttribute('href', /153315480|29029437323/);
   await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(page.locator('a[href*="Theyyam_of_Kerala"]'))).toBeVisible();
@@ -236,7 +237,7 @@ test('Himalayan North entries render cited chapters, decoded photos, Credits and
   }
 });
 
-test('Odisha coverage keeps its geometry when delayed web fonts replace the fallback', async ({ page }) => {
+test('Assam coverage keeps its geometry when delayed web fonts replace the fallback', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 839 });
   let releaseFonts!: () => void;
   const fontGate = new Promise<void>(resolve => { releaseFonts = resolve; });
@@ -247,7 +248,7 @@ test('Odisha coverage keeps its geometry when delayed web fonts replace the fall
 
   const coverage = page.locator('.state-empty');
   try {
-    expect((await page.goto('/states/odisha', { waitUntil: 'domcontentloaded' }))?.status()).toBe(200);
+    expect((await page.goto('/states/assam', { waitUntil: 'domcontentloaded' }))?.status()).toBe(200);
     await expect(coverage).toBeVisible();
     const before = await coverage.boundingBox();
     expect(before).not.toBeNull();
@@ -461,9 +462,9 @@ test('Northeast India entries render 14 categories, decoded chapter photos, cita
   await expect(page.locator('a[href*="Chabimura_carving_on_a_steep_cliff"]')).toHaveText('Mvkraju4b1');
 });
 
-test('all 12 destination drafts remain isolated in production', async ({ request }) => {
+test('all 7 destination drafts remain isolated in production', async ({ request }) => {
   const drafts = destinations.filter(destination => destination.status === 'draft');
-  expect(drafts).toHaveLength(12);
+  expect(drafts).toHaveLength(7);
   for (const draft of drafts) {
     const path = `/destinations/${draft.id}`;
     expect((await request.get(path)).status(), path).toBe(404);
@@ -501,7 +502,7 @@ test('Island territories render 14 categories, decoded chapter photos, citations
       expect(sources.size).toBeGreaterThanOrEqual(9);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     }
-    expect((await page.request.get(`/destinations/${region.draft}`)).status()).toBe(404);
+    expect((await page.request.get(`/destinations/${region.draft}`)).status()).toBe(200);
   }
 
   await page.goto('/credits');

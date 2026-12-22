@@ -212,6 +212,41 @@ const definitions: SiteDefinition[] = [
       nature: { title: 'Tirathgarh in Kanger Valley', note: 'Clear forest water drops cleanly down sandstone shelves inside sal woodland.', image: 'chhattisgarh-chitrakote-falls-tirathgarh-jagdalpur-bastar-94065157' },
     },
   },
+  {
+    id: 'konark', locator: 'Kalinga Coast · Odisha', coordinates: [86.09, 19.89],
+    observations: {
+      places: { title: 'Jagamohana of the Sun Temple', note: 'Khondalite masonry lifts the porch hall toward the morning Bay of Bengal horizon.', image: 'odisha-konark-konark-sun-temple-puri-district-odisha-india-178873944' },
+      nature: { title: 'Sundial wheel in stone', note: 'Intricate medallions and spokes align the thirteenth-century chariot temple to solar time.', image: 'odisha-konark-wheel-engraved-in-the-13th-century-built-konark-sun-temple-in-orissa-ind-178874997' },
+    },
+  },
+  {
+    id: 'darjeeling', locator: 'Eastern Himalaya · West Bengal', coordinates: [88.26, 27.04],
+    observations: {
+      places: { title: 'Batasia Loop in cloud', note: 'Steam plumes rise across the spiral railway garden along the ridge.', image: 'west-bengal-darjeeling-batasia-loop-in-the-mist-134477650' },
+      nature: { title: 'Dawn on Kangchenjunga', note: 'First light strikes the glacial summit walls visible north from Darjeeling.', image: 'west-bengal-darjeeling-morning-sunlight-on-kangchenjunga-summit-view-from-darjeeling-west-benga-49409435' },
+    },
+  },
+  {
+    id: 'netarhat', locator: 'Chotanagpur · Jharkhand', coordinates: [84.27, 23.47],
+    observations: {
+      places: { title: 'Amber dusk on the ridge', note: 'Layered Chotanagpur hills fade into cool evening haze below Magnolia Point.', image: 'jharkhand-netarhat-sunset-in-netarhatt-jharkhand-51928531' },
+      nature: { title: 'Mist through pine avenues', note: 'Planted pine trunks line quiet red-earth walking paths atop the Pat plateau.', image: 'jharkhand-netarhat-netarhat-pine-forest-197728550' },
+    },
+  },
+  {
+    id: 'havelock-island', shortTitle: 'Havelock', locator: 'Swaraj Dweep · A&N Islands', coordinates: [92.98, 11.98],
+    observations: {
+      places: { title: 'Arc of Radhanagar Beach', note: 'Tall rainforest canopies meet pale sand along the calm Bay of Bengal curve.', image: 'andaman-and-nicobar-islands-havelock-island-havelock-island-radhanagar-beach-before-sunset-andaman-islands-102119668' },
+      nature: { title: 'Coastal mangrove in shallows', note: 'Tidal roots anchor clear turquoise water along the sheltered island edge.', image: 'andaman-and-nicobar-islands-havelock-island-havelock-island-mangrove-tree-on-the-beach-andaman-islands-102119646' },
+    },
+  },
+  {
+    id: 'agatti-island', shortTitle: 'Agatti', locator: 'Coral Atolls · Lakshadweep', coordinates: [72.19, 10.86],
+    observations: {
+      places: { title: 'Thatched palms of Bangaram', note: 'Low timber roofs tuck quietly beneath coconut crowns facing the coral lagoon.', image: 'lakshadweep-agatti-island-bangaram-island-lakshadweep-20160325-dsc1780-60464005' },
+      nature: { title: 'Turquoise flats at Anthan Beach', note: 'Pale coral sand borders calm shallow water across the slender eight-kilometre atoll.', image: 'lakshadweep-agatti-island-anthan-beach-in-agatti-130102807' },
+    },
+  },
 ];
 
 const published = new Map(getPublishedDestinations().map((destination) => [destination.id, destination]));

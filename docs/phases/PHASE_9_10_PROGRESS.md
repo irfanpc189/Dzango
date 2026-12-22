@@ -77,3 +77,7 @@ Batch 2 is checkpointed at `eb79cf7`. `old-delhi`, `kurukshetra`, `varanasi`, `j
 ## Batch 4 local publication
 
 Batch 3 is checkpointed at `949c342`. `kutch`, `ajanta-ellora`, `old-goa`, `diu`, `khajuraho`, and `chitrakote-falls` are upgraded (`9` institutional HTTPS facts each, `0` secondary sources, `+12` cleared Commons plates archived under `_originals/`), integrated into `/living-atlas` (`24` sites / `48` lens targets, `bad: []`), and published locally. Totals: **`24` published**, **`12` drafts**, **`891` facts**, **`506` cleared photos**, **`70/70` static production routes** in both builds, Pixel 7 medians **`1,108–2,132 ms`** (`max CLS 0.000485`). Checkpointing Batch 4 and advancing to Batch 5.
+
+## Batch 5 local publication
+
+Batch 4 is checkpointed at `0af4715`. `konark`, `darjeeling`, `netarhat`, `havelock-island`, and `agatti-island` are upgraded (`9` institutional HTTPS facts each, `0` secondary sources, `+10` cleared Commons plates archived under `_originals/`), integrated into `/living-atlas` (`29` sites / `58` lens targets, `bad: []`), and published locally. Totals: **`29` published**, **`7` drafts**, **`911` facts**, **`516` cleared photos**, **`75/75` static production routes** in both builds, Pixel 7 medians **`1,260–1,556 ms`** (`max CLS 0.000434`), `111/113` Playwright + `2/2` updated `phase9-10-regional.spec.ts` retest passed. Checkpointing Batch 5 and advancing to Batch 6 (`36/36`).
