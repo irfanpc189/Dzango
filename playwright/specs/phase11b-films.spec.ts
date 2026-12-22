@@ -14,11 +14,8 @@ test('the film review surface is private by default', async ({ request }) => {
   expect((await request.get(path)).status()).toBe(404);
   expect((await request.get(path + '?film=choora-ncf')).status()).toBe(404);
   expect((await request.get(path + '?film=sewn-boats-kerala')).status()).toBe(404);
-  for (const [id, , videoId, region] of draftPreviews) {
+  for (const [id] of draftPreviews) {
     expect((await request.get(path + '?film=' + id)).status()).toBe(404);
-    const page = await request.get('/states/' + region);
-    expect(page.status()).toBe(200);
-    expect(await page.text()).not.toContain(videoId);
   }
 });
 

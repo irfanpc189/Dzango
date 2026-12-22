@@ -57,6 +57,10 @@
   background: var(--ink);
   color: var(--paper);
 }
+.regional-band-obsidian .film-chapter[data-documentary] .film-chapter__editorial > button:hover {
+  background: var(--ivory);
+  color: var(--obsidian);
+}
 @media (min-width: 761px) {
   .film-chapter--destination[data-documentary] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   .film-chapter--destination[data-documentary] > figure { grid-area: 1 / 2; }

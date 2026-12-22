@@ -211,7 +211,7 @@ test('Himalayan North entries render cited chapters, decoded photos, Credits and
         await expect(claim.getByRole('link').first()).toHaveAttribute('href', /^https:/);
         await expect(claim.locator('time')).toHaveAttribute('datetime', /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
       }
-      const photos = chapterArea.getByRole('img');
+      const photos = chapterArea.getByRole('img').and(chapterArea.locator('img:not([data-documentary] img)'));
       await expect(photos).toHaveCount(entry.photos);
       for (const photo of await photos.all()) {
         await photo.scrollIntoViewIfNeeded();
@@ -291,7 +291,7 @@ test('Northern Plains entries render cited chapters, decoded photos, Credits and
         await expect(claim.getByRole('link').first()).toHaveAttribute('href', /^https:/);
         await expect(claim.locator('time')).toHaveAttribute('datetime', /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
       }
-      const photos = chapterArea.getByRole('img');
+      const photos = chapterArea.getByRole('img').and(chapterArea.locator('img:not([data-documentary] img)'));
       await expect(photos).toHaveCount(entry.photos);
       const sources = new Set<string>();
       for (const photo of await photos.all()) {
@@ -381,7 +381,7 @@ test('Eastern India entries show distinct cleared chapter photographs and citati
       const identity = knowledge.locator(`#${region.identity}`).locator('..');
       await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
       await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-      const images = knowledge.getByRole('img');
+      const images = knowledge.getByRole('img').and(knowledge.locator('img:not([data-documentary] img)'));
       await expect(images).toHaveCount(region.photos);
       const sources = new Set<string>();
       for (const photo of await images.all()) {
@@ -428,7 +428,7 @@ test('Northeast India entries render 14 categories, decoded chapter photos, cita
       const identity = knowledge.locator(`#${region.identity}`).locator('..');
       await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
       await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-      const images = knowledge.getByRole('img');
+      const images = knowledge.getByRole('img').and(knowledge.locator('img:not([data-documentary] img)'));
       await expect(images).toHaveCount(region.photos);
       const sources = new Set<string>();
       for (const photo of await images.all()) {

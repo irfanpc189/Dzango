@@ -1,9 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 const placements = [
-  { route: '/states/lakshadweep', scope: '#ld-tuna-fishery-livelihoods', id: 'choora-ncf', title: 'Choora', video: '9zp16uMcqfU', runtime: '16:42', creator: 'Anand Rama Krishnan' },
-  { route: '/destinations/agatti-island', scope: '.destination-screening', id: 'choora-ncf', title: 'Choora', video: '9zp16uMcqfU', runtime: '16:42', creator: 'Anand Rama Krishnan' },
-  { route: '/states/kerala', scope: '#coastal-fishing-livelihoods', id: 'sewn-boats-kerala', title: 'The Sewn Boats of Kerala', video: 'xtpZPvpRMr4', runtime: '26:00', creator: 'Raymond Collet' },
+  { route: '/states/lakshadweep', scope: '#ld-tuna-fishery-livelihoods', id: 'choora-ncf', title: 'Choora', video: '9zp16uMcqfU', runtime: '16:42', creator: 'Anand Rama Krishnan', captions: 'Captions: English', eyebrow: 'India in Motion · Livelihoods' },
+  { route: '/destinations/agatti-island', scope: '.destination-screening', id: 'choora-ncf', title: 'Choora', video: '9zp16uMcqfU', runtime: '16:42', creator: 'Anand Rama Krishnan', captions: 'Captions: English', eyebrow: 'India in Motion · Island livelihoods' },
+  { route: '/states/kerala', scope: '#coastal-fishing-livelihoods', id: 'sewn-boats-kerala', title: 'The Sewn Boats of Kerala', video: 'xtpZPvpRMr4', runtime: '26:00', creator: 'Raymond Collet', captions: 'Captions: English', eyebrow: 'India in Motion · Livelihoods' },
+  { route: '/states/arunachal-pradesh', scope: '#ap-monpa-paper', id: 'mon-shugu-habitats-trust', title: "Mon Shugu: Northeast India's 1000-Year-Old Paper Craft | THT Films", video: 'lzPhkKGnqQI', runtime: '4:35', creator: 'Tallo Anthony', captions: 'Captions: Hindi (auto-generated)', eyebrow: 'India in Motion · Arts & crafts · Festivals' },
+  { route: '/states/manipur', scope: '#mn-performance-and-textiles', id: 'sankirtana-unesco', title: 'Sankirtana, ritual singing, drumming and dancing of Manipur', video: 'TaIr4jvY9vE', runtime: '9:57', creator: 'Sangeet Natak Akademi', captions: 'Captions: English (auto-generated)', eyebrow: 'India in Motion · Arts & crafts · Culture & traditions' },
+  { route: '/states/ladakh', scope: '#monasteries-palaces-and-festivals', id: 'buddhist-chanting-ladakh', title: 'Buddhist chanting of Ladakh, India', video: '0CvWZvoIqws', runtime: '10:05', creator: 'Central Institute of Buddhist Studies', captions: null, eyebrow: 'India in Motion · Festivals' },
+  { route: '/states/jharkhand', scope: '#jharkhand-sohrai-khovar', id: 'sohrai-murals-ichcap', title: 'India_Sohrai: Murals of Memory', video: 'R4OsFwSAp-c', runtime: '29:18', creator: 'Contact Base', captions: 'Captions: Hindi (auto-generated)', eyebrow: 'India in Motion · Arts & crafts' },
 ] as const;
 
 const viewports = [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [768, 1024], [430, 932], [390, 844], [360, 800], [320, 640]];
@@ -21,12 +25,20 @@ test('published film identities and credits appear only at the approved placemen
     await expect(film.getByRole('heading', { name: item.title, exact: true })).toBeVisible();
     await expect(film).toContainText(item.runtime);
     await expect(film).toContainText(item.creator);
-    await expect(film).toContainText('Captions: English');
+    await expect(film.locator('.eyebrow')).toContainText(item.eyebrow);
+    if (item.captions) {
+      await expect(film).toContainText(item.captions);
+    } else {
+      await expect(film).not.toContainText('Captions:');
+    }
+    if (item.route.startsWith('/states/')) {
+      await expect(film).not.toContainText('Coastal livelihoods');
+    }
     await expect(film.getByRole('link', { name: /Original source/ })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=' + item.video);
     await expect(film.locator('figcaption')).toContainText('Editorial photograph');
     await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
   }
-  for (const route of ['/explore', '/living-atlas', '/states/ladakh', '/destinations/alleppey', '/destinations/ladakh', '/credits']) {
+  for (const route of ['/explore', '/living-atlas', '/states/rajasthan', '/states/tamil-nadu', '/destinations/alleppey', '/destinations/ladakh', '/destinations/tawang', '/destinations/loktak-lake', '/destinations/netarhat', '/credits']) {
     await page.goto(route);
     await expect(page.locator('[data-documentary]')).toHaveCount(0);
   }

@@ -445,7 +445,7 @@ function RegionalChapter({ layout, totalChapters, films }: {
 
   const screening = films.length > 0 && (
     <div className="regional-container regional-screening">
-      {films.map(film => <FilmChapter key={film.id} film={film} placement="regional" context="Coastal livelihoods" />)}
+      {films.map(film => <FilmChapter key={film.id} film={film} placement="regional" context={categoryLabel} />)}
     </div>
   );
 
