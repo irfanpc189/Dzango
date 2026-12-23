@@ -1,10 +1,10 @@
 @font-face {
-  font-family: 'Switzer Fallback';
+  font-family: 'Manrope Fallback';
   src: local('Arial');
-  /* Keep Switzer's vertical metrics without widening Arial before the font swap. */
-  ascent-override: 98%;
-  descent-override: 25%;
-  line-gap-override: 9%;
+  /* Match Manrope's vertical metrics (ascent 106.6%, descent 30%, line-gap 0%) without widening Arial. */
+  ascent-override: 106.6%;
+  descent-override: 30%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -32,12 +32,12 @@
   --treasure-stories: var(--charcoal);
 
   /* Font bindings (wired from next/font/local variables on html) */
-  --font-sans: var(--font-switzer), 'Switzer Fallback', Arial, sans-serif;
+  --font-sans: var(--font-manrope), var(--font-manrope-ext), 'Manrope Fallback', Arial, sans-serif;
   --font-display: var(--font-unbounded), 'Unbounded', sans-serif;
-  --type-hero: 760;
+  --type-hero: 800;
   --type-title: 700;
-  --type-section: 650;
-  --type-chapter: 560;
+  --type-section: 600;
+  --type-chapter: 600;
   --type-body: 400;
   --type-ui: 500;
   --type-caption: 450;

@@ -16,6 +16,4 @@ next-env.d.ts
 playwright-report/
 test-results/
 playwright/.artifacts/
-/app/fonts/switzer/Switzer-Variable.woff2
-/app/fonts/switzer/.provision-*/
 /debug.log

@@ -255,7 +255,7 @@ test('Assam coverage keeps its geometry when delayed web fonts replace the fallb
     releaseFonts();
     expect(await page.evaluate(async () => {
       await document.fonts.ready;
-      return Array.from(document.fonts).some(font => font.family.toLowerCase() === 'switzer' && font.status === 'loaded');
+      return Array.from(document.fonts).some(font => font.family.toLowerCase() === 'manrope' && font.status === 'loaded');
     })).toBe(true);
     const after = await coverage.boundingBox();
     expect(after).not.toBeNull();

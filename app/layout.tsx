@@ -13,13 +13,23 @@ import './styles/states.css';
 import './styles/explore.css';
 import './styles/editorial-home.css';
 
-const switzer = localFont({
-  src: './fonts/switzer/Switzer-Variable.woff2',
-  weight: '100 900',
+const manrope = localFont({
+  src: './fonts/manrope/manrope-latin-wght-normal.woff2',
+  weight: '200 800',
   style: 'normal',
-  variable: '--font-switzer',
+  variable: '--font-manrope',
   display: 'swap',
-  // globals.css supplies a fallback with unscaled glyph widths.
+  // globals.css supplies a metric-matched fallback so delayed font swaps preserve geometry.
+  adjustFontFallback: false,
+});
+
+const manropeExt = localFont({
+  src: './fonts/manrope/manrope-latin-ext-wght-normal.woff2',
+  weight: '200 800',
+  style: 'normal',
+  variable: '--font-manrope-ext',
+  display: 'swap',
+  preload: false,
   adjustFontFallback: false,
 });
 
@@ -79,7 +89,7 @@ const openingGuardScript = `(() => {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${switzer.variable} ${unbounded.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${manropeExt.variable} ${unbounded.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: openingGuardScript }} />
       </head>

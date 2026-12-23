@@ -1,4 +1,6 @@
-# Switzer production build provisioning
+# Switzer production build provisioning (Historical — Superseded by Manrope)
+
+> **Superseded in Phase 11I.1:** DZÖNGA migrated from Switzer (ITF FFL 2.0) to self-hosted **Manrope** (`SIL Open Font License 1.1`, `app/fonts/manrope/`). The `font:provision` script, `check-switzer.mjs` prebuild gate, and manual font provisioning steps below are **no longer active**. This document is retained strictly as a historical record.
 
 ## Local workflow
 

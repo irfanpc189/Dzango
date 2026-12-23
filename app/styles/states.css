@@ -205,7 +205,7 @@
   margin: 0 0 12px;
 }
 
-/* State empty coverage band (keeps geometry stable across delayed Switzer load) */
+/* State empty coverage band (keeps geometry stable across delayed Manrope load) */
 .state-empty-spread {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -781,7 +781,7 @@
   width: fit-content;
   color: var(--green);
   border-bottom: 1px solid currentColor;
-  font-weight: 650;
+  font-weight: 600;
 }
 .culture-planes {
   display: grid;
@@ -797,7 +797,7 @@
 .culture-image img, .region-portrait img { object-fit: cover; }
 .culture-plane-0 .culture-image { aspect-ratio: 1.5; }
 .culture-plane figcaption, .region-preview figcaption { padding-top: 7px; font-size: .75rem; color: var(--muted); }
-.culture-plane figcaption span { display: block; color: var(--green); font-weight: 650; }
+.culture-plane figcaption span { display: block; color: var(--green); font-weight: 600; }
 .culture-plane figcaption a, .region-preview figcaption a { text-decoration: underline; text-underline-offset: .2em; }
 .culture-index .region-reader { margin-top: clamp(48px, 7vw, 112px); border-top: 1px solid var(--line); padding-top: 22px; scroll-margin-top: 24px; }
 .region-reader h2 { font: var(--type-title) clamp(36px, 7vw, 102px)/.95 var(--font-sans); letter-spacing: -.05em; margin: 8px 0 24px; }

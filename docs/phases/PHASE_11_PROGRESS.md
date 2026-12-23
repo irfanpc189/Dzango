@@ -1,6 +1,10 @@
 # Phase 11 progress
 
-The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) cleared the 44 former documentary records to historical research. The active catalogue now holds **60 published cinematic travel films across all 36/36 regions AND 36/36 destination guides** under `owner-direct-authorization`.
+The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) cleared the 44 former documentary records to historical research. The active catalogue holds **60 published cinematic travel films across all 36/36 regions AND 36/36 destination guides** under `owner-direct-authorization`, now styled in self-hosted **Manrope** (`SIL OFL 1.1`).
+
+## 11I.1 Manrope typography migration (`SIL OFL 1.1`, zero provisioning)
+
+Replaced restricted **Switzer** (`ITF FFL 2.0`) with official self-hosted variable **Manrope** (`@fontsource-variable/manrope@5.3.2`, `app/fonts/manrope/`: `latin` `24.5 KB`, `latin-ext` `15.2 KB`, verbatim `LICENSE.txt`; `unbounded` wordmark preserved), removed `check-switzer.mjs`/`provision-switzer.mjs`/`prebuild`, archived Switzer locally under `_originals/fonts-archive/switzer/`, and verified typography tokens (`--type-hero: 800`, `--type-title: 700`, `--type-section: 600`, `--type-chapter: 600`, `Manrope Fallback` metrics `106.6% / 30% / 0%`). Passed: clean Git export build with **zero** font provisioning (`83/83` routes, `534` images, `60` films, `936` facts), `tsc=0`, `eslint=0`, `npm test` `5/5`, `npm audit` `0` full/prod vulnerabilities, fresh full Playwright **`123 passed, 7 skipped, 0 failed`**, opt-in mock review **`5 passed, 1 skipped`**, `axe-core` **`0` violations** (`10/10` scans), `21/21` side-by-side comparison views (`0` overflow, identical `h1` wrapping), and Pixel 7 mobile median LCPs (`/films` `1,112 ms`, `/` `1,840 ms`, `/explore` `1,344 ms`, `/states/kerala` `1,160 ms`, `/destinations/ladakh` `1,272 ms`, `0` external requests). See [Phase 11I.1 Manrope migration report](../reviews/PHASE_11I_1_MANROPE_MIGRATION.md).
 
 ## 11H final production readiness (`60` published, `36/36` regions, `36/36` destinations, `17` culinary upgrades)
 

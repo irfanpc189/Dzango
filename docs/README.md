@@ -26,6 +26,7 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 - [Phase 11G.2 cinematic travel film screening](reviews/PHASE_11G_2_CINEMATIC_TRAVEL_SCREENING.md)
 - [Phase 11G.3 cinematic travel catalogue completion](reviews/PHASE_11G_3_CATALOGUE_COMPLETION.md)
 - [Phase 11H final production readiness](reviews/PHASE_11H_PRODUCTION_READINESS.md)
+- [Phase 11I.1 Manrope typography migration](reviews/PHASE_11I_1_MANROPE_MIGRATION.md)
 - [Documentary rights and attribution](operations/DOCUMENTARY_RIGHTS_POLICY.md)
 - [Documentary maintenance workflow](operations/DOCUMENTARY_MAINTENANCE.md)
 

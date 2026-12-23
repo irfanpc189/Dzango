@@ -47,7 +47,7 @@
   gap: 14px;
   color: var(--green);
   font-size: .82rem;
-  font-weight: 650;
+  font-weight: 600;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
@@ -375,7 +375,7 @@
   margin: 0 0 4px;
   color: var(--green);
   font-size: .7rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -396,7 +396,7 @@
   gap: 14px;
   color: var(--green);
   font-size: .83rem;
-  font-weight: 650;
+  font-weight: 600;
   border-top: 1px solid var(--line);
   white-space: nowrap;
 }
