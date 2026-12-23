@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { films } from '../../data/films';
+import historicalFilms from '../../docs/research/PHASE_11G_HISTORICAL_FILM_RECORDS.json';
 
 const viewports = [
   [1920, 1080], [1440, 900], [1280, 800], [1024, 768],
@@ -11,7 +12,7 @@ const drafts = films.filter((f) => f.status === 'draft');
 
 test('India in Motion serves published films only, isolates every draft, and appears in sitemap', async ({ page, request }) => {
   expect(published).toHaveLength(0);
-  expect(drafts).toHaveLength(44);
+  expect(drafts).toHaveLength(0);
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('/films</loc>');
@@ -21,8 +22,8 @@ test('India in Motion serves published films only, isolates every draft, and app
   const html = await res.text();
   expect(html).not.toContain('VideoObject');
 
-  for (const draft of drafts) {
-    if (draft.media.provider !== 'link') {
+  for (const draft of historicalFilms) {
+    if ('videoId' in draft.media) {
       expect(html, `Draft videoId leaked for ${draft.id}`).not.toContain(draft.media.videoId);
     }
     expect(html, `Draft title leaked for ${draft.id}`).not.toContain(draft.title);

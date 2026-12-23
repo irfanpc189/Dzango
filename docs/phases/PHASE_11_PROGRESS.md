@@ -1,5 +1,9 @@
 # Phase 11 progress
 
+The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) starts the cinematic travel-film catalogue at zero. The 44 former records and screening evidence are historical. A returning release requires independent travel-first reassessment and the existing publication clearance.
+
+The [final owner screening packet](../reviews/PHASE_11_FINAL_OWNER_SCREENING.md) contains verified private links for all 12 active candidates. The owner confirmed normal YouTube operation in their browser and live video and audio for the Changthang film in DZÖNGA. This confirms playback for that exact film. Full cinematic viewing and the remaining title-level checks are pending. The six priority films retain their prior creative approval.
+
 The [final catalogue transformation](../reviews/PHASE_11_CINEMATIC_CATALOGUE_TRANSFORMATION.md) made documented full cinematic review a publication prerequisite. All 44 records remain private pending that evidence. The 12 previously selected candidates are the primary screening queue.
 
 Current editorial direction is recorded in the [cinematic selection review](../research/PHASE_11_CINEMATIC_FILM_SELECTION.md). The active publication-review shortlist is the 12 retained private drafts. Public films, feature selection and title-specific clearance requirements are intact.

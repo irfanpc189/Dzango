@@ -1364,3 +1364,9 @@ Use Kanishk Gupta’s place-led travel films as the primary creative reference. 
 ### Phase 11 final cinematic catalogue transformation
 
 The [final transformation review](docs/reviews/PHASE_11_CINEMATIC_CATALOGUE_TRANSFORMATION.md) supersedes earlier retention and feature decisions. All 44 documentary records remain in the private registry. Zero are public and no title is featured. The unified archive remains available with an empty-state explanation. The build audit and public selector require documented full-release cinematic review before publication. Prior approvals and rights evidence remain historical records. Screen the 12 active candidates and require exact-release creative and publication clearance before promotion.
+
+The owner confirmed live video and audio for the Changthang film in their DZÖNGA screening player and normal YouTube playback in their browser. The [final owner screening packet](docs/reviews/PHASE_11_FINAL_OWNER_SCREENING.md) consolidates the 12 exact releases and outstanding checks. Creative direction and the six prior creative selections are approved. Full viewing and film-level clearance remain prerequisites to public placement.
+
+### Phase 11G clean catalogue reset
+
+The active India in Motion registry starts from zero. The [Phase 11G reset report](docs/reviews/PHASE_11G_CATALOGUE_RESET.md) identifies the historical snapshot, retired IDs and screening evidence. The unified archive and opt-in screening player remain available. Future records need a travel-first editorial assessment before re-entry. The old documentary queue is historical and carries no automatic approval for the new catalogue.

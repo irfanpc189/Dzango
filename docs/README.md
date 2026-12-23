@@ -59,6 +59,10 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 
 ## Contemporary documentary refresh
 
+- [Phase 11G active catalogue reset](reviews/PHASE_11G_CATALOGUE_RESET.md)
+
+- [Final owner screening packet for the 12 active films](reviews/PHASE_11_FINAL_OWNER_SCREENING.md)
+
 - [Final cinematic catalogue transformation](reviews/PHASE_11_CINEMATIC_CATALOGUE_TRANSFORMATION.md)
 - [Cinematic film selection and current review queue](research/PHASE_11_CINEMATIC_FILM_SELECTION.md)
 

@@ -14,7 +14,6 @@ export const FILM_CATEGORY_LABELS: Record<Film['category'], string> = {
   journeys: 'Journeys & exploration',
 };
 
-const FEATURED_PRIORITY = ['choora-ncf', 'sohrai-murals-ichcap', 'sewn-boats-kerala'] as const;
 
 export type PublishedFilmView = {
   id: string;
@@ -132,10 +131,5 @@ export function getPublishedFilmViews(): PublishedFilmView[] {
 }
 
 export function pickFeaturedFilm(list: readonly PublishedFilmView[]): PublishedFilmView | null {
-  if (!list.length) return null;
-  for (const id of FEATURED_PRIORITY) {
-    const match = list.find((item) => item.id === id);
-    if (match) return match;
-  }
-  return list[0];
+  return list[0] ?? null;
 }

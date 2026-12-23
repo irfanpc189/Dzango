@@ -18,18 +18,18 @@ import '../../components/features/films/film-chapter.css';
 import '../../components/features/films/films-archive.css';
 
 export const metadata: Metadata = {
-  title: 'India in Motion — Documentaries | DZÖNGA',
-  description: 'A continent of stories, brought to life through film. Explore cleared, attributed documentaries connected to India’s regions and destinations.',
+  title: 'India in Motion — Cinematic Travel Films | DZÖNGA',
+  description: 'Cinematic travel films rooted in India’s landscapes, regions and communities.',
   alternates: { canonical: `${SITE_URL}/films` },
   openGraph: {
-    title: 'India in Motion — Documentaries | DZÖNGA',
+    title: 'India in Motion — Cinematic Travel Films | DZÖNGA',
     description: 'A continent of stories, brought to life through film.',
     url: `${SITE_URL}/films`,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'India in Motion — Documentaries | DZÖNGA',
+    title: 'India in Motion — Cinematic Travel Films | DZÖNGA',
     description: 'A continent of stories, brought to life through film.',
   },
 };
@@ -220,7 +220,7 @@ export default function FilmsPage() {
             <div className="films-opening-inner">
               <div>
                 <div className="films-opening-top" data-films-line>
-                  <span>India in Motion · Documentary Archive</span>
+                  <span>India in Motion · Cinematic Travel Films</span>
                   <span>
                     {String(films.length).padStart(2, '0')} films · {String(uniqueRegions.size).padStart(2, '0')} regions · {String(uniqueDestinations.size).padStart(2, '0')} destination{uniqueDestinations.size === 1 ? '' : 's'}
                   </span>

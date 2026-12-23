@@ -1,5 +1,7 @@
 # Final cinematic catalogue transformation
 
+The [final owner screening packet](PHASE_11_FINAL_OWNER_SCREENING.md) records later owner-confirmed Changthang video and audio playback and gives one set of links for all 12 films. The isolated-browser observations below describe the earlier validation environment.
+
 The owner's mandatory standard takes precedence over earlier retention decisions. The [comparison of all 44 titles](../research/PHASE_11_CINEMATIC_FILM_SELECTION.md) distinguishes evidence-backed screening priorities from creative approval after viewing. Cinematography, grading, sound, editing and overall contemporary quality were not established through full new viewing. Earlier creative selection or rights clearance alone cannot qualify a film under the new standard.
 
 | Measure | Before | After |
