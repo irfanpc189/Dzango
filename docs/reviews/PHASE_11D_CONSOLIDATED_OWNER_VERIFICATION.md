@@ -87,3 +87,7 @@ Default production builds (`DZONGA_FILM_REVIEW` unset) return HTTP `404` for `/f
 ## Readiness for Phase 11E — India in Motion
 
 The documentary research inventory is now mature across **`35 / 36` Indian states & UTs** (`6` published, `30` audited drafts ready for owner screening). Do **not** open Phase 11D.5 merely to chase Haryana or arbitrary quotas. Once YouTube playback recovers and the owner screens Batch A + B (reporting `id — pass/fail — language & caption type — notes`), approved titles can be promoted directly and **Phase 11E** (the India in Motion editorial archive / discovery surface) can begin cleanly.
+
+## Screening priority following the contemporary refresh
+
+This packet preserves the earlier 30-draft evidence and original review queue. The [contemporary owner packet](PHASE_11_CONTEMPORARY_OWNER_REVIEW.md) takes priority for the next review and adds three new exact releases. See the [disposition matrix](../research/PHASE_11_CONTEMPORARY_FILM_REFRESH.md#decisions-on-all-30-inherited-drafts) before assigning viewing time to the earlier drafts. The six previously cleared films, including Choora as the deterministic feature, are still published.

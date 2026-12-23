@@ -75,3 +75,7 @@ These registry IDs are geographic editorial cover options only. They do not depi
 - `hampi-valley-kings` — `karnataka-hampi-hampi-tungabhadra-river-india-122687260`
 - `konark-black-pagoda` — `odisha-konark-konark-sun-temple-puri-district-odisha-india-178873944`
 - `darjeeling-epic-train` — `west-bengal-darjeeling-toy-train-by-paramanu-sarkar-01-166949830`
+
+## Contemporary refresh overlay
+
+The [new nationwide search matrix](PHASE_11_CONTEMPORARY_FILM_REFRESH.md#nationwide-search-and-destination-gaps) revisits all 36 region/guide pairs. The public footprint still comprises seven placements, in six regions and one destination. Andaman reef ecology and Ladakh pastoralism gain private regional candidates. Kutch is the only new potential destination. With all 33 drafts, potential coverage is **35 regions and 14 destinations**. Haryana stays open. For published Choora the later exact-release owner playback and caption confirmations are recorded in the [pilot review](../reviews/PHASE_11D_1_DOCUMENTARY_PILOT_REVIEW.md).

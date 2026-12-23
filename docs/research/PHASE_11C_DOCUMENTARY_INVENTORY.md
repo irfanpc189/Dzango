@@ -78,3 +78,7 @@ Additional candidate `ladakh-cradle-buddhism` (heritage, Ladakh region and desti
 | ID and title | Category and proposed placement | Publisher and release evidence | Editorial relevance | Source and decision |
 | --- | --- | --- | --- | --- |
 | `yoga-india-unesco` · Yoga, India | communities · — · — · — | UNESCO upload. Exact film production credits pending. Provider clock 69.781 s; publication date and spoken language pending. Prior probe did not find available captions.. | Explores a practice with India-wide relevance. Neither the footage geography nor a specific chapter placement has been verified. | [Archive](https://ich.unesco.org/en/video/36562) · [YouTube NN7TtWOkA1g](https://www.youtube.com/watch?v=NN7TtWOkA1g) · Deferred. Prior isolated Chrome stall, unknown credit and unverified geographic relevance. |
+
+## Contemporary refresh follow-up
+
+The [contemporary selection matrix](PHASE_11_CONTEMPORARY_FILM_REFRESH.md) records decisions for all 36 inherited records and the modern replacements and reserve leads. Three exact official uploads were added for private review. The current registry holds **39 records, six published and 33 private**. Use the [current owner packet](../reviews/PHASE_11_CONTEMPORARY_OWNER_REVIEW.md) before screening older drafts. The historical counts above describe their original checkpoints.

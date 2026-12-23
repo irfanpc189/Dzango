@@ -56,3 +56,8 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 - [PHASE CINEMATIC BUG INVESTIGATION](reviews/PHASE_CINEMATIC_BUG_INVESTIGATION.md)
 - [PHASE CINEMATIC EXPERIENCE REVIEW](reviews/PHASE_CINEMATIC_EXPERIENCE_REVIEW.md)
 - [PHASE REGIONAL HERO COVERAGE](reviews/PHASE_REGIONAL_HERO_COVERAGE.md)
+
+## Contemporary documentary refresh
+
+- [Contemporary film research and replacement matrix](research/PHASE_11_CONTEMPORARY_FILM_REFRESH.md)
+- [Contemporary owner screening packet](reviews/PHASE_11_CONTEMPORARY_OWNER_REVIEW.md)

@@ -45,6 +45,12 @@ const phase11d4Drafts = [
   ['hyderabad-lakes-pb', 'Hyderabad lakes, Conservation Movements, & Air Pollution | Living on the Edge | Ep. 22', 'qX7oBxD90oU', ['/states/telangana', '/destinations/hyderabad']],
 ] as const;
 
+const contemporaryDrafts = [
+  ['into-the-depths-roundglass', 'Into the Depths', 'lZEkOATLKJ8', ['/states/andaman-and-nicobar-islands']],
+  ['changthang-nomads-gupta', 'Life in India’s Most Remote Place | Himalayan Nomads of Changthang Ladakh', 'p_4o2haEQsE', ['/states/ladakh', '/destinations/ladakh']],
+  ['ajrakh-timeless-prints-iiad', 'Ajrakh: Timeless Prints of Kutch | A documentary by Fashion Communication at IIAD', '9uLvFrqTZq4', ['/states/gujarat', '/destinations/kutch']],
+] as const;
+
 test('the film review surface is private by default', async ({ request }) => {
   test.skip(process.env.DZONGA_FILM_REVIEW === '1', 'Review server is explicitly enabled');
   expect((await request.get(path)).status()).toBe(404);
@@ -53,7 +59,7 @@ test('the film review surface is private by default', async ({ request }) => {
   for (const [id] of draftPreviews) {
     expect((await request.get(path + '?film=' + id)).status()).toBe(404);
   }
-  for (const [id, , videoId, routes] of [...phase11d3Drafts, ...phase11d4Drafts]) {
+  for (const [id, , videoId, routes] of [...phase11d3Drafts, ...phase11d4Drafts, ...contemporaryDrafts]) {
     expect((await request.get(path + '?film=' + id)).status()).toBe(404);
     for (const route of routes) {
       const page = await request.get(route);
@@ -77,6 +83,7 @@ test.describe('film screening on the loopback review build', () => {
       ...draftPreviews,
       ...phase11d3Drafts,
       ...phase11d4Drafts,
+      ...contemporaryDrafts,
     ]) {
       await page.goto(path + '?film=' + id);
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
