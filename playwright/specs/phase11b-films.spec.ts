@@ -23,6 +23,28 @@ const phase11d3Drafts = [
   ['khajuraho-films-division', 'Khajuraho', 'B6cqE4VZriA', ['/states/madhya-pradesh', '/destinations/khajuraho']],
 ] as const;
 
+const phase11d4Drafts = [
+  ['hampi-valley-of-the-kings', 'Hampi - Valley of the Kings - documentary about wildlife conservation in India', 'cWhzd6YvpBQ', ['/states/karnataka', '/destinations/hampi']],
+  ['madurai-naiks-films-division', 'Madurai of the Naiks', 'wqhHygKtuCY', ['/states/tamil-nadu', '/destinations/madurai']],
+  ['konark-films-division', 'Konark', 'a-pYWFZ9gtQ', ['/states/odisha', '/destinations/konark']],
+  ['ajanta-painted-delight-pb', 'Ajanta - The Painted Delight | World Heritage Monuments of India | Ep. 03', '4ApssyKuKrE', ['/states/maharashtra', '/destinations/ajanta-ellora']],
+  ['old-goa-faith-architecture-pb', 'Old Goa - Where Faith Meets Architecture | World Heritage Monuments of India | Ep. 09', 'cVVkyNHZ85A', ['/states/goa', '/destinations/old-goa']],
+  ['sunderbans-wildlife-pb', 'Flora & Fauna of India | Wildlife in Sunderbans | Ep. 01', '0Z40RamKkQM', ['/states/west-bengal']],
+  ['land-of-enlightenment-fd', 'Land Of Enlightenment', 'KlPXJTn-314', ['/states/bihar', '/destinations/bodh-gaya']],
+  ['kashmir-living-water-pb', 'Living on the Water | Kashmir | Spectacular India | Episode - 4', 'D9hbAhsWHfM', ['/states/jammu-and-kashmir']],
+  ['pondicherry-french-window-pb', 'Pondicherry - Through A French Window | Take A Break | Episode 11', 'XnOhJaC4Qrw', ['/states/puducherry', '/destinations/puducherry']],
+  ['chandigarh-nature-trails-pb', 'Chandigarh | Nature Trails | Episode - 5', '6i1M34U9STU', ['/states/chandigarh']],
+  ['shahjahanabad-sansad', 'Talking History |10| Delhi: Shahjahanabad - The City of Gold', 'quvN6P6khIQ', ['/states/delhi', '/destinations/old-delhi']],
+  ['amritsar-tale-of-city-sansad', 'Talking History – Season 2: Amritsar: The Tale of A City', 'yai8wj70BPQ', ['/states/punjab', '/destinations/amritsar']],
+  ['world-cup-cicada-meghalaya-tht', "World Cup Cicada: Meghalaya's Rare Forest Delicacy | THT Films", 'o3L93Wbsx38', ['/states/meghalaya']],
+  ['thangnang-mizoram-tht', "Thangnang: Mizoram's Famous Stink Bug | THT Films", '_arOq0dncKg', ['/states/mizoram']],
+  ['diu-ahmedpur-mandvi-pb', 'Looking Beyond | Ahmedpur Mandvi & Diu | Travel Series', 'jU8YOCHD6UI', ['/states/dadra-and-nagar-haveli-and-daman-and-diu']],
+  ['ramman-garhwal-unesco', 'Ramman: religious festival and ritual theatre of the Garhwal Himalayas, India', 'TNvPNwOvWOg', ['/states/uttarakhand']],
+  ['ramlila-unesco', 'Ramlila - the Traditional Performance of the Ramayana', '89dtCI4oNzU', ['/states/uttar-pradesh']],
+  ['amaravati-sculpture-pb', 'THE SCULPTURE OF INDIA EPI 05 PROFUSION OF LIFE AMARAVATI AND NAGARJUNAKONDA', 'HBQyXn8x1Q0', ['/states/andhra-pradesh']],
+  ['hyderabad-lakes-pb', 'Hyderabad lakes, Conservation Movements, & Air Pollution | Living on the Edge | Ep. 22', 'qX7oBxD90oU', ['/states/telangana', '/destinations/hyderabad']],
+] as const;
+
 test('the film review surface is private by default', async ({ request }) => {
   test.skip(process.env.DZONGA_FILM_REVIEW === '1', 'Review server is explicitly enabled');
   expect((await request.get(path)).status()).toBe(404);
@@ -31,7 +53,7 @@ test('the film review surface is private by default', async ({ request }) => {
   for (const [id] of draftPreviews) {
     expect((await request.get(path + '?film=' + id)).status()).toBe(404);
   }
-  for (const [id, , videoId, routes] of phase11d3Drafts) {
+  for (const [id, , videoId, routes] of [...phase11d3Drafts, ...phase11d4Drafts]) {
     expect((await request.get(path + '?film=' + id)).status()).toBe(404);
     for (const route of routes) {
       const page = await request.get(route);
@@ -45,6 +67,7 @@ test.describe('film screening on the loopback review build', () => {
   test.skip(process.env.DZONGA_FILM_REVIEW !== '1', 'Requires the opt-in local review server');
 
   test('candidate previews use their cleared covers and exact deferred embeds', async ({ page, request }) => {
+    test.setTimeout(120_000);
     expect((await request.get(path + '?film=unknown')).status()).toBe(404);
     await page.route(provider, route => route.fulfill({ body: 'Mock review player' }));
 
@@ -53,6 +76,7 @@ test.describe('film screening on the loopback review build', () => {
       ['sewn-boats-kerala', 'The Sewn Boats of Kerala', 'xtpZPvpRMr4'],
       ...draftPreviews,
       ...phase11d3Drafts,
+      ...phase11d4Drafts,
     ]) {
       await page.goto(path + '?film=' + id);
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();

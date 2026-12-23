@@ -19,6 +19,7 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 - [Phase 11 progress](phases/PHASE_11_PROGRESS.md)
 - [Phase 11D.2 regional documentary expansion](reviews/PHASE_11D_2_EXPANSION_SHORTLIST_REVIEW.md)
 - [Phase 11D.3 expansion batch review](reviews/PHASE_11D_3_EXPANSION_SHORTLIST_REVIEW.md)
+- [Phase 11D.3 + 11D.4 consolidated owner verification](reviews/PHASE_11D_CONSOLIDATED_OWNER_VERIFICATION.md)
 - [Documentary rights and attribution](operations/DOCUMENTARY_RIGHTS_POLICY.md)
 
 - [PHASE 9 10 PROGRESS](phases/PHASE_9_10_PROGRESS.md)
