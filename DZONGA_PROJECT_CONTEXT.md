@@ -1356,3 +1356,11 @@ The contemporary shortlist now contains **15 candidates**. The [consolidated own
 ## Contemporary integration checkpoint
 
 The owner creatively approved all six priority films. Five new private records join the existing Into the Depths draft. The registry contains 44 records, six published films and 38 drafts. Public coverage remains seven placements across six regions and one destination. Choora remains featured. The [integration review](docs/reviews/PHASE_11_CONTEMPORARY_INTEGRATION_REVIEW.md) lists private links and the required title-specific clearance checks.
+
+### Phase 11 selective cinematic curation
+
+Use Kanishk Gupta’s place-led travel films as the primary creative reference. The [cinematic selection matrix](docs/research/PHASE_11_CINEMATIC_FILM_SELECTION.md) classifies all 44 records and sets the current 12-film private publication-review shortlist. Deferred and superseded drafts remain as research records. The six earlier releases and Choora’s featured position continue until relevant successors clear.
+
+### Phase 11 final cinematic catalogue transformation
+
+The [final transformation review](docs/reviews/PHASE_11_CINEMATIC_CATALOGUE_TRANSFORMATION.md) supersedes earlier retention and feature decisions. All 44 documentary records remain in the private registry. Zero are public and no title is featured. The unified archive remains available with an empty-state explanation. The build audit and public selector require documented full-release cinematic review before publication. Prior approvals and rights evidence remain historical records. Screen the 12 active candidates and require exact-release creative and publication clearance before promotion.

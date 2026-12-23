@@ -360,7 +360,7 @@ export default function FilmsPage() {
             </section>
           )}
 
-          <div id="collections">
+          {remaining.length > 0 && <div id="collections">
             <CollectionBlock
               id="collection-craft"
               eyebrow="Collection · Material & making"
@@ -382,7 +382,7 @@ export default function FilmsPage() {
               items={otherItems}
               surface="paper"
             />
-          </div>
+          </div>}
 
           <section id="film-index" className="films-index" aria-labelledby="film-index-title">
             <div className="films-container">
@@ -396,7 +396,9 @@ export default function FilmsPage() {
                 </span>
               </div>
 
-              <Suspense fallback={
+              {films.length === 0 ? (
+                <p>No films are currently available. New screenings will appear here after cinematic review and publication clearance.</p>
+              ) : <Suspense fallback={
                 <ol className="films-ledger">
                   {films.map((film, idx) => (
                     <li key={film.id} className="films-ledger-row">
@@ -426,7 +428,7 @@ export default function FilmsPage() {
                 </ol>
               }>
                 <FilmsIndexClient films={films} categories={categoryList} regions={regionList} />
-              </Suspense>
+              </Suspense>}
             </div>
           </section>
 
@@ -434,7 +436,7 @@ export default function FilmsPage() {
             <div className="films-bridge-inner">
               <div>
                 <p className="eyebrow">Continue in the atlas</p>
-                <h2 id="films-bridge-title">Every film links back to a researched place.</h2>
+                <h2 id="films-bridge-title">{films.length > 0 ? 'Every film links back to a researched place.' : 'Explore India through the atlas.'}</h2>
               </div>
               <nav className="films-bridge-links" aria-label="Continue exploring DZÖNGA">
                 <Link href="/living-atlas" prefetch={false}>Open the Living Atlas ↗</Link>

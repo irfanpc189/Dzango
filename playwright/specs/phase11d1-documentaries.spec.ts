@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { getPublishedFilms } from '../../data/films';
 
 const placements = [
   { route: '/states/lakshadweep', scope: '#ld-tuna-fishery-livelihoods', id: 'choora-ncf', title: 'Choora', video: '9zp16uMcqfU', runtime: '16:42', creator: 'Anand Rama Krishnan', captions: 'Captions: English', eyebrow: 'India in Motion · Livelihoods' },
@@ -10,10 +11,26 @@ const placements = [
   { route: '/states/jharkhand', scope: '#jharkhand-sohrai-khovar', id: 'sohrai-murals-ichcap', title: 'India_Sohrai: Murals of Memory', video: 'R4OsFwSAp-c', runtime: '29:18', creator: 'Contact Base', captions: 'Captions: Hindi (auto-generated)', eyebrow: 'India in Motion · Arts & crafts' },
 ] as const;
 
+const publishedPlacements = placements.filter(({ id }) => getPublishedFilms().some(film => film.id === id));
+const withdrawnPlacements = placements.filter(item => !publishedPlacements.includes(item));
+
+test('withdrawn films leave their former public placements without removing editorial content', async ({ page }) => {
+  for (const item of withdrawnPlacements) {
+    const response = await page.goto(item.route);
+    expect(response?.status()).toBe(200);
+    expect(await response?.text()).not.toContain(item.video);
+    await expect(page.locator(`[data-documentary="${item.id}"]`)).toHaveCount(0);
+    await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+    if (item.route.startsWith('/states/')) {
+      await expect(page.locator(item.scope)).toBeAttached();
+    }
+  }
+});
+
 const viewports = [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [768, 1024], [430, 932], [390, 844], [360, 800], [320, 640]];
 
 test('published film identities and credits appear only at the approved placements', async ({ page }) => {
-  for (const item of placements) {
+  for (const item of publishedPlacements) {
     await page.goto(item.route);
     const film = page.locator('[data-documentary="' + item.id + '"]');
     await expect(page.locator('[data-documentary]')).toHaveCount(1);
@@ -44,7 +61,7 @@ test('published film identities and credits appear only at the approved placemen
   }
 });
 
-for (const item of placements) {
+for (const item of publishedPlacements) {
   test('documentary fits all nine viewports on ' + item.route, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(item.route);
@@ -77,6 +94,7 @@ test('trusted activation defers the exact mock embed and restores focus and hist
     providerRequests.push(route.request().url());
     return route.fulfill({ contentType: 'text/html', body: '<title>Mock provider</title><button>Mock Play</button>' });
   });
+  test.skip(!publishedPlacements.some(item => item.route === '/destinations/agatti-island'), 'Agatti film is withheld');
   await page.goto('/explore');
   await page.goto('/destinations/agatti-island');
   const film = page.locator('[data-documentary]');
@@ -103,13 +121,19 @@ test('trusted activation defers the exact mock embed and restores focus and hist
   await expect(page.locator('iframe')).toHaveCount(0);
 });
 
-test('documentary title, credit and source remain available without scripts', async ({ browser, baseURL }) => {
+test('documentary publication boundaries hold without scripts', async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL });
   try {
     const page = await ctx.newPage();
     for (const item of placements) {
-      await page.goto(item.route);
+      const response = await page.goto(item.route);
+      expect(response?.status()).toBe(200);
       const film = page.locator('[data-documentary]');
+      if (withdrawnPlacements.includes(item)) {
+        await expect(film).toHaveCount(0);
+        expect(await response?.text()).not.toContain(item.video);
+        continue;
+      }
       await expect(film.getByRole('heading', { name: item.title, exact: true })).toBeVisible();
       await expect(film).toContainText(item.creator);
       await expect(film.getByRole('link', { name: /Original source/ })).toBeVisible();
@@ -121,6 +145,7 @@ test('documentary title, credit and source remain available without scripts', as
 });
 
 test('the photographic aperture follows forward and reverse scroll and clears on opt-out', async ({ page }) => {
+  test.skip(!publishedPlacements.some(item => item.route === '/states/lakshadweep'), 'Lakshadweep film is withheld');
   await page.goto('/states/lakshadweep');
   const plate = page.locator('[data-documentary] .film-chapter__aperture');
   const alignAt = (viewportFraction: number) => plate.evaluate((node, fraction) => {

@@ -1,5 +1,9 @@
 # Phase 11 progress
 
+The [final catalogue transformation](../reviews/PHASE_11_CINEMATIC_CATALOGUE_TRANSFORMATION.md) made documented full cinematic review a publication prerequisite. All 44 records remain private pending that evidence. The 12 previously selected candidates are the primary screening queue.
+
+Current editorial direction is recorded in the [cinematic selection review](../research/PHASE_11_CINEMATIC_FILM_SELECTION.md). The active publication-review shortlist is the 12 retained private drafts. Public films, feature selection and title-specific clearance requirements are intact.
+
 ## 11A architecture and rights policy
 
 Starting checkpoint is `251e882a29ce7f29f372df2189d1a6ce932ab66c` on `main`. Catalogue inspection verified 36 published destinations, zero drafts, 478 destination source references, 36 regional entries with 404 chapters, 530 cleared photos, 76 sitemap URLs and 72 Atlas lens marker targets. Phase 9+10 closed with 936 facts, 82 production routes and 113 passing browser regressions.

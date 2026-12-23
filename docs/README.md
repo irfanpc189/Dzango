@@ -59,5 +59,8 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 
 ## Contemporary documentary refresh
 
+- [Final cinematic catalogue transformation](reviews/PHASE_11_CINEMATIC_CATALOGUE_TRANSFORMATION.md)
+- [Cinematic film selection and current review queue](research/PHASE_11_CINEMATIC_FILM_SELECTION.md)
+
 - [Contemporary film research and replacement matrix](research/PHASE_11_CONTEMPORARY_FILM_REFRESH.md)
 - [Contemporary owner screening packet](reviews/PHASE_11_CONTEMPORARY_OWNER_REVIEW.md)

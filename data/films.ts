@@ -40,11 +40,13 @@ export type Film = {
   editorialRelevance: string;
   advisories?: readonly string[];
   verifiedOn?: string;
+  cinematicReview?: { reviewedOn: string; evidence: string };
   status: 'draft' | 'published';
   availability: 'available' | 'restricted' | 'unavailable' | 'unverified';
 };
 
-// Public selection includes only owner-verified releases. Drafts are review-only.
+// Publication requires a documented full viewing against the cinematic standard.
+// Drafts preserve existing source, rights and placement evidence for private review.
 export const films: readonly Film[] = [
   {
     id: 'choora-ncf',
@@ -81,7 +83,7 @@ export const films: readonly Film[] = [
     geographicRelevance: 'The publisher identifies the featured fishers as from Agatti, Lakshadweep.',
     editorialRelevance: 'The crew’s perspective connects fishing methods and local knowledge to the regional tuna fishery chapter.',
     verifiedOn: '2026-12-22',
-    status: 'published',
+    status: 'draft',
     availability: 'available',
   },
   {
@@ -119,7 +121,7 @@ export const films: readonly Film[] = [
     geographicRelevance: 'The institutional release documents boatbuilding in Kerala. It does not establish a specific Alleppey association.',
     editorialRelevance: 'The filmed practice adds a close view of skilled work to the coastal livelihoods chapter and a comparative lens for maritime history.',
     verifiedOn: '2026-12-22',
-    status: 'published',
+    status: 'draft',
     availability: 'available',
   },
   {
@@ -155,7 +157,7 @@ export const films: readonly Film[] = [
     geographicRelevance: 'The publisher identifies Monpa papermaking in Arunachal Pradesh. The exact filmed locality remains to be checked.',
     editorialRelevance: 'The making process adds a visual account of the relationship between woodland materials, craft and manuscripts.',
     verifiedOn: '2026-12-22',
-    status: 'published',
+    status: 'draft',
     availability: 'available',
   },
   {
@@ -191,7 +193,7 @@ export const films: readonly Film[] = [
     geographicRelevance: 'The exact UNESCO nomination release documents Sankirtana in Manipur. No Loktak Lake placement is proposed.',
     editorialRelevance: 'The film gives readers a view of performance and transmission alongside the chapter’s account of the ritual tradition.',
     verifiedOn: '2026-12-22',
-    status: 'published',
+    status: 'draft',
     availability: 'available',
   },
   {
@@ -228,7 +230,7 @@ export const films: readonly Film[] = [
     editorialRelevance: 'The film connects a description of monastic sites to lived practice and methods of teaching.',
     advisories: ['No closed-caption track was advertised in public provider metadata.'],
     verifiedOn: '2026-12-22',
-    status: 'published',
+    status: 'draft',
     availability: 'available',
   },
   {
@@ -263,7 +265,7 @@ export const films: readonly Film[] = [
     geographicRelevance: 'IRCI identifies Hazaribagh district, Jharkhand. No Netarhat destination association is supported.',
     editorialRelevance: 'The release adds artists’ voices and demonstration of materials to the documented Sohrai and Khovar chapter.',
     verifiedOn: '2026-12-22',
-    status: 'published',
+    status: 'draft',
     availability: 'available',
   },
   {
@@ -1618,5 +1620,5 @@ export const films: readonly Film[] = [
 ];
 
 export function getPublishedFilms() {
-  return films.filter(film => film.status === 'published' && film.availability === 'available');
+  return films.filter(film => film.status === 'published' && film.availability === 'available' && film.cinematicReview);
 }

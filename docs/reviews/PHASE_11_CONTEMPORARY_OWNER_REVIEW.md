@@ -1,5 +1,7 @@
 # India in Motion contemporary screening packet
 
+For current screening priorities, use the [cinematic selection review](../research/PHASE_11_CINEMATIC_FILM_SELECTION.md#active-editorial-queue). This packet preserves prior source evidence and the original screening order.
+
 The expanded queue contains **15 films**, including the three already in the private player. The 12 additions are for screening at their official sources. The catalogue remains at six published films and 33 private drafts. Choora remains featured. The owner approved the archive and player design. This review is for film selection.
 
 **Start with six films, 73:12 total:** *Raat ki Jagmag*, *Shab-Parak*, *Into the Depths*, *Janwaar*, *This Is the Sikkim No One Shows You* and *The Last Honey Hunter*. These give the owner a food market, urban night journey, marine story, youth skateboarding, mountain travel and a community portrait to compare. The complete 15-film queue runs **4:02:56**. [Research and disposition rationale](../research/PHASE_11_CONTEMPORARY_FILM_REFRESH.md#independent-film-expansion)

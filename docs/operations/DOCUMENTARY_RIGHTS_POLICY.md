@@ -21,6 +21,8 @@ An enabled embed grants use of the provider’s player under its terms. The proj
 
 ## Verify and maintain each record
 
+Publication also requires a documented full viewing of the exact release against the [cinematic selection standard](../research/PHASE_11_CINEMATIC_FILM_SELECTION.md). Record the review date and evidence in `cinematicReview` only after confirming cinematography, pacing, composition, grade, sound, storytelling, cultural and geographical authenticity, and artistic direction. Official metadata and embedded playback tests do not establish creative clearance. Current publication still requires the separate checks below.
+
 1. Find the original release and verify that the uploader represents the rights holder or authorized distributor. Record the publisher, title, accessible captions, language, actual duration and verified date.
 2. Check the credits, ownership and authorized method. Confirm the relevant provider’s embed at the intended origin and record geographical limits or admission requirements. A playable original page does not establish embed availability.
 3. Confirm the chapter associations and cover provenance. Use the cleared DZÖNGA image registry for the cover and cite the cover separately from the film. Provider imagery requires its own terms review.
