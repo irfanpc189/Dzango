@@ -3,10 +3,24 @@ import { expect, test } from '@playwright/test';
 const provider = 'https://www.youtube-nocookie.com/**';
 const path = '/film-player-review';
 const draftPreviews = [
-  ['mon-shugu-habitats-trust', "Mon Shugu: Northeast India's 1000-Year-Old Paper Craft | THT Films", 'lzPhkKGnqQI', 'arunachal-pradesh'],
-  ['sankirtana-unesco', 'Sankirtana, ritual singing, drumming and dancing of Manipur', 'TaIr4jvY9vE', 'manipur'],
-  ['buddhist-chanting-ladakh', 'Buddhist chanting of Ladakh, India', '0CvWZvoIqws', 'ladakh'],
-  ['sohrai-murals-ichcap', 'India_Sohrai: Murals of Memory', 'R4OsFwSAp-c', 'jharkhand'],
+  ['mon-shugu-habitats-trust', "Mon Shugu: Northeast India's 1000-Year-Old Paper Craft | THT Films", 'lzPhkKGnqQI', '/states/arunachal-pradesh'],
+  ['sankirtana-unesco', 'Sankirtana, ritual singing, drumming and dancing of Manipur', 'TaIr4jvY9vE', '/states/manipur'],
+  ['buddhist-chanting-ladakh', 'Buddhist chanting of Ladakh, India', '0CvWZvoIqws', '/states/ladakh'],
+  ['sohrai-murals-ichcap', 'India_Sohrai: Murals of Memory', 'R4OsFwSAp-c', '/states/jharkhand'],
+] as const;
+
+const phase11d3Drafts = [
+  ['kalbelia-unesco', 'Kalbelia folk songs and dances of Rajasthan', 'RGGmW5CQmdw', ['/states/rajasthan']],
+  ['tingvong-lepcha-sikkim', '1. Tingvong: A Lepcha Village in Sikkim (2005)', '6HkdE155PdM', ['/states/sikkim']],
+  ['tripura-ethnic-heritage-ezcc', 'Cultural Heritage of The Ethnic People of Tripura | Documentary | EZCC', 'pgbXFDtB-pY', ['/states/tripura']],
+  ['andaman-corals-sansad', "Special Report - अंडमान का खज़ाना | Andaman's Corals - The Jewels of our Ecosystem", 'UWhwWHGjdhE', ['/states/andaman-and-nicobar-islands']],
+  ['kutiyattam-unesco', 'Kutiyattam, Sanskrit Theatre', 'sHGfu-wdVfw', ['/states/kerala']],
+  ['garba-gujarat-unesco', 'Garba of Gujarat', '4xrxfFkefKw', ['/states/gujarat']],
+  ['bastar-dussehra-sansad', "Sansad TV Special: Bastar Dussehra: The World's Longest Festival | 18 Oct, 2026", 'iGeMuDrcmlU', ['/states/chhattisgarh']],
+  ['amur-falcon-nagaland-tht', "Falcon Capital of the World: Nagaland's Amur Falcon | THT Films", 'WqJa3sVSyYM', ['/states/nagaland']],
+  ['deepor-beel-assam-tht', "A Vanishing Lifeline: Assam's Deepor Beel | THT Films", 'G3v1Bg3es_s', ['/states/assam']],
+  ['shenmos-kibber-greenhub', "SHEN MO's of Kibber", 'Xu4_WN8HV9s', ['/states/himachal-pradesh', '/destinations/spiti-valley']],
+  ['khajuraho-films-division', 'Khajuraho', 'B6cqE4VZriA', ['/states/madhya-pradesh', '/destinations/khajuraho']],
 ] as const;
 
 test('the film review surface is private by default', async ({ request }) => {
@@ -16,6 +30,14 @@ test('the film review surface is private by default', async ({ request }) => {
   expect((await request.get(path + '?film=sewn-boats-kerala')).status()).toBe(404);
   for (const [id] of draftPreviews) {
     expect((await request.get(path + '?film=' + id)).status()).toBe(404);
+  }
+  for (const [id, , videoId, routes] of phase11d3Drafts) {
+    expect((await request.get(path + '?film=' + id)).status()).toBe(404);
+    for (const route of routes) {
+      const page = await request.get(route);
+      expect(page.status(), route).toBe(200);
+      expect(await page.text(), `${route} leaked ${id}`).not.toContain(videoId);
+    }
   }
 });
 
@@ -30,6 +52,7 @@ test.describe('film screening on the loopback review build', () => {
       ['choora-ncf', 'Choora', '9zp16uMcqfU'],
       ['sewn-boats-kerala', 'The Sewn Boats of Kerala', 'xtpZPvpRMr4'],
       ...draftPreviews,
+      ...phase11d3Drafts,
     ]) {
       await page.goto(path + '?film=' + id);
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
