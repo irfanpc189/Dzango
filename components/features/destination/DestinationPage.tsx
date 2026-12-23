@@ -16,6 +16,7 @@ import SiteHeader from '../../ui/SiteHeader';
 import SiteFooter from '../../ui/SiteFooter';
 import FilmChapter from '../films/FilmChapter';
 import { getPublishedFilms } from '../../../data/films';
+import { FILM_CATEGORY_LABELS } from '../../../lib/films-view';
 
 type AltitudeFactValue = {
   base?: AltitudeMetric;
@@ -669,7 +670,7 @@ export default function DestinationPage({ destination }: { destination: Destinat
         <ThingsToDo d={destination} />
         {films.length > 0 && (
           <div className="destination-screening">
-            {films.map(film => <FilmChapter key={film.id} film={film} placement="destination" context="Island livelihoods" />)}
+            {films.map(film => <FilmChapter key={film.id} film={film} placement="destination" context={FILM_CATEGORY_LABELS[film.category]} />)}
           </div>
         )}
         <DestinationInterlude d={destination} />

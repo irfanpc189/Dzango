@@ -92,7 +92,7 @@ test('Tamil Nadu keeps the regional template, cited chapters and independent pho
       await expect(claim.getByRole('link').first()).toHaveAttribute('href', /^https:/);
       await expect(claim.locator('time')).toHaveAttribute('datetime', /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
     }
-    const photos = chapterArea.getByRole('img');
+    const photos = chapterArea.getByRole('img').and(chapterArea.locator('img:not([data-documentary] img)'));
     await expect(photos).toHaveCount(9);
     for (const photo of await photos.all()) {
       await photo.scrollIntoViewIfNeeded();
@@ -114,7 +114,7 @@ test('Karnataka renders sourced knowledge and cleared photography with the publi
     const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
     await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(10);
     await expect(chapterArea.locator('#karnataka-mother-tongues')).toContainText('2011');
-    const photos = chapterArea.getByRole('img');
+    const photos = chapterArea.getByRole('img').and(chapterArea.locator('img:not([data-documentary] img)'));
     await expect(photos).toHaveCount(9);
     for (const photo of await photos.all()) {
       await photo.scrollIntoViewIfNeeded();
@@ -135,7 +135,7 @@ test('Andhra Pradesh renders regional knowledge and links to published Araku Val
     const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
     await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(10);
     await expect(chapterArea.locator('#andhra-census-geography')).toContainText(/2011.*Telangana/);
-    const photos = chapterArea.getByRole('img');
+    const photos = chapterArea.getByRole('img').and(chapterArea.locator('img:not([data-documentary] img)'));
     await expect(photos).toHaveCount(9);
     for (const photo of await photos.all()) {
       await photo.scrollIntoViewIfNeeded();
@@ -156,7 +156,7 @@ test('Telangana renders cited Kakatiya and regional stories with separate Credit
     const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
     await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(10);
     await expect(chapterArea.locator('#telangana-formation')).toContainText('2 June 2014');
-    const photos = chapterArea.getByRole('img');
+    const photos = chapterArea.getByRole('img').and(chapterArea.locator('img:not([data-documentary] img)'));
     await expect(photos).toHaveCount(10);
     for (const photo of await photos.all()) {
       await photo.scrollIntoViewIfNeeded();
@@ -177,7 +177,7 @@ test('Puducherry gives all four regions a sourced record and a credited photogra
     const chapterArea = page.getByRole('region', { name: 'Regional knowledge' });
     await expect(chapterArea.getByRole('heading', { level: 3 })).toHaveCount(9);
     await expect(chapterArea.locator('#puducherry-union-territory')).toContainText('Puducherry, Karaikal, Mahe and Yanam');
-    const photos = chapterArea.getByRole('img');
+    const photos = chapterArea.getByRole('img').and(chapterArea.locator('img:not([data-documentary] img)'));
     await expect(photos).toHaveCount(9);
     for (const photo of await photos.all()) {
       await photo.scrollIntoViewIfNeeded();
@@ -342,7 +342,7 @@ test('Western and Central entries preserve distinct decoded regional images and 
       const identity = knowledge.locator(`#${entry.claimId}`).locator('..');
       await expect(identity.getByRole('link').first()).toHaveAttribute('href', /^https:\/\//);
       await expect(identity.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-      const photos = knowledge.getByRole('img');
+      const photos = knowledge.getByRole('img').and(knowledge.locator('img:not([data-documentary] img)'));
       await expect(photos).toHaveCount(entry.photos);
       const sources = new Set<string>();
       for (const photo of await photos.all()) {

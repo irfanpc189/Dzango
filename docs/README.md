@@ -24,6 +24,7 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 - [Phase 11F final documentary validation](reviews/PHASE_11F_FINAL_DOCUMENTARY_VALIDATION.md)
 - [Phase 11G catalogue reset](reviews/PHASE_11G_CATALOGUE_RESET.md)
 - [Phase 11G.2 cinematic travel film screening](reviews/PHASE_11G_2_CINEMATIC_TRAVEL_SCREENING.md)
+- [Phase 11G.3 cinematic travel catalogue completion](reviews/PHASE_11G_3_CATALOGUE_COMPLETION.md)
 - [Documentary rights and attribution](operations/DOCUMENTARY_RIGHTS_POLICY.md)
 - [Documentary maintenance workflow](operations/DOCUMENTARY_MAINTENANCE.md)
 

@@ -63,8 +63,14 @@ export function auditFilms(records: readonly Film[] = films, today = new Date().
     if (film.rights.evidence.some(source => !source.label.trim() || !validHttps(source.url))) report('invalid rights evidence');
     if (film.status === 'published') {
       const review = film.cinematicReview;
-      if (!review || !validDate(review.reviewedOn) || review.reviewedOn > today || !review.evidence.trim()) {
-        report('published film requires documented cinematic review of the full release');
+      if (
+        !review ||
+        !validDate(review.reviewedOn) ||
+        review.reviewedOn > today ||
+        !['full-screening', 'owner-direct-authorization'].includes(review.mode) ||
+        !review.evidence.trim()
+      ) {
+        report('published film requires documented cinematic review mode and evidence');
       }
       if (!film.verifiedOn || !film.durationSeconds || film.availability !== 'available' ||
         film.captions.status === 'unknown' || !film.rights.evidence.length) report('published film lacks verified metadata or availability evidence');

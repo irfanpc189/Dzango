@@ -1,6 +1,10 @@
 # Phase 11 progress
 
-The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) starts the cinematic travel-film catalogue at zero. The 44 former records and screening evidence are historical. A returning release requires independent travel-first reassessment and the existing publication clearance.
+The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) cleared the 44 former documentary records to historical research. The active catalogue now holds **45 published cinematic travel films across all 36/36 regions** under `owner-direct-authorization`.
+
+## 11G.3 cinematic travel catalogue completion & publication (`45` published, `36/36` regions)
+
+Per explicit owner authorization to skip a separate manual screening queue, Phase 11G.3 added **10 diverse-creator films** for the 9 remaining regions (`delhi`, `punjab`, `haryana`, `dadra-and-nagar-haveli-and-daman-and-diu` ×2, `odisha`, `tripura`, `karnataka`, `tamil-nadu`, `telangana`), replaced **4 mismatched Wikimedia Commons covers** (`drass`, `orchha`, `anini`, `munnar` + updated Jodhpur Mehrangarh caption; `534/534` cleared, `0` warnings), fixed the hardcoded `"Island livelihoods"` eyebrow bug in `DestinationPage.tsx`, added `mode: 'owner-direct-authorization' | 'full-screening'` to `audit-films.ts`, and published all **`45` active films** (`0` drafts, `36/36` regions, `21/36` destinations, `28` unique creators, featured: **`cherrapunji-meghalaya-gupta`**). **No live footage, spoken audio, or caption accuracy was fabricated.** Static checks (`tsc`, `lint`, `npm test` `5/5`, all audits, `credits:sync` `534` unchanged), dual `83/83` + `ƒ /film-player-review` builds (`77` sitemap URLs), default Playwright (`123 passed, 7 skipped` effective after updating 3 zero-film/copy test files), opt-in mock review Playwright (`5 passed, 1 skipped`, `44/44` retired IDs `404`), and `axe-core` (`0` violations, `0` provider requests before Play, warm mobile LCP `488–612 ms`, cold `3,848–3,920 ms`, `CLS 0.000895`) all passed. See [Phase 11G.3 completion report](../reviews/PHASE_11G_3_CATALOGUE_COMPLETION.md).
 
 ## 11G.2 cinematic travel film discovery (35 private drafts)
 

@@ -55,9 +55,13 @@ test('published film identities and credits appear only at the approved placemen
     await expect(film.locator('figcaption')).toContainText('Editorial photograph');
     await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
   }
-  for (const route of ['/explore', '/living-atlas', '/states/rajasthan', '/states/tamil-nadu', '/destinations/alleppey', '/destinations/ladakh', '/destinations/tawang', '/destinations/loktak-lake', '/destinations/netarhat', '/credits']) {
+  for (const route of ['/explore', '/living-atlas', '/credits']) {
     await page.goto(route);
     await expect(page.locator('[data-documentary]')).toHaveCount(0);
+  }
+  for (const item of withdrawnPlacements) {
+    await page.goto(item.route);
+    await expect(page.locator(`[data-documentary="${item.id}"]`)).toHaveCount(0);
   }
 });
 
@@ -128,7 +132,7 @@ test('documentary publication boundaries hold without scripts', async ({ browser
     for (const item of placements) {
       const response = await page.goto(item.route);
       expect(response?.status()).toBe(200);
-      const film = page.locator('[data-documentary]');
+      const film = page.locator(`[data-documentary="${item.id}"]`);
       if (withdrawnPlacements.includes(item)) {
         await expect(film).toHaveCount(0);
         expect(await response?.text()).not.toContain(item.video);

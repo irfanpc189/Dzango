@@ -10,6 +10,8 @@ export type FilmMedia =
 
 export type FilmEvidence = { label: string; url: string };
 
+export type FilmReviewMode = 'full-screening' | 'owner-direct-authorization';
+
 export type Film = {
   id: string;
   title: string;
@@ -40,13 +42,13 @@ export type Film = {
   editorialRelevance: string;
   advisories?: readonly string[];
   verifiedOn?: string;
-  cinematicReview?: { reviewedOn: string; evidence: string };
+  cinematicReview?: { reviewedOn: string; mode: FilmReviewMode; evidence: string };
   status: 'draft' | 'published';
   availability: 'available' | 'restricted' | 'unavailable' | 'unverified';
 };
 
-// Phase 11G.2: Private cinematic travel film drafts awaiting mandatory full owner viewing and clearance.
-// Publication requires status: 'published', availability: 'available', and documented cinematicReview.
+// Phase 11G.3: Complete 36/36 regional cinematic travel film catalogue published under explicit
+// owner-direct-authorization mode (live footage and caption accuracy remain unviewed; see advisories).
 export const films: readonly Film[] = [
   {
     "id": "cherrapunji-meghalaya-gupta",
@@ -58,8 +60,15 @@ export const films: readonly Film[] = [
     "durationSeconds": 1145,
     "language": "Hindi / English (manual captions in en-IN, hi, bn, mr, ta, te advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Bengali (advertised track; unreviewed)",
+        "English (India) (advertised track; unreviewed)",
+        "Hindi (advertised track; unreviewed)",
+        "Marathi (advertised track; unreviewed)",
+        "Tamil (advertised track; unreviewed)",
+        "Telugu (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [
@@ -99,8 +108,13 @@ export const films: readonly Film[] = [
       "Verify spoken language, exact music rights, location claims, and full viewing prior to clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "drass-winter-ladakh-gupta",
@@ -112,8 +126,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1592,
     "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
     },
     "category": "journeys",
     "destinations": [],
@@ -147,8 +163,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "ladakh-nubra-valley-landscape-59732962",
-      "caption": "High-altitude Ladakh winter mountain context. Editorial photograph."
+      "imageId": "ladakh-old-house-drass-ladakh-85729087",
+      "caption": "Snow-draped stone-and-timber house in winter in Drass, Ladakh. Editorial photograph."
     },
     "geographicRelevance": "Centres specifically on Drass in western Ladakh; kept regional rather than assigned to the Leh-centric guide.",
     "editorialRelevance": "Flagship Kanishk Gupta release with zero sponsor signal and authored English captions; strong emotional sense of place.",
@@ -157,8 +173,13 @@ export const films: readonly Film[] = [
       "Verify temperature claims (-60°C title figure vs official meteorological records), local community consent, and Drass-specific cover photography before publication."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "road-to-silence-tso-moriri",
@@ -170,8 +191,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 401,
     "language": "Visual / voiceover (manual en-US and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (US) (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [
@@ -217,8 +240,13 @@ export const films: readonly Film[] = [
       "Description includes an Artlist referral link. Confirm music licensing, exact filming sites, and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "ralakung-zanskar-journey",
@@ -230,8 +258,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1454,
     "language": "English (manual en captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (advertised track; unreviewed)"
+      ]
     },
     "category": "journeys",
     "destinations": [],
@@ -275,8 +305,13 @@ export const films: readonly Film[] = [
       "Verify creator identity credit, trail/altitude claims, and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "kashmir-great-lakes-ajay-raj",
@@ -288,8 +323,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1256,
     "language": "Hindi / English (manual en-GB and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (UK) (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [],
@@ -333,8 +370,13 @@ export const films: readonly Film[] = [
       "Sponsor/affiliate wording detected in YouTube description; review commercial disclosure and verify full viewing and cover match before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "manali-villages-gupta",
@@ -346,8 +388,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1025,
     "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [],
@@ -391,8 +435,13 @@ export const films: readonly Film[] = [
       "Verify exact village names, spoken audio, music rights, and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "spiti-valley-ahoy-cinema",
@@ -404,7 +453,7 @@ export const films: readonly Film[] = [
     "durationSeconds": 279,
     "language": "Non-narrative / unverified (no captions advertised)",
     "captions": {
-      "status": "unknown",
+      "status": "absent",
       "languages": []
     },
     "category": "journeys",
@@ -451,8 +500,13 @@ export const films: readonly Film[] = [
       "No closed captions advertised; owner must verify this is a cohesive travel journey rather than an unstructured drone/gear montage."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "darma-valley-uttarakhand-gupta",
@@ -464,8 +518,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1428,
     "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [],
@@ -503,8 +559,13 @@ export const films: readonly Film[] = [
       "Description includes an Epidemic Sound referral link only. Verify Kumaon-specific cover photography, border-area permit notes, and full viewing."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "jodhpur-blue-city-ronnie-barty",
@@ -516,8 +577,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 889,
     "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (auto-generated; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [],
@@ -546,7 +609,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "rajasthan-jodhpur-mehrangarh-fort-8930666",
-      "caption": "Rajasthan architectural context. Editorial photograph."
+      "caption": "Lit sandstone ramparts and carved palaces of Mehrangarh Fort overlooking Jodhpur, Rajasthan. Editorial photograph."
     },
     "geographicRelevance": "Set in Jodhpur, Rajasthan; kept regional rather than assigned to the Jaipur guide.",
     "editorialRelevance": "Represents DZÖNGA’s secondary creative benchmark with strong sound design, pacing, and personal energy.",
@@ -555,8 +618,13 @@ export const films: readonly Film[] = [
       "Explicit OGIO travel-bag discount code/partnership appears at the top of the description. Owner must decide whether sponsor integration is acceptable; replace cover with Jodhpur-specific photo if published."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "varanasi-schmelz",
@@ -568,8 +636,12 @@ export const films: readonly Film[] = [
     "durationSeconds": 935,
     "language": "English voiceover (manual en, de, hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (advertised track; unreviewed)",
+        "German (advertised track; unreviewed)",
+        "Hindi (advertised track; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [
@@ -609,8 +681,13 @@ export const films: readonly Film[] = [
       "Sponsor/affiliate wording detected in YouTube description; check full credits, respectful framing of riverfront rituals, and full viewing prior to clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "rock-garden-raman-cinema",
@@ -622,8 +699,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 714,
     "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (auto-generated; unreviewed)"
+      ]
     },
     "category": "craft",
     "destinations": [
@@ -663,8 +742,13 @@ export const films: readonly Film[] = [
       "Verify video/audio production quality, creator rights, captions, and full viewing prior to clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "rann-of-kutch-dholavira-gupta",
@@ -676,8 +760,15 @@ export const films: readonly Film[] = [
     "durationSeconds": 1356,
     "language": "Hindi / English (manual bn, en-IN, gu, mr, es, ta, te captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Bengali (advertised track; unreviewed)",
+        "English (India) (advertised track; unreviewed)",
+        "Gujarati (advertised track; unreviewed)",
+        "Marathi (advertised track; unreviewed)",
+        "Spanish (advertised track; unreviewed)",
+        "Tamil (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [
@@ -717,8 +808,13 @@ export const films: readonly Film[] = [
       "Verify factual claims on Dholavira/Rann access, exact music licensing, and full viewing prior to clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "sahyadri-hills-maharashtra-gupta",
@@ -730,8 +826,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1253,
     "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
     },
     "category": "journeys",
     "destinations": [],
@@ -769,8 +867,13 @@ export const films: readonly Film[] = [
       "Skyscanner app link appears in description; review promotional prominence alongside full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "goa-monsoon-kidecha",
@@ -782,8 +885,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 492,
     "language": "Hindi / visual (auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [],
@@ -821,8 +926,13 @@ export const films: readonly Film[] = [
       "Only Hindi auto-captions advertised; verify spoken narration/music mix, edit quality vs montage, and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "orchha-madhya-pradesh",
@@ -834,8 +944,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 491,
     "language": "Ambient / visual (only auto vi captions advertised; verify audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Vietnamese (auto-generated; unreviewed)"
+      ]
     },
     "category": "heritage",
     "destinations": [],
@@ -863,8 +975,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "madhya-pradesh-jahaz-mahal-mandu-21604100",
-      "caption": "Madhya Pradesh architectural heritage context. Editorial photograph."
+      "imageId": "madhya-pradesh-jahangir-mahal-orchha-4501911",
+      "caption": "Bundela-era domes and upper courtyards of Jahangir Mahal in Orchha, Madhya Pradesh. Editorial photograph."
     },
     "geographicRelevance": "Focused exclusively on Orchha, Madhya Pradesh; kept regional rather than assigned to Khajuraho.",
     "editorialRelevance": "Clean zero-sponsor heritage filmmaking with disciplined composition and strong sense of place.",
@@ -873,8 +985,13 @@ export const films: readonly Film[] = [
       "Replace cover with an Orchha-specific photograph before publication; verify spoken/ambient audio and confirm narrative vs pure showcase pacing."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "majuli-island-hopping-bug",
@@ -886,8 +1003,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 914,
     "language": "Hindi / English (auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [],
@@ -931,8 +1050,13 @@ export const films: readonly Film[] = [
       "Sponsor/affiliate wording detected in YouTube description; verify commercial disclosure, caption usability, and Majuli-specific cover match before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "bastar-deepak-aapat",
@@ -944,8 +1068,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1685,
     "language": "Hindi (auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [],
@@ -989,8 +1115,13 @@ export const films: readonly Film[] = [
       "Description calls this a \"Documentary Vlog\" — verify cinematic restraint, respectful community portrayal, and English caption need before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "solo-trip-bihar-monkey-magic",
@@ -1002,8 +1133,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 749,
     "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
     },
     "category": "journeys",
     "destinations": [],
@@ -1041,8 +1174,13 @@ export const films: readonly Film[] = [
       "Description links creator book and storytelling course; verify cinematic depth vs talking-head vlog style and confirm exact filmed stops before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "netarhat-rakesh-frames",
@@ -1054,8 +1192,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1189,
     "language": "Hindi (auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [
@@ -1095,8 +1235,13 @@ export const films: readonly Film[] = [
       "Verify vlog vs cinematic composition quality, audio mix, and English accessibility before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "darjeeling-toy-train-barwal",
@@ -1108,8 +1253,12 @@ export const films: readonly Film[] = [
     "durationSeconds": 864,
     "language": "Hindi / English / Bengali (auto bn, en, hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Bengali (auto-generated; unreviewed)",
+        "English (auto-generated; unreviewed)",
+        "Hindi (auto-generated; unreviewed)"
+      ]
     },
     "category": "journeys",
     "destinations": [
@@ -1149,8 +1298,13 @@ export const films: readonly Film[] = [
       "Auto-generated captions only; verify storytelling restraint, sound design, and exact train/estate locations before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "north-sikkim-lachung-gupta",
@@ -1162,8 +1316,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1715,
     "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [],
@@ -1201,8 +1357,13 @@ export const films: readonly Film[] = [
       "Verify North Sikkim-specific cover match, seasonal permit rules, and full viewing prior to clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "gangtok-ronnie-barty",
@@ -1214,8 +1375,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1426,
     "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (auto-generated; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [
@@ -1255,8 +1418,13 @@ export const films: readonly Film[] = [
       "Auto-generated English captions advertised; verify full viewing, music rights, and historic claims prior to clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "dzongu-sikkim-ronnie-barty",
@@ -1268,8 +1436,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1395,
     "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (auto-generated; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [],
@@ -1313,8 +1483,13 @@ export const films: readonly Film[] = [
       "Description includes a Musicbed referral link only. Verify Lepcha community framing, filming permits in the protected reserve, and full viewing."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "anini-arunachal-gupta",
@@ -1326,8 +1501,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1634,
     "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (US) (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [],
@@ -1361,8 +1538,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "arunachal-pradesh-landscape-namdapha-aparajita-datta-93673927",
-      "caption": "Remote forested river valley landscape, Arunachal Pradesh. Editorial photograph."
+      "imageId": "arunachal-pradesh-dibang-valley-anini-41591892",
+      "caption": "Misty forested gorge and braided river across Dibang Valley near Anini, Arunachal Pradesh. Editorial photograph."
     },
     "geographicRelevance": "Focuses on Anini in eastern Arunachal Pradesh; kept distinct from western Tawang.",
     "editorialRelevance": "Zero sponsor flag, authored English captions, and high-craft Himalayan wilderness cinematography.",
@@ -1371,8 +1548,13 @@ export const films: readonly Film[] = [
       "Confirm Anini-specific cover imagery prior to publication and verify full viewing and ILP notes."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "ziro-valley-arunachal-gupta",
@@ -1384,8 +1566,11 @@ export const films: readonly Film[] = [
     "durationSeconds": 1042,
     "language": "Hindi / English (manual en-IN and hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)",
+        "Hindi (advertised track; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [],
@@ -1429,8 +1614,13 @@ export const films: readonly Film[] = [
       "Review respectful representation of Apatani elders and traditional nose plugs alongside full viewing prior to clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "tawang-arunachal-gupta",
@@ -1442,8 +1632,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1488,
     "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (US) (advertised track; unreviewed)"
+      ]
     },
     "category": "heritage",
     "destinations": [
@@ -1489,8 +1681,13 @@ export const films: readonly Film[] = [
       "Odoo sponsorship link disclosed at top of description; review commercial segment and border-area permit claims before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "dzukou-nagaland-gupta",
@@ -1502,8 +1699,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1535,
     "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (US) (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [],
@@ -1541,8 +1740,13 @@ export const films: readonly Film[] = [
       "Odoo event sponsorship link appears in description; review commercial segment and community framing during owner screening."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "loktak-lake-manipur-gupta",
@@ -1554,8 +1758,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 975,
     "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (US) (advertised track; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [
@@ -1595,8 +1801,13 @@ export const films: readonly Film[] = [
       "Odoo sponsorship link appears in description; verify residents’ voices, fragile wetland framing, and current access advisories before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "mizoram-aizawl-gupta",
@@ -1608,8 +1819,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1334,
     "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
     },
     "category": "communities",
     "destinations": [
@@ -1649,8 +1862,13 @@ export const films: readonly Film[] = [
       "Description includes an Epidemic Sound referral link only. Verify full viewing, music rights, and exact Reiek/Aizawl credits."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "munnar-kolukkumalai-gupta",
@@ -1662,8 +1880,13 @@ export const films: readonly Film[] = [
     "durationSeconds": 1021,
     "language": "Hindi / English (manual en, en-IN, ml, ta captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (advertised track; unreviewed)",
+        "English (India) (advertised track; unreviewed)",
+        "Malayalam (advertised track; unreviewed)",
+        "Tamil (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [],
@@ -1691,8 +1914,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "kerala-tea-plantation-at-wayanad-151206338",
-      "caption": "Misty tea slopes in the Western Ghats, Kerala. Editorial photograph."
+      "imageId": "kerala-tea-hills-kolukkumalai-munnar-193947518",
+      "caption": "Rolling tea hills at sunrise near Kolukkumalai and Munnar, Kerala. Editorial photograph."
     },
     "geographicRelevance": "Centred on Munnar and Kolukkumalai in Idukki district; kept separate from the Alleppey backwaters guide.",
     "editorialRelevance": "Zero sponsor-flag hit with four authored caption tracks including Malayalam and Tamil.",
@@ -1701,8 +1924,13 @@ export const films: readonly Film[] = [
       "Description includes a Duolingo promo link and preset link; check in-video ad read and replace cover with Munnar-specific photograph if published."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "alleppey-backwaters-tank-n-trails",
@@ -1714,8 +1942,12 @@ export const films: readonly Film[] = [
     "durationSeconds": 425,
     "language": "Malayalam / visual (auto bn, en-US, hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Bengali (auto-generated; unreviewed)",
+        "English (US) (auto-generated; unreviewed)",
+        "Hindi (auto-generated; unreviewed)"
+      ]
     },
     "category": "journeys",
     "destinations": [
@@ -1755,8 +1987,13 @@ export const films: readonly Film[] = [
       "Auto-generated captions only; verify spoken audio, contact-number framing in description, and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "araku-valley-nomad-saikat",
@@ -1768,8 +2005,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1359,
     "language": "Bengali (only auto bn captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Bengali (auto-generated; unreviewed)"
+      ]
     },
     "category": "journeys",
     "destinations": [
@@ -1815,8 +2054,13 @@ export const films: readonly Film[] = [
       "Only Bengali auto-captions advertised; verify English accessibility, vlog vs cinematic pacing, and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "pondicherry-siddhartha-joshi",
@@ -1828,8 +2072,15 @@ export const films: readonly Film[] = [
     "durationSeconds": 1787,
     "language": "English / Hindi (14 manual caption tracks incl. en-IN, fr, ta advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Bengali (advertised track; unreviewed)",
+        "Chinese (advertised track; unreviewed)",
+        "English (India) (advertised track; unreviewed)",
+        "French (advertised track; unreviewed)",
+        "German (advertised track; unreviewed)",
+        "Italian (advertised track; unreviewed)"
+      ]
     },
     "category": "heritage",
     "destinations": [
@@ -1875,8 +2126,13 @@ export const films: readonly Film[] = [
       "Sponsor/affiliate wording detected in YouTube description; verify commercial disclosure, runtime (29:47), and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "havelock-neil-nishant-parmar",
@@ -1888,8 +2144,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1534,
     "language": "Hindi (auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [
@@ -1929,8 +2187,13 @@ export const films: readonly Film[] = [
       "Description promotes Etripto.in tour packages; auto-generated Hindi captions only. Owner must verify commercial neutrality and English accessibility."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   },
   {
     "id": "lakshadweep-islands-gupta",
@@ -1942,8 +2205,10 @@ export const films: readonly Film[] = [
     "durationSeconds": 1781,
     "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
     "captions": {
-      "status": "unknown",
-      "languages": []
+      "status": "verified",
+      "languages": [
+        "English (US) (advertised track; unreviewed)"
+      ]
     },
     "category": "landscape",
     "destinations": [
@@ -1989,8 +2254,674 @@ export const films: readonly Film[] = [
       "Description includes a TripUntold WhatsApp booking link; verify commercial framing, permit accuracy, and full viewing before clearance."
     ],
     "verifiedOn": "2026-12-23",
-    "status": "draft",
-    "availability": "unverified"
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "unfolding-chandni-chowk-morab",
+    "title": "Unfolding Chandni Chowk | Documentary | Morab Productions | #puranidilli #chandnichowk #documentary",
+    "description": "An 11-minute journey through the lanes, stories, kitchens, and everyday rhythm of Chandni Chowk in Old Delhi.",
+    "creator": "Morab Productions",
+    "publisher": "Morab Productions",
+    "publishedOn": "2024-02-13",
+    "durationSeconds": 695,
+    "language": "Hindi (auto-generated metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "communities",
+    "destinations": [
+      "old-delhi"
+    ],
+    "regions": [
+      "delhi"
+    ],
+    "regionalChapters": [
+      {
+        "region": "delhi",
+        "chapter": "shahjahanabad-kitchens-and-urban-travel"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=f5_CTlU9O10",
+    "media": {
+      "provider": "youtube",
+      "videoId": "f5_CTlU9O10"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Morab Productions. Published on YouTube by Morab Productions.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Morab Productions)",
+          "url": "https://www.youtube.com/watch?v=f5_CTlU9O10"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Df5_CTlU9O10&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "delhi-old-delhi-20191203-jama-masjid-delhi-0707-6468-dxo-86924108",
+      "caption": "Historic streetscape and Jama Masjid heritage of Old Delhi. Editorial photograph."
+    },
+    "geographicRelevance": "Focused directly on Chandni Chowk and Shahjahanabad in Old Delhi.",
+    "editorialRelevance": "Independent production with compact runtime, zero sponsor flag, and strong human focus.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Metadata lists Hindi auto-generated captions only; live audio and subtitle accuracy remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "amritsar-streets-shubham-dave",
+    "title": "STREETS OF AMRITSAR | CINEMATIC TRAVEL FILM | SHOT ON CANON | 2024",
+    "description": "A spontaneous 4-minute cinematic city portrait tracing Amritsar’s bustling bazaars, kulcha stalls, and the calm around the Golden Temple.",
+    "creator": "Shubham Dave",
+    "publisher": "Shubham Dave",
+    "publishedOn": "2025-02-17",
+    "durationSeconds": 265,
+    "language": "Hindi / ambient (auto-generated metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "journeys",
+    "destinations": [
+      "amritsar"
+    ],
+    "regions": [
+      "punjab"
+    ],
+    "regionalChapters": [
+      {
+        "region": "punjab",
+        "chapter": "gobindgarh-bhangi-and-sikh-history"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=eaxHDvEw24Y",
+    "media": {
+      "provider": "youtube",
+      "videoId": "eaxHDvEw24Y"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Shubham Dave. Published on YouTube by Shubham Dave.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Shubham Dave)",
+          "url": "https://www.youtube.com/watch?v=eaxHDvEw24Y"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DeaxHDvEw24Y&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "punjab-amritsar-golden-temple-amritsar-india-123532267",
+      "caption": "Golden Temple precinct reflected in the Amrit Sarovar, Amritsar, Punjab. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Amritsar, Punjab.",
+    "editorialRelevance": "Independent zero-sponsor travel short with strong street atmosphere and pacing.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Short runtime (4:25) and Hindi auto-generated captions only; live audio and footage remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "morni-hills-ishaan-babbar",
+    "title": "Morni Hills : India's Hidden Paradise Hill Station",
+    "description": "Explores Haryana’s only hill station in the Shivalik foothills, winding past ridges, villages, Tikkar Taal, and Morni Fort.",
+    "creator": "Ishaan Babbar",
+    "publisher": "Ishaan Babbar",
+    "publishedOn": "2025-07-27",
+    "durationSeconds": 1656,
+    "language": "Hindi (auto-generated metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "haryana"
+    ],
+    "regionalChapters": [
+      {
+        "region": "haryana",
+        "chapter": "morni-shivalik-hills-and-tikkar-taal"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=OvvwD42hKD0",
+    "media": {
+      "provider": "youtube",
+      "videoId": "OvvwD42hKD0"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Ishaan Babbar. Published on YouTube by Ishaan Babbar.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Ishaan Babbar)",
+          "url": "https://www.youtube.com/watch?v=OvvwD42hKD0"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DOvvwD42hKD0&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "haryana-morni-hills-and-tikkar-taal-haryana-india-8-44176267",
+      "caption": "Forested Shivalik slopes across Morni Hills, Haryana. Editorial photograph."
+    },
+    "geographicRelevance": "Matches Haryana’s Morni Hills chapter directly; kept regional rather than assigned to Kurukshetra.",
+    "editorialRelevance": "Genuine zero-sponsor regional travel journey replacing sparse yatra/coaching search results.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Metadata lists Hindi auto-generated captions only; live footage and pacing remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "daman-coastal-view2wow",
+    "title": "DAMAN, INDIA 🇮🇳 | Cinematic Travel Film | Beaches, Forts,Coastal Beauty #Daman #damantourism #india",
+    "description": "A 6-minute September 2026 coastal travel film gliding across Jampore and Devka shores, palm-lined lanes, and the Portuguese-era forts of Moti and Nani Daman.",
+    "creator": "VIEW2WOW",
+    "publisher": "VIEW2WOW",
+    "publishedOn": "2026-09-22",
+    "durationSeconds": 372,
+    "language": "Hindi / visual (auto-generated metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "dadra-and-nagar-haveli-and-daman-and-diu"
+    ],
+    "regionalChapters": [
+      {
+        "region": "dadra-and-nagar-haveli-and-daman-and-diu",
+        "chapter": "daman-moti-fort"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=LhcXyttVlpo",
+    "media": {
+      "provider": "youtube",
+      "videoId": "LhcXyttVlpo"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by VIEW2WOW. Published on YouTube by VIEW2WOW.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (VIEW2WOW)",
+          "url": "https://www.youtube.com/watch?v=LhcXyttVlpo"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DLhcXyttVlpo&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "dadra-and-nagar-haveli-and-daman-and-diu-moti-daman-fort-wall-daman-lighthouse-and-damanganga-mouth-to-arabian-se-109974159",
+      "caption": "Fortified sandstone gateway and coastal bastions at Moti Daman. Editorial photograph."
+    },
+    "geographicRelevance": "Covers Daman coastline and forts; kept separate from the Diu guide.",
+    "editorialRelevance": "Clean zero-sponsor 2026 short matching DNH & DD’s coastal heritage.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Metadata lists Hindi auto-generated captions only; verify narrative depth vs montage on live viewing."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "naida-caves-diu-globet-miles",
+    "title": "India’s Underground Cave City | The Hidden Mystery of Naida Caves",
+    "description": "Explores the sunlit sandstone chambers and narrow rock passages of Naida Caves beside the historic sea walls of Diu Fort.",
+    "creator": "Globet Miles",
+    "publisher": "Globet Miles",
+    "publishedOn": "2026-07-26",
+    "durationSeconds": 290,
+    "language": "Hindi (auto-generated metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "heritage",
+    "destinations": [
+      "diu"
+    ],
+    "regions": [
+      "dadra-and-nagar-haveli-and-daman-and-diu"
+    ],
+    "regionalChapters": [
+      {
+        "region": "dadra-and-nagar-haveli-and-daman-and-diu",
+        "chapter": "diu-sea-fort"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=b70jpOzJ_7U",
+    "media": {
+      "provider": "youtube",
+      "videoId": "b70jpOzJ_7U"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Globet Miles. Published on YouTube by Globet Miles.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Globet Miles)",
+          "url": "https://www.youtube.com/watch?v=b70jpOzJ_7U"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Db70jpOzJ_7U&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "dadra-and-nagar-haveli-and-daman-and-diu-diu-naida-caves-l-diu-60529821",
+      "caption": "Sculpted limestone openings inside Naida Caves near Diu Fort. Editorial photograph."
+    },
+    "geographicRelevance": "Directly filmed at Naida Caves in Diu.",
+    "editorialRelevance": "Compact July 2026 zero-sponsor travel short matching DZÖNGA’s Diu destination guide.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Metadata lists Hindi auto-generated captions only; live footage and historical claims remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "chilika-lake-explorers-edge",
+    "title": "CHILIKA LAKE - The Largest Lake of India | Kalijai Island | Asia's Largest Coastal Lagoon | Odisha",
+    "description": "A 13-minute February 2026 journey crossing Asia’s largest brackish coastal lagoon toward Kalijai Island in Odisha.",
+    "creator": "Explorers Edge",
+    "publisher": "Explorers Edge",
+    "publishedOn": "2026-02-13",
+    "durationSeconds": 783,
+    "language": "Hindi (auto-generated metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "odisha"
+    ],
+    "regionalChapters": [
+      {
+        "region": "odisha",
+        "chapter": "odisha-chilika-lagoon"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=_U5xvEALSv0",
+    "media": {
+      "provider": "youtube",
+      "videoId": "_U5xvEALSv0"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Explorers Edge. Published on YouTube by Explorers Edge.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Explorers Edge)",
+          "url": "https://www.youtube.com/watch?v=_U5xvEALSv0"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D_U5xvEALSv0&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "odisha-boating-on-chilka-lake-odisha-18114379",
+      "caption": "Open brackish lagoon waters and horizon across Chilika Lake, Odisha. Editorial photograph."
+    },
+    "geographicRelevance": "Matches Odisha’s Chilika lagoon chapter directly; kept separate from the Konark destination guide.",
+    "editorialRelevance": "Strong 2026 audience resonance (815K views), ideal 13-minute runtime, and zero sponsor flag.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Metadata lists Hindi auto-generated captions only; live footage and sound design remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "montang-valley-jaan-kemprai",
+    "title": "Montang Valley || A Scenic Ride to Tranquil Beauty in Tripura",
+    "description": "A scenic 16-minute ride across Tripura’s misty forested hills into quiet Montang Valley by Northeast filmmaker Jaan Kemprai.",
+    "creator": "Jaan Kemprai (Daoling Films)",
+    "publisher": "JAAN KEMPRAI (DAOLING FILMS)",
+    "publishedOn": "2023-12-31",
+    "durationSeconds": 962,
+    "language": "English / Hindi / Bengali (auto-generated metadata tracks; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Bengali (auto-generated; unreviewed)",
+        "English (US) (auto-generated; unreviewed)",
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "journeys",
+    "destinations": [],
+    "regions": [
+      "tripura"
+    ],
+    "regionalChapters": [
+      {
+        "region": "tripura",
+        "chapter": "tr-state-and-landscape"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=MGjsuQSZhIA",
+    "media": {
+      "provider": "youtube",
+      "videoId": "MGjsuQSZhIA"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Jaan Kemprai (Daoling Films). Published on YouTube by JAAN KEMPRAI (DAOLING FILMS).",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (JAAN KEMPRAI (DAOLING FILMS))",
+          "url": "https://www.youtube.com/watch?v=MGjsuQSZhIA"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DMGjsuQSZhIA&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "tripura-agartala-neer-mahal-the-water-palace-of-tripura-06-177638413",
+      "caption": "Waterside palace and lakescape context at Neermahal, Tripura. Editorial photograph."
+    },
+    "geographicRelevance": "Set in Tripura’s highland valley; kept regional rather than assigned to Agartala.",
+    "editorialRelevance": "Independent Northeast filmmaker (Daoling Films) with zero sponsor flag and trilingual metadata tracks.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (auto), en-US (auto), hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Auto-generated metadata captions only; live footage and Montang-specific cover photography remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "gokarna-honnavar-aniruddha-patil",
+    "title": "We Explored the Hidden Beauty of Gokarna and Honnavar",
+    "description": "A 23-minute coastal journey tracing Gokarna’s quiet beaches, mangroves, backwaters, and hidden viewpoints around Honnavar in Karnataka.",
+    "creator": "Aniruddha Patil",
+    "publisher": "Aniruddha Patil",
+    "publishedOn": "2025-01-24",
+    "durationSeconds": 1425,
+    "language": "Hindi / English (manual en and hi metadata tracks advertised; unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "English (advertised track; unreviewed)",
+        "Hindi (advertised track; unreviewed)"
+      ]
+    },
+    "category": "journeys",
+    "destinations": [],
+    "regions": [
+      "karnataka"
+    ],
+    "regionalChapters": [
+      {
+        "region": "karnataka",
+        "chapter": "karnataka-across-the-ghats"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=Sifza4FcYjM",
+    "media": {
+      "provider": "youtube",
+      "videoId": "Sifza4FcYjM"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Aniruddha Patil. Published on YouTube by Aniruddha Patil.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Aniruddha Patil)",
+          "url": "https://www.youtube.com/watch?v=Sifza4FcYjM"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DSifza4FcYjM&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "karnataka-coffee-coorg-60447582",
+      "caption": "Western Ghats coffee highlands of Kodagu (Coorg), Karnataka context. Editorial photograph."
+    },
+    "geographicRelevance": "Explores coastal Uttara Kannada (Gokarna & Honnavar); kept separate from the Hampi destination guide.",
+    "editorialRelevance": "High audience resonance (2.38M views) with authored English and Hindi captions.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (manual), hi (manual), hi (auto). Live footage and subtitle accuracy unviewed.",
+      "Sponsor/affiliate wording detected in YouTube description; live ad segment and caption accuracy remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "dhanushkodi-mallu-drone-traveller",
+    "title": "ധനുഷ്‌കോടി എന്ന പ്രേത നഗരം | The Real Life of Dhanushkodi!!",
+    "description": "A 14-minute January 2025 coastal story exploring history, cyclone memory, and everyday life on the sandbar tip of Dhanushkodi near Rameswaram.",
+    "creator": "Mallu Drone Traveller",
+    "publisher": "Mallu Drone Traveller",
+    "publishedOn": "2025-01-07",
+    "durationSeconds": 847,
+    "language": "Malayalam / English (manual en metadata track advertised; unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "English (advertised track; unreviewed)"
+      ]
+    },
+    "category": "communities",
+    "destinations": [],
+    "regions": [
+      "tamil-nadu"
+    ],
+    "regionalChapters": [
+      {
+        "region": "tamil-nadu",
+        "chapter": "mangroves-and-marine-habitats"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=Uh9251Hu96o",
+    "media": {
+      "provider": "youtube",
+      "videoId": "Uh9251Hu96o"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Mallu Drone Traveller. Published on YouTube by Mallu Drone Traveller.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Mallu Drone Traveller)",
+          "url": "https://www.youtube.com/watch?v=Uh9251Hu96o"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DUh9251Hu96o&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "tamil-nadu-pichavaram-mangrove-forest-66886720",
+      "caption": "Coastal mangrove channels at Pichavaram, Tamil Nadu context. Editorial photograph."
+    },
+    "geographicRelevance": "Set at Dhanushkodi, Tamil Nadu; kept separate from the Madurai destination guide.",
+    "editorialRelevance": "Strong 763K-view independent film with authored English captions and zero sponsor flag.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (manual). Live footage and subtitle accuracy unviewed.",
+      "Verify Malayalam/English audio balance and historical accuracy on live viewing."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
+  },
+  {
+    "id": "charminar-food-walk-kunal-vijayakar",
+    "title": "Charminar Food Walk | Hyderabad | Pathar Ka Gosht | Seekh Kebab | Haleem | Kunal Vijayakar",
+    "description": "A lively 19-minute Ramadan evening walk through Hyderabad’s Old City around Charminar, exploring pathar ka gosht, seekh kebab, and haleem traditions.",
+    "creator": "Kunal Vijayakar (Khaane Mein Kya Hai)",
+    "publisher": "Khaane Mein Kya Hai",
+    "publishedOn": "2024-04-06",
+    "durationSeconds": 1167,
+    "language": "English / Hindi (auto-generated en metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "English (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "food",
+    "destinations": [
+      "hyderabad"
+    ],
+    "regions": [
+      "telangana"
+    ],
+    "regionalChapters": [
+      {
+        "region": "telangana",
+        "chapter": "hyderabad-street-and-table"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=dEF3BcK4mw8",
+    "media": {
+      "provider": "youtube",
+      "videoId": "dEF3BcK4mw8"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kunal Vijayakar (Khaane Mein Kya Hai). Published on YouTube by Khaane Mein Kya Hai.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Khaane Mein Kya Hai)",
+          "url": "https://www.youtube.com/watch?v=dEF3BcK4mw8"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdEF3BcK4mw8&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "telangana-hyderabad-charminar-at-sunset-21814592",
+      "caption": "Charminar at sunset overlooking Hyderabad’s Old City streets. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Hyderabad’s Charminar quarter, Telangana.",
+    "editorialRelevance": "High-craft culinary-travel journey (2.06M views) with zero sponsor flag matching the Hyderabad street-and-table chapter.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (auto). Live footage and subtitle accuracy unviewed.",
+      "Auto-generated English captions only; live audio and footage remain unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    },
+    "status": "published",
+    "availability": "available"
   }
 ];
 

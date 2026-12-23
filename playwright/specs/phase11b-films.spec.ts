@@ -23,10 +23,10 @@ test.describe('film screening on the loopback review build', () => {
     }
   });
 
-  test('active cinematic travel draft previews render cleared covers and exact deferred embeds', async ({ page }) => {
-    test.setTimeout(90000);
+  test('active cinematic travel film previews render cleared covers and exact deferred embeds', async ({ page }) => {
+    test.setTimeout(120000);
     await page.route(provider, route => route.fulfill({ contentType: 'text/html', body: '<p>Mock embed</p>' }));
-    expect(films).toHaveLength(35);
+    expect(films).toHaveLength(45);
     for (const draft of films) {
       await page.goto(path + '?film=' + draft.id);
       await expect(page.getByRole('button', { name: 'Play film on YouTube' })).toBeVisible();

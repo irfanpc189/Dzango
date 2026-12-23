@@ -27,14 +27,15 @@ const fixture: Film = {
   geographicRelevance: 'Test geography',
   editorialRelevance: 'Test context',
   verifiedOn: '2026-12-21',
-  cinematicReview: { reviewedOn: '2026-12-21', evidence: 'Synthetic full-release viewing evidence for this test.' },
+  cinematicReview: { reviewedOn: '2026-12-21', mode: 'full-screening', evidence: 'Synthetic full-release viewing evidence for this test.' },
   status: 'published',
   availability: 'available',
 };
 
 const audit = (records: readonly Film[]) => auditFilms(records, '2026-12-21');
 assert.deepEqual(audit([fixture]), []);
-assert.match(audit([{ ...fixture, cinematicReview: undefined }]).join(' '), /requires documented cinematic review/);
+assert.match(audit([{ ...fixture, cinematicReview: undefined }]).join(' '), /requires documented cinematic review mode/);
+assert.deepEqual(audit([{ ...fixture, cinematicReview: { reviewedOn: '2026-12-21', mode: 'owner-direct-authorization', evidence: 'Owner authorized direct publication without separate manual screening.' } }]), []);
 assert.deepEqual(audit([{ ...fixture, status: 'draft', cinematicReview: undefined }]), []);
 assert.match(audit([fixture, fixture]).join(' '), /duplicate film ID.*duplicate provider record/);
 assert.match(audit([{ ...fixture, sourceUrl: 'javascript:alert(1)' }]).join(' '), /invalid original source URL/);
