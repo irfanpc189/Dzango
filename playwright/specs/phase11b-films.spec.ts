@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { films } from '../../data/films';
 import historicalFilms from '../../docs/research/PHASE_11G_HISTORICAL_FILM_RECORDS.json';
 
 const provider = 'https://www.youtube-nocookie.com/**';
@@ -7,6 +8,9 @@ test('the film review surface is private by default', async ({ request }) => {
   test.skip(process.env.DZONGA_FILM_REVIEW === '1', 'Review server is explicitly enabled');
   expect((await request.get(path)).status()).toBe(404);
   expect((await request.get(path + '?film=' + historicalFilms[0].id)).status()).toBe(404);
+  for (const draft of films) {
+    expect((await request.get(path + '?film=' + draft.id)).status(), draft.id).toBe(404);
+  }
 });
 
 test.describe('film screening on the loopback review build', () => {
@@ -16,6 +20,27 @@ test.describe('film screening on the loopback review build', () => {
     expect(historicalFilms).toHaveLength(44);
     for (const { id } of historicalFilms) {
       expect((await request.get(path + '?film=' + id)).status(), id).toBe(404);
+    }
+  });
+
+  test('active cinematic travel draft previews render cleared covers and exact deferred embeds', async ({ page }) => {
+    test.setTimeout(90000);
+    await page.route(provider, route => route.fulfill({ contentType: 'text/html', body: '<p>Mock embed</p>' }));
+    expect(films).toHaveLength(35);
+    for (const draft of films) {
+      await page.goto(path + '?film=' + draft.id);
+      await expect(page.getByRole('button', { name: 'Play film on YouTube' })).toBeVisible();
+      await expect(page.locator('iframe')).toHaveCount(0);
+      await page.locator('.film-chapter img').evaluate((img: HTMLImageElement) => img.decode());
+      if ('videoId' in draft.media) {
+        await page.getByRole('button', { name: 'Play film on YouTube' }).click();
+        await expect(page.getByRole('dialog').locator('iframe')).toHaveAttribute(
+          'src',
+          `https://www.youtube-nocookie.com/embed/${draft.media.videoId}`,
+        );
+        await page.keyboard.press('Escape');
+        await expect(page.locator('iframe')).toHaveCount(0);
+      }
     }
   });
 

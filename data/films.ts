@@ -45,9 +45,1954 @@ export type Film = {
   availability: 'available' | 'restricted' | 'unavailable' | 'unverified';
 };
 
-// Publication requires a documented full viewing against the cinematic standard.
-// Drafts preserve existing source, rights and placement evidence for private review.
-export const films: readonly Film[] = [];
+// Phase 11G.2: Private cinematic travel film drafts awaiting mandatory full owner viewing and clearance.
+// Publication requires status: 'published', availability: 'available', and documented cinematicReview.
+export const films: readonly Film[] = [
+  {
+    "id": "cherrapunji-meghalaya-gupta",
+    "title": "Meghalaya: India’s Beautiful State in Lap of Nature | Cherrapunji | Shillong | North East India",
+    "description": "A sweeping travel film following Kanishk Gupta through Sohra (Cherrapunji), Tyrna, Shillong, and the living root bridge valleys of Meghalaya.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2023-10-20",
+    "durationSeconds": 1145,
+    "language": "Hindi / English (manual captions in en-IN, hi, bn, mr, ta, te advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [
+      "cherrapunji"
+    ],
+    "regions": [
+      "meghalaya"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=CsBmy8oJiLM",
+    "media": {
+      "provider": "youtube",
+      "videoId": "CsBmy8oJiLM"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=CsBmy8oJiLM"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DCsBmy8oJiLM&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "meghalaya-cherrapunji-nohkalikai-falls-v2-wiki-103764866",
+      "caption": "Cherrapunji plateau landscape, Meghalaya. Editorial photograph."
+    },
+    "geographicRelevance": "Explicitly tracks named stops across Meghalaya including Cherrapunji (Sohra), Mot Palong, Tyrna, and Shillong.",
+    "editorialRelevance": "Primary benchmark filmmaker with multi-language authored captions, zero sponsor flag, and strong place-first storytelling.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (manual), en-IN (manual), hi (manual), mr (manual), ta (manual), te (manual). Live subtitle quality not yet viewed.",
+      "Verify spoken language, exact music rights, location claims, and full viewing prior to clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "drass-winter-ladakh-gupta",
+    "title": "Life in India’s Coldest Village: Drass | Ladakh (-60°C)",
+    "description": "A winter travel portrait inside Drass, Ladakh, following residents through extreme Himalayan cold and daily mountain resilience.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-03-07",
+    "durationSeconds": 1592,
+    "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [],
+    "regions": [
+      "ladakh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "ladakh",
+        "chapter": "union-territory-and-trans-himalaya"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=-F_aUhe0bgQ",
+    "media": {
+      "provider": "youtube",
+      "videoId": "-F_aUhe0bgQ"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=-F_aUhe0bgQ"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-F_aUhe0bgQ&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "ladakh-nubra-valley-landscape-59732962",
+      "caption": "High-altitude Ladakh winter mountain context. Editorial photograph."
+    },
+    "geographicRelevance": "Centres specifically on Drass in western Ladakh; kept regional rather than assigned to the Leh-centric guide.",
+    "editorialRelevance": "Flagship Kanishk Gupta release with zero sponsor signal and authored English captions; strong emotional sense of place.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Verify temperature claims (-60°C title figure vs official meteorological records), local community consent, and Drass-specific cover photography before publication."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "road-to-silence-tso-moriri",
+    "title": "Tso Moriri Lake Ladakh | Road to Silence | Inspirational Travel Film",
+    "description": "A quiet 6-minute visual journey from Leh toward Tso Moriri Lake across Ladakh’s Changthang plateau.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2022-08-28",
+    "durationSeconds": 401,
+    "language": "Visual / voiceover (manual en-US and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [
+      "ladakh"
+    ],
+    "regions": [
+      "ladakh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "ladakh",
+        "chapter": "changthang-wetlands-and-conservation"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=o8iKiWqMERw",
+    "media": {
+      "provider": "youtube",
+      "videoId": "o8iKiWqMERw"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=o8iKiWqMERw"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Do8iKiWqMERw&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "ladakh-india-ladakh-trekking-010-salty-tso-kar-3891942095-23466259",
+      "caption": "High-altitude wetland landscape on Ladakh’s Changthang plateau. Editorial photograph."
+    },
+    "geographicRelevance": "Directly follows the Leh–Tso Moriri corridor featured in DZÖNGA’s Ladakh guide and Changthang chapter.",
+    "editorialRelevance": "Concise 2022 travel essay demonstrating pure atmosphere, composition, and pacing with minimal commercial distraction.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-US (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Description includes an Artlist referral link. Confirm music licensing, exact filming sites, and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "ralakung-zanskar-journey",
+    "title": "I Hiked for 4 Days to the Most Remote Village in Zanskar Himalaya",
+    "description": "An unhurried four-day foot journey across mountain passes and streams to Ralakung village in the Zanskar Himalaya.",
+    "creator": "India In Motion",
+    "publisher": "India In Motion",
+    "publishedOn": "2026-10-23",
+    "durationSeconds": 1454,
+    "language": "English (manual en captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [],
+    "regions": [
+      "ladakh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "ladakh",
+        "chapter": "zanskar-indus-confluence-rivers"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=syijU5mBIIQ",
+    "media": {
+      "provider": "youtube",
+      "videoId": "syijU5mBIIQ"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by India In Motion. Published on YouTube by India In Motion.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (India In Motion)",
+          "url": "https://www.youtube.com/watch?v=syijU5mBIIQ"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsyijU5mBIIQ&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "ladakh-over-zanskar-indus-confluence-point-nimmu-valley-srinagar-leh-highway-1-110576956",
+      "caption": "Zanskar–Indus trans-Himalayan mountain terrain, Ladakh. Editorial photograph."
+    },
+    "geographicRelevance": "Documents the Zanskar valley trail in Ladakh; kept regional pending destination-guide specificity.",
+    "editorialRelevance": "October 2026 independent release with structured expedition pacing, manual English captions, and zero sponsor flag.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (manual), en (auto). Live subtitle quality not yet viewed.",
+      "Verify creator identity credit, trail/altitude claims, and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "kashmir-great-lakes-ajay-raj",
+    "title": "A 7 Days Journey to Most Beautiful Trek of India | Kashmir Great Lakes Trek",
+    "description": "A seven-day alpine trek starting from Sonmarg through Nichnai Valley across the high-altitude Kashmir Great Lakes.",
+    "creator": "Ajay Raj",
+    "publisher": "Ajay Raj",
+    "publishedOn": "2024-11-27",
+    "durationSeconds": 1256,
+    "language": "Hindi / English (manual en-GB and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "jammu-and-kashmir"
+    ],
+    "regionalChapters": [
+      {
+        "region": "jammu-and-kashmir",
+        "chapter": "travelling-across-jammu-and-kashmir"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=h3zk-cwS8hU",
+    "media": {
+      "provider": "youtube",
+      "videoId": "h3zk-cwS8hU"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Ajay Raj. Published on YouTube by Ajay Raj.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Ajay Raj)",
+          "url": "https://www.youtube.com/watch?v=h3zk-cwS8hU"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dh3zk-cwS8hU&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "jammu-and-kashmir-dachigam-national-park-2-kashmir-60461887",
+      "caption": "Forested highland valley in Jammu and Kashmir. Editorial photograph."
+    },
+    "geographicRelevance": "Focuses on Kashmir’s alpine trail corridor outside urban Srinagar; kept regional only.",
+    "editorialRelevance": "Strong personal trekking arc with authored English captions and atmospheric high-altitude cinematography.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-GB (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Sponsor/affiliate wording detected in YouTube description; review commercial disclosure and verify full viewing and cover match before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "manali-villages-gupta",
+    "title": "Most Beautiful Villages of Manali | Himachal Pradesh | Sethan | Nathan & Rumsu | Hamta Valley",
+    "description": "Explores quieter Kullu–Manali valley villages including Sethan, Naggar, Nathan, Rumsu, and Hamta Valley beyond mainstream town routes.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2024-04-05",
+    "durationSeconds": 1025,
+    "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [],
+    "regions": [
+      "himachal-pradesh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "himachal-pradesh",
+        "chapter": "hadimba-deodar-pagoda-manali"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=YkFsf-vaLkI",
+    "media": {
+      "provider": "youtube",
+      "videoId": "YkFsf-vaLkI"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=YkFsf-vaLkI"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DYkFsf-vaLkI&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "himachal-pradesh-hadimba-devi-temple-manali-28323481",
+      "caption": "Timber-and-stone mountain architecture in Himachal Pradesh. Editorial photograph."
+    },
+    "geographicRelevance": "Named Kullu valley villages in Himachal Pradesh; distinct from the Spiti Valley guide.",
+    "editorialRelevance": "Zero sponsor flag, authored English captions, and clear travel-first curiosity about rural Himalayan life.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Verify exact village names, spoken audio, music rights, and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "spiti-valley-ahoy-cinema",
+    "title": "Spiti Valley | Cinematic | Sony | Ahoy Cinema",
+    "description": "A compact November 2026 visual road study capturing riding routes, high passes, and quiet villages across Spiti Valley.",
+    "creator": "Ahoy Cinema",
+    "publisher": "Ahoy Cinema",
+    "publishedOn": "2026-11-10",
+    "durationSeconds": 279,
+    "language": "Non-narrative / unverified (no captions advertised)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [
+      "spiti-valley"
+    ],
+    "regions": [
+      "himachal-pradesh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "himachal-pradesh",
+        "chapter": "valleys-from-siwaliks-to-spiti"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=KQKkAiOhRx0",
+    "media": {
+      "provider": "youtube",
+      "videoId": "KQKkAiOhRx0"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Ahoy Cinema. Published on YouTube by Ahoy Cinema.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Ahoy Cinema)",
+          "url": "https://www.youtube.com/watch?v=KQKkAiOhRx0"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DKQKkAiOhRx0&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "himachal-pradesh-spiti-valley-nh505-spiti-kaza-losar-jun18-d72-7800-94174827",
+      "caption": "Cold-desert mountain valley in Spiti, Himachal Pradesh. Editorial photograph."
+    },
+    "geographicRelevance": "Focused exclusively on Spiti Valley in Himachal Pradesh.",
+    "editorialRelevance": "Short 4:39 recent candidate without commercial sponsorship; included for owner screening specifically to test narrative depth vs montage.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: none advertised. Live subtitle quality not yet viewed.",
+      "No closed captions advertised; owner must verify this is a cohesive travel journey rather than an unstructured drone/gear montage."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "darma-valley-uttarakhand-gupta",
+    "title": "India's Secret Heaven in Uttarakhand | Darma Valley and Villages",
+    "description": "Travels into remote Darma Valley in Kumaon, tracing stone villages such as Dantu beneath the Panchachuli peaks near the Indo-Tibet border.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2026-07-31",
+    "durationSeconds": 1428,
+    "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "uttarakhand"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=-pc8cTYXnYs",
+    "media": {
+      "provider": "youtube",
+      "videoId": "-pc8cTYXnYs"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=-pc8cTYXnYs"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-pc8cTYXnYs&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "uttarakhand-nanda-devi-4548055",
+      "caption": "High Kumaon Himalayan landscape context, Uttarakhand. Editorial photograph."
+    },
+    "geographicRelevance": "Situates viewers inside eastern Uttarakhand’s Darma Valley; kept separate from the Rishikesh guide.",
+    "editorialRelevance": "July 2026 release by primary benchmark filmmaker with authored English captions and strong remote-valley storytelling.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Description includes an Epidemic Sound referral link only. Verify Kumaon-specific cover photography, border-area permit notes, and full viewing."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "jodhpur-blue-city-ronnie-barty",
+    "title": "The Change We Needed! Jabardast Jodhpur | Blue City, Street Food, Mandore Garden",
+    "description": "An energetic yet warm city portrait of Jodhpur’s Blue City lanes, street kitchens, and Mandore Garden by secondary benchmark duo Ronnie & Barty.",
+    "creator": "Ronnie & Barty",
+    "publisher": "Ronnie & Barty",
+    "publishedOn": "2024-03-30",
+    "durationSeconds": 889,
+    "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [],
+    "regions": [
+      "rajasthan"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=giRflzt5t0s",
+    "media": {
+      "provider": "youtube",
+      "videoId": "giRflzt5t0s"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Ronnie & Barty. Published on YouTube by Ronnie & Barty.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Ronnie & Barty)",
+          "url": "https://www.youtube.com/watch?v=giRflzt5t0s"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DgiRflzt5t0s&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "rajasthan-jodhpur-mehrangarh-fort-8930666",
+      "caption": "Rajasthan architectural context. Editorial photograph."
+    },
+    "geographicRelevance": "Set in Jodhpur, Rajasthan; kept regional rather than assigned to the Jaipur guide.",
+    "editorialRelevance": "Represents DZÖNGA’s secondary creative benchmark with strong sound design, pacing, and personal energy.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (auto). Live subtitle quality not yet viewed.",
+      "Explicit OGIO travel-bag discount code/partnership appears at the top of the description. Owner must decide whether sponsor integration is acceptable; replace cover with Jodhpur-specific photo if published."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "varanasi-schmelz",
+    "title": "INDIA - My first Culture Shock in Varanasi (8K Cinematic Travel Doc | Shot on Sony Burano)",
+    "description": "A deeply personal 15-minute cinematic reflection on experiencing Varanasi’s ghats, sensory intensity, and human rhythm for the first time.",
+    "creator": "Dennis Schmelz",
+    "publisher": "Dennis Schmelz",
+    "publishedOn": "2024-07-15",
+    "durationSeconds": 935,
+    "language": "English voiceover (manual en, de, hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [
+      "varanasi"
+    ],
+    "regions": [
+      "uttar-pradesh"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=0WOAd9cdAUA",
+    "media": {
+      "provider": "youtube",
+      "videoId": "0WOAd9cdAUA"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Dennis Schmelz. Published on YouTube by Dennis Schmelz.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Dennis Schmelz)",
+          "url": "https://www.youtube.com/watch?v=0WOAd9cdAUA"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D0WOAd9cdAUA&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "uttar-pradesh-varanasi-dashashwamedh-ghat-varanasi-76575567",
+      "caption": "Historic ghats along the Ganges at Varanasi, Uttar Pradesh. Editorial photograph."
+    },
+    "geographicRelevance": "Directly centred on Varanasi, Uttar Pradesh.",
+    "editorialRelevance": "High-craft international cinematography (Sony Burano) with rare first-person voiceover and authored trilingual captions.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (manual), en (auto), de (manual), hi (manual). Live subtitle quality not yet viewed.",
+      "Sponsor/affiliate wording detected in YouTube description; check full credits, respectful framing of riverfront rituals, and full viewing prior to clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "rock-garden-raman-cinema",
+    "title": "The Garden We Couldn’t Finish | Rock Garden Chandigarh",
+    "description": "An October 2026 visual essay wandering the waterfalls, narrow passages, and recycled-material sculptures of Nek Chand’s Rock Garden.",
+    "creator": "Raman Cinema",
+    "publisher": "Raman Cinema",
+    "publishedOn": "2026-10-04",
+    "durationSeconds": 714,
+    "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "craft",
+    "destinations": [
+      "rock-garden"
+    ],
+    "regions": [
+      "chandigarh"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=8h-eiB4JS58",
+    "media": {
+      "provider": "youtube",
+      "videoId": "8h-eiB4JS58"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Raman Cinema. Published on YouTube by Raman Cinema.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Raman Cinema)",
+          "url": "https://www.youtube.com/watch?v=8h-eiB4JS58"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D8h-eiB4JS58&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "chandigarh-rock-garden-a-bridge-embellished-with-broken-ceramic-tiles-44223568502-87674220",
+      "caption": "Recycled-material sculptures and walkways inside Rock Garden, Chandigarh. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated entirely to Rock Garden, Chandigarh.",
+    "editorialRelevance": "Rare independent creative piece directly matching an otherwise hard-to-cover UT destination, with zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (auto). Live subtitle quality not yet viewed.",
+      "Verify video/audio production quality, creator rights, captions, and full viewing prior to clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "rann-of-kutch-dholavira-gupta",
+    "title": "White Desert of India | Rann of Kutch | Road to Heaven | Dholavira Village | Gujarat",
+    "description": "Follows the Road to Heaven across the salt flats of the Great Rann of Kutch toward Dholavira village in western Gujarat.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-01-03",
+    "durationSeconds": 1356,
+    "language": "Hindi / English (manual bn, en-IN, gu, mr, es, ta, te captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [
+      "kutch"
+    ],
+    "regions": [
+      "gujarat"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=ROgPMyNEIMI",
+    "media": {
+      "provider": "youtube",
+      "videoId": "ROgPMyNEIMI"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=ROgPMyNEIMI"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DROgPMyNEIMI&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "gujarat-kutch-rann-utsav-01-146641330",
+      "caption": "Great Rann of Kutch landscape, Gujarat. Editorial photograph."
+    },
+    "geographicRelevance": "Covers Kutch, Road to Heaven, and Dholavira directly, matching DZÖNGA’s Kutch destination guide.",
+    "editorialRelevance": "Zero sponsor flag, seven authored caption tracks, and high-craft desert landscape storytelling.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (manual), en-IN (manual), gu (manual), hi (auto), mr (manual), es (manual), ta (manual), te (manual). Live subtitle quality not yet viewed.",
+      "Verify factual claims on Dholavira/Rann access, exact music licensing, and full viewing prior to clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "sahyadri-hills-maharashtra-gupta",
+    "title": "India's Hidden Mountain World in Maharashtra | Sahyadri Hills and Villages",
+    "description": "An October 2026 journey across the Sahyadri hills linking Ratanwadi, Bhandardara Lake, Sandhan Valley, Malshej Ghat, and Kalu Waterfall.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2026-10-23",
+    "durationSeconds": 1253,
+    "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [],
+    "regions": [
+      "maharashtra"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=zoS2_AjLQmA",
+    "media": {
+      "provider": "youtube",
+      "videoId": "zoS2_AjLQmA"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=zoS2_AjLQmA"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DzoS2_AjLQmA&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "maharashtra-raigad-fort-rigad-28551282",
+      "caption": "Western Ghats escarpment landscape context, Maharashtra. Editorial photograph."
+    },
+    "geographicRelevance": "Explores Maharashtra’s Western Ghats corridor; kept regional rather than assigned to Ajanta–Ellora.",
+    "editorialRelevance": "Recent flagship release by primary benchmark filmmaker with authored English captions and strong visual sequence.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Skyscanner app link appears in description; review promotional prominence alongside full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "goa-monsoon-kidecha",
+    "title": "GOA in MONSOON | Cinematic Travel Film | Hidden Beaches & Dudhsagar Waterfalls",
+    "description": "A compact 8-minute July 2026 travel film trading beach nightlife for Goa’s quiet monsoon coastline, backroads, and Dudhsagar waterfalls.",
+    "creator": "Himanshu kidecha",
+    "publisher": "Himanshu kidecha",
+    "publishedOn": "2026-07-06",
+    "durationSeconds": 492,
+    "language": "Hindi / visual (auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "goa"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=VSoPXnXrPnw",
+    "media": {
+      "provider": "youtube",
+      "videoId": "VSoPXnXrPnw"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Himanshu kidecha. Published on YouTube by Himanshu kidecha.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Himanshu kidecha)",
+          "url": "https://www.youtube.com/watch?v=VSoPXnXrPnw"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DVSoPXnXrPnw&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "goa-salim-ali-bird-sanctuary-goa-150006101",
+      "caption": "Lush inland Goan landscape context. Editorial photograph."
+    },
+    "geographicRelevance": "Explores North and South Goa during monsoon; kept regional rather than assigned to Old Goa heritage.",
+    "editorialRelevance": "Contemporary runtime (8:12), seasonal atmosphere, and zero sponsor flag.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live subtitle quality not yet viewed.",
+      "Only Hindi auto-captions advertised; verify spoken narration/music mix, edit quality vs montage, and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "orchha-madhya-pradesh",
+    "title": "Palaces and Temples of Orchha, Madhya Pradesh, India  [Amazing Places 4K]",
+    "description": "A crisp 8-minute 4K architectural journey through Orchha’s 16th-century Raja Mahal, riverside cenotaphs, and Betwa temples.",
+    "creator": "Amazing Places on Our Planet",
+    "publisher": "Amazing Places on Our Planet",
+    "publishedOn": "2024-05-10",
+    "durationSeconds": 491,
+    "language": "Ambient / visual (only auto vi captions advertised; verify audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "heritage",
+    "destinations": [],
+    "regions": [
+      "madhya-pradesh"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=u2TfUgtoIcE",
+    "media": {
+      "provider": "youtube",
+      "videoId": "u2TfUgtoIcE"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Amazing Places on Our Planet. Published on YouTube by Amazing Places on Our Planet.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Amazing Places on Our Planet)",
+          "url": "https://www.youtube.com/watch?v=u2TfUgtoIcE"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Du2TfUgtoIcE&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "madhya-pradesh-jahaz-mahal-mandu-21604100",
+      "caption": "Madhya Pradesh architectural heritage context. Editorial photograph."
+    },
+    "geographicRelevance": "Focused exclusively on Orchha, Madhya Pradesh; kept regional rather than assigned to Khajuraho.",
+    "editorialRelevance": "Clean zero-sponsor heritage filmmaking with disciplined composition and strong sense of place.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: vi (auto). Live subtitle quality not yet viewed.",
+      "Replace cover with an Orchha-specific photograph before publication; verify spoken/ambient audio and confirm narrative vs pure showcase pacing."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "majuli-island-hopping-bug",
+    "title": "Majuli Island, Assam: World's Largest River Island | Satras, Culture & Travel Guide",
+    "description": "Explores Majuli in the Brahmaputra, visiting historic satras, river-island landscapes, and daily community routines.",
+    "creator": "Hopping Bug",
+    "publisher": "Hopping Bug",
+    "publishedOn": "2023-03-10",
+    "durationSeconds": 914,
+    "language": "Hindi / English (auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [],
+    "regions": [
+      "assam"
+    ],
+    "regionalChapters": [
+      {
+        "region": "assam",
+        "chapter": "assam-majuli-masks"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=bsayM2O63RM",
+    "media": {
+      "provider": "youtube",
+      "videoId": "bsayM2O63RM"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Hopping Bug. Published on YouTube by Hopping Bug.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Hopping Bug)",
+          "url": "https://www.youtube.com/watch?v=bsayM2O63RM"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DbsayM2O63RM&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "assam-majuli-s-samaguri-satra-s-mask-making-culture-assam-162658295",
+      "caption": "River island cultural landscape context, Assam. Editorial photograph."
+    },
+    "geographicRelevance": "Centred on Majuli Island, Assam; kept separate from the Kaziranga destination guide.",
+    "editorialRelevance": "Recognized Indian travel filmmaker with strong color profiling and cultural framing.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live subtitle quality not yet viewed.",
+      "Sponsor/affiliate wording detected in YouTube description; verify commercial disclosure, caption usability, and Majuli-specific cover match before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "bastar-deepak-aapat",
+    "title": "Bastar 🌾 Chhattisgarh बस्तर छत्तीसगढ़ In India / Deepak Aapat",
+    "description": "A seven-day March 2026 travel documentary journey through Bastar’s weekly markets, landscapes, and indigenous community life.",
+    "creator": "Deepak Aapat",
+    "publisher": "Deepak Aapat",
+    "publishedOn": "2026-03-23",
+    "durationSeconds": 1685,
+    "language": "Hindi (auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [],
+    "regions": [
+      "chhattisgarh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "chhattisgarh",
+        "chapter": "bastar-weekly-market"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=AcYrrPsr1iM",
+    "media": {
+      "provider": "youtube",
+      "videoId": "AcYrrPsr1iM"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Deepak Aapat. Published on YouTube by Deepak Aapat.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Deepak Aapat)",
+          "url": "https://www.youtube.com/watch?v=AcYrrPsr1iM"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DAcYrrPsr1iM&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "chhattisgarh-chitrakot-waterfall-bastar-178839167",
+      "caption": "Bastar cultural craft context, Chhattisgarh. Editorial photograph."
+    },
+    "geographicRelevance": "Directly filmed across Bastar, Chhattisgarh; kept regional pending confirmation of waterfall scenes.",
+    "editorialRelevance": "Strong audience resonance (1.27M views) and zero sponsor flag; screened specifically to weigh vlog vs cinematic storytelling.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live subtitle quality not yet viewed.",
+      "Description calls this a \"Documentary Vlog\" — verify cinematic restraint, respectful community portrayal, and English caption need before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "solo-trip-bihar-monkey-magic",
+    "title": "EP04 - Solo Trip to B..Bihar",
+    "description": "A solo travel narrative reframing Bihar through everyday encounters, roads, food, and human warmth.",
+    "creator": "Monkey Magic",
+    "publisher": "Monkey Magic",
+    "publishedOn": "2023-12-08",
+    "durationSeconds": 749,
+    "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [],
+    "regions": [
+      "bihar"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=i0Pw1-nDpPg",
+    "media": {
+      "provider": "youtube",
+      "videoId": "i0Pw1-nDpPg"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Monkey Magic. Published on YouTube by Monkey Magic.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Monkey Magic)",
+          "url": "https://www.youtube.com/watch?v=i0Pw1-nDpPg"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Di0Pw1-nDpPg&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "bihar-temple-no-3-nalanda-archaeological-site-121816476",
+      "caption": "Bihar heritage landscape context. Editorial photograph."
+    },
+    "geographicRelevance": "Broad Bihar regional journey; kept separate from the Bodh Gaya destination guide.",
+    "editorialRelevance": "Popular independent Indian storytelling creator with authored English captions and strong emotional voice.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Description links creator book and storytelling course; verify cinematic depth vs talking-head vlog style and confirm exact filmed stops before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "netarhat-rakesh-frames",
+    "title": "Welcome To Netarhat | Jharkhand's Most Beautiful Hill Station",
+    "description": "Explores the Chotanagpur Plateau around Netarhat, linking pine hills, Magnolia Point, Lodh Waterfall, Sugga Bandh, and Mirchaiya.",
+    "creator": "Rakesh Frames",
+    "publisher": "Rakesh Frames",
+    "publishedOn": "2025-12-03",
+    "durationSeconds": 1189,
+    "language": "Hindi (auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [
+      "netarhat"
+    ],
+    "regions": [
+      "jharkhand"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=Dtw8E0t-8WY",
+    "media": {
+      "provider": "youtube",
+      "videoId": "Dtw8E0t-8WY"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Rakesh Frames. Published on YouTube by Rakesh Frames.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Rakesh Frames)",
+          "url": "https://www.youtube.com/watch?v=Dtw8E0t-8WY"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DDtw8E0t-8WY&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "jharkhand-netarhat-hundru-falls-jharkhand-india-5-153645060",
+      "caption": "Netarhat forested plateau landscape, Jharkhand. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Netarhat and surrounding Latehar forests in Jharkhand.",
+    "editorialRelevance": "Strong regional candidate with zero sponsor flag and strong local curiosity (561K views).",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live subtitle quality not yet viewed.",
+      "Verify vlog vs cinematic composition quality, audio mix, and English accessibility before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "darjeeling-toy-train-barwal",
+    "title": "The Most Beautiful Place in West Bengal - Darjeeling | Toy Train",
+    "description": "A November 2026 travel film tracing Darjeeling’s shifting cloudlines, tea estates, vintage Himalayan railway, and Kanchenjunga horizons.",
+    "creator": "GAURAV BARWAL",
+    "publisher": "GAURAV BARWAL",
+    "publishedOn": "2026-11-26",
+    "durationSeconds": 864,
+    "language": "Hindi / English / Bengali (auto bn, en, hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [
+      "darjeeling"
+    ],
+    "regions": [
+      "west-bengal"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=FOrdV3SeQWs",
+    "media": {
+      "provider": "youtube",
+      "videoId": "FOrdV3SeQWs"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by GAURAV BARWAL. Published on YouTube by GAURAV BARWAL.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (GAURAV BARWAL)",
+          "url": "https://www.youtube.com/watch?v=FOrdV3SeQWs"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DFOrdV3SeQWs&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "west-bengal-darjeeling-batasia-loop-in-the-mist-134477650",
+      "caption": "Darjeeling hill landscape and heritage rail context, West Bengal. Editorial photograph."
+    },
+    "geographicRelevance": "Focused directly on Darjeeling, West Bengal.",
+    "editorialRelevance": "Very recent zero-sponsor release with strong audience engagement (431K views in 3 weeks).",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (auto), en (auto), hi (auto). Live subtitle quality not yet viewed.",
+      "Auto-generated captions only; verify storytelling restraint, sound design, and exact train/estate locations before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "north-sikkim-lachung-gupta",
+    "title": "Most Beautiful Villages of Sikkim | Lachung and Lachen | Gurudongmar Lake | Northeast India",
+    "description": "Journeys north through Lachung and Lachen to the high-altitude desert basin around Gurudongmar Lake in North Sikkim.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-05-02",
+    "durationSeconds": 1715,
+    "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "sikkim"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=rvmEz9RiDZ8",
+    "media": {
+      "provider": "youtube",
+      "videoId": "rvmEz9RiDZ8"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=rvmEz9RiDZ8"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DrvmEz9RiDZ8&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "sikkim-sikkim-yamtham-valley-136873013",
+      "caption": "High-altitude Himalayan landscape, Sikkim. Editorial photograph."
+    },
+    "geographicRelevance": "Focuses on North Sikkim villages and alpine lakes; kept separate from the Gangtok guide.",
+    "editorialRelevance": "Zero sponsor flag, authored English captions, and benchmark Himalayan landscape cinematography.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Verify North Sikkim-specific cover match, seasonal permit rules, and full viewing prior to clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "gangtok-ronnie-barty",
+    "title": "Gangtok - India’s Coolest Mountain Town?",
+    "description": "Follows Ronnie & Barty from Tsuklakhang Monastery to the historic Netuk House as they explore Gangtok’s mountain urbanism and Sikkimese warmth.",
+    "creator": "Ronnie & Barty",
+    "publisher": "Ronnie & Barty",
+    "publishedOn": "2026-04-18",
+    "durationSeconds": 1426,
+    "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [
+      "gangtok"
+    ],
+    "regions": [
+      "sikkim"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=IUARESICDog",
+    "media": {
+      "provider": "youtube",
+      "videoId": "IUARESICDog"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Ronnie & Barty. Published on YouTube by Ronnie & Barty.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Ronnie & Barty)",
+          "url": "https://www.youtube.com/watch?v=IUARESICDog"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DIUARESICDog&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "sikkim-gangtok-rumtek-monastery-05-77581213",
+      "caption": "Hillside town and monastic heritage, Gangtok, Sikkim. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Gangtok, Sikkim.",
+    "editorialRelevance": "April 2026 release from DZÖNGA’s secondary benchmark duo with zero sponsor flag and thoughtful cultural curiosity.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (auto). Live subtitle quality not yet viewed.",
+      "Auto-generated English captions advertised; verify full viewing, music rights, and historic claims prior to clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "dzongu-sikkim-ronnie-barty",
+    "title": "Sikkim's Best kept Secret - Should we even post this?",
+    "description": "Travels into the protected Lepcha reserve of Dzongu in North Sikkim during the winter Chalum Damroo orange festival.",
+    "creator": "Ronnie & Barty",
+    "publisher": "Ronnie & Barty",
+    "publishedOn": "2026-02-21",
+    "durationSeconds": 1395,
+    "language": "English / Hindi (auto en captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [],
+    "regions": [
+      "sikkim"
+    ],
+    "regionalChapters": [
+      {
+        "region": "sikkim",
+        "chapter": "sk-dzongu-kangchenjunga"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=549rg13rOWo",
+    "media": {
+      "provider": "youtube",
+      "videoId": "549rg13rOWo"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Ronnie & Barty. Published on YouTube by Ronnie & Barty.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Ronnie & Barty)",
+          "url": "https://www.youtube.com/watch?v=549rg13rOWo"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D549rg13rOWo&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "sikkim-mt-kanchendzonga-as-seen-from-lingthem-village-in-dzongu-186783171",
+      "caption": "Dzongu and Kangchenjunga landscape context, Sikkim. Editorial photograph."
+    },
+    "geographicRelevance": "Centred directly on Dzongu, Sikkim; matches the regional Dzongu chapter without assigning to Gangtok.",
+    "editorialRelevance": "Deeply personal 2026 film from secondary benchmark creators with strong sense of place and community.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (auto). Live subtitle quality not yet viewed.",
+      "Description includes a Musicbed referral link only. Verify Lepcha community framing, filming permits in the protected reserve, and full viewing."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "anini-arunachal-gupta",
+    "title": "India’s Hidden Paradise: ANINI Village | Northeast India | Arunachal Pradesh",
+    "description": "Journeys into Dibang Valley’s remote Anini region, exploring the waterfalls of Dri Valley and alpine meadows of Mathun Valley.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-10-02",
+    "durationSeconds": 1634,
+    "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "arunachal-pradesh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "arunachal-pradesh",
+        "chapter": "ap-river-valleys"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=-AACQ23_IX8",
+    "media": {
+      "provider": "youtube",
+      "videoId": "-AACQ23_IX8"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=-AACQ23_IX8"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-AACQ23_IX8&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "arunachal-pradesh-landscape-namdapha-aparajita-datta-93673927",
+      "caption": "Remote forested river valley landscape, Arunachal Pradesh. Editorial photograph."
+    },
+    "geographicRelevance": "Focuses on Anini in eastern Arunachal Pradesh; kept distinct from western Tawang.",
+    "editorialRelevance": "Zero sponsor flag, authored English captions, and high-craft Himalayan wilderness cinematography.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-US (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Confirm Anini-specific cover imagery prior to publication and verify full viewing and ILP notes."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "ziro-valley-arunachal-gupta",
+    "title": "Unexplored Tribal Village of India in Arunachal Pradesh | Ziro Valley | Northeast India",
+    "description": "Explores Apatani heritage and wet-rice valley life around Hong village in Arunachal Pradesh’s Ziro Valley.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2024-06-14",
+    "durationSeconds": 1042,
+    "language": "Hindi / English (manual en-IN and hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [],
+    "regions": [
+      "arunachal-pradesh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "arunachal-pradesh",
+        "chapter": "ap-ziro-rice"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=qYMLlByo0_Y",
+    "media": {
+      "provider": "youtube",
+      "videoId": "qYMLlByo0_Y"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=qYMLlByo0_Y"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DqYMLlByo0_Y&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "arunachal-pradesh-paddy-and-pisciculture-at-ziro-49268799",
+      "caption": "Irrigated wet-rice paddy terraces across Ziro Valley, Arunachal Pradesh. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Ziro Valley, Arunachal Pradesh; matches the Ziro paddy chapter cleanly.",
+    "editorialRelevance": "Zero sponsor flag, bilingual authored captions, and strong human connection to landscape.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Review respectful representation of Apatani elders and traditional nose plugs alongside full viewing prior to clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "tawang-arunachal-gupta",
+    "title": "India’s Most Beautiful Buddhist Town: Tawang | Arunachal Pradesh | Northeast India",
+    "description": "Follows the high-altitude route over Sela Pass into Tawang, visiting Nuranang Falls, Bum La Pass, and the historic monastery precinct.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-11-07",
+    "durationSeconds": 1488,
+    "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "heritage",
+    "destinations": [
+      "tawang"
+    ],
+    "regions": [
+      "arunachal-pradesh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "arunachal-pradesh",
+        "chapter": "ap-tawang-monastery"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=V7LafUv-yBo",
+    "media": {
+      "provider": "youtube",
+      "videoId": "V7LafUv-yBo"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=V7LafUv-yBo"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DV7LafUv-yBo&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "arunachal-pradesh-tawang-landscape-as-seen-sela-pass-tawang-dist-arunachal-pradesh-142884524",
+      "caption": "Tawang Monastery perched above Himalayan slopes, Arunachal Pradesh. Editorial photograph."
+    },
+    "geographicRelevance": "Directly matches DZÖNGA’s Tawang guide and regional monastery chapter.",
+    "editorialRelevance": "Flagship visual essay on western Arunachal Pradesh with authored English captions.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-US (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Odoo sponsorship link disclosed at top of description; review commercial segment and border-area permit claims before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "dzukou-nagaland-gupta",
+    "title": "Nagaland: India's Most Surprising State | Dzukou Valley | Beautiful Villages | Northeast India",
+    "description": "Travels from the green village of Khonoma into the rolling emerald ridges of Dzukou Valley in Nagaland.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-07-17",
+    "durationSeconds": 1535,
+    "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "nagaland"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=winzzRq7Yg4",
+    "media": {
+      "provider": "youtube",
+      "videoId": "winzzRq7Yg4"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=winzzRq7Yg4"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DwinzzRq7Yg4&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "nagaland-kohima-breathtaking-beauty-of-dzukou-valley-in-manipur-nagaland-border-edit-167262514",
+      "caption": "Highland ridges and village landscapes of Nagaland. Editorial photograph."
+    },
+    "geographicRelevance": "Focuses on Khonoma and Dzukou Valley in Nagaland; kept regional rather than assigned strictly to Kohima town.",
+    "editorialRelevance": "High-craft 2025 visual storytelling with authored English captions.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-US (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Odoo event sponsorship link appears in description; review commercial segment and community framing during owner screening."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "loktak-lake-manipur-gupta",
+    "title": "Secret Floating Village in Northeast India | Loktak Lake | Manipur",
+    "description": "Spends time with families living on the floating phumdi biomass islands of Loktak Lake in Manipur.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-08-21",
+    "durationSeconds": 975,
+    "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [
+      "loktak-lake"
+    ],
+    "regions": [
+      "manipur"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=FF5xSgnPjuY",
+    "media": {
+      "provider": "youtube",
+      "videoId": "FF5xSgnPjuY"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=FF5xSgnPjuY"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DFF5xSgnPjuY&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "manipur-loktak-lake-floating-biomasses-phumdi-or-phumthi-or-phum-in-classical-meitei-languag-150952738",
+      "caption": "Floating phumdi islands across Loktak Lake, Manipur. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Loktak Lake, Manipur.",
+    "editorialRelevance": "Compact 16-minute 2025 film with authored English captions and compelling human geography.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-US (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Odoo sponsorship link appears in description; verify residents’ voices, fragile wetland framing, and current access advisories before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "mizoram-aizawl-gupta",
+    "title": "India’s Most Peaceful State | Mizoram | Northeast India",
+    "description": "A December 2026 portrait tracing Aizawl’s quiet hillside streets, civic culture, and sunrise ridges above Reiek village.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2026-12-05",
+    "durationSeconds": 1334,
+    "language": "Hindi / English (manual en-IN and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "communities",
+    "destinations": [
+      "aizawl"
+    ],
+    "regions": [
+      "mizoram"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=jw2V_8y9ZGo",
+    "media": {
+      "provider": "youtube",
+      "videoId": "jw2V_8y9ZGo"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=jw2V_8y9ZGo"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Djw2V_8y9ZGo&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "mizoram-aizawl-reiek-31019826",
+      "caption": "Ridge-top city skyline and hills of Aizawl, Mizoram. Editorial photograph."
+    },
+    "geographicRelevance": "Directly features Aizawl and Reiek in Mizoram.",
+    "editorialRelevance": "Brand-new 2026 flagship release by primary benchmark filmmaker with authored English captions.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Description includes an Epidemic Sound referral link only. Verify full viewing, music rights, and exact Reiek/Aizawl credits."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "munnar-kolukkumalai-gupta",
+    "title": "Kerala’s Most Beautiful Place Munnar | South India | Kolukkumalai | Suryanelli Village",
+    "description": "Climbs through Munnar, Suryanelli village, and the high-elevation tea estates of Kolukkumalai in Kerala’s Western Ghats.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2024-09-06",
+    "durationSeconds": 1021,
+    "language": "Hindi / English (manual en, en-IN, ml, ta captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [],
+    "regions": [
+      "kerala"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=ti39UJYgc5s",
+    "media": {
+      "provider": "youtube",
+      "videoId": "ti39UJYgc5s"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=ti39UJYgc5s"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dti39UJYgc5s&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "kerala-tea-plantation-at-wayanad-151206338",
+      "caption": "Misty tea slopes in the Western Ghats, Kerala. Editorial photograph."
+    },
+    "geographicRelevance": "Centred on Munnar and Kolukkumalai in Idukki district; kept separate from the Alleppey backwaters guide.",
+    "editorialRelevance": "Zero sponsor-flag hit with four authored caption tracks including Malayalam and Tamil.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (manual), en-IN (manual), hi (auto), ml (manual), ta (manual). Live subtitle quality not yet viewed.",
+      "Description includes a Duolingo promo link and preset link; check in-video ad read and replace cover with Munnar-specific photograph if published."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "alleppey-backwaters-tank-n-trails",
+    "title": "ALLEPPEY  | A Cinematic Travel Film (4K)",
+    "description": "A quiet 7-minute September 2026 portrait drifting through Alappuzha’s narrow canals alongside local boatman Babudaas.",
+    "creator": "Tank N Trails",
+    "publisher": "Tank N Trails",
+    "publishedOn": "2026-09-04",
+    "durationSeconds": 425,
+    "language": "Malayalam / visual (auto bn, en-US, hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [
+      "alleppey"
+    ],
+    "regions": [
+      "kerala"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=Vak3VCLfenI",
+    "media": {
+      "provider": "youtube",
+      "videoId": "Vak3VCLfenI"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Tank N Trails. Published on YouTube by Tank N Trails.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Tank N Trails)",
+          "url": "https://www.youtube.com/watch?v=Vak3VCLfenI"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DVak3VCLfenI&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "kerala-alleppey-alleppey-boat-houses-90449257",
+      "caption": "Palm-lined backwater canals of Alleppey (Alappuzha), Kerala. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Alleppey (Alappuzha) backwaters, Kerala.",
+    "editorialRelevance": "Clean zero-sponsor short travel film grounded in a named local boatman and unhurried water rhythm.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (auto), en-US (auto), hi (auto). Live subtitle quality not yet viewed.",
+      "Auto-generated captions only; verify spoken audio, contact-number framing in description, and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "araku-valley-nomad-saikat",
+    "title": "Araku Valley Is NOT What You Think! | Andhra Pradesh's Hidden Paradise",
+    "description": "Follows the rail climb from Visakhapatnam through the Eastern Ghats to Araku Valley’s coffee hills, Borra Caves, and Katiki Waterfalls.",
+    "creator": "Nomad Saikat",
+    "publisher": "Nomad Saikat",
+    "publishedOn": "2026-09-04",
+    "durationSeconds": 1359,
+    "language": "Bengali (only auto bn captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "journeys",
+    "destinations": [
+      "araku-valley"
+    ],
+    "regions": [
+      "andhra-pradesh"
+    ],
+    "regionalChapters": [
+      {
+        "region": "andhra-pradesh",
+        "chapter": "eastern-ghats-coffee"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=vo4N9OHhE0c",
+    "media": {
+      "provider": "youtube",
+      "videoId": "vo4N9OHhE0c"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Nomad Saikat. Published on YouTube by Nomad Saikat.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Nomad Saikat)",
+          "url": "https://www.youtube.com/watch?v=vo4N9OHhE0c"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dvo4N9OHhE0c&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "andhra-pradesh-araku-valley-araku-valley-coffee-plantations-in-ananthagiri-hills-in-andhra-pradesh-0-147183739",
+      "caption": "Shade-grown coffee plantations in Araku Valley, Andhra Pradesh. Editorial photograph."
+    },
+    "geographicRelevance": "Directly covers Araku Valley, Borra Caves, and Katiki Waterfall.",
+    "editorialRelevance": "Recent September 2026 zero-sponsor travel journey matching DZÖNGA’s Araku guide.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (auto). Live subtitle quality not yet viewed.",
+      "Only Bengali auto-captions advertised; verify English accessibility, vlog vs cinematic pacing, and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "pondicherry-siddhartha-joshi",
+    "title": "I Explored Pondicherry for a Week and Discovered its Hidden History | Pondicherry Tourist Places",
+    "description": "Spends a full week tracing Puducherry’s contrasting French Quarter boulevards, Tamil neighbourhoods, markets, and layered coastal history.",
+    "creator": "Siddhartha Joshi",
+    "publisher": "Siddhartha Joshi",
+    "publishedOn": "2025-08-20",
+    "durationSeconds": 1787,
+    "language": "English / Hindi (14 manual caption tracks incl. en-IN, fr, ta advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "heritage",
+    "destinations": [
+      "puducherry"
+    ],
+    "regions": [
+      "puducherry"
+    ],
+    "regionalChapters": [
+      {
+        "region": "puducherry",
+        "chapter": "puducherry-two-ages-of-port"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=hYuLoYRERo0",
+    "media": {
+      "provider": "youtube",
+      "videoId": "hYuLoYRERo0"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Siddhartha Joshi. Published on YouTube by Siddhartha Joshi.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Siddhartha Joshi)",
+          "url": "https://www.youtube.com/watch?v=hYuLoYRERo0"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DhYuLoYRERo0&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "puducherry-french-quarter-in-pondicherry-1-36804239394-69739888",
+      "caption": "Franco-Tamil streetscape in Puducherry. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Puducherry town heritage and coastal life.",
+    "editorialRelevance": "Extraordinary multilingual authored caption coverage (14 tracks) and thoughtful unhurried storytelling.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (manual), zh (manual), en-IN (manual), fr (manual), de (manual), hi (auto), it (manual), kn (manual), ms (manual), ml (manual), pt (manual), ru (manual), si (manual), es (manual), ta (manual). Live subtitle quality not yet viewed.",
+      "Sponsor/affiliate wording detected in YouTube description; verify commercial disclosure, runtime (29:47), and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "havelock-neil-nishant-parmar",
+    "title": "India’s Most Beautiful Islands : Havelock & Neil | Life in Andaman and Nicobar | Nishant Parmar",
+    "description": "A 25-minute island travel film exploring turquoise lagoons, coastal roads, and daily island life across Havelock (Swaraj Dweep) and Neil Island.",
+    "creator": "Nishant Parmar",
+    "publisher": "Nishant Parmar",
+    "publishedOn": "2025-12-02",
+    "durationSeconds": 1534,
+    "language": "Hindi (auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [
+      "havelock-island"
+    ],
+    "regions": [
+      "andaman-and-nicobar-islands"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=-YaRRFrXW9M",
+    "media": {
+      "provider": "youtube",
+      "videoId": "-YaRRFrXW9M"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Nishant Parmar. Published on YouTube by Nishant Parmar.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Nishant Parmar)",
+          "url": "https://www.youtube.com/watch?v=-YaRRFrXW9M"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D-YaRRFrXW9M&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "andaman-and-nicobar-islands-havelock-island-havelock-island-radhanagar-beach-before-sunset-andaman-islands-102119668",
+      "caption": "Rainforest headland and coral beach at Havelock Island (Swaraj Dweep). Editorial photograph."
+    },
+    "geographicRelevance": "Directly filmed on Havelock (Swaraj Dweep) and Neil Island (Shaheed Dweep), Andaman and Nicobar Islands.",
+    "editorialRelevance": "Strong visual polish and massive audience engagement (8.85M views) capturing tropical island atmosphere.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (auto). Live subtitle quality not yet viewed.",
+      "Description promotes Etripto.in tour packages; auto-generated Hindi captions only. Owner must verify commercial neutrality and English accessibility."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  },
+  {
+    "id": "lakshadweep-islands-gupta",
+    "title": "Most Beautiful Islands of India: Lakshadweep | Agatti, Bangaram and Kavaratti Island",
+    "description": "A December 2025 cinematic journey across the lagoons, reefs, and island communities of Agatti, Bangaram, and Kavaratti in Lakshadweep.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2025-12-24",
+    "durationSeconds": 1781,
+    "language": "Hindi / English (manual en-US and auto hi captions advertised; verify spoken audio)",
+    "captions": {
+      "status": "unknown",
+      "languages": []
+    },
+    "category": "landscape",
+    "destinations": [
+      "agatti-island"
+    ],
+    "regions": [
+      "lakshadweep"
+    ],
+    "regionalChapters": [
+      {
+        "region": "lakshadweep",
+        "chapter": "ld-kalpeni-lagoons"
+      }
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=uOmA_ZRkyvY",
+    "media": {
+      "provider": "youtube",
+      "videoId": "uOmA_ZRkyvY"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=uOmA_ZRkyvY"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DuOmA_ZRkyvY&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "lakshadweep-agatti-island-bangaram-island-lakshadweep-20160325-dsc1780-60464005",
+      "caption": "Coral sand lagoon and palms at Agatti Island, Lakshadweep. Editorial photograph."
+    },
+    "geographicRelevance": "Directly features Agatti Island, Bangaram, and Kavaratti in Lakshadweep.",
+    "editorialRelevance": "Flagship Kanishk Gupta island film (11.7M views) with authored English captions.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-US (manual), hi (auto). Live subtitle quality not yet viewed.",
+      "Description includes a TripUntold WhatsApp booking link; verify commercial framing, permit accuracy, and full viewing before clearance."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "draft",
+    "availability": "unverified"
+  }
+];
 
 export function getPublishedFilms() {
   return films.filter(film => film.status === 'published' && film.availability === 'available' && film.cinematicReview);

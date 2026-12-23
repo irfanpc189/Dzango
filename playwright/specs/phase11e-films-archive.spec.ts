@@ -12,7 +12,7 @@ const drafts = films.filter((f) => f.status === 'draft');
 
 test('India in Motion serves published films only, isolates every draft, and appears in sitemap', async ({ page, request }) => {
   expect(published).toHaveLength(0);
-  expect(drafts).toHaveLength(0);
+  expect(drafts).toHaveLength(35);
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('/films</loc>');
@@ -22,7 +22,7 @@ test('India in Motion serves published films only, isolates every draft, and app
   const html = await res.text();
   expect(html).not.toContain('VideoObject');
 
-  for (const draft of historicalFilms) {
+  for (const draft of [...drafts, ...historicalFilms]) {
     if ('videoId' in draft.media) {
       expect(html, `Draft videoId leaked for ${draft.id}`).not.toContain(draft.media.videoId);
     }
