@@ -46,6 +46,27 @@ export type PublishedFilmView = {
   searchText: string;
 };
 
+export type FilmsIndexItem = Pick<
+  PublishedFilmView,
+  | 'id'
+  | 'title'
+  | 'description'
+  | 'creator'
+  | 'publisher'
+  | 'durationLabel'
+  | 'language'
+  | 'captionSummary'
+  | 'category'
+  | 'categoryLabel'
+  | 'regions'
+  | 'destinations'
+  | 'sourceUrl'
+  | 'provider'
+  | 'embedUrl'
+> & {
+  cover: Pick<PublishedFilmView['cover'], 'file' | 'alt'>;
+};
+
 export function formatFilmDuration(seconds?: number): string | null {
   if (seconds === undefined || !Number.isFinite(seconds) || seconds <= 0) return null;
   const mins = Math.floor(seconds / 60);

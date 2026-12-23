@@ -54,7 +54,7 @@ export default async function DestinationRoute({ params }: { params: Promise<{ i
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <DestinationPage destination={destination} />
     </>

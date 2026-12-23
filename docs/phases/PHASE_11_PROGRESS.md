@@ -1,6 +1,10 @@
 # Phase 11 progress
 
-The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) cleared the 44 former documentary records to historical research. The active catalogue now holds **45 published cinematic travel films across all 36/36 regions** under `owner-direct-authorization`.
+The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) cleared the 44 former documentary records to historical research. The active catalogue now holds **60 published cinematic travel films across all 36/36 regions AND 36/36 destination guides** under `owner-direct-authorization`.
+
+## 11H final production readiness (`60` published, `36/36` regions, `36/36` destinations, `17` culinary upgrades)
+
+Completed the consolidated pre-deployment phase from `73a14400697c31f1e706745b6ab86fef9bc959f0`: added **15 verified destination films** (`21/36 → 36/36` destinations; `60/60` `source=200 oembed=200`, `0` overlap with `44` retired IDs), visually audited all `40` culinary plates and **replaced `17` weak culinary photos** (`534/534` cleared, `0` warnings; before/after sheets saved locally), optimized `/films` cold throttled mobile median LCP from `3,848–3,920 ms` → **`1,160 ms`** (`CLS 0.000895`, `0` external requests before Play), hardened HTTP security headers (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`) and JSON-LD escaping (`0` vulnerabilities across full & prod `npm audit`, `0` secrets in `91` commits), verified clean Git export **Switzer** provisioning and build (`83/83` routes, exact pinned SHA-256), and passed fresh full Playwright (`123 passed, 7 skipped, 0 failed`), opt-in review mock (`5 passed, 1 skipped`), and `axe-core` (`0` violations across `10/10` scans). Recommendation: **CONDITIONAL GO** via licensee-controlled prebuilt Vercel CLI workflow (no automatic Git source builds while `Switzer-Variable.woff2` remains licence-restricted). See [Phase 11H production readiness report](../reviews/PHASE_11H_PRODUCTION_READINESS.md).
 
 ## 11G.3 cinematic travel catalogue completion & publication (`45` published, `36/36` regions)
 

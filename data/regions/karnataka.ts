@@ -129,9 +129,10 @@ export const karnataka: RegionalEntry = {
         fact('karnataka-food-geographies', 'cuisine', 'Karnataka’s food traditions differ across the coast and interior. Udupi’s vegetarian and tiffin cooking—including crisp masala dosa and temple-style meals—sits alongside coastal seafood traditions. Inland, ragi mudde and thick accompaniments belong to one set of meal patterns, and jowar breads appear in northern Karnataka.', sources.cuisine, sources.foodTrail),
       ],
       photograph: {
-        imageId: 'karnataka-masala-dosa-15816843',
-        caption: 'Masala dosa served with potato filling and chutney. Web copy recompressed.',
-        width: 2048, height: 1536,
+        imageId: 'karnataka-rava-masala-dosa-bengaluru-176159338',
+        caption: "Crisp golden masala dosa plated on a banana leaf beside sambar and coconut chutney in Bengaluru. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1350,
       },
     },
     {

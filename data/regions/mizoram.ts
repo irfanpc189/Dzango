@@ -100,9 +100,10 @@ export const mizoram: RegionalEntry = {
         fact('mz-sanpiau-cuisine', 'cuisine', 'Mizo home cooking relies gently on boiled or lightly steamed vegetable stews (bai), bamboo shoots, mustard greens and fermented soybean (bekang) or pork fat (sa-um), balanced with bird’s-eye Mizo Chilli (GI App. No. 377) and comforting bowls of Sanpiau—simmered rice porridge topped with crisp fried rice noodles, coriander and black pepper.', sources.chilliGi, sources.portal),
       ],
       photograph: {
-        imageId: 'mizoram-sanpiau-mizoram-food-200900450',
-        caption: 'Bowl of hot Mizo sanpiau rice porridge topped with crisp fried strips and fresh herbs. Web copy resized and recompressed.',
-        width: 1800, height: 2400,
+        imageId: 'mizoram-sawhchiar-reiek-mizoram-63222740',
+        caption: "Traditional Mizo sawhchiar savoury rice porridge served warm in Reiek, Mizoram. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1350,
       },
     },
     {

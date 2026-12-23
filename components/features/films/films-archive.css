@@ -4,6 +4,16 @@
   min-height: 100svh;
 }
 
+.films-collection-card,
+.films-ledger-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+.films-ledger-row {
+  contain-intrinsic-size: auto 180px;
+}
+
 .films-container {
   width: min(100%, var(--container-max));
   margin: 0 auto;

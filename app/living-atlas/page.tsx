@@ -13,7 +13,7 @@ import './atlas.css';
 
 export const metadata: Metadata = {
   title: 'The Living Atlas · DZÖNGA',
-  description: 'Explore how geography shapes the view in Ladakh, Meghalaya and Kerala.',
+  description: 'Explore how geography shapes places and nature across all 36 Indian states and union territories.',
   robots: { index: false },
 };
 

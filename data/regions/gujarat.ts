@@ -117,9 +117,10 @@ export const gujarat: RegionalEntry = {
         fact('gujarati-thali-cuisine', 'cuisine', 'Gujarat Tourism’s thali brings together breads or rice, pulses, vegetables, savouries and sweets in individual servings. The arrangement makes contrasts in flavour and texture part of the meal. The contents vary with locality, season and kitchen.', sources.thali),
       ],
       photograph: {
-        imageId: 'gujarat-gujarati-thali-40968717',
-        caption: 'Gujarati meal with flatbread, rice, a chickpea dish and small bowls of accompaniments. Web copy resized and recompressed.',
-        width: 2400, height: 1779,
+        imageId: 'gujarat-gujarati-thali-ahmedabad-203613311',
+        caption: "Traditional Gujarati thali served in Ahmedabad with rotli, dal, kadhi, farsan and seasonal dishes. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1304,
       },
     },
     {

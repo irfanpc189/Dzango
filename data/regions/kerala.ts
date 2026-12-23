@@ -128,10 +128,10 @@ export const kerala: RegionalEntry = {
         claim('sadya-and-malabar', 'cuisine', 'A sadya sets a vegetarian meal on a banana leaf, often for Onam or another celebration. Farther north, the Malabar repertoire includes thin rice pathiri, mussel preparations and biryani cooked dum-style in a sealed vessel. These meals belong to different occasions and culinary traditions.', sources.sadya, sources.malabar),
       ],
       photograph: {
-        imageId: 'kerala-kerala-onam-sadya-152057756',
-        caption: 'An Onam sadya laid out on a banana leaf. Web copy resized and recompressed from the original.',
-        width: 1440,
-        height: 3044,
+        imageId: 'kerala-onam-sadhya-calicut-152672279',
+        caption: "A complete Onam sadya served on a fresh banana leaf with rice, pappadam and seasonal accompaniments. Web copy resized and recompressed.",
+        width: 1800,
+        height: 930,
       },
     },
     {

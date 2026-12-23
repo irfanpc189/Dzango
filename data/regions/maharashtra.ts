@@ -109,9 +109,10 @@ export const maharashtra: RegionalEntry = {
         fact('maharashtra-mumbai-vada-pav', 'cuisine', 'A vada pav puts a fried potato fritter into a soft bread roll. Its compact format suits Mumbai’s street-food rhythm, while Maharashtra’s coastal, upland and interior kitchens use different ingredients and techniques.', sources.mumbaifood),
       ],
       photograph: {
-        imageId: 'maharashtra-indian-mumbai-vada-pav-57979278',
-        caption: 'Two vada pav filled with fried potato patties on a glass plate. Web copy resized and recompressed.',
-        width: 2400, height: 1800,
+        imageId: 'maharashtra-mumbai-vada-pav-plate-103571580',
+        caption: "Crisp potato-fritter vada pav served with fried green chillies and garlic chutney. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1019,
       },
     },
     {

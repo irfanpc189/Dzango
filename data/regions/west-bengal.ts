@@ -131,9 +131,10 @@ export const westBengal: RegionalEntry = {
         fact('wb-mustard-fish', 'cuisine', 'Mustard is used in several Bengali fish preparations. Hilsa cooked with mustard is one example, but the kind of fish, the treatment of the mustard and the accompaniments differ. Rice commonly gives the dish its place in a meal.', sources.food),
       ],
       photograph: {
-        imageId: 'west-bengal-sorshe-ilish-of-west-bengal-118555664',
-        caption: 'Pieces of hilsa served in a golden mustard sauce. Web copy resized and recompressed.',
-        width: 2393, height: 2400,
+        imageId: 'west-bengal-bengali-feast-platter-101735399',
+        caption: "A celebratory Bengali feast pairing steamed rice, fish curry, dal, fritters and sweets. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1350,
       },
     },
     {

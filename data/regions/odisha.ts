@@ -142,9 +142,10 @@ export const odisha: RegionalEntry = {
         fact('odisha-pakhala-meal', 'cuisine', 'Pakhala is a rice preparation served with water and a range of accompaniments. Its texture and temperature help explain its association with warmer days. Seasoning, fermentation and side dishes differ with the kitchen and the particular version.', sources.food),
       ],
       photograph: {
-        imageId: 'odisha-pakhala-bhata-101901618',
-        caption: 'A steel bowl of pakhala rice and water sits next to a bowl of accompaniments. Web copy resized and recompressed.',
-        width: 2400, height: 2400,
+        imageId: 'odisha-pakhala-bhata-odia-spread-101901620',
+        caption: "Chilled pakhala bhata served alongside traditional Odia roasted and sautéed accompaniments. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1200,
       },
     },
     {
@@ -154,9 +155,10 @@ export const odisha: RegionalEntry = {
         fact('odisha-chhena-poda-dessert', 'cuisine', 'Chhena poda uses fresh milk curd baked with sugar. The browned surface is a defining feature of the finished sweet. Here the curd forms a baked cake with a soft centre.', sources.chhena),
       ],
       photograph: {
-        imageId: 'odisha-chenna-poda-101255983',
-        caption: 'A portion of chhena poda with a browned top on a white plate. Web copy resized and recompressed.',
-        width: 2400, height: 1703,
+        imageId: 'odisha-chhena-poda-caramelized-101255981',
+        caption: "Caramelized squares of baked Odia chhena poda plated warm on white ceramic. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1200,
       },
     },
     {

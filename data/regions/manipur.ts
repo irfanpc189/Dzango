@@ -131,9 +131,10 @@ export const manipur: RegionalEntry = {
         fact('mn-chakhao-cuisine', 'cuisine', 'Manipuri kitchens pair steamed rice, earthen-pot fermented fish (ngari) stews like kangsoi and eromba mashed chillies with GI-registered Chak-Hao aromatic black-purple glutinous rice (App. No. 602), often simmered with milk into festive Chak-Hao kheer.', sources.rice, sources.culture),
       ],
       photograph: {
-        imageId: 'manipur-chahao-kheer-40586419',
-        caption: 'Steel bowl of deep purple Chak-Hao black-rice kheer pudding garnished with coconut and raisins. Web copy resized and recompressed.',
-        width: 2400, height: 1350,
+        imageId: 'manipur-manipuri-thali-side-dishes-40954061',
+        caption: "Traditional Manipuri thali pairing steamed rice on a banana leaf with seasonal stews and sides. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1200,
       },
     },
     {

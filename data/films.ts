@@ -47,7 +47,7 @@ export type Film = {
   availability: 'available' | 'restricted' | 'unavailable' | 'unverified';
 };
 
-// Phase 11G.3: Complete 36/36 regional cinematic travel film catalogue published under explicit
+// Phase 11H: Complete 36/36 regional and 36/36 destination cinematic travel film catalogue published under explicit
 // owner-direct-authorization mode (live footage and caption accuracy remain unviewed; see advisories).
 export const films: readonly Film[] = [
   {
@@ -2922,9 +2922,911 @@ export const films: readonly Film[] = [
     },
     "status": "published",
     "availability": "available"
+  },
+  {
+    "id": "jaipur-pink-city-amazing-places",
+    "title": "Jaipur, Rajasthan, India  [Amazing Places 4K]",
+    "description": "Surveys Jaipur’s walled Pink City, Amer Fort, Hawa Mahal, City Palace, and Jantar Mantar in 4K.",
+    "creator": "Amazing Places on Our Planet",
+    "publisher": "Amazing Places on Our Planet",
+    "publishedOn": "2018-07-06",
+    "durationSeconds": 522,
+    "language": "Visual / ambient (no caption tracks advertised; audio unreviewed)",
+    "captions": {
+      "status": "absent",
+      "languages": []
+    },
+    "category": "heritage",
+    "destinations": [
+      "jaipur"
+    ],
+    "regions": [
+      "rajasthan"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=sWMnfd4Cras",
+    "media": {
+      "provider": "youtube",
+      "videoId": "sWMnfd4Cras"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Amazing Places on Our Planet. Published on YouTube by Amazing Places on Our Planet.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Amazing Places on Our Planet)",
+          "url": "https://www.youtube.com/watch?v=sWMnfd4Cras"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DsWMnfd4Cras&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "rajasthan-jaipur-water-palace-jaipur-62587209",
+      "caption": "Jal Mahal rising above calm waters of Man Sagar Lake in Jaipur. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Jaipur landmarks including Amer Fort, Hawa Mahal, City Palace, and Jantar Mantar.",
+    "editorialRelevance": "High-craft 4K architectural showcase with 2.7M+ views and zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: none advertised. Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "hampi-forgotten-kingdom-alemari",
+    "title": "Hampi: The Forgotten Kingdom of Karnataka",
+    "description": "Explores the boulder-strewn Vijayanagara capital, temples, megalithic dolmens, and rural valley around Hampi.",
+    "creator": "Alemari Ganesha",
+    "publisher": "Alemari Ganesha",
+    "publishedOn": "2025-07-31",
+    "durationSeconds": 1825,
+    "language": "Kannada (manual kn caption track advertised; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Kannada (advertised track; unreviewed)"
+      ]
+    },
+    "category": "heritage",
+    "destinations": [
+      "hampi"
+    ],
+    "regions": [
+      "karnataka"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=pbXTCmslqBM",
+    "media": {
+      "provider": "youtube",
+      "videoId": "pbXTCmslqBM"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Alemari Ganesha. Published on YouTube by Alemari Ganesha.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Alemari Ganesha)",
+          "url": "https://www.youtube.com/watch?v=pbXTCmslqBM"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DpbXTCmslqBM&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "karnataka-hampi-hampi-hemakuta-hill-virupaksha-temple-130632953",
+      "caption": "Carved pavilion on Hemakuta Hill framing Virupaksha Temple in Hampi. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Hampi and the surrounding Vijayanagara heritage landscape.",
+    "editorialRelevance": "Recent 2025 feature-length exploration (30:25, 925K views) with authored Kannada captions and zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: kn (manual), kn (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "kaziranga-golden-tiger-wildline",
+    "title": "Kaziranga National Park – The Land of Rarest Golden Tiger 4K",
+    "description": "Follows wildlife cinema across Kaziranga National Park’s floodplain grasslands and rare golden tiger habitat.",
+    "creator": "WILDLINE FILMS",
+    "publisher": "WILDLINE FILMS",
+    "publishedOn": "2025-04-27",
+    "durationSeconds": 576,
+    "language": "English (auto-generated en metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "English (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "wildlife",
+    "destinations": [
+      "kaziranga"
+    ],
+    "regions": [
+      "assam"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=hwIAFdVoP98",
+    "media": {
+      "provider": "youtube",
+      "videoId": "hwIAFdVoP98"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by WILDLINE FILMS. Published on YouTube by WILDLINE FILMS.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (WILDLINE FILMS)",
+          "url": "https://www.youtube.com/watch?v=hwIAFdVoP98"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DhwIAFdVoP98&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "assam-kaziranga-indian-one-horned-rhinoceros-in-kaziranga-national-park-180312561",
+      "caption": "Greater Indian one-horned rhinoceros in Kaziranga National Park wetlands. Editorial photograph."
+    },
+    "geographicRelevance": "Filmed inside Kaziranga National Park, Assam.",
+    "editorialRelevance": "Focused 2025 4K wildlife cinematography (9:36) with English auto captions.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en (asr). Live footage and subtitle accuracy unviewed.",
+      "Commercial/affiliate keyword signal detected in description metadata; live ad or promo content remains unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "bodh-gaya-mahabodhi-amazing-places",
+    "title": "Mahabodhi Temple at Bodh Gaya, India: The Site of Buddha's Enlightenment  [Amazing Places 4K]",
+    "description": "Quiet 4K visual portrait of the UNESCO-listed Mahabodhi Temple complex and Bodhi Tree grounds in Bodh Gaya.",
+    "creator": "Amazing Places on Our Planet",
+    "publisher": "Amazing Places on Our Planet",
+    "publishedOn": "2024-06-07",
+    "durationSeconds": 411,
+    "language": "Visual / ambient (no caption tracks advertised; audio unreviewed)",
+    "captions": {
+      "status": "absent",
+      "languages": []
+    },
+    "category": "heritage",
+    "destinations": [
+      "bodh-gaya"
+    ],
+    "regions": [
+      "bihar"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=pREjiyeDZl8",
+    "media": {
+      "provider": "youtube",
+      "videoId": "pREjiyeDZl8"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Amazing Places on Our Planet. Published on YouTube by Amazing Places on Our Planet.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Amazing Places on Our Planet)",
+          "url": "https://www.youtube.com/watch?v=pREjiyeDZl8"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DpREjiyeDZl8&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "bihar-bodh-gaya-mahabodhi-temple-complex-bodhgaya-23-138059160",
+      "caption": "Mahabodhi Temple spire rising above tranquil lawns in Bodh Gaya. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Mahabodhi Temple at Bodh Gaya, Bihar.",
+    "editorialRelevance": "2024 4K release (6:51, 108K views) with serene visual pacing and zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: none advertised. Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "chitrakote-falls-bastar-go-uttam",
+    "title": "Chitrakote Waterfall - Niagara Fall Of India 🇮🇳 | Chhattisgarh |",
+    "description": "Captures the Indravati River plunging across the wide horseshoe rim of Chitrakote Falls near Jagdalpur.",
+    "creator": "Go Uttam",
+    "publisher": "Go Uttam",
+    "publishedOn": "2023-10-27",
+    "durationSeconds": 692,
+    "language": "Hindi (auto-generated hi metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "landscape",
+    "destinations": [
+      "chitrakote-falls"
+    ],
+    "regions": [
+      "chhattisgarh"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=qTO84GectLs",
+    "media": {
+      "provider": "youtube",
+      "videoId": "qTO84GectLs"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Go Uttam. Published on YouTube by Go Uttam.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Go Uttam)",
+          "url": "https://www.youtube.com/watch?v=qTO84GectLs"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DqTO84GectLs&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "chhattisgarh-chitrakote-falls-citrakoot-chitar-kot-water-falls-at-bastar-chhattisgarh-98199675",
+      "caption": "Horseshoe cliff rim and cascades of Chitrakote Falls in Bastar. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Chitrakote Falls in Bastar district, Chhattisgarh.",
+    "editorialRelevance": "Compact 2023 travel showcase (11:32, 202K views) with zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "old-goa-bom-jesus-chiku",
+    "title": "Basilica of Bom Jesus Goa | OId Goa Church | UNESCO World Heritage | 4K",
+    "description": "Walks through the red laterite Basilica of Bom Jesus and Old Goa’s UNESCO-listed colonial church complex.",
+    "creator": "Chiku The Explorer",
+    "publisher": "Chiku The Explorer",
+    "publishedOn": "2023-06-19",
+    "durationSeconds": 308,
+    "language": "English / Hindi (manual en-IN caption track advertised; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
+    },
+    "category": "heritage",
+    "destinations": [
+      "old-goa"
+    ],
+    "regions": [
+      "goa"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=phgy6pFZVF8",
+    "media": {
+      "provider": "youtube",
+      "videoId": "phgy6pFZVF8"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Chiku The Explorer. Published on YouTube by Chiku The Explorer.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Chiku The Explorer)",
+          "url": "https://www.youtube.com/watch?v=phgy6pFZVF8"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dphgy6pFZVF8&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "goa-old-goa-front-elevation-of-basilica-of-bom-jesus-152249538",
+      "caption": "Front laterite facade of the Basilica of Bom Jesus in Old Goa. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to the Basilica of Bom Jesus in Old Goa.",
+    "editorialRelevance": "2023 4K heritage walk (5:08, 18K views) with authored en-IN captions and zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (asr), en-IN (manual), en-US (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "kurukshetra-heritage-ota-expert",
+    "title": "Kurukshetra - Best Tourist Places || यहीं हुआ था पितामाह भीष्म का वध- बाण गँगा || ब्रह्म सरोवर",
+    "description": "Traces Kurukshetra’s historic tanks and shrines including Brahma Sarovar and Jyotisar across Haryana.",
+    "creator": "Travel With OTA EXPERT",
+    "publisher": "Travel With OTA EXPERT",
+    "publishedOn": "2022-02-08",
+    "durationSeconds": 1365,
+    "language": "Hindi / English (manual en-IN caption track advertised; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "English (India) (advertised track; unreviewed)"
+      ]
+    },
+    "category": "heritage",
+    "destinations": [
+      "kurukshetra"
+    ],
+    "regions": [
+      "haryana"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=Jiu-TykVv4I",
+    "media": {
+      "provider": "youtube",
+      "videoId": "Jiu-TykVv4I"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Travel With OTA EXPERT. Published on YouTube by Travel With OTA EXPERT.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Travel With OTA EXPERT)",
+          "url": "https://www.youtube.com/watch?v=Jiu-TykVv4I"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DJiu-TykVv4I&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "haryana-kurukshetra-brahma-sarovar-kurukshetra-2-66384330",
+      "caption": "Sacred tank and red-sandstone colonnade of Brahma Sarovar in Kurukshetra. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Kurukshetra and Brahma Sarovar, Haryana.",
+    "editorialRelevance": "Structured destination overview (22:45, 367K views) with authored English (India) captions and zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-IN (manual), hi (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "khajuraho-whispering-walls-six-sigma",
+    "title": "Award Winning Documentary On Khajuraho Temples | The Whispering Walls of Khajuraho | Six Sigma Films",
+    "description": "Explores the Chandela-era sandstone sculpture and temple heritage of Khajuraho through a cultural documentary lens.",
+    "creator": "Six Sigma Films",
+    "publisher": "Six Sigma Films",
+    "publishedOn": "2018-06-16",
+    "durationSeconds": 1070,
+    "language": "Hindi (auto-generated hi metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "heritage",
+    "destinations": [
+      "khajuraho"
+    ],
+    "regions": [
+      "madhya-pradesh"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=AMWIpknFtNU",
+    "media": {
+      "provider": "youtube",
+      "videoId": "AMWIpknFtNU"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Six Sigma Films. Published on YouTube by Six Sigma Films.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Six Sigma Films)",
+          "url": "https://www.youtube.com/watch?v=AMWIpknFtNU"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DAMWIpknFtNU&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "madhya-pradesh-khajuraho-kandariya-mahadeva-temple-khajuraho-madhya-pradesh-india-002-186361431",
+      "caption": "Sandstone shikharas of Kandariya Mahadeva Temple in Khajuraho. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to the Khajuraho temple complex in Madhya Pradesh.",
+    "editorialRelevance": "Independent cultural documentary (17:50, 258K views) by Six Sigma Films; zero sponsor signal. Distinct from the retired 1956 historical upload.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "ajanta-ellora-infinity-stream",
+    "title": "Ajanta and Ellora Caves – A marvel of Indian Architecture – [Hindi] – Infinity Stream",
+    "description": "Examines the rock-cut Buddhist murals of Ajanta and monolithic basalt architecture of Ellora across Maharashtra.",
+    "creator": "Infinity Stream",
+    "publisher": "Infinity Stream",
+    "publishedOn": "2024-11-18",
+    "durationSeconds": 2006,
+    "language": "Hindi / English / Bengali (auto-generated metadata tracks; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Bengali (auto-generated; unreviewed)",
+        "English (US) (auto-generated; unreviewed)",
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "heritage",
+    "destinations": [
+      "ajanta-ellora"
+    ],
+    "regions": [
+      "maharashtra"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=6SbRU946uF0",
+    "media": {
+      "provider": "youtube",
+      "videoId": "6SbRU946uF0"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Infinity Stream. Published on YouTube by Infinity Stream.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Infinity Stream)",
+          "url": "https://www.youtube.com/watch?v=6SbRU946uF0"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D6SbRU946uF0&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "maharashtra-ajanta-ellora-courtyard-and-mahabharata-reliefs-at-the-kailasa-temple-ellora-01-175855418",
+      "caption": "Monolithic basalt courtyard and carved reliefs of Kailasa Temple at Ellora. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to both Ajanta and Ellora caves in Maharashtra.",
+    "editorialRelevance": "Major 2024 architectural documentary (33:26, 2.23M views) with zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (asr), en-US (asr), hi (asr). Live footage and subtitle accuracy unviewed.",
+      "Description notes creator digital art shop; review any self-promotional mention on live viewing."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "kohima-hornbill-beyond-frames",
+    "title": "Nagaland, India | exploring the beauty of Kohima, Dzükou Valley, & Hornbill Festival |",
+    "description": "Journeys through Kohima, Dzükou Valley, Longwa village, and the Hornbill Festival in Nagaland.",
+    "creator": "\"Beyond Frames Travel\"",
+    "publisher": "\"Beyond Frames Travel\"",
+    "publishedOn": "2026-08-13",
+    "durationSeconds": 551,
+    "language": "English / Hindi / Bengali (auto-generated metadata tracks; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Bengali (auto-generated; unreviewed)",
+        "English (US) (auto-generated; unreviewed)",
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "communities",
+    "destinations": [
+      "kohima"
+    ],
+    "regions": [
+      "nagaland"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=X8xysdvb-Io",
+    "media": {
+      "provider": "youtube",
+      "videoId": "X8xysdvb-Io"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by \"Beyond Frames Travel\". Published on YouTube by \"Beyond Frames Travel\".",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (\"Beyond Frames Travel\")",
+          "url": "https://www.youtube.com/watch?v=X8xysdvb-Io"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DX8xysdvb-Io&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "nagaland-kohima-kohima-city-30017139",
+      "caption": "Hillside neighbourhoods of Kohima rising across the Naga hills. Editorial photograph."
+    },
+    "geographicRelevance": "Explicitly covers Kohima alongside Dzükou Valley and Nagaland’s Hornbill Festival.",
+    "editorialRelevance": "2026 cinematic travel film (9:11) with zero sponsor signal and dedicated Kohima coverage.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: bn (asr), en-US (asr), hi (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "konark-sun-temple-daily-decoding",
+    "title": "Konark Sun Temple - 800 साल पुराने रथ मंदिर की वास्तुकला | Architectural Marvel",
+    "description": "Unpacks the carved stone chariot wheels, astronomical symbolism, and Kalinga architecture of Konark Sun Temple.",
+    "creator": "Daily Decoding",
+    "publisher": "Daily Decoding",
+    "publishedOn": "2024-12-21",
+    "durationSeconds": 1658,
+    "language": "Hindi (auto-generated hi metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "heritage",
+    "destinations": [
+      "konark"
+    ],
+    "regions": [
+      "odisha"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=D2dFx4tiLBc",
+    "media": {
+      "provider": "youtube",
+      "videoId": "D2dFx4tiLBc"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Daily Decoding. Published on YouTube by Daily Decoding.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Daily Decoding)",
+          "url": "https://www.youtube.com/watch?v=D2dFx4tiLBc"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DD2dFx4tiLBc&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "odisha-konark-konark-sun-temple-puri-district-odisha-india-178873944",
+      "caption": "Stepped Jagamohana and guardian lions at Konark Sun Temple, Odisha. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Konark Sun Temple in Puri district, Odisha.",
+    "editorialRelevance": "2024 long-form architectural documentary (27:38, 4.01M views) with zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "madurai-temple-city-gabriel-vasanth",
+    "title": "Cinematic 4K Drone Video - Madurai (Temple City) | Tamil Nadu",
+    "description": "Aerial 4K portrait sweeping above Madurai’s Meenakshi Amman Temple gopurams and concentric street grid.",
+    "creator": "Gabriel Vasanth YT",
+    "publisher": "Gabriel Vasanth YT",
+    "publishedOn": "2025-10-30",
+    "durationSeconds": 257,
+    "language": "Visual / ambient (no caption tracks advertised; audio unreviewed)",
+    "captions": {
+      "status": "absent",
+      "languages": []
+    },
+    "category": "heritage",
+    "destinations": [
+      "madurai"
+    ],
+    "regions": [
+      "tamil-nadu"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=spnm9yId1co",
+    "media": {
+      "provider": "youtube",
+      "videoId": "spnm9yId1co"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Gabriel Vasanth YT. Published on YouTube by Gabriel Vasanth YT.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Gabriel Vasanth YT)",
+          "url": "https://www.youtube.com/watch?v=spnm9yId1co"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dspnm9yId1co&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "tamil-nadu-madurai-meenakshi-temple-gopuram-madurai-india-194228255",
+      "caption": "Polychrome gopuram of Meenakshi Amman Temple rising over Madurai. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Madurai and Meenakshi Amman Temple, Tamil Nadu.",
+    "editorialRelevance": "Recent 2025 4K aerial film (4:17, 9.7K views) with zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: none advertised. Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "agartala-tripura-rustic-traveller",
+    "title": "🔥 Agartala: India’s Most Isolated City 🇮🇳 ? | 0 km from Bangladesh | Tripura Travel",
+    "description": "Walks through Agartala’s streets, border geography, heritage landmarks, and everyday urban life in Tripura.",
+    "creator": "Rustic Indian Traveller",
+    "publisher": "Rustic Indian Traveller",
+    "publishedOn": "2026-02-04",
+    "durationSeconds": 1092,
+    "language": "Hindi (auto-generated hi metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "journeys",
+    "destinations": [
+      "agartala"
+    ],
+    "regions": [
+      "tripura"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=VtleZgJaSNU",
+    "media": {
+      "provider": "youtube",
+      "videoId": "VtleZgJaSNU"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Rustic Indian Traveller. Published on YouTube by Rustic Indian Traveller.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Rustic Indian Traveller)",
+          "url": "https://www.youtube.com/watch?v=VtleZgJaSNU"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DVtleZgJaSNU&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "tripura-agartala-right-facade-of-ujjayanta-palace-agartala-tripura-06-169021971",
+      "caption": "Indo-Saracenic domes and colonnades of Ujjayanta Palace in Agartala. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Agartala, capital of Tripura.",
+    "editorialRelevance": "2026 travel documentary (18:12, 83K views) with zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (asr). Live footage and subtitle accuracy unviewed."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "rishikesh-ganga-tushar-chauhan",
+    "title": "Most Beautiful Side of Rishikesh | Ganga Aarti | Lord Shiva | Uttarakhand",
+    "description": "Atmospheric portrait of Rishikesh’s Himalayan riverfront, evening Ganga Aarti, and mountain stillness.",
+    "creator": "Tushar Chauhan",
+    "publisher": "Tushar Chauhan",
+    "publishedOn": "2024-09-26",
+    "durationSeconds": 751,
+    "language": "Hindi (auto-generated hi metadata track; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "Hindi (auto-generated; unreviewed)"
+      ]
+    },
+    "category": "journeys",
+    "destinations": [
+      "rishikesh"
+    ],
+    "regions": [
+      "uttarakhand"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=A-Zcjg1_y5U",
+    "media": {
+      "provider": "youtube",
+      "videoId": "A-Zcjg1_y5U"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Tushar Chauhan. Published on YouTube by Tushar Chauhan.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Tushar Chauhan)",
+          "url": "https://www.youtube.com/watch?v=A-Zcjg1_y5U"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DA-Zcjg1_y5U&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "uttarakhand-rishikesh-ganges-and-the-shivalik-ranges-near-rishikesh-7317362",
+      "caption": "Emerald Ganges winding past Shivalik slopes near Rishikesh. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Rishikesh, Uttarakhand.",
+    "editorialRelevance": "2024 cinematic travel film (12:31, 1.4M views) with zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: hi (asr). Live footage and subtitle accuracy unviewed.",
+      "Description includes creator LUT store link; review any end-card mention on live viewing."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
+  },
+  {
+    "id": "srinagar-dal-lake-gupta",
+    "title": "Kashmir: Village life of Dal Lake | Srinagar | Floating Village and Market",
+    "description": "Spends time with families, shikara oarsmen, and floating vegetable markets across Dal Lake in Srinagar.",
+    "creator": "Kanishk Gupta",
+    "publisher": "Kanishk Gupta",
+    "publishedOn": "2023-03-24",
+    "durationSeconds": 1089,
+    "language": "Hindi / English (manual en-US and auto hi captions advertised; audio unreviewed)",
+    "captions": {
+      "status": "verified",
+      "languages": [
+        "English (US) (advertised track; unreviewed)"
+      ]
+    },
+    "category": "communities",
+    "destinations": [
+      "srinagar"
+    ],
+    "regions": [
+      "jammu-and-kashmir"
+    ],
+    "sourceUrl": "https://www.youtube.com/watch?v=eXM-RBTtAsI",
+    "media": {
+      "provider": "youtube",
+      "videoId": "eXM-RBTtAsI"
+    },
+    "rights": {
+      "basis": "provider-embed",
+      "embedding": "allowed",
+      "attribution": "Film by Kanishk Gupta. Published on YouTube by Kanishk Gupta.",
+      "evidence": [
+        {
+          "label": "Official YouTube upload (Kanishk Gupta)",
+          "url": "https://www.youtube.com/watch?v=eXM-RBTtAsI"
+        },
+        {
+          "label": "YouTube oEmbed metadata check (2026-12-23)",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DeXM-RBTtAsI&format=json"
+        }
+      ]
+    },
+    "cover": {
+      "imageId": "jammu-and-kashmir-srinagar-empty-shikara-on-dal-lake-srinagar-india-2013-08-23-flickr-9967093983-40012517",
+      "caption": "Wooden shikara resting among lotus pads on Dal Lake in Srinagar. Editorial photograph."
+    },
+    "geographicRelevance": "Dedicated directly to Dal Lake and Srinagar, Jammu and Kashmir.",
+    "editorialRelevance": "Kanishk Gupta benchmark film (2023, 18:09, 4.66M views) with authored en-US captions and zero sponsor signal.",
+    "advisories": [
+      "Metadata caption tracks on 2026-12-23: en-US (manual), hi (asr). Live footage and subtitle accuracy unviewed.",
+      "Description includes Artlist referral link; verify music rights & live footage during future screening."
+    ],
+    "verifiedOn": "2026-12-23",
+    "status": "published",
+    "availability": "available",
+    "cinematicReview": {
+      "reviewedOn": "2026-12-23",
+      "mode": "owner-direct-authorization",
+      "evidence": "Owner authorized direct publication of verified official YouTube embeds without a separate manual screening phase (2026-12-23). Source URL, uploader, oEmbed eligibility, cover rights, attribution, and sponsor disclosures verified; live footage, subtitle accuracy, and live playback remain unviewed."
+    }
   }
 ];
 
-export function getPublishedFilms() {
-  return films.filter(film => film.status === 'published' && film.availability === 'available' && film.cinematicReview);
+export function getPublishedFilms(): readonly Film[] {
+  return films.filter((film) => film.status === 'published' && film.availability === 'available' && Boolean(film.cinematicReview));
 }

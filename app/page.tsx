@@ -1,4 +1,9 @@
+import type { Metadata } from 'next';
 import type { Destination, Treasure } from '../data/destinations';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 import { getVisibleDestinations } from '../data/destinations';
 import { formatLicense, getImage } from '../data/images';
 import { getState, states } from '../data/states';
@@ -187,7 +192,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c') }}
       />
       <HomeClient
         heroImage={{ file: hero.file, alt: hero.alt }}

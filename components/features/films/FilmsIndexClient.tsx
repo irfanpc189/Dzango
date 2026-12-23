@@ -4,11 +4,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import type { PublishedFilmView } from '../../../lib/films-view';
+import type { FilmsIndexItem } from '../../../lib/films-view';
 import FilmScreening from './FilmScreening';
 
 type Props = {
-  films: PublishedFilmView[];
+  films: FilmsIndexItem[];
   categories: Array<{ value: string; label: string; count: number }>;
   regions: Array<{ slug: string; name: string; count: number }>;
 };
@@ -59,15 +59,34 @@ export default function FilmsIndexClient({ films, categories, regions }: Props) 
     }
   }, [query, category, region]);
 
+  const indexed = useMemo(
+    () => films.map((film) => ({
+      film,
+      haystack: [
+        film.title,
+        film.description,
+        film.creator,
+        film.publisher,
+        film.language,
+        film.categoryLabel,
+        ...film.regions.map((r) => r.name),
+        ...film.destinations.map((d) => d.title),
+      ].join(' ').toLowerCase(),
+    })),
+    [films],
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return films.filter((film) => {
-      if (category !== 'all' && film.category !== category) return false;
-      if (region !== 'all' && !film.regions.some((r) => r.slug === region)) return false;
-      if (q && !film.searchText.includes(q)) return false;
-      return true;
-    });
-  }, [films, query, category, region]);
+    return indexed
+      .filter(({ film, haystack }) => {
+        if (category !== 'all' && film.category !== category) return false;
+        if (region !== 'all' && !film.regions.some((r) => r.slug === region)) return false;
+        if (q && !haystack.includes(q)) return false;
+        return true;
+      })
+      .map(({ film }) => film);
+  }, [indexed, query, category, region]);
 
   const hasFilters = Boolean(query.trim()) || category !== 'all' || region !== 'all';
 
@@ -164,6 +183,8 @@ export default function FilmsIndexClient({ films, categories, regions }: Props) 
                   src={film.cover.file}
                   alt={film.cover.alt}
                   fill
+                  loading="lazy"
+                  fetchPriority="low"
                   sizes="(max-width: 767px) 92vw, 180px"
                 />
               </div>

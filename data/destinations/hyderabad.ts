@@ -121,7 +121,7 @@ export default {
       'telangana-hyderabad-view-of-hyderabad-from-golconda-fort-02-201228960',
       'telangana-hyderabad-qutb-shahi-tomb-5-51470189',
       'telangana-hyderabad-chowmahalla-palace-01-35096072',
-      'telangana-hyderabad-hyderabadi-biryani-with-raita-mirchi-ka-salan-and-salad-39875216',
+      'telangana-hyderabad-nawabi-dum-biryani-40708678',
     ],
     whyVisit: [
       'Founded in 1591 CE around the four-arched Charminar by Muhammad Quli Qutb Shah, Hyderabad builds a multi-layered metropolis directly onto the granite tors of the Deccan plateau. Eight kilometres west of the old walled axis, the fortified granite ridges of Golconda Fort climb past massive clap-echo gates and ancient terracotta water conduits; directly beneath its northern ramparts, the Qutb Shahi Tombs set arcaded Persian-Deccan domes across serene cypress and neem lawns in Ibrahim Bagh.',

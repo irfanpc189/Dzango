@@ -148,9 +148,10 @@ export const jharkhand: RegionalEntry = {
         fact('jharkhand-dhuska-preparation', 'cuisine', 'Dhuska is a fried preparation made from rice and pulses. It can be served with a spiced pulse or vegetable accompaniment. The batter firms as it fries, leaving a soft interior.', sources.ricefood, sources.cuisine),
       ],
       photograph: {
-        imageId: 'jharkhand-duska-in-jharkhand-87350111',
-        caption: 'Round fried dhuska served with a vegetable accompaniment on a steel plate. Web copy resized and recompressed.',
-        width: 1800, height: 2400,
+        imageId: 'jharkhand-dhuska-pataal-jhojho-40853286',
+        caption: "Golden fried dhuska served around a bowl of tangy tomato pataal jhojho chutney. Web copy resized and recompressed.",
+        width: 1350,
+        height: 1800,
       },
     },
     {

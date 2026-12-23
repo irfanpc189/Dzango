@@ -131,9 +131,10 @@ export const goa: RegionalEntry = {
         fact('goa-fish-curry-rice', 'cuisine', 'Fish curry served with rice is one of the combinations in the tourism ministry’s account of Goan cooking. Its account also follows coconut, chilli and sour flavours across dishes. Recipes vary with the catch, the household and the occasion.', sources.food),
       ],
       photograph: {
-        imageId: 'goa-traditional-goan-fish-curry-rice-plate-food-from-the-region-of-western-c-129122937',
-        caption: 'A Goan meal with rice, fish and several accompaniments on a steel plate. Web copy resized and recompressed.',
-        width: 2400, height: 1800,
+        imageId: 'goa-goan-special-fish-thali-197915040',
+        caption: "Traditional Goan fish thali featuring coconut-spice fish curry, fried fish and steamed rice. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1350,
       },
     },
     {

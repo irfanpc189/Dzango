@@ -122,9 +122,10 @@ export const madhyaPradesh: RegionalEntry = {
         fact('mp-indore-poha', 'cuisine', 'Poha uses flattened rice, dressed with seasoning and garnishes. In Indore it is commonly encountered as breakfast, and it can be served alongside jalebi as part of the city’s street-food tradition.', sources.indore),
       ],
       photograph: {
-        imageId: 'madhya-pradesh-tari-poha-at-indore-madhya-pradesh-183400865',
-        caption: 'A bowl of tari poha with toppings from Indore. Web copy resized and recompressed.',
-        width: 1920, height: 2400,
+        imageId: 'madhya-pradesh-indori-poha-jalebi-40761441',
+        caption: "Spiced flattened-rice poha topped with sev and paired with crisp coiled jalebi. Web copy resized and recompressed.",
+        width: 1800,
+        height: 1350,
       },
     },
     {

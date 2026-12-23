@@ -146,10 +146,10 @@ export const delhi: RegionalEntry = {
         claim('delhi-practical-season-air', 'practical', 'Plan extended monument walks between October and early March, monitor official air-quality advisories during late-autumn crop-smoke and winter inversions, and note that major ASI sites close or run adjusted ticketing on Mondays or national holidays.', sources.asiDelhi, sources.delhiPortal),
       ],
       photograph: {
-        imageId: 'delhi-chole-bhature-01-203813529',
-        caption: 'Crisp leavened bhatura flatbread served with spiced chickpea chole and pickle in Delhi. Web copy resized and recompressed.',
+        imageId: 'delhi-chole-bhature-ncr-103622851',
+        caption: "Golden puffed bhature served with spiced chickpea chole and red onion rings. Web copy resized and recompressed.",
         width: 1800,
-        height: 2400,
+        height: 1200,
       },
     },
   ],

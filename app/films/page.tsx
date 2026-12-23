@@ -11,6 +11,7 @@ import FilmsIndexClient from '../../components/features/films/FilmsIndexClient';
 import {
   getPublishedFilmViews,
   pickFeaturedFilm,
+  type FilmsIndexItem,
   type PublishedFilmView,
 } from '../../lib/films-view';
 import { SITE_URL } from '../../lib/site';
@@ -78,6 +79,8 @@ function CollectionBlock({
                       src={film.cover.file}
                       alt={film.cover.alt}
                       fill
+                      loading="lazy"
+                      fetchPriority="low"
                       sizes={isLead ? '(max-width: 1023px) 92vw, 56vw' : '(max-width: 1023px) 92vw, 44vw'}
                     />
                   </div>
@@ -207,11 +210,30 @@ export default function FilmsPage() {
     ],
   };
 
+  const indexItems: FilmsIndexItem[] = films.map((f) => ({
+    id: f.id,
+    title: f.title,
+    description: f.description,
+    creator: f.creator,
+    publisher: f.publisher,
+    durationLabel: f.durationLabel,
+    language: f.language,
+    captionSummary: f.captionSummary,
+    category: f.category,
+    categoryLabel: f.categoryLabel,
+    regions: f.regions,
+    destinations: f.destinations,
+    sourceUrl: f.sourceUrl,
+    provider: f.provider,
+    embedUrl: f.embedUrl,
+    cover: { file: f.cover.file, alt: f.cover.alt },
+  }));
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader variant="overlay" />
       <main id="main-content" className="films-page" tabIndex={-1}>
@@ -252,6 +274,7 @@ export default function FilmsPage() {
                           alt={item.cover.alt}
                           fill
                           priority={idx === 0}
+                          fetchPriority={idx === 0 ? 'high' : 'low'}
                           sizes={idx === 0 ? '(max-width: 1023px) 62vw, 34vw' : '(max-width: 1023px) 30vw, 17vw'}
                         />
                       </figure>
@@ -293,7 +316,9 @@ export default function FilmsPage() {
                           src={featured.cover.file}
                           alt={featured.cover.alt}
                           fill
-                          sizes="(max-width: 1023px) 92vw, 56vw"
+                          loading="lazy"
+                          fetchPriority="low"
+                          sizes="(max-width: 1023px) 62vw, 56vw"
                         />
                       </DocumentaryAperture>
                     </div>
@@ -427,7 +452,7 @@ export default function FilmsPage() {
                   ))}
                 </ol>
               }>
-                <FilmsIndexClient films={films} categories={categoryList} regions={regionList} />
+                <FilmsIndexClient films={indexItems} categories={categoryList} regions={regionList} />
               </Suspense>}
             </div>
           </section>
