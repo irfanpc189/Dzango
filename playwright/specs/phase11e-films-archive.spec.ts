@@ -11,7 +11,7 @@ const drafts = films.filter((f) => f.status === 'draft');
 
 test('India in Motion serves published films only, isolates every draft, and appears in sitemap', async ({ page, request }) => {
   expect(published).toHaveLength(6);
-  expect(drafts).toHaveLength(33);
+  expect(drafts).toHaveLength(38);
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('/films</loc>');

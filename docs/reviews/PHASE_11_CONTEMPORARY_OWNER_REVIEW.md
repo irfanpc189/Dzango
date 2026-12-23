@@ -96,3 +96,7 @@ Leave the review flag unset on normal production. The three private films never 
 ## Expansion validation
 
 The shortlist contains 15 distinct official uploads that match the runtimes and dates in public provider metadata. The 12 additions are only in this packet. This checkpoint changes documentation only, so the production registry, routes, design, playback and publication counts retain the prior validated baseline. A focused documentary audit and Git diff verification were used for this expansion.
+
+## Contemporary integration checkpoint
+
+The owner creatively approved all six priority films. Five new private records join the existing Into the Depths draft. The registry contains 44 records, six published films and 38 drafts. Public coverage remains seven placements across six regions and one destination. Choora remains featured. The [integration review](PHASE_11_CONTEMPORARY_INTEGRATION_REVIEW.md) lists private links and the required title-specific clearance checks.

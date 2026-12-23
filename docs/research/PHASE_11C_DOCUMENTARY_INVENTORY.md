@@ -82,3 +82,7 @@ Additional candidate `ladakh-cradle-buddhism` (heritage, Ladakh region and desti
 ## Contemporary refresh follow-up
 
 The [contemporary selection matrix](PHASE_11_CONTEMPORARY_FILM_REFRESH.md) records decisions for all 36 inherited records and the modern replacements and reserve leads. Three exact official uploads were added for private review. The current registry holds **39 records, six published and 33 private**. Use the [current owner packet](../reviews/PHASE_11_CONTEMPORARY_OWNER_REVIEW.md) before screening older drafts. The historical counts above describe their original checkpoints.
+
+## Contemporary integration checkpoint
+
+The owner creatively approved all six priority films. Five new private records join the existing Into the Depths draft. The registry contains 44 records, six published films and 38 drafts. Public coverage remains seven placements across six regions and one destination. Choora remains featured. The [integration review](../reviews/PHASE_11_CONTEMPORARY_INTEGRATION_REVIEW.md) lists private links and the required title-specific clearance checks.

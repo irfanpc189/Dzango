@@ -79,3 +79,7 @@ These registry IDs are geographic editorial cover options only. They do not depi
 ## Contemporary refresh overlay
 
 The [new nationwide search matrix](PHASE_11_CONTEMPORARY_FILM_REFRESH.md#nationwide-search-and-destination-gaps) revisits all 36 region/guide pairs. The public footprint still comprises seven placements, in six regions and one destination. Andaman reef ecology and Ladakh pastoralism gain private regional candidates. Kutch is the only new potential destination. With all 33 drafts, potential coverage is **35 regions and 14 destinations**. Haryana stays open. For published Choora the later exact-release owner playback and caption confirmations are recorded in the [pilot review](../reviews/PHASE_11D_1_DOCUMENTARY_PILOT_REVIEW.md).
+
+## Contemporary integration checkpoint
+
+The owner creatively approved all six priority films. Five new private records join the existing Into the Depths draft. The registry contains 44 records, six published films and 38 drafts. Public coverage remains seven placements across six regions and one destination. Choora remains featured. The [integration review](../reviews/PHASE_11_CONTEMPORARY_INTEGRATION_REVIEW.md) lists private links and the required title-specific clearance checks.

@@ -155,3 +155,7 @@ The 15-film queue spans two 2022 uploads, three 2023, seven 2024, one 2025 and t
 | *Rayar's Mess* and *Feeding The Dream* | The named Mylapore kitchen and the Dharavi vendor profiles are promising food subjects. These 2021 and 2020 releases stay in reserve. A producer-led Ahmedabad short and the UP milk workers offer contemporary entry points with distinct formats. [Rayar's Mess](https://www.youtube.com/watch?v=Aah7VlEPwYU) · [CNA episode](https://www.youtube.com/watch?v=krCQMz1Cz_4) |
 
 Films remain in the review pool only while their exact official version and rights are traceable. Advance films based on actual picture, editing, sound, story, community representation and geography. Seek independent confirmation for consequential claims that affect editorial placements or practical guidance.
+
+## Contemporary integration checkpoint
+
+The owner creatively approved all six priority films. Five new private records join the existing Into the Depths draft. The registry contains 44 records, six published films and 38 drafts. Public coverage remains seven placements across six regions and one destination. Choora remains featured. The [integration review](../reviews/PHASE_11_CONTEMPORARY_INTEGRATION_REVIEW.md) lists private links and the required title-specific clearance checks.

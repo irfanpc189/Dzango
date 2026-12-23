@@ -91,3 +91,7 @@ The documentary research inventory is now mature across **`35 / 36` Indian state
 ## Screening priority following the contemporary refresh
 
 This packet preserves the earlier 30-draft evidence and original review queue. The [contemporary owner packet](PHASE_11_CONTEMPORARY_OWNER_REVIEW.md) takes priority for the next review and adds three new exact releases. See the [disposition matrix](../research/PHASE_11_CONTEMPORARY_FILM_REFRESH.md#decisions-on-all-30-inherited-drafts) before assigning viewing time to the earlier drafts. The six previously cleared films, including Choora as the deterministic feature, are still published.
+
+## Contemporary integration checkpoint
+
+The owner creatively approved all six priority films. Five new private records join the existing Into the Depths draft. The registry contains 44 records, six published films and 38 drafts. Public coverage remains seven placements across six regions and one destination. Choora remains featured. The [integration review](PHASE_11_CONTEMPORARY_INTEGRATION_REVIEW.md) lists private links and the required title-specific clearance checks.
