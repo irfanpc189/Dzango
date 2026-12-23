@@ -1,8 +1,43 @@
 # India in Motion contemporary screening packet
 
-The owner approved the existing unified archive, layout, typography, motion and screening player. This packet is for film selection. The six already approved public releases remain available. The three new releases are private and need title-specific clearance before publication. The [refresh research](../research/PHASE_11_CONTEMPORARY_FILM_REFRESH.md) reviews the 36 earlier records and the nationwide leads, holds and potential replacements.
+The expanded queue contains **15 films**, including the three already in the private player. The 12 additions are for screening at their official sources. The catalogue remains at six published films and 33 private drafts. Choora remains featured. The owner approved the archive and player design. This review is for film selection.
 
-## First screenings
+**Start with six films, 73:12 total:** *Raat ki Jagmag*, *Shab-Parak*, *Into the Depths*, *Janwaar*, *This Is the Sikkim No One Shows You* and *The Last Honey Hunter*. These give the owner a food market, urban night journey, marine story, youth skateboarding, mountain travel and a community portrait to compare. The complete 15-film queue runs **4:02:56**. [Research and disposition rationale](../research/PHASE_11_CONTEMPORARY_FILM_REFRESH.md#independent-film-expansion)
+
+## Twelve additional films
+
+Dates are the exact uploads in the linked source, in its published timezone. On 23 December 2026 each linked watch page and its public oEmbed endpoint returned HTTP 200, with the provider advertising embedding eligibility. That allows review of the official release and leaves title-specific rights, exact credits, local and production-origin playback, translation and editorial approval open. ASR means an automatically generated track was advertised. An ASR language label does not identify every spoken language. No new candidate was watched or assessed from a transcript. Verify visual and sound quality during screening.
+
+### Screen alongside the original three
+
+| Exact release · upload · runtime | Filmmakers and publisher | Proposed placement and decision to verify |
+| --- | --- | --- |
+| **Raat ki Jagmag \| CCF 2023** · 2023-12-16 · 9:06 | Shoonya R, Maliha Sultan and Akash Gaur. NagariTV via the Charles Correa Foundation. | Gujarat, Ahmedabad neighbourhoods (`ahmedabad-neighbourhoods`). Manek Chowk changes from daytime parking to a night food market. Listen for vendors' voices and whether sound and pacing convey how the space is shared. Hindi ASR listed. Check Gujarati speech and English translation. No Kutch placement. [Official film](https://www.youtube.com/watch?v=7G4doGrtEDs) · [Programme](https://charlescorreafoundation.org/2023/10/30/final-films/) |
+| **Shab-Parak \| The Night-Fliers** · 2024-11-16 · 8:30 | Sabika Syed and Nikhil Mehrotra. NagariTV via the Charles Correa Foundation. | Delhi regional discovery. The night bus, its driver and riders provide a contained city story with natural opportunities for sound and spatial storytelling. Check whether the driver and riders are clearly heard, English text is usable and the opening identifies the route. Hindi ASR listed. Keep distinct from Old Delhi history. [Official film](https://www.youtube.com/watch?v=HkCnK6uhsyY) · [Programme](https://charlescorreafoundation.org/2024/11/16/final-films-2024/) |
+| **Skateboarding Changing Lives \| Janwaar** · 2022-05-31 · 10:40 | Directed by Danny Schmidt, cinematography by Schmidt and Zac Ramras, with named translation, editing, colour and sound credits. Published by The Berrics. | Madhya Pradesh, Janwaar near Panna. A movement-led youth story with clear geography and an independent festival record. Check if the film gives children space to speak, how it handles caste and whether English translation suffices. Hindi ASR listed and translators/subtitlers credited. Confirm the named distributor’s release authority before embedding. No Khajuraho placement. [Official screening upload](https://www.youtube.com/watch?v=6Zej3ETkv64) · [Mountainfilm](https://www.mountainfilm.org/films/janwaar/) |
+| **This Is the Sikkim No One Shows You (West Sikkim)** · 2026-05-03 · 23:43 | Ronnie & Barty. | Sikkim regional journey, with Rabdentse (`sk-rabdentse-chogyals`) as the first possible anchor. Pelling, Sindrang, Rabdentse and Yuksom give the route a sequence of domestic life, heritage and local conservation. Check participant consent around the wedding and homes, English translations, travel links and whether the cut holds together beyond the itinerary. English ASR listed. No Gangtok or Dzongu placement. [Official film](https://www.youtube.com/watch?v=OQthUZMgiS0) |
+| **The Last Honey Hunter: Nagaland's Vanishing Cliffside Tradition \| THT Films** · 2023-12-15 · 4:29 | Chentei Khiamniungan, credited by the publisher through the filmmaker’s channel handle. The Habitats Trust and Dusty Foot Productions series. | Nagaland regional discovery, Wui village in Noklak district. A first-person-scale craft and ecology story about Penthong's honey harvest. Check Wui-language translation, local attribution, the title’s “last” framing and whether the climbing reads as an invitation to imitate. English ASR listed. No Kohima placement. [Official film](https://www.youtube.com/watch?v=HWOONor8AAo) · [Filmmaker and screening coverage](https://archive.arunachaltimes.in/index.php/2024/11/20/spotlighting-the-northeast-a-cinematic-journey/) |
+
+### Extend the mix after the first screenings
+
+| Exact release · upload · runtime | Filmmakers and publisher | Proposed placement and decision to verify |
+| --- | --- | --- |
+| **Sundari** · 2024-11-16 · 8:29 | Sudarshan Sawant and Dhanesh Gopal. NagariTV. | Maharashtra, Mumbai’s Versova–Madh ferry and coastal communities. The filmmakers set a local legend beside the boat operator and a child’s perspective. Check how the cut marks legend and observation, the language used and English accessibility. Hindi ASR listed. No Ajanta–Ellora association. [Official film](https://www.youtube.com/watch?v=BhcYjr7HbhQ) · [Programme](https://charlescorreafoundation.org/2024/11/16/final-films-2024/) |
+| **अवनति (Avnati) \| CCF Nagari 2023** · 2023-12-16 · 7:42 | Kabir Naik and Kuhu Saha. NagariTV. | Goa regional discovery, St Inez Creek in Panaji. The producer describes a Konkani soundtrack and interview-led creek narrative. Check how music, local speech and field sound work together, confirm translation and distinguish filmed conditions from current claims. English ASR listed. Panaji does not support placement in the Old Goa church guide. [Official film](https://www.youtube.com/watch?v=9Y8YUpd65nI) · [Programme](https://charlescorreafoundation.org/2023/10/30/final-films/) |
+| **Level Up!** · 2024-11-16 · 8:30 | Bhargav Prasad, Archanaa Seker and Pavithra Sriram. NagariTV. | Tamil Nadu regional discovery, Chennai. Follows Rajiv Rajan and the effort to make public buses accessible. Assess whose perspective drives the edit and verify the listed audio-description resource, speech translation and time-sensitive transport context. Hindi ASR listed. No Madurai association. [Official film](https://www.youtube.com/watch?v=4n-EQxYAIlE) · [Programme](https://charlescorreafoundation.org/2024/11/16/final-films-2024/) |
+| **Cowboys of the West (UP)** · 2024-11-16 · 8:28 | Harsh Chetwani, Vedant Patil and Arkja Kuthiala. NagariTV. | Uttar Pradesh regional discovery, Bulandshahr–Delhi milk routes. One train journey connects food to labour, markets and movement. Review the riders’ agency, English access and which stations or markets can actually be named. Hindi ASR listed. Geography does not establish a Varanasi or Old Delhi placement. [Official film](https://www.youtube.com/watch?v=dznLafqYVww) · [Programme](https://charlescorreafoundation.org/2024/11/16/final-films-2024/) |
+| **Her Story will Change Your Perspective about Mountain Life \| 30 Years in Himalayas!** · 2022-02-19 · 17:05 | Ayush Dinker’s Ethereal. The source thanks Navin Sinsinbar for filming assistance and credits four music tracks. | Uttarakhand regional discovery, Munsiyari. A personal interview with Malika Virdi ties mountain life to farming and community-owned tourism. Check the balance of interview and landscape, credit slate and English access. English ASR listed. No Rishikesh connection. [Official film](https://www.youtube.com/watch?v=fdtNM_SJvLg) · [Production excerpt and full-release link](https://vimeo.com/951898289) |
+
+### Longer or conditional screenings
+
+| Exact release · upload · runtime | Filmmakers and publisher | Proposed placement and decision to verify |
+| --- | --- | --- |
+| **I saw what's left of India's old road to Tibet \| Indo-China Border** · 2026-07-26 · 31:15 | Presented and co-produced by Tanya Khanijow with Eshan Joshi, photography by Shubham Kamble and Ashwin KC, edited by Jaideep Sawant and Khanijow. Khanijow’s channel. | Sikkim regional journey, Gnathang, Zuluk and Nathu La. The East Sikkim route gives a distinct adventure and border-history thread. Keep as conditional pending judgement of the tour operator’s presence, the treatment of altitude illness and responsibility around border travel. Check permit statements against current official guidance before quoting any advice. English US, Bengali and Hindi ASR listed. Do not assign Gangtok based on regional proximity. [Official film](https://www.youtube.com/watch?v=Rl1jGcg87LU) |
+| **Daira’s Jaadoo Bastar \| Official Documentary** · 2024-08-09 · 53:55 | Directed by Shivajee Biswanath and Fahad Sheikh. Cinematography by Abhineet Chute and Fahad Sheikh. Daira India. Edison Soans and Biswanath are credited for location sound, with live sound recording and mixing credited to Soans. | Chhattisgarh regional discovery, Bastar. Five days of collaborating on music could justify the long runtime. Screen for the depth of local artists’ named contributions and whether the story extends beyond promotion of the band. Hindi ASR listed. Confirm English access, end credits and collaborator attribution. No Chitrakote Falls placement. [Official film](https://www.youtube.com/watch?v=ixag6dXFI1c) |
+
+For source-only films, propose a cleared editorial cover after the owner selects the exact release and agrees the placement. Prefer site- or subject-specific photography. Document the photographer and licence separately from the film. Use an archive regional label where a good inline chapter does not already exist. These are editorial proposals for the single `/films` catalogue.
+
+## The original three private-player screenings
 
 | Order and exact release | Why to screen it | Evidence and intended placement |
 | --- | --- | --- |
@@ -10,9 +45,9 @@ The owner approved the existing unified archive, layout, typography, motion and 
 | 2. **Ajrakh: Timeless Prints of Kutch \| A documentary by Fashion Communication at IIAD** (11:40) · UDIT / IIAD · 6 Sep 2025 | A student-made process film with named photography, editing, writing and sound credits. Review artisan voices, cutting rhythm and craft accuracy. | Directed and produced by IIAD Fashion Communication students, with individual credits in the official description. Propose the Kutch guide and Gujarat archive filter. Keep out of the region’s Patan patola chapter. Craft. [Official source](https://www.youtube.com/watch?v=9uLvFrqTZq4) · [Private preview](http://127.0.0.1:3382/film-player-review?film=ajrakh-timeless-prints-iiad) |
 | 3. **Life in India’s Most Remote Place \| Himalayan Nomads of Changthang Ladakh** (22:40) · Kanishk Gupta · 18 Oct 2024 | Structured around daily work, herds and the people doing that work. The longer runtime is justified for review by the variety of activities and the prospect of seeing the same community beyond a brief profile. | Filmed and published by Kanishk Gupta. The creator identifies Changthang in Ladakh. Propose `changpa-herding-and-pashmina-wool` only. It complements the current Buddhist chanting film and leaves the destination guide assignment open. Communities. [Official source](https://www.youtube.com/watch?v=p_4o2haEQsE) · [Private preview](http://127.0.0.1:3382/film-player-review?film=changthang-nomads-gupta) |
 
-Total runtime **51:04**. With time for just one film, start with *Into the Depths*. A separate independent Delhi short, *Shab-Parak*, is the first reserve. Its source is available, with a suitable contextual cover and English subtitle usability still open. [Official Nagari release](https://www.youtube.com/watch?v=HkCnK6uhsyY)
+These three films total **51:04**. The local URLs in this section apply only to these three exact draft records.
 
-## Evidence by release
+## Evidence for the three registered drafts
 
 Official sources and public metadata checked 23 December 2026. All three watch pages and their public oEmbed endpoints returned HTTP 200, with the provider advertising embeddability on each release. This supports provider-player review only. It leaves live local and eventual production-origin playback, actual captions and spoken-language verification open. The refresh supplied no new viewing or transcript evidence.
 
@@ -28,7 +63,7 @@ All three covers come from the approved image registry. They are contextual phot
 
 ## How to report screening results
 
-For each film, watch the exact linked cut in full and note any concerns with picture, sound, pacing, geographical claims, cultural context, travel or wildlife behaviour, sponsorship or creator attribution. Use the private preview to verify playback through the ending, seek and resume, identify caption type and usability, and confirm that closing immediately stops the sound. Record the actual spoken languages, any translation gaps, final credits and the desired placement. Note a timestamp for anything the editorial team should review. A useful outcome is **approve, hold or exclude**, with a separate decision on whether *Into the Depths* should challenge Choora for the feature.
+For each film, watch the exact linked cut in full and note any concerns with picture, sound, pacing, geographical claims, cultural context, travel or wildlife behaviour, sponsorship or creator attribution. On the official source, verify playback through the ending, seeking and caption usability. For the three registered drafts, repeat these checks in the private player and verify that closing stops sound. The other 12 films need title-specific player approval and verification if selected. Record the actual spoken languages, any translation gaps, final credits and the desired placement. Note a timestamp for anything the editorial team should review. A useful outcome is **approve, hold or exclude**, with a separate decision on whether *Into the Depths* should challenge Choora for the feature.
 
 Use the existing localhost-only review route. If the review process is no longer running, start the verified local distribution in an independent PowerShell window.
 
@@ -41,7 +76,7 @@ npx next start -H 127.0.0.1 -p 3382
 
 Leave the review flag unset on normal production. The three private films never enter normal archive, metadata or chapter discovery. Publication and feature changes await owner viewing and approval.
 
-## Technical evidence
+## Technical evidence from the previous checkpoint
 
 - TypeScript, ESLint and all five unit-test commands passed. The film audit reported 39 records and six published, with zero errors. The provider health check reported zero issues across all 39 public source/endpoint pairs.
 - Both distributions generated 83 static routes and retained the existing dynamically gated review endpoint. The sitemap returned 77 entries. The content audits reported 936 facts, 530 cleared photographs and 36 published destinations with zero errors. Credits dry-run left 530 records unchanged.
@@ -49,3 +84,15 @@ Leave the review flag unset on normal production. The three private films never 
 - The inherited registry records, publication selector, public archive, player and styling are intact. A scan of both build distributions’ public static assets found none of the three new draft IDs or provider video IDs.
 - The six private-coverage screenshots under `.cache/phase11-refresh/` show each cover at 1440×900 and 390×844. Chrome measured zero horizontal overflow, zero page errors and zero provider requests before Play. The longest titles wrap on mobile. The packet shows exact source titles for screening, with eventual catalogue naming open at publication review.
 - Phase 11F’s mobile archive baseline remains historical evidence (LCP 1.876 s and CLS 0.000637). This is a private-registry change with the same published archive and assets, so there is no new public performance comparison.
+
+
+## Retention and replacement recommendations
+
+- **Feature.** Keep *Choora*. Screen *Into the Depths* as the strongest science-led challenger and *Raat ki Jagmag* as a shorter challenger rooted in city life and food. The switch deserves a separate owner decision after exact-release viewing, accessibility and publication clearance.
+- **Highest-confidence change in review order.** Screen *Into the Depths* ahead of the older Sansad coral report, and *Shab-Parak* ahead of broad urban explainers for a Delhi-wide placement. The latter does not replace the Shahjahanabad film’s Old Delhi history.
+- **Geographic additions.** Pelling/Yuksom travel broadens Sikkim independently of Tingvong's Lepcha history in Dzongu. In Nagaland, Wui's honey-harvesting film complements Doyang falcon conservation. *Sundari*, *Level Up!* and *Avnati* open Mumbai, Chennai and Panaji perspectives without attaching those stories to unrelated destination guides.
+- **Preserve unique public subjects.** Keep *Mon Shugu*, *Sohrai Murals* and *The Sewn Boats of Kerala*. Keep *Sankirtana* and *Buddhist Chanting of Ladakh* until alternatives show comparable ritual knowledge and better access. The Changthang film adds pastoral livelihoods. It cannot supply that ritual record.
+
+## Expansion validation
+
+The shortlist contains 15 distinct official uploads that match the runtimes and dates in public provider metadata. The 12 additions are only in this packet. This checkpoint changes documentation only, so the production registry, routes, design, playback and publication counts retain the prior validated baseline. A focused documentary audit and Git diff verification were used for this expansion.
