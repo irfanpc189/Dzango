@@ -133,6 +133,14 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
           >
             States
           </ChapterLink>
+          <ChapterLink
+            href="/films"
+            prefetch={false}
+            onPointerEnter={() => warmRoute('/films')}
+            onFocus={() => warmRoute('/films')}
+          >
+            Films
+          </ChapterLink>
           <button
             ref={menuBtnRef}
             type="button"
@@ -152,6 +160,7 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
                 <Link href="/" prefetch={false}>Home</Link>
                 <Link href="/explore" prefetch={false}>Explore</Link>
                 <Link href="/states" prefetch={false}>States</Link>
+                <Link href="/films" prefetch={false}>Films</Link>
                 <Link href="/living-atlas" prefetch={false}>Living Atlas</Link>
                 <Link href="/credits" prefetch={false}>Credits</Link>
               </nav>
@@ -176,6 +185,7 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
                 <ChapterLink href="/" onClick={() => setMenu(false)}>Home</ChapterLink>
                 <ChapterLink href="/explore" onClick={() => setMenu(false)}>Explore</ChapterLink>
                 <ChapterLink href="/states" onClick={() => setMenu(false)}>States</ChapterLink>
+                <ChapterLink href="/films" onClick={() => setMenu(false)}>Films</ChapterLink>
                 <ChapterLink href="/credits" onClick={() => setMenu(false)}>Credits</ChapterLink>
               </div>
               <button

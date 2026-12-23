@@ -8,6 +8,8 @@ import HomeClient, {
   type FeaturedHomeCard,
 } from '../components/features/home/HomeClient';
 import type { TreasureShowcaseItem } from '../components/features/home/FiveTreasuresSection';
+import HomeFilmsBand from '../components/features/home/HomeFilmsBand';
+import { getPublishedFilmViews, pickFeaturedFilm } from '../lib/films-view';
 
 const FEATURED_ORDER = ['ladakh', 'alleppey', 'cherrapunji'] as const;
 
@@ -169,6 +171,9 @@ export default function Home() {
   const featured = getFeaturedDestinations(visible);
   const treasureShowcase = getTreasureShowcase(visible);
   const atlasRegions = getAtlasRegions(visible);
+  const publishedFilms = getPublishedFilmViews();
+  const featuredFilm = pickFeaturedFilm(publishedFilms);
+  const filmRegionCount = new Set(publishedFilms.flatMap((f) => f.regions.map((r) => r.slug))).size;
 
   const siteJsonLd = {
     '@context': 'https://schema.org',
@@ -192,6 +197,13 @@ export default function Home() {
         featured={featured}
         treasureShowcase={treasureShowcase}
         atlasRegions={atlasRegions}
+        filmsBand={featuredFilm ? (
+          <HomeFilmsBand
+            featured={featuredFilm}
+            totalFilms={publishedFilms.length}
+            regionCount={filmRegionCount}
+          />
+        ) : null}
       />
     </>
   );

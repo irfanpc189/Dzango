@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, useRef } from 'react';
+import { type CSSProperties, type ReactNode, useRef } from 'react';
 import Link from 'next/link';
 import ChapterLink from '../../motion/ChapterLink';
 import { ChapterPlate, ChapterTitle, FieldTitle } from '../../motion/ChapterCut';
@@ -59,6 +59,7 @@ export default function HomeClient({
   featured,
   treasureShowcase,
   atlasRegions,
+  filmsBand,
 }: {
   heroImage: { file: string; alt: string };
   heroCredit: string;
@@ -67,6 +68,7 @@ export default function HomeClient({
   featured: FeaturedHomeCard[];
   treasureShowcase: TreasureShowcaseItem[];
   atlasRegions: AtlasRegionGroup[];
+  filmsBand?: ReactNode;
 }) {
   const heroRef = useRef<HTMLElement>(null);
   const dispatchRef = useRef<HTMLElement>(null);
@@ -267,6 +269,8 @@ export default function HomeClient({
             ))}
           </div>
         </section>
+
+        {filmsBand}
       </main>
       <SiteFooter editorial />
     </>

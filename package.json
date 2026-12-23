@@ -8,6 +8,7 @@
     "audit:facts": "tsx scripts/audits/audit-facts.ts",
     "audit:publish": "tsx scripts/audits/audit-publish.ts",
     "audit:films": "tsx scripts/audits/audit-films.ts",
+    "films:check": "tsx scripts/audits/check-films-health.ts",
     "seed:destinations": "tsx scripts/media/seed-destinations.ts",
     "test": "npm run test:audit-facts && npm run test:altitude && npm run test:image-pipeline && npm run test:phase5b && npm run test:films",
     "test:audit-facts": "tsx scripts/tests/test-audit-facts.ts",

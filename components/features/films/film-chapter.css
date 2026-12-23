@@ -61,6 +61,18 @@
   background: var(--ivory);
   color: var(--obsidian);
 }
+.film-chapter__archive-link {
+  margin-block-start: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.film-chapter__archive-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 @media (min-width: 761px) {
   .film-chapter--destination[data-documentary] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   .film-chapter--destination[data-documentary] > figure { grid-area: 1 / 2; }

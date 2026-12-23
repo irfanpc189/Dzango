@@ -49,6 +49,13 @@ export default function FilmChapter({ film, placement, context }: {
           <FilmScreening title={film.title} embedUrl={embedUrl} provider={provider} sourceUrl={film.sourceUrl} />
         ) : <p>Playback is unavailable here.</p>}
         <p className="film-chapter__source"><a href={film.sourceUrl} target="_blank" rel="noopener noreferrer">Original source ↗</a></p>
+        {placement && (
+          <p className="film-chapter__archive-link">
+            <a href={placement === 'regional' && film.regions[0] ? `/films?region=${film.regions[0]}` : '/films'}>
+              Explore India in Motion ↗
+            </a>
+          </p>
+        )}
         {placement && <p className="film-chapter__credit">{film.rights.attribution}</p>}
       </div>
     </article>

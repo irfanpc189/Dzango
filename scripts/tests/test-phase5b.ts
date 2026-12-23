@@ -30,7 +30,8 @@ for (const [id, img] of visibleInProdCredits) {
 // 3. Sitemap isolation (no draft destination routes)
 const sitemapEntries = sitemap();
 const urls = sitemapEntries.map((entry) => entry.url);
-assert.equal(urls.length, 4 + 36 + 36, 'Sitemap should contain 4 core + 36 published + 36 state routes');
+assert.equal(urls.length, 5 + 36 + 36, 'Sitemap should contain 5 core + 36 published + 36 state routes');
+assert.ok(urls.some((url) => url.endsWith('/films')), 'Sitemap should include /films');
 for (const d of destinations) {
   if (d.status === 'draft') {
     assert.ok(
