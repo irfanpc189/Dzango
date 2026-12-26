@@ -1,5 +1,7 @@
 # Phase 11 progress
 
+**Current status:** Owner-approved closure at `70206f8bc4efccfbb2f9cfa65d90b39a7b2576e9` with documented limitations. The owner confirmed Phase 11J.8 production verification passed. A Phase 12A public smoke request returned HTTP 200 for the homepage. The historical entries below preserve their original evidence and decision state. Follow the [Phase 12A handoff](PHASE_12A_PROGRESS.md) for open items and the phased implementation gate.
+
 The [Phase 11G catalogue reset](../reviews/PHASE_11G_CATALOGUE_RESET.md) cleared the 44 former documentary records to historical research. The active catalogue holds **60 published cinematic travel films across all 36/36 regions AND 36/36 destination guides** under `owner-direct-authorization`, now finalized locally for the Phase 11J checkpoint (prior live baseline `dpl_8d4NyXiU4gte2vAr4dhjzy4HgPHc` at `https://dzonga-five-treasures-infinite-indi.vercel.app/`) in self-hosted **Manrope** (`SIL OFL 1.1`).
 
 ## Gate 4 approval, 11J.5 storage audit, 11J.6 cleanup & release checkpoint (`2026-12-26`)

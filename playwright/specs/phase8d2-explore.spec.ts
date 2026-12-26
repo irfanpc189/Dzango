@@ -75,6 +75,8 @@ test('query, facets, ordering and result animations stay coherent during rapid c
   await expect(page).toHaveURL(/q=ladakh/);
   await search.fill('no-such-place');
   await expect(page.getByText('No destinations match these filters.')).toBeVisible();
+  const emptyListHeight = await page.locator('#explore-results').evaluate(grid => grid.clientHeight);
+  expect(emptyListHeight).toBeLessThanOrEqual(384);
   await page.getByRole('button', { name: 'Reset filters' }).click();
   await expect(search).toBeFocused();
   await expect(cards).toHaveCount(devCatalogue ? 36 : 36);
@@ -145,6 +147,90 @@ test('touch selects a preview with WebGL disabled and returns to the originating
     await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('');
   } finally {
     await browser.close();
+  }
+});
+
+test('desktop filters stay sticky and wheel input can leave the filter scroll area', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 480 });
+  await page.goto('/explore');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'on');
+  const filters = page.getByRole('complementary', { name: 'Destination filters' });
+  const geometry = () => filters.evaluate(panel => {
+    const box = panel.getBoundingClientRect();
+    const results = document.querySelector('#explore-results')!.getBoundingClientRect();
+    return {
+      top: Math.round(box.top),
+      bottom: Math.round(box.bottom),
+      resultsBottom: Math.round(results.bottom),
+      y: window.scrollY,
+      inner: panel.scrollTop,
+      max: panel.scrollHeight - panel.clientHeight,
+    };
+  });
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await expect.poll(async () => (await geometry()).top).toBe(24);
+  const start = await geometry();
+  expect(start.max).toBeGreaterThan(0);
+  expect(start.bottom).toBeLessThanOrEqual(456);
+  await filters.hover();
+  await page.mouse.wheel(0, 220);
+  await expect.poll(async () => (await geometry()).inner).toBeGreaterThan(0);
+  expect((await geometry()).y).toBe(start.y);
+
+  const filter = filters.getByRole('checkbox', { name: 'Kerala', exact: true });
+  await filter.focus();
+  await page.keyboard.press('Space');
+  await expect(filter).toBeChecked();
+  await expect(page).toHaveURL(/state=kerala/);
+  await expect(page.locator('[data-result-id]')).toHaveCount(1);
+  await expect(filter).toBeFocused();
+
+  await filters.getByRole('button', { name: 'Clear all' }).click();
+  await expect(page.locator('[data-result-id]')).toHaveCount(36);
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await expect.poll(async () => (await geometry()).top).toBe(24);
+  await filters.getByRole('button', { name: 'Clear all' }).focus();
+  await expect.poll(async () => {
+    const panel = await geometry();
+    return panel.max - panel.inner;
+  }).toBeLessThan(2);
+  await filters.hover();
+  const boundary = await geometry();
+  await page.mouse.wheel(0, 350);
+  await expect.poll(async () => (await geometry()).y).toBeGreaterThan(boundary.y);
+  expect((await geometry()).top).toBe(24);
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const end = await geometry();
+  expect(end.top).toBeLessThan(24);
+  expect(end.bottom).toBeLessThanOrEqual(end.resultsBottom);
+  expect(end.bottom).toBeLessThan(await page.locator('footer').evaluate(footer => footer.getBoundingClientRect().top));
+});
+
+test('touch layouts keep the filter disclosure and empty-results reset', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices['Pixel 7'], baseURL, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    await page.goto('/explore');
+    const toggle = page.getByRole('button', { name: 'Filters', exact: true });
+    const filters = page.getByRole('complementary', { name: 'Destination filters' });
+    const search = page.getByRole('searchbox');
+    await expect(filters).toBeHidden();
+    await toggle.tap();
+    await expect(filters).toBeVisible();
+    expect(await filters.evaluate(panel => getComputedStyle(panel).position)).toBe('static');
+    await filters.getByRole('checkbox', { name: 'Kerala', exact: true }).tap();
+    await expect(page.locator('[data-result-id]')).toHaveCount(1);
+    await search.fill('no-such-place');
+    await expect(page.getByText('No destinations match these filters.')).toBeVisible();
+    await page.getByRole('button', { name: 'Reset filters' }).tap();
+    await expect(search).toBeFocused();
+    await expect(page.locator('[data-result-id]')).toHaveCount(36);
+    await page.getByRole('button', { name: 'Hide filters' }).tap();
+    await expect(filters).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  } finally {
+    await context.close();
   }
 });
 

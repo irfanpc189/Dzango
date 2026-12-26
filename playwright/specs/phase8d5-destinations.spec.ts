@@ -6,6 +6,56 @@ const arrivals = [
   { id: 'cherrapunji', title: 'Cherrapunji' },
 ] as const;
 
+test('editorial headings keep their entry alignment, stick during reading and release before the next section', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const spreads = [
+    ['/destinations/alleppey', '.why-spread', '.why-aside'],
+    ['/states/tripura', '.regional-essay-spread', '.regional-aside'],
+    ['/states/andhra-pradesh', '.regional-broadsheet-top', '.regional-broadsheet-head'],
+    ['/states/kerala', '.regional-claims-spread', '.regional-aside'],
+    ['/states', '.region-reader-grid', '.region-selector'],
+  ];
+  for (const [path, spread, heading] of spreads) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+    await page.evaluate(() => document.fonts.ready);
+    const guide = page.locator(spread).first().locator(heading);
+    await expect(guide).toHaveCSS('position', 'sticky');
+    const sample = (point: 'entry' | 'mid' | 'exit') => guide.evaluate((node, point) => {
+      const grid = node.parentElement!;
+      const start = scrollY + grid.getBoundingClientRect().top;
+      const middle = start + Math.min(grid.offsetHeight / 2, grid.offsetHeight - node.clientHeight - 45);
+      const target = { entry: start - 120, mid: middle, exit: start + grid.offsetHeight - 14 }[point];
+      scrollTo({ top: target, behavior: 'instant' });
+      const box = node.getBoundingClientRect();
+      const container = grid.getBoundingClientRect();
+      return { top: box.top, bottom: box.bottom, containerTop: container.top, containerBottom: container.bottom };
+    }, point);
+    const entry = await sample('entry');
+    expect(entry.top).toBeCloseTo(entry.containerTop, 0);
+    const mid = await sample('mid');
+    expect(mid.top).toBeCloseTo(28, 0);
+    expect(mid.bottom).toBeLessThan(900);
+    const exit = await sample('exit');
+    expect(exit.bottom).toBeLessThanOrEqual(exit.containerBottom + 1);
+    if (path !== '/states') expect(exit.top).toBeLessThan(28);
+    expect((await sample('mid')).top).toBeCloseTo(mid.top, 0);
+    expect((await sample('entry')).top).toBeCloseTo(entry.top, 0);
+  }
+});
+
+test('the Sense of Place group uses normal flow on narrow and short viewports', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1024, height: 480 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/destinations/alleppey');
+    const heading = page.locator('.why-spread > .why-aside');
+    await expect(heading).toHaveCSS('position', 'static');
+    await expect(heading.getByRole('heading')).toHaveText('Sense of place');
+    await expect(heading.locator('.why-aside-meta')).toHaveText('Kerala');
+  }
+});
+
 test('unified destination experience shares Kerala-inspired architecture and reversible scroll-linked motion', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const arrival of arrivals) {

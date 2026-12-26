@@ -4,6 +4,10 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 
 ## Architecture
 
+- [Phase 12A ecosystem architecture and stack](architecture/PHASE_12A_UNIFIED_ECOSYSTEM.md)
+- [Phase 12A data model and commerce](architecture/PHASE_12A_DATA_AND_COMMERCE.md)
+- [Phase 12A operations, media and costs](architecture/PHASE_12A_OPERATIONS_AND_MEDIA.md)
+- [Phase 12A trust, security and privacy](security/PHASE_12A_TRUST_AND_PRIVACY.md)
 - [Phase 10.5 restructuring review and movement matrix](reviews/PHASE_10_5_ARCHITECTURE_REVIEW.md)
 
 - [CINEMATIC 3D ARCHITECTURE](architecture/CINEMATIC_3D_ARCHITECTURE.md)
@@ -15,6 +19,7 @@ Start with the [project context](../DZONGA_PROJECT_CONTEXT.md) and [agent instru
 
 ## Phases
 
+- [Phase 12A progress and owner decision register](phases/PHASE_12A_PROGRESS.md)
 - [Phase 11 documentary roadmap](phases/PHASE_11_DOCUMENTARY_ROADMAP.md)
 - [Phase 11 progress](phases/PHASE_11_PROGRESS.md)
 - [Phase 11D.2 regional documentary expansion](reviews/PHASE_11D_2_EXPANSION_SHORTLIST_REVIEW.md)

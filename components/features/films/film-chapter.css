@@ -140,7 +140,7 @@
   max-height: calc(100dvh - 1.5rem);
   overflow: auto;
   padding: clamp(0.9rem, 2.8vw, 1.75rem);
-  border: 1px solid rgba(245, 239, 228, 0.16);
+  border: 1px solid rgba(245, 245, 240, 0.16);
   color: var(--ivory);
   background: var(--obsidian);
   opacity: 0;
@@ -158,7 +158,7 @@
 }
 
 .film-screening::backdrop {
-  background: rgb(16 19 18 / 88%);
+  background: rgb(16 34 28 / 88%);
 }
 
 .film-screening header {
@@ -185,13 +185,13 @@
 .film-screening__meta {
   margin: 0.3rem 0 0;
   font-size: 0.82rem;
-  color: rgba(245, 239, 228, 0.74);
+  color: rgba(245, 245, 240, 0.74);
 }
 
 .film-screening header button {
   min-height: 44px;
   padding: 0.5rem 1rem;
-  border: 1px solid rgba(245, 239, 228, 0.45);
+  border: 1px solid rgba(245, 245, 240, 0.45);
   background: transparent;
   color: var(--ivory);
   font: inherit;
@@ -224,7 +224,7 @@
 .film-screening__footer {
   margin-block-start: 1rem;
   padding-block-start: 0.85rem;
-  border-block-start: 1px solid rgba(245, 239, 228, 0.14);
+  border-block-start: 1px solid rgba(245, 245, 240, 0.14);
   display: grid;
   gap: 0.6rem;
 }
@@ -245,7 +245,7 @@
 
 .film-screening__status {
   margin: 0;
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .film-screening__credits {
@@ -253,7 +253,7 @@
   gap: 0.25rem;
   font-size: 0.78rem;
   line-height: 1.48;
-  color: rgba(245, 239, 228, 0.72);
+  color: rgba(245, 245, 240, 0.72);
 }
 
 .film-screening__credits p {
@@ -262,7 +262,7 @@
 
 .film-screening__credits span {
   font-weight: 600;
-  color: rgba(245, 239, 228, 0.9);
+  color: rgba(245, 245, 240, 0.9);
 }
 
 .film-screening__notice {

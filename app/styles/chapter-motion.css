@@ -218,7 +218,7 @@
     }
 
     html[data-motion='on'] [data-film-cue]::before {
-      border-block-start: 2px solid var(--terracotta);
+      border-block-start: 2px solid var(--accent);
       transform-origin: left top;
     }
 
@@ -247,7 +247,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(90deg, var(--ink) 0%, transparent 46% 54%, var(--ink) 100%);
+      background: linear-gradient(90deg, var(--surface-deep) 0%, transparent 46% 54%, var(--surface-deep) 100%);
       opacity: 0;
       animation: editorial-exposure linear both;
       animation-timeline: --monograph-spread;

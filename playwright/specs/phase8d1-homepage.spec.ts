@@ -157,7 +157,7 @@ test('the 5-prism daylight opening animates and clears inline styles cleanly on 
       skipHeight: skipBox?.height ?? 0,
     };
   });
-  expect(check.heroBg).toBe('rgb(250, 247, 240)');
+  expect(check.heroBg).toBe('rgb(245, 245, 240)');
   expect(check.imgReady).toBe(true);
   expect(check.imgOpacity).toBe('1');
   expect(check.paneCount).toBe(5);
@@ -235,7 +235,7 @@ test('first paint holds the daylight canvas cleanly without a dark or typography
       clipPath: getComputedStyle(document.querySelector('.hero-image')!).clipPath,
     }));
     expect(initialPaint.pending).toBe('pending');
-    expect(initialPaint.heroBg).toBe('rgb(250, 247, 240)');
+    expect(initialPaint.heroBg).toBe('rgb(245, 245, 240)');
     expect(initialPaint.heroInnerOpacity).toBe('0');
     expect(initialPaint.navOpacity).toBe('0');
     expect(initialPaint.clipPath).toContain('dzonga-prism-clip');

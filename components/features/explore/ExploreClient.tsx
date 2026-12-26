@@ -354,7 +354,8 @@ export default function ExploreClient({
       </div>
 
       <div className="explore-layout" id="explore-results" tabIndex={-1}>
-        <aside id="explore-filters" className={filtersOpen ? 'filters-open' : ''}
+        <aside id="explore-filters" aria-label="Destination filters"
+          className={filtersOpen ? 'filters-open' : ''} data-lenis-prevent-wheel
           onKeyDown={event => {
             if (event.key === 'Escape' && filtersOpen) {
               setFiltersOpen(false);

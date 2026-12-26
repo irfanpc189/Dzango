@@ -282,7 +282,7 @@ export function useCinematicHero(ref: RefObject<HTMLElement | null>) {
             x: startX,
             y: startY,
             scale: startScale,
-            color: '#181B1A',
+            color: '#10221C',
             zIndex: 6,
             opacity: 1,
           });
@@ -308,7 +308,7 @@ export function useCinematicHero(ref: RefObject<HTMLElement | null>) {
             x: dockX,
             y: dockY,
             scale: dockScale,
-            color: '#F5EFE4',
+            color: '#F5F5F0',
             duration: .76 * tempo,
             ease: 'power4.inOut',
           }, .72 * tempo);

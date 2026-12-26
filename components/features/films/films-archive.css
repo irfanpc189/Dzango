@@ -18,8 +18,8 @@
   background: var(--obsidian);
   color: var(--ivory);
   overflow: clip;
-  --muted: rgba(245, 239, 228, 0.78);
-  --line: rgba(245, 239, 228, 0.22);
+  --muted: var(--text-secondary);
+  --line: var(--divider);
   --ink: var(--ivory);
 }
 
@@ -89,7 +89,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .films-hero h1 {
@@ -107,7 +107,7 @@
   max-width: 34ch;
   font-size: clamp(1rem, 1.4vw, 1.28rem);
   line-height: 1.45;
-  color: rgba(245, 239, 228, 0.88);
+  color: rgba(245, 245, 240, 0.88);
 }
 
 .films-hero-scroll {
@@ -117,7 +117,7 @@
   min-height: 44px;
   font-size: 0.875rem;
   font-weight: var(--type-ui);
-  border-block-end: 1px solid rgba(245, 239, 228, 0.55);
+  border-block-end: 1px solid rgba(245, 245, 240, 0.55);
   transition: border-color 180ms ease, gap 180ms ease;
 }
 
@@ -159,7 +159,7 @@
   margin: 0.7rem 0 0.6rem;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: rgba(245, 239, 228, 0.86);
+  color: rgba(245, 245, 240, 0.86);
 }
 
 .films-hero-feature-byline {
@@ -192,8 +192,8 @@
 
 .films-play-primary:hover,
 .films-play-primary:focus-visible {
-  background: var(--saffron);
-  border-color: var(--saffron);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--obsidian);
   outline: none;
 }
@@ -290,8 +290,8 @@
   width: 100%;
   min-height: 44px;
   padding: 0.5rem 0.8rem;
-  border: 1px solid var(--line);
-  background: transparent;
+  border: 1px solid var(--control-line);
+  background: var(--surface-page);
   color: var(--ink);
   font: inherit;
   font-size: 0.92rem;
@@ -319,8 +319,8 @@
 
 .films-toggle-btn.is-active,
 .films-toggle-btn:hover {
-  background: var(--obsidian);
-  color: var(--ivory);
+  background: var(--accent);
+  color: var(--surface-deep);
 }
 
 .films-category-pills {
@@ -333,7 +333,7 @@
 .films-pill {
   min-height: 40px;
   padding: 0.4rem 0.85rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   background: transparent;
   color: var(--ink);
   font-size: 0.82rem;
@@ -344,9 +344,9 @@
 
 .films-pill.is-active,
 .films-pill:hover {
-  background: var(--obsidian);
-  color: var(--ivory);
-  border-color: var(--obsidian);
+  background: var(--accent);
+  color: var(--surface-deep);
+  border-color: var(--accent);
 }
 
 .films-controls-meta {
@@ -650,8 +650,8 @@
 }
 
 .films-load-btn:hover {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--surface-raised);
+  border-color: var(--accent);
 }
 
 .films-show-all {
@@ -721,8 +721,8 @@
   background: var(--obsidian);
   color: var(--ivory);
   padding: clamp(4rem, 7vw, 6.25rem) var(--gutter-page);
-  --muted: rgba(245, 239, 228, 0.76);
-  --line: rgba(245, 239, 228, 0.18);
+  --muted: var(--text-secondary);
+  --line: var(--divider);
   --ink: var(--ivory);
 }
 
@@ -743,7 +743,7 @@
 
 .home-films-header .eyebrow {
   margin: 0;
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .home-films-header h2 {
@@ -760,7 +760,7 @@
   max-width: 44ch;
   font-size: 0.96rem;
   line-height: 1.52;
-  color: rgba(245, 239, 228, 0.86);
+  color: rgba(245, 245, 240, 0.86);
 }
 
 .home-films-cta {
@@ -779,8 +779,8 @@
 
 .home-films-cta:hover,
 .home-films-cta:focus-visible {
-  background: var(--saffron);
-  border-color: var(--saffron);
+  background: var(--accent);
+  border-color: var(--accent);
   outline: none;
 }
 
@@ -802,7 +802,7 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #222624;
+  background: var(--surface-raised);
 }
 
 .home-films-frame img {

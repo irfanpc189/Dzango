@@ -61,7 +61,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.destination-state a:hover { color: var(--terracotta); }
+.destination-state a:hover { color: var(--accent); }
 
 /* Tabular Utility Sections (Quick & Verified Facts, Practical Guide) */
 .facts, .guide {
@@ -122,6 +122,12 @@
 .why-aside {
   grid-column: 1 / span 4;
 }
+@media (min-width: 1024px) and (min-height: 600px) {
+  .why-spread > .why-aside {
+    position: sticky;
+    top: 28px;
+  }
+}
 .why-aside-meta {
   font-family: var(--font-sans);
   font-size: 11px;
@@ -181,6 +187,14 @@
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 32px;
+}
+
+@media (min-width: 1024px) {
+  .quick-facts .facts-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 1023px) {

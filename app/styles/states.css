@@ -294,7 +294,7 @@
 }
 .state-chapter-index .editorial-chapters a i {
   font-style: normal;
-  color: var(--terracotta);
+  color: var(--accent);
   flex-shrink: 0;
 }
 .state-chapter-index .editorial-chapters a:hover span {
@@ -316,7 +316,7 @@
 }
 .regional-band-obsidian {
   --ink: var(--ivory);
-  --muted: rgba(245, 239, 228, 0.78);
+  --muted: var(--text-secondary);
   padding: 0 0 var(--space-sec-major);
   background: var(--obsidian);
   color: var(--ivory);
@@ -334,7 +334,7 @@
   color: var(--ivory);
 }
 .regional-band-obsidian .regional-claim-sources {
-  color: rgba(245, 239, 228, 0.78);
+  color: var(--text-secondary);
 }
 
 .regional-chapter h3 {
@@ -414,7 +414,7 @@
   text-underline-offset: 3px;
 }
 .regional-claim-sources a:hover {
-  color: var(--terracotta);
+  color: var(--accent);
 }
 
 /* Split Photographic Chapters (12-col Asymmetric & Flipped) */
@@ -537,7 +537,7 @@
   );
 }
 .regional-interlude-hero .dest-interlude-caption .eyebrow {
-  color: var(--sand);
+  color: var(--text-secondary);
   margin: 0 0 10px;
 }
 .regional-interlude-heading {
@@ -552,7 +552,7 @@
   max-width: 58ch;
   font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.5;
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 .regional-interlude-claims {
   padding: clamp(36px, 4.5vw, 60px) var(--gutter-page) 0;
@@ -564,11 +564,19 @@
   gap: var(--grid-gap);
   align-items: start;
 }
+@media (min-width: 1024px) and (min-height: 600px) {
+  .regional-claims-spread > .regional-aside,
+  .regional-broadsheet-top > .regional-broadsheet-head,
+  .region-reader-grid > .region-selector {
+    position: sticky;
+    top: 28px;
+  }
+}
 .regional-band-obsidian .regional-claim-sources a {
   color: var(--ivory);
 }
 .regional-band-obsidian .regional-claim-sources a:hover {
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 
 /* Final Text-Only Folio Chapters */
@@ -648,7 +656,7 @@
 .states-field-note:hover .states-field-note-image img, .states-field-note:focus-visible .states-field-note-image img { transform: scale(1.045); }
 .states-field-note > span { display: block; color: var(--green); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 .states-field-note strong { display: flex; justify-content: space-between; gap: 12px; margin-top: 5px; font: 600 clamp(18px, 2vw, 28px)/1.05 var(--font-sans); }
-.states-field-note i { color: var(--terracotta); font-style: normal; }
+.states-field-note i { color: var(--accent); font-style: normal; }
 .states-index section h2 {
   font: var(--type-chapter) clamp(25px, 2.8vw, 39px)/1.16 var(--font-sans);
   color: var(--ink);
@@ -812,11 +820,11 @@
 .region-controls label { display: grid; align-content: end; gap: 4px; font-size: .82rem; }
 .region-controls input, .region-controls select {
   width: 100%; min-width: 0; min-height: 44px; padding-inline: 8px;
-  border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit;
+  border: 1px solid var(--control-line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit;
 }
 .region-count { font-size: .8rem; color: var(--muted); margin: 14px 0 5px; }
 .region-choice { display: grid; gap: 4px; font-size: .82rem; }
-.region-choice select { width: 100%; min-width: 0; min-height: 44px; padding-inline: 8px; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+.region-choice select { width: 100%; min-width: 0; min-height: 44px; padding-inline: 8px; border: 1px solid var(--control-line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
 .culture-plane figcaption, .region-preview figcaption { overflow-wrap: anywhere; }
 .region-preview { min-width: 0; background: var(--sand); padding: clamp(18px, 3vw, 48px); }
 .region-preview:empty { display: none; }

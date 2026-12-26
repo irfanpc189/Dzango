@@ -1,7 +1,7 @@
 .living-atlas {
-  --atlas-green: #244f3b;
-  --atlas-deep: #192e25;
-  --atlas-rule: #b9b2a3;
+  --atlas-green: var(--accent);
+  --atlas-deep: var(--surface-deep);
+  --atlas-rule: var(--divider);
   --atlas-gutter: clamp(20px, 5.55vw, 106px);
   background: var(--paper);
   color: var(--ink);
@@ -193,7 +193,7 @@
   pointer-events: none;
 }
 .atlas-marker:hover span, .atlas-marker:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
-.atlas-marker[aria-current] i { width: 10px; height: 10px; background: var(--saffron); box-shadow: 0 0 0 2px var(--ivory); }
+.atlas-marker[aria-current] i { width: 10px; height: 10px; background: var(--accent); box-shadow: 0 0 0 2px var(--ivory); }
 
 /* Keep pins near map edges legible without clipping past the map frame. */
 .atlas-marker[data-atlas-select='cherrapunji'] span,
@@ -270,7 +270,7 @@
 }
 
 .atlas-place-index a > span:first-child { font-size: .72rem; color: var(--atlas-green); }
-.atlas-place-index a[aria-current], .atlas-place-index a:hover { background: #244f3b15; }
+.atlas-place-index a[aria-current], .atlas-place-index a:hover { background: rgb(168 213 186 / .15); }
 .atlas-place-index a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .atlas-map-credit { margin: 12px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.55; }
 
@@ -291,7 +291,7 @@
   font-weight: 600;
 }
 
-.atlas-lenses a[aria-current] { color: var(--ivory); background: var(--atlas-green); }
+.atlas-lenses a[aria-current] { color: var(--surface-deep); background: var(--atlas-green); }
 .atlas-lenses a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .atlas-record figure { margin: 0; }
 .atlas-plate { position: relative; overflow: hidden; aspect-ratio: 1.64; background: var(--sand); }
@@ -447,7 +447,7 @@
   .living-atlas:has(:target[data-atlas-site='aizawl']) .atlas-marker[data-atlas-select='aizawl'] i,
   .living-atlas:has(:target[data-atlas-site='kohima']) .atlas-marker[data-atlas-select='kohima'] i,
   .living-atlas:has(:target[data-atlas-site='agartala']) .atlas-marker[data-atlas-select='agartala'] i {
-    background: var(--saffron);
+    background: var(--accent);
     box-shadow: 0 0 0 2px var(--ivory);
   }
 }

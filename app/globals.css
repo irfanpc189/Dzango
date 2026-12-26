@@ -8,28 +8,33 @@
 }
 
 :root {
-  /* Direction 1: Living Monograph & Archival Cotton */
-  --paper: #FAF7F0;
-  --white: #FAF7F0;
-  --pure-white: #FFFFFF;
-  --sand: #EFE7D6;
-  --charcoal: #181B1A;
-  --obsidian: #181B1A;
-  --ink: #181B1A;
-  --muted: #545049;
-  --ivory: #F5EFE4;
-  --green: #244F3B;
-  --blue: #4D7B8A;
-  --saffron: #C9922B;
-  --terracotta: #A9442A;
-  --line: rgba(24, 27, 26, 0.16);
+  --surface-page: #172D26;
+  --surface-raised: #203B32;
+  --surface-deep: #10221C;
+  --text-primary: #F5F5F0;
+  --text-secondary: #B2C4B8;
+  --accent: #A8D5BA;
+  --divider: #365347;
+  --control-line: #839E90;
 
-  /* Treasure mineral accents */
-  --treasure-places: var(--blue);
-  --treasure-culture: var(--terracotta);
-  --treasure-food: var(--saffron);
-  --treasure-nature: var(--green);
-  --treasure-stories: var(--charcoal);
+  /* Editorial aliases keep surface and foreground roles separate. */
+  --paper: var(--surface-page);
+  --white: var(--text-primary);
+  --pure-white: #FFFFFF;
+  --sand: var(--surface-raised);
+  --charcoal: var(--surface-deep);
+  --obsidian: var(--surface-deep);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --ivory: var(--text-primary);
+  --green: var(--accent);
+  --line: var(--divider);
+
+  --treasure-places: var(--accent);
+  --treasure-culture: var(--text-secondary);
+  --treasure-food: var(--accent);
+  --treasure-nature: var(--accent);
+  --treasure-stories: var(--text-primary);
 
   /* Font bindings (wired from next/font/local variables on html) */
   --font-sans: var(--font-manrope), var(--font-manrope-ext), 'Manrope Fallback', Arial, sans-serif;
@@ -58,15 +63,6 @@
 .dark {
   background: var(--obsidian);
   color: var(--ivory);
-  --line: rgba(245, 239, 228, 0.18);
-  --green: #4EAA7C;
-  --terracotta: #E07A5F;
-  --muted: rgba(245, 239, 228, 0.72);
-  --treasure-places: #7EB3C2;
-  --treasure-culture: var(--terracotta);
-  --treasure-food: #E9A23B;
-  --treasure-nature: var(--green);
-  --treasure-stories: var(--ivory);
 }
 
 * { box-sizing: border-box; }
@@ -83,6 +79,9 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
+input, select { color-scheme: dark; }
+input::placeholder { color: var(--text-secondary); }
 em { font-style: normal; font-weight: var(--type-ui); }
 
 .monograph-container {
@@ -112,7 +111,7 @@ em { font-style: normal; font-weight: var(--type-ui); }
   clip-path: none;
   opacity: 1;
   pointer-events: auto;
-  outline: 2px solid var(--saffron);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 a:focus-visible,
@@ -120,7 +119,7 @@ button:focus-visible,
 summary:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--saffron);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -183,7 +182,7 @@ select:focus-visible {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--terracotta);
+  background: var(--accent);
 }
 .nav-right {
   display: flex;
@@ -202,7 +201,7 @@ select:focus-visible {
   transition: color .2s ease;
 }
 .nav-right a { color: var(--ivory); }
-.nav-right a:hover { color: var(--saffron); }
+.nav-right a:hover { color: var(--accent); }
 .nav-right button {
   color: inherit;
   letter-spacing: inherit;
@@ -210,7 +209,7 @@ select:focus-visible {
 }
 .menu-icon {
   display: inline-block;
-  color: var(--saffron);
+  color: var(--accent);
   font-size: 16px;
 }
 
@@ -225,7 +224,7 @@ select:focus-visible {
   margin: 0;
 }
 .dark .eyebrow {
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 
 /* Homepage Hero */
@@ -281,11 +280,11 @@ select:focus-visible {
   font-size: 11px;
   letter-spacing: .085em;
   font-weight: var(--type-ui);
-  color: var(--sand);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 .hero-kicker span {
-  color: var(--saffron);
+  color: var(--accent);
   padding: 0 8px;
 }
 .hero h1 {
@@ -316,13 +315,13 @@ select:focus-visible {
   font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.55;
   max-width: 440px;
-  color: var(--sand);
+  color: var(--text-secondary);
   margin: 0;
 }
 .circle-link {
   width: 116px;
   height: 116px;
-  border: 1px solid rgba(245, 239, 228, 0.55);
+  border: 1px solid rgba(245, 245, 240, 0.55);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -341,12 +340,12 @@ select:focus-visible {
 }
 @media (hover: hover) and (pointer: fine) {
   .circle-link:hover {
-    border-color: var(--saffron);
+    border-color: var(--accent);
     transform: scale(1.04);
   }
 }
 .circle-link span {
-  color: var(--saffron);
+  color: var(--accent);
   font-size: 16px;
 }
 .hero-meta-bar {
@@ -354,7 +353,7 @@ select:focus-visible {
   z-index: 2;
   margin-top: 44px;
   padding-top: 16px;
-  border-top: 1px solid rgba(245, 239, 228, 0.26);
+  border-top: 1px solid rgba(245, 245, 240, 0.26);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -365,7 +364,7 @@ select:focus-visible {
   font-size: 11px;
   letter-spacing: .085em;
   font-weight: var(--type-caption);
-  color: rgba(239, 231, 214, 0.78);
+  color: var(--text-secondary);
   text-align: center;
 }
 .scroll-note {
@@ -374,11 +373,11 @@ select:focus-visible {
   text-transform: uppercase;
   letter-spacing: .12em;
   font-weight: 500;
-  color: var(--sand);
+  color: var(--text-secondary);
   text-align: right;
 }
 .scroll-note span {
-  color: var(--saffron);
+  color: var(--accent);
   font-size: 16px;
   margin-left: 8px;
 }
@@ -387,7 +386,7 @@ select:focus-visible {
   font-size: 11px;
   letter-spacing: .06em;
   font-weight: var(--type-caption);
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 .hero-credit a {
   color: inherit;
@@ -460,7 +459,7 @@ select:focus-visible {
 }
 .idea-subhead {
   font: var(--type-ui) clamp(20px, 2vw, 30px)/1.24 var(--font-sans);
-  color: var(--terracotta);
+  color: var(--accent);
   margin: 10px 0 0;
 }
 .idea-copy {
@@ -669,7 +668,7 @@ select:focus-visible {
   padding: 4px 8px;
 }
 .card-number { left: 14px; }
-.card-arrow { right: 14px; color: var(--saffron); transition: transform .25s ease; }
+.card-arrow { right: 14px; color: var(--accent); transition: transform .25s ease; }
 @media (hover: hover) and (pointer: fine) {
   .place-card:hover .card-arrow { transform: translate(2px, -2px); }
 }
@@ -709,7 +708,7 @@ select:focus-visible {
 }
 .card-meta-sub > span {
   text-align: right;
-  color: var(--terracotta);
+  color: var(--accent);
 }
 .cards-pager {
   display: none;
@@ -777,12 +776,12 @@ select:focus-visible {
   font-weight: var(--type-ui);
   letter-spacing: .11em;
   text-transform: uppercase;
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 .treasure-stage-accent {
   width: 48px;
   height: 2px;
-  background: var(--saffron);
+  background: var(--accent);
 }
 .treasure-stage-bar[data-treasure="places"] .treasure-stage-accent { background: var(--treasure-places); }
 .treasure-stage-bar[data-treasure="culture"] .treasure-stage-accent { background: var(--treasure-culture); }
@@ -796,7 +795,7 @@ select:focus-visible {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #232826;
+  background: var(--surface-raised);
 }
 .treasure-preview-frame img {
   object-fit: cover;
@@ -828,7 +827,7 @@ select:focus-visible {
   color: var(--muted);
 }
 .treasure-preview-caption strong {
-  color: var(--sand);
+  color: var(--text-secondary);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .1em;
@@ -856,7 +855,7 @@ select:focus-visible {
   gap: 10px;
   min-height: 44px;
   padding: 10px 18px;
-  border: 1px solid rgba(245, 239, 228, 0.36);
+  border: 1px solid rgba(245, 245, 240, 0.36);
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
@@ -896,7 +895,7 @@ select:focus-visible {
   bottom: -1px;
   height: 2px;
   width: 0;
-  background: var(--saffron);
+  background: var(--accent);
   transition: width .35s cubic-bezier(.22, 1, .36, 1);
 }
 .treasure-row.is-active::after {
@@ -1031,8 +1030,8 @@ select:focus-visible {
   transition: color .2s, border-color .2s;
 }
 .atlas-region-links a:hover {
-  color: var(--terracotta);
-  border-color: var(--terracotta);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .atlas-region-links small {
   font-family: var(--font-sans);
@@ -1058,7 +1057,7 @@ select:focus-visible {
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.6;
-  color: var(--sand);
+  color: var(--text-secondary);
   margin: 0;
   max-width: 40ch;
 }
@@ -1072,7 +1071,7 @@ select:focus-visible {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .12em;
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 .footer-links a {
   min-height: 44px;
@@ -1080,7 +1079,7 @@ select:focus-visible {
   align-items: center;
 }
 .footer-links a:hover {
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 /* Refined Threshold Curtain (< 2.4s first visit) */
@@ -1105,14 +1104,14 @@ select:focus-visible {
   animation: rise .7s ease-out;
 }
 .intro-copy em {
-  color: var(--saffron);
+  color: var(--accent);
   font-weight: inherit;
 }
 .skip {
   position: absolute;
   right: var(--gutter-page);
   bottom: 40px;
-  border-bottom: 1px solid rgba(245, 239, 228, 0.45);
+  border-bottom: 1px solid rgba(245, 245, 240, 0.45);
   padding: 10px 0;
   min-height: 44px;
   display: inline-flex;
@@ -1122,11 +1121,11 @@ select:focus-visible {
   letter-spacing: .12em;
   font-weight: 500;
   text-transform: uppercase;
-  color: var(--sand);
+  color: var(--text-secondary);
   cursor: pointer;
 }
 .skip span {
-  color: var(--saffron);
+  color: var(--accent);
   padding-left: 8px;
 }
 
@@ -1161,7 +1160,7 @@ select:focus-visible {
   flex-direction: column;
   justify-content: space-between;
 }
-.menu-overlay .eyebrow { color: var(--sand); }
+.menu-overlay .eyebrow { color: var(--text-secondary); }
 .menu-top {
   display: flex;
   justify-content: space-between;
@@ -1180,7 +1179,7 @@ select:focus-visible {
   font-weight: var(--type-ui);
 }
 .menu-routes a {
-  color: var(--sand);
+  color: var(--text-secondary);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1195,7 +1194,7 @@ select:focus-visible {
   min-width: 44px;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid rgba(245, 239, 228, 0.28);
+  border: 1px solid rgba(245, 245, 240, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1220,7 +1219,7 @@ select:focus-visible {
 }
 @media (hover: hover) and (pointer: fine) {
   .menu-links a:hover {
-    color: var(--saffron);
+    color: var(--accent);
     transform: translateX(8px);
   }
 }
@@ -1229,7 +1228,7 @@ select:focus-visible {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .12em;
-  color: var(--saffron);
+  color: var(--accent);
   width: 32px;
 }
 .menu-footer {
@@ -1239,7 +1238,7 @@ select:focus-visible {
   font-size: 12px;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 
 /* Credits Page Monograph Colophon */
@@ -1254,7 +1253,7 @@ select:focus-visible {
   margin-inline: auto;
 }
 .credits-hero .eyebrow {
-  color: var(--sand);
+  color: var(--text-secondary);
   margin: 0 0 14px;
 }
 .credits-hero h1 {
@@ -1285,7 +1284,7 @@ select:focus-visible {
   min-height: 44px;
   margin: 8px 0 16px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -1354,7 +1353,7 @@ select:focus-visible {
 }
 .dark .photo-modification-details[open] .photo-modification-note,
 .dest-interlude .photo-modification-details[open] .photo-modification-note {
-  background: rgba(245, 239, 228, 0.14);
+  background: rgba(245, 245, 240, 0.14);
   color: var(--ivory);
 }
 
@@ -1394,7 +1393,7 @@ select:focus-visible {
 }
 .status-primary {
   background: var(--green);
-  color: var(--ivory);
+  color: var(--surface-deep);
 }
 .status-secondary {
   border: 1px solid var(--line);
@@ -1404,7 +1403,7 @@ select:focus-visible {
 /* Draft badge */
 .draft-badge {
   display: inline-block;
-  background: var(--terracotta);
+  background: #A9442A;
   color: var(--pure-white);
   font-family: var(--font-sans);
   font-size: 10px;
@@ -1543,7 +1542,7 @@ select:focus-visible {
     font-size: 12px;
     font-weight: var(--type-ui);
     letter-spacing: .045em;
-    color: var(--sand);
+    color: var(--text-secondary);
     background: rgba(255, 255, 255, 0.03);
     white-space: nowrap;
   }

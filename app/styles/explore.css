@@ -52,7 +52,7 @@
   white-space: nowrap;
 }
 .explore-results-link:hover { border-color: currentColor; }
-.explore-results-link span { color: var(--terracotta); }
+.explore-results-link span { color: var(--accent); }
 .explore-search-field label,
 .explore-sort-field label {
   display: block;
@@ -71,7 +71,7 @@
   padding: 10px 14px;
   background: var(--paper);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 2px;
   font-family: var(--font-sans);
   font-size: 14px;
@@ -102,6 +102,22 @@
   min-width: 0;
   align-self: start;
   scroll-margin-top: 18px;
+}
+@media (min-width: 1024px) {
+  .explore-layout > aside {
+    --filter-clearance: 24px;
+    position: sticky;
+    top: var(--filter-clearance);
+    max-height: calc(100dvh - 2 * var(--filter-clearance));
+    overflow-y: auto;
+    padding: 5px;
+    scroll-padding-block: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--control-line) transparent;
+  }
+  .explore-layout:has(.explore-empty) > aside {
+    max-height: min(24rem, calc(100dvh - 2 * var(--filter-clearance)));
+  }
 }
 .explore-layout fieldset {
   border: 0;
@@ -146,7 +162,7 @@
   padding: 10px 12px;
   background: var(--paper);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   font-family: var(--font-sans);
   font-size: 14px;
   border-radius: 2px;
@@ -156,7 +172,7 @@
   padding: 12px 18px;
   background: var(--green);
   border: 0;
-  color: var(--ivory);
+  color: var(--surface-deep);
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
@@ -353,7 +369,7 @@
   aspect-ratio: 1.78;
   overflow: clip;
   isolation: isolate;
-  background: var(--ink);
+  background: var(--surface-deep);
   perspective: 850px;
 }
 .discovery-plate { position: absolute; inset: 0; transform-origin: center; }
@@ -398,7 +414,7 @@
 }
 .discovery-enter:is(:hover, :focus-visible, [data-navigating='true']) { border-top-color: currentColor; }
 .discovery-enter span {
-  color: var(--terracotta);
+  color: var(--accent);
   transition: transform var(--motion-feedback-duration, 180ms) var(--motion-feedback-ease, cubic-bezier(.22, 1, .36, 1));
 }
 .discovery-enter:is(:hover, :focus-visible, [data-navigating='true']) span { transform: translate(2px, -2px); }
@@ -421,10 +437,10 @@
   font: 550 clamp(.74rem, 1vw, .88rem)/1.25 var(--font-sans);
   cursor: pointer;
 }
-.discovery-index button span { color: var(--terracotta); }
+.discovery-index button span { color: var(--accent); }
 .discovery-index button:is([aria-pressed='true'], :hover) { color: var(--green); border-bottom-color: var(--green); }
-.discovery-index button[data-requested] { border-bottom-color: var(--saffron); }
-.discovery-status { color: var(--terracotta); font-size: .82rem; }
+.discovery-index button[data-requested] { border-bottom-color: var(--accent); }
+.discovery-status { color: var(--accent); font-size: .82rem; }
 .discovery-status:empty { display: none; }
 .explore-page :is(a, button, input, select):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 

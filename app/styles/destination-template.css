@@ -40,7 +40,7 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.dest-interlude .image-credit { color: var(--sand); }
+.dest-interlude .image-credit { color: var(--text-secondary); }
 .image-credit a { text-decoration: underline; text-underline-offset: 3px; color: var(--green); }
 .dest-interlude .image-credit a { color: var(--ivory); }
 
@@ -130,7 +130,7 @@
   font-weight: 600;
 }
 .dest-continue a strong { font: 600 clamp(17px, 2vw, 27px)/1.05 var(--font-sans); }
-.dest-continue a i { align-self: end; color: var(--terracotta); font-size: 22px; font-style: normal; }
+.dest-continue a i { align-self: end; color: var(--accent); font-size: 22px; font-style: normal; }
 .dest-continue-index {
   text-align: center;
   justify-items: center;
@@ -522,7 +522,7 @@
   font-size: 12px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--sand);
+  color: var(--text-secondary);
 }
 .lightbox-close {
   color: var(--ivory);
@@ -535,7 +535,7 @@
   min-height: 44px;
   padding: 10px 16px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(245, 239, 228, 0.28);
+  border: 1px solid rgba(245, 245, 240, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -549,7 +549,7 @@
   min-height: 44px;
   padding: 10px 14px;
   background: rgba(24, 27, 26, 0.78);
-  border: 1px solid rgba(245, 239, 228, 0.28);
+  border: 1px solid rgba(245, 245, 240, 0.28);
   color: var(--ivory);
   font-size: 18px;
   display: inline-flex;
@@ -586,7 +586,7 @@
   bottom: 24px;
   left: var(--gutter-page);
   right: var(--gutter-page);
-  color: var(--sand);
+  color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -598,7 +598,7 @@
   text-transform: uppercase;
 }
 .gallery-lightbox a {
-  color: var(--sand);
+  color: var(--text-secondary);
   text-decoration: underline;
 }
 .gallery-lightbox a:hover { color: var(--ivory); }
