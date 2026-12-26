@@ -145,9 +145,9 @@ export const sikkim: RegionalEntry = {
         fact('sk-dzumsa-experiences', 'experiences', 'High along the Lachung river gorge near 3,564 metres, the rhododendron meadows of Yumthang Valley and neighbouring Lachen–Lachung pastures remain governed by the traditional Dzumsa community councils legally recognised within Sikkim’s local governance to schedule grazing, firewood cuts and seasonal transhumance.', sources.tourism, sources.state),
       ],
       photograph: {
-        imageId: 'sikkim-sikkim-yamtham-valley-136873013',
-        caption: 'Boulder-strewn river flat ringed by steep glaciated valley walls at Yumthang in North Sikkim. Web copy resized and recompressed.',
-        width: 2400, height: 1107,
+        imageId: 'sikkim-yumthang-valley-lachung-sikkim-49352813',
+        caption: 'A river crossing the open valley below the slopes of Yumthang, North Sikkim. Web copy resized and recompressed.',
+        width: 2400, height: 1800,
       },
     },
     {

@@ -40,7 +40,7 @@ export const ladakh: RegionalEntry = {
       ],
       photograph: {
         imageId: 'ladakh-over-zanskar-indus-confluence-point-nimmu-valley-srinagar-leh-highway-1-110576956',
-        caption: 'Prayer flags above arid canyon slopes overlooking the Zanskar–Indus valley near Nimmu. Web copy resized and recompressed.',
+        caption: 'Prayer flags above arid canyon slopes overlooking the Zanskar–Indus valley near Nimmu. Resized for the web.',
         width: 1600,
         height: 2400,
       },
@@ -54,7 +54,7 @@ export const ladakh: RegionalEntry = {
       ],
       photograph: {
         imageId: 'ladakh-india-ladakh-trekking-010-salty-tso-kar-3891942095-23466259',
-        caption: 'Salt-encrusted shoreline at Tso Kar in Changthang. Web copy resized and recompressed.',
+        caption: 'Salt-encrusted shoreline at Tso Kar in Changthang. Resized for the web.',
         width: 2400,
         height: 1800,
       },

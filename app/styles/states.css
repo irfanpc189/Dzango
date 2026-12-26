@@ -522,6 +522,12 @@
 .regional-interlude-hero {
   min-height: clamp(360px, 52vh, 540px);
 }
+.regional-film-link {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 24px var(--gutter-page);
+}
+.regional-film-link a { text-decoration: underline; text-underline-offset: .25em; }
 .regional-interlude-hero .dest-interlude-veil {
   background: linear-gradient(
     0deg,
@@ -809,13 +815,9 @@
   border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit;
 }
 .region-count { font-size: .8rem; color: var(--muted); margin: 14px 0 5px; }
-.region-names { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; border-block: 1px solid var(--line); }
-.region-names button {
-  display: block; width: 100%; text-align: left; min-height: 44px; padding: 9px 12px;
-  border-bottom: 1px solid var(--line); background: transparent; overflow-wrap: anywhere;
-}
-.region-names button:focus-visible { outline-offset: -3px; }
-.region-names button[aria-pressed='true'] { color: var(--ivory); background: var(--green); }
+.region-choice { display: grid; gap: 4px; font-size: .82rem; }
+.region-choice select { width: 100%; min-width: 0; min-height: 44px; padding-inline: 8px; border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+.culture-plane figcaption, .region-preview figcaption { overflow-wrap: anywhere; }
 .region-preview { min-width: 0; background: var(--sand); padding: clamp(18px, 3vw, 48px); }
 .region-preview:empty { display: none; }
 .region-preview article > .eyebrow { color: var(--green); margin: 0; }
@@ -845,5 +847,4 @@
   .culture-planes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .culture-plane-0 { grid-column: 1 / -1; grid-row: auto; }
   .culture-plane { --angle: 4deg; --distance: -20px; }
-  .region-names { max-height: 180px; }
 }

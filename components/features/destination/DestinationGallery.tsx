@@ -251,7 +251,7 @@ export default function DestinationGallery({ items, id }: { items: GalleryItem[]
                   opening: { thumbnail: thumbnail?.complete && thumbnail.naturalWidth > 0 ? thumbnail.currentSrc : undefined },
                 });
               }}
-              aria-label={`Open ${item.alt}`}
+              aria-label={`View photo: ${item.alt}`}
             >
               <div className="gallery-image">
                 <RegistryImage src={item.file} alt={item.alt} fill sizes="(max-width: 767px) 100vw, 50vw" />

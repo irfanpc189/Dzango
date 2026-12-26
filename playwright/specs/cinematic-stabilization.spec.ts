@@ -150,7 +150,7 @@ test('CIN-009 identifies the Explore photo passage before the Ladakh arrival', a
     const root = page.locator('html');
     await expect(root).toHaveAttribute('data-motion', 'on');
     await page.locator('.discovery-frame img').evaluate(image => (image as HTMLImageElement).decode());
-    await page.getByRole('link', { name: 'Read the Ladakh chapter' }).tap();
+    await page.getByRole('link', { name: 'Read chapter: Ladakh' }).tap();
     await expect(page).toHaveURL(/\/destinations\/ladakh$/);
     await expect(root).toHaveAttribute('data-ladakh-arrival', 'passage');
     await expect(root).toHaveAttribute('data-shared-plate', 'ladakh');
@@ -182,7 +182,7 @@ test('script-disabled discovery uses native destination, region and gallery link
     await expect(page).toHaveURL('/states/kerala');
 
     await page.goto('/destinations/ladakh');
-    const photo = page.getByRole('link', { name: /^Open Nubra Valley/ });
+    const photo = page.getByRole('link', { name: /^View photo: Nubra Valley/ });
     const url = await photo.getAttribute('href');
     expect(url).toMatch(/^\/destination\//);
     const response = page.waitForResponse(result => new URL(result.url()).pathname === url);
@@ -203,20 +203,27 @@ test('script-disabled Credits preserves attribution and bounds image requests', 
       if (new URL(request.url()).pathname === '/_next/image') imageRequests.add(request.url());
     });
     await page.goto('/credits');
-    const cards = page.locator('.credit-card');
+    const cards = page.locator('.credit-card[id]');
     expect(await cards.count()).toBeGreaterThan(350);
+    await cards.last().locator('xpath=ancestor::details/summary').click();
     await expect(cards.last().getByRole('link').first()).toBeVisible();
     await cards.last().scrollIntoViewIfNeeded();
-    expect(imageRequests.size).toBe(1);
+    expect(imageRequests.size).toBe(0);
   } finally {
     await context.close();
   }
 });
 
-test('script-enabled Credits loads responsive previews as users scroll', async ({ page }) => {
+test('Credits search includes filmmakers and loads a responsive photograph only by request', async ({ page }) => {
   await page.goto('/credits');
-  const later = page.locator('.credit-card').nth(15);
-  await later.scrollIntoViewIfNeeded();
+  const search = page.getByRole('searchbox');
+  await search.fill('Kanishk Gupta');
+  await expect(page.locator('[data-film-credit]').first()).toBeVisible();
+  await search.fill('Mai fotography');
+  const later = page.locator('.credit-card[id]').first();
+  await expect(later).toBeVisible();
+  await expect(later.locator('img')).toHaveCount(0);
+  await later.getByRole('button', { name: 'Preview photograph' }).click();
   await expect.poll(() => later.locator('img').evaluate((image: HTMLImageElement) =>
     image.complete && image.naturalWidth > 1 && new URL(image.currentSrc).pathname === '/_next/image'
   )).toBe(true);

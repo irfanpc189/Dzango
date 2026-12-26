@@ -7,6 +7,7 @@ import RegistryImage from '../../ui/RegistryImage';
 import ImageCreditLine from '../../ui/ImageCreditLine';
 import { formatLicense, getImage } from '../../../data/images';
 import { getImageFocalPosition } from '../../../lib/image-focus';
+import { splitPhotoCaption } from '../../../lib/photo-caption';
 import { regionalEntries } from '../../../data/regions';
 import type { RegionalCategory, RegionalClaim, RegionalEntry } from '../../../data/regions/types';
 import EditorialIndex from '../../ui/EditorialIndex';
@@ -247,19 +248,20 @@ function ChapterPhotograph({
         />
       </div>
       <figcaption className="regional-figcaption" data-orientation={ratio < 1 ? 'portrait' : 'landscape'}>
-        <span>{photograph.caption}</span>
+        <span>{splitPhotoCaption(photograph.caption).caption}</span>
         <span className="image-credit">
-          <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
+          <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} modification={splitPhotoCaption(photograph.caption).modification} />
         </span>
       </figcaption>
     </figure>
   );
 }
 
-function RegionalChapter({ layout, totalChapters, films }: {
+function RegionalChapter({ layout, totalChapters, films, nextPhotoId }: {
   layout: ChapterLayout;
   totalChapters: number;
   films: readonly Film[];
+  nextPhotoId?: string;
 }) {
   const { section, index, numberLabel, categoryLabel, variant, surface } = layout;
   const { id, title, claims, photograph } = section;
@@ -277,6 +279,7 @@ function RegionalChapter({ layout, totalChapters, films }: {
   const renderContent = () => {
     if (variant === 'interlude' && photograph && image?.status === 'cleared') {
       const focus = getImageFocalPosition(image.file);
+      const credit = splitPhotoCaption(photograph.caption);
       return (
         <div className="regional-interlude-wrap">
           <div className="dest-interlude regional-interlude-hero">
@@ -297,9 +300,9 @@ function RegionalChapter({ layout, totalChapters, films }: {
                 Chapter {numberLabel} / {padTwo(totalChapters)} · {categoryLabel}
               </p>
               <h3 id={id} className="regional-interlude-heading">{title}</h3>
-              <p className="regional-interlude-lead">{photograph.caption}</p>
+              <p className="regional-interlude-lead">{credit.caption}</p>
               <small className="image-credit">
-                <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
+                <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} modification={[credit.modification, 'Display crop.'].filter(Boolean).join(' ')} />
               </small>
             </div>
           </div>
@@ -445,7 +448,11 @@ function RegionalChapter({ layout, totalChapters, films }: {
 
   const screening = films.length > 0 && (
     <div className="regional-container regional-screening">
-      {films.map(film => <FilmChapter key={film.id} film={film} placement="regional" context={categoryLabel} />)}
+      {films.map(film => (
+        <FilmChapter key={film.id} film={film} placement="regional" context={categoryLabel}
+          showCover={film.cover.imageId !== photograph?.imageId && film.cover.imageId !== nextPhotoId}
+        />
+      ))}
     </div>
   );
 
@@ -468,6 +475,7 @@ function RegionalChapter({ layout, totalChapters, films }: {
 
 export default function StatePage({ state }: { state: StateRecord }) {
   const regionalFilms = getPublishedFilms().filter(film => film.regions.includes(state.slug));
+  const hasInlineFilm = regionalFilms.some(film => film.regionalChapters?.some(placement => placement.region === state.slug));
   const isProd = process.env.NODE_ENV === 'production';
   const destinations = state.destinations
     .map(getDestination)
@@ -817,6 +825,7 @@ export default function StatePage({ state }: { state: StateRecord }) {
                 key={layout.section.id}
                 layout={layout}
                 totalChapters={chaptersCount}
+                nextPhotoId={sections.slice(layout.index + 1).find(section => section.photograph)?.photograph?.imageId}
                 films={regionalFilms.filter(film => film.regionalChapters?.some(
                   chapter => chapter.region === state.slug && chapter.chapter === layout.section.id,
                 ))}
@@ -825,6 +834,11 @@ export default function StatePage({ state }: { state: StateRecord }) {
           </section>
         )}
 
+        {regionalFilms.length > 0 && !hasInlineFilm && (
+          <aside className="regional-film-link">
+            <ChapterLink href={`/films?region=${state.slug}`} prefetch={false}>Explore films from {state.name} <span aria-hidden="true">↗</span></ChapterLink>
+          </aside>
+        )}
         <div className="state-continue-wrap dest-continue-wrap">
           <nav className="dest-continue state-continue" aria-label="Continue regional discovery">
             <ChapterLink back href={`/states/${previousState.slug}`} prefetch={false}>

@@ -1,7 +1,26 @@
-import { devices, expect, test } from '@playwright/test';
+import { devices, expect, test, type Page } from '@playwright/test';
 import { destinations } from '../../data/destinations';
+import { getImage } from '../../data/images';
 import { regionalEntries } from '../../data/regions';
-import { states } from '../../data/states';
+import { getState, states } from '../../data/states';
+
+async function openCreditGroup(page: Page, stateName: string) {
+  const group = page.locator('details.credit-group').filter({
+    has: page.locator('summary', { hasText: new RegExp(`^${stateName}\\s+\\d+$`) }),
+  });
+  await expect(group).toHaveCount(1);
+  const summary = group.locator('summary');
+  await summary.focus();
+  await expect(summary).toBeFocused();
+  if ((await group.getAttribute('open')) === null) {
+    await summary.press('Enter');
+  }
+  await expect(group).toHaveAttribute('open', '');
+  await expect(group.locator('a[href*="creativecommons.org"], a[href*="publicdomain"]').first()).toBeVisible();
+  return group;
+}
+
+const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 test('Batches 1 to 6 are discoverable across all 36 published routes and both Atlas lenses', async ({ page, request }) => {
   test.setTimeout(180_000);
@@ -27,7 +46,12 @@ test('Batches 1 to 6 are discoverable across all 36 published routes and both At
     await expect(result).toBeFocused();
     await page.goto(`/states/${entry.state}`);
     await expect(page.locator(`main a[href="/destinations/${id}"]`).first()).toBeVisible();
-    expect(credits).toContain(entry.title);
+    const stateName = getState(entry.state)!.name;
+    expect(credits).toContain(stateName);
+    const heroImage = entry.images?.[0] ? getImage(entry.images[0]) : undefined;
+    expect(heroImage?.status).toBe('cleared');
+    expect(credits).toContain(escapeHtml(heroImage!.creator));
+    if (heroImage?.sourceUrl) expect(credits).toContain(escapeHtml(heroImage.sourceUrl));
     for (const lens of ['places', 'nature']) {
       await page.goto(`/living-atlas#record-${id}-${lens}`);
       const record = page.locator(`#record-${id}-${lens}`);
@@ -69,13 +93,19 @@ test('Kerala publishes sourced regional chapters and keeps the existing destinat
   }
   expect((await page.request.get('/destinations/nonexistent-draft-check')).status()).toBe(404);
   await page.goto('/credits');
-  await expect(page.getByRole('link', { name: 'Avinash Singh', exact: true })).toHaveAttribute('href', /153315480|29029437323/);
-  await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(page.locator('a[href*="Theyyam_of_Kerala"]'))).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Amr vignesh', exact: true })).toHaveAttribute('href', /Balaramapuram_Handloom_House/);
-  await expect(page.getByRole('link', { name: 'Adhyaru19', exact: true })).toHaveAttribute('href', /Periyar_Tiger_Reserve/);
-  await expect(page.getByRole('link', { name: 'Ishtihaar', exact: true })).toHaveAttribute('href', /Fishermen_repairing_their_fishing_net/);
-  await expect(page.getByRole('link', { name: 'Vinayaraj', exact: true }).and(page.locator('a[href*="Pattanam_Excavation_Museum"]'))).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Sneha G Gupta', exact: true })).toHaveAttribute('href', /Tea_plantation_at_Wayanad/);
+  const keralaCredits = await openCreditGroup(page, 'Kerala');
+  await expect(keralaCredits.getByRole('link', { name: 'Avinash Singh', exact: true })).toHaveAttribute('href', /153315480|29029437323/);
+  await expect(keralaCredits.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(keralaCredits.locator('a[href*="Theyyam_of_Kerala"]'))).toBeVisible();
+  await expect(keralaCredits.getByRole('link', { name: 'Amr vignesh', exact: true })).toHaveAttribute('href', /Balaramapuram_Handloom_House/);
+  await expect(keralaCredits.getByRole('link', { name: 'Adhyaru19', exact: true })).toHaveAttribute('href', /Periyar_Tiger_Reserve/);
+  await expect(keralaCredits.getByRole('link', { name: 'Ishtihaar', exact: true })).toHaveAttribute('href', /Fishermen_repairing_their_fishing_net/);
+  await expect(keralaCredits.getByRole('link', { name: 'Vinayaraj', exact: true }).and(keralaCredits.locator('a[href*="Pattanam_Excavation_Museum"]'))).toBeVisible();
+  await expect(keralaCredits.getByRole('link', { name: 'Sneha G Gupta', exact: true })).toHaveAttribute('href', /Tea_plantation_at_Wayanad/);
+  // Verify keyboard collapse toggles the native disclosure cleanly.
+  const keralaSummary = keralaCredits.locator('summary');
+  await keralaSummary.focus();
+  await keralaSummary.press('Space');
+  await expect(keralaCredits).not.toHaveAttribute('open', '');
   expect(errors).toEqual([]);
 });
 
@@ -102,7 +132,8 @@ test('Tamil Nadu keeps the regional template, cited chapters and independent pho
   }
   expect((await page.request.get('/destinations/madurai')).status()).toBe(200);
   await page.goto('/credits');
-  await expect(page.getByRole('link', { name: 'McKay Savage', exact: true }).and(page.locator('a[href*="Silk_Sari_Weaving"]'))).toBeVisible();
+  const tnCredits = await openCreditGroup(page, 'Tamil Nadu');
+  await expect(tnCredits.getByRole('link', { name: 'McKay Savage', exact: true }).and(tnCredits.locator('a[href*="Silk_Sari_Weaving"]'))).toBeVisible();
 });
 
 test('Karnataka renders sourced knowledge and cleared photography with the published Hampi destination', async ({ page }) => {
@@ -223,6 +254,9 @@ test('Himalayan North entries render cited chapters, decoded photos, Credits and
   }
 
   await page.goto('/credits');
+  for (const stateName of ['Ladakh', 'Jammu and Kashmir', 'Himachal Pradesh', 'Uttarakhand']) {
+    await openCreditGroup(page, stateName);
+  }
   for (const photographer of [
     'Bernard Gagnon',
     'Rupak Sarkar',
@@ -310,6 +344,9 @@ test('Northern Plains entries render cited chapters, decoded photos, Credits and
   }
 
   await page.goto('/credits');
+  for (const stateName of ['Punjab', 'Chandigarh', 'Haryana', 'Delhi', 'Uttar Pradesh', 'Rajasthan']) {
+    await openCreditGroup(page, stateName);
+  }
   for (const photographer of [
     'Journojp',
     'Lian Chang',
@@ -507,11 +544,13 @@ test('Island territories render 14 categories, decoded chapter photos, citations
   }
 
   await page.goto('/credits');
-  await expect(page.locator('a[href*="Cellular_Jail_(view_from_rooftop)"]')).toHaveText('Avijitchatterjee');
-  await expect(page.locator('a[href*="Narcondam_Hornbill_DSCN1242_19"]')).toHaveText('Rohitjahnavi');
-  await expect(page.locator('a[href*="Kolkali-Parichakali_folk_dance"]')).toHaveText('Rudolph.A.furtado');
-  await expect(page.locator('a[href*="Green_turtle_Lakshadweep"]')).toHaveText('PoojaRathod');
-  await expect(page.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(page.locator('a[href*="Lakshdweep_Sea_by_Shagil_Kannur"]'))).toBeVisible();
+  const andamanCredits = await openCreditGroup(page, 'Andaman and Nicobar Islands');
+  const lakshadweepCredits = await openCreditGroup(page, 'Lakshadweep');
+  await expect(andamanCredits.locator('a[href*="Cellular_Jail_(view_from_rooftop)"]')).toHaveText('Avijitchatterjee');
+  await expect(andamanCredits.locator('a[href*="Narcondam_Hornbill_DSCN1242_19"]')).toHaveText('Rohitjahnavi');
+  await expect(lakshadweepCredits.locator('a[href*="Kolkali-Parichakali_folk_dance"]')).toHaveText('Rudolph.A.furtado');
+  await expect(lakshadweepCredits.locator('a[href*="Green_turtle_Lakshadweep"]')).toHaveText('PoojaRathod');
+  await expect(lakshadweepCredits.getByRole('link', { name: 'Shagil Kannur', exact: true }).and(lakshadweepCredits.locator('a[href*="Lakshdweep_Sea_by_Shagil_Kannur"]'))).toBeVisible();
 });
 
 test('all 36 states and union territories maintain 14 categories and 9+ regional photographs', async () => {

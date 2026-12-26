@@ -8,6 +8,7 @@ import SiteFooter from '../../components/ui/SiteFooter';
 import RegistryImage from '../../components/ui/RegistryImage';
 import ImageCreditLine from '../../components/ui/ImageCreditLine';
 import RegionReader from '../../components/features/state/RegionReader';
+import { getImageFocalPosition } from '../../lib/image-focus';
 
 export const metadata: Metadata = {
   title: 'A Continent of Cultures — DZÖNGA',
@@ -25,9 +26,14 @@ const plates = [
 });
 
 export default function StatesIndex() {
-  const regions = states.map(({ slug, name, kind, intro }) => ({
-    slug, name, kind, intro, photo: plates.find(plate => plate.slug === slug),
-  }));
+  const regions = states.map(({ slug, name, kind, intro, heroImage }) => {
+    const image = heroImage && getImage(heroImage);
+    const photo = image && image.status === 'cleared' && !image.illustrative
+      && image.license !== 'ai-generated' && image.file.startsWith(`/destination/${slug}/`)
+      ? { image, license: formatLicense(image.license, image.licenseUrl), focus: getImageFocalPosition(image.file) }
+      : undefined;
+    return { slug, name, kind, intro, photo };
+  });
   return (
     <>
       <SiteHeader variant="light" />

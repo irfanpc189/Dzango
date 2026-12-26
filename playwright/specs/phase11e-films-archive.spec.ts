@@ -10,7 +10,7 @@ const viewports = [
 const published = films.filter((f) => f.status === 'published');
 const drafts = films.filter((f) => f.status === 'draft');
 
-test('India in Motion serves all 60 published cinematic travel films, covers 36/36 regions and 36/36 destinations, and isolates retired IDs', async ({ page, request }) => {
+test('India in Motion serves all 60 published cinematic travel films, eliminates duplicates, covers 36/36 regions and 36/36 destinations, and isolates retired IDs', async ({ page, request }) => {
   expect(published).toHaveLength(60);
   expect(drafts).toHaveLength(0);
   expect(new Set(published.flatMap((f) => f.regions)).size).toBe(36);
@@ -32,11 +32,23 @@ test('India in Motion serves all 60 published cinematic travel films, covers 36/
   }
 
   await page.goto('/films');
-  await expect(page.getByRole('heading', { name: 'India in Motion', level: 1 })).toBeVisible();
+  const h1 = page.getByRole('heading', { name: 'India in Motion', level: 1 });
+  await expect(h1).toBeVisible();
+  // Ensure J1-04 opening flash-then-hide regression is permanently gone.
+  const midOpacity = await h1.evaluate((el) => Number.parseFloat(getComputedStyle(el).opacity));
+  expect(midOpacity).toBeGreaterThanOrEqual(0.85);
+
   await expect(page.locator('[data-films-featured="cherrapunji-meghalaya-gupta"]')).toBeVisible();
-  await expect(page.locator('[data-films-row]')).toHaveCount(60);
+  // Initial progressive batch: 18 archive films + 1 featured (zero duplicate featured card).
+  await expect(page.locator('[data-films-row]')).toHaveCount(18);
+  await expect(page.locator('[data-films-row="cherrapunji-meghalaya-gupta"]')).toHaveCount(0);
   await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
 
+  // Expanding reaches all 59 non-featured archive records (60 unique total on page).
+  await page.getByRole('button', { name: /Show all 59/ }).click();
+  await expect(page.locator('[data-films-row]')).toHaveCount(59);
+
+  // VideoObject JSON-LD carries all 60 verified releases with verbatim creator titles.
   const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
   expect(ld).toBeTruthy();
   const parsed = JSON.parse(ld!);
@@ -44,31 +56,40 @@ test('India in Motion serves all 60 published cinematic travel films, covers 36/
   expect(videos).toHaveLength(60);
 });
 
-test('search, category filter, region filter, URL persistence, empty state, and reset work cleanly', async ({ page }) => {
+test('search, theme filter, region filter, view toggle, URL persistence, empty state, and reset work cleanly', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/films');
 
   const count = page.locator('.films-result-count');
-  await expect(count).toHaveText('Showing 60 of 60 documentaries');
+  await expect(count).toHaveText('Showing 18 of 59 more films (+1 featured above)');
 
-  await page.getByRole('button', { name: /Art & craftsmanship/ }).click();
+  await page.getByRole('button', { name: /^Craft \(/ }).click();
   await expect(page).toHaveURL(/category=craft/);
   const craftCount = await page.locator('[data-films-row]').count();
   expect(craftCount).toBeGreaterThanOrEqual(1);
 
+  await page.getByRole('button', { name: 'Index', exact: true }).click();
+  await expect(page).toHaveURL(/view=index/);
+  await expect(page.locator('.films-ledger-row')).toHaveCount(craftCount);
+
   await page.locator('#films-region').selectOption('meghalaya');
   await page.getByRole('button', { name: /^All \(/ }).click();
   await expect(page).toHaveURL(/region=meghalaya/);
+  // Filtering includes the featured film so every film remains directly discoverable.
   await expect(page.locator('[data-films-row="cherrapunji-meghalaya-gupta"]')).toBeVisible();
 
   await page.reload();
   await expect(page.locator('[data-films-row="cherrapunji-meghalaya-gupta"]')).toBeVisible();
 
   await page.locator('#films-search').fill('nonexistent-film-xyz');
-  await expect(count).toHaveText('Showing 0 of 60 documentaries');
+  await expect(count).toHaveText('Showing 0 of 60 films');
   await expect(page.locator('.films-empty')).toBeVisible();
   await page.locator('.films-empty').getByRole('button', { name: 'Reset filters' }).click();
-  await expect(count).toHaveText('Showing 60 of 60 documentaries');
+  // Resetting filters preserves the user's chosen Index layout preference.
+  await expect(count).toHaveText('Showing 59 of 59 more films (+1 featured above)');
+  await expect(page).toHaveURL(/\/films\?view=index$/);
+  await page.getByRole('button', { name: 'Gallery', exact: true }).click();
+  await expect(count).toHaveText('Showing 18 of 59 more films (+1 featured above)');
   await expect(page).toHaveURL(/\/films$/);
 });
 
@@ -94,6 +115,7 @@ test('global navigation, homepage band, regional monograph, and destination guid
   await page.goto('/destinations/cherrapunji');
   await expect(page.locator('[data-documentary="cherrapunji-meghalaya-gupta"]')).toBeVisible();
   await expect(page.locator('[data-documentary="cherrapunji-meghalaya-gupta"] .eyebrow')).not.toContainText('Island livelihoods');
+  await expect(page.locator('[data-documentary="cherrapunji-meghalaya-gupta"] h2')).toHaveText('Meghalaya — Rain & Living Roots');
 
   await page.goto('/states/haryana');
   const cont = page.locator('[data-documentary="morni-hills-ishaan-babbar"] .film-chapter__archive-link a');
@@ -115,18 +137,20 @@ test('deferred screening modal, rapid switching, keyboard close, focus restore, 
   await page.goto('/films');
   expect(providerRequests).toEqual([]);
 
-  const firstTrigger = page.locator('[data-films-featured="cherrapunji-meghalaya-gupta"]').getByRole('button', { name: 'Play film on YouTube' });
+  const firstTrigger = page.locator('[data-films-featured="cherrapunji-meghalaya-gupta"]').getByRole('button', { name: /Play on YouTube:/ });
   await firstTrigger.focus();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Close film' })).toBeFocused();
+  // Screening dialog preserves verbatim original creator title & captions disclosure.
+  await expect(dialog).toContainText('Original title:');
   await expect(dialog.locator('iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/CsBmy8oJiLM');
   await page.keyboard.press('Escape');
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(firstTrigger).toBeFocused();
 
-  const secondTrigger = page.locator('[data-films-card="varanasi-schmelz"]').getByRole('button', { name: 'Play film on YouTube' });
+  const secondTrigger = page.locator('[data-films-row="varanasi-schmelz"]').getByRole('button', { name: /Play on YouTube:/ });
   await secondTrigger.click();
   await expect(dialog.locator('iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/0WOAd9cdAUA');
   await expect(page.locator('iframe')).toHaveCount(1);
@@ -162,7 +186,7 @@ test('India in Motion preserves full published metadata and source links without
     await expect(page.locator('[data-films-featured="cherrapunji-meghalaya-gupta"]')).toBeVisible();
     await expect(page.locator('.films-ledger-row')).toHaveCount(60);
     await expect(page.locator('iframe')).toHaveCount(0);
-    await expect(page.locator('[data-films-featured="cherrapunji-meghalaya-gupta"] a.films-source-link[href="https://www.youtube.com/watch?v=CsBmy8oJiLM"]')).toBeVisible();
+    await expect(page.locator('[data-films-featured="cherrapunji-meghalaya-gupta"] a.films-hero-source[href="https://www.youtube.com/watch?v=CsBmy8oJiLM"]')).toBeVisible();
   } finally {
     await ctx.close();
   }

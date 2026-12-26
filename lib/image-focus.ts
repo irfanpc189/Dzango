@@ -1,4 +1,9 @@
 const IMAGE_FOCAL_POSITIONS: Record<string, string> = {
+  // Balance left palm crown with canal banks and shimmering backwater reflections on hero crops.
+  '/destination/kerala/alleppey-backwaters.jpg': '50% 74%',
+  // Frame the moored golden houseboats, bridge, palms, and reflections instead of empty upper dusk sky.
+  '/destination/kerala/alleppey-alleppey-boat-houses-90449257.jpg': '50% 100%',
+  '/destination/andhra-pradesh/araku-valley-araku-agricultural-fields-49752177.jpg': '50% 68%',
   // Frame out the blurry left foreground edge on Cherrapunji so cards focus on the cliff and twin falls.
   '/destination/meghalaya/cherrapunji-waterfall.jpg': '88% 48%',
   // Center Diskit Buddha & golden mountain ridge while trimming the tiny dark right-edge artifact.
@@ -12,7 +17,7 @@ const IMAGE_FOCAL_POSITIONS: Record<string, string> = {
   // Center the sunlit karst entrance cavern and staircases of Borra Caves inside 4:3 cards.
   '/destination/andhra-pradesh/araku-valley-the-borra-caves-or-borra-guhalu-at-ananthagiri-hills-of-the-araku-valley-147129165.jpg': '64% 50%',
   // Frame Thirumalai Nayakkar Mahal terracotta arcade crowns within wide dark interludes.
-  '/destination/tamil-nadu/madurai-nayakkar-mahal-madurai-79962764.jpg': '50% 44%',
+  '/destination/tamil-nadu/madurai-the-court-hall-thirumalai-nayakkar-mahal-madurai-82058720.jpg': '50% 55%',
   // Balance Rue Dumas colonial compound arch and street canopy in hero crops.
   '/destination/puducherry/puducherry-dumas-street-5966193.jpg': '50% 48%',
   // Keep Harmandir Sahib domes and Ramgarhia Bunga watchtowers framed above Amrit Sarovar reflection.

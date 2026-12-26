@@ -15,6 +15,7 @@ export type FilmReviewMode = 'full-screening' | 'owner-direct-authorization';
 export type Film = {
   id: string;
   title: string;
+  displayTitle?: string;
   originalTitle?: string;
   description: string;
   creator: string;
@@ -53,6 +54,7 @@ export const films: readonly Film[] = [
   {
     "id": "cherrapunji-meghalaya-gupta",
     "title": "Meghalaya: India’s Beautiful State in Lap of Nature | Cherrapunji | Shillong | North East India",
+    "displayTitle": "Meghalaya — Rain & Living Roots",
     "description": "A sweeping travel film following Kanishk Gupta through Sohra (Cherrapunji), Tyrna, Shillong, and the living root bridge valleys of Meghalaya.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -98,8 +100,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "meghalaya-cherrapunji-nohkalikai-falls-v2-wiki-103764866",
-      "caption": "Cherrapunji plateau landscape, Meghalaya. Editorial photograph."
+      "imageId": "meghalaya-cherrapunji-waterfall",
+      "caption": "Waterfall near Sohra (Cherrapunji), Meghalaya. Editorial photograph."
     },
     "geographicRelevance": "Explicitly tracks named stops across Meghalaya including Cherrapunji (Sohra), Mot Palong, Tyrna, and Shillong.",
     "editorialRelevance": "Primary benchmark filmmaker with multi-language authored captions, zero sponsor flag, and strong place-first storytelling.",
@@ -119,6 +121,7 @@ export const films: readonly Film[] = [
   {
     "id": "drass-winter-ladakh-gupta",
     "title": "Life in India’s Coldest Village: Drass | Ladakh (-60°C)",
+    "displayTitle": "Winter in Drass",
     "description": "A winter travel portrait inside Drass, Ladakh, following residents through extreme Himalayan cold and daily mountain resilience.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -164,7 +167,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "ladakh-old-house-drass-ladakh-85729087",
-      "caption": "Snow-draped stone-and-timber house in winter in Drass, Ladakh. Editorial photograph."
+      "caption": "Snow-draped stone-and-timber house in winter in Drass, Ladakh."
     },
     "geographicRelevance": "Centres specifically on Drass in western Ladakh; kept regional rather than assigned to the Leh-centric guide.",
     "editorialRelevance": "Flagship Kanishk Gupta release with zero sponsor signal and authored English captions; strong emotional sense of place.",
@@ -184,6 +187,7 @@ export const films: readonly Film[] = [
   {
     "id": "road-to-silence-tso-moriri",
     "title": "Tso Moriri Lake Ladakh | Road to Silence | Inspirational Travel Film",
+    "displayTitle": "Tso Moriri — Road to Silence",
     "description": "A quiet 6-minute visual journey from Leh toward Tso Moriri Lake across Ladakh’s Changthang plateau.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -230,8 +234,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "ladakh-india-ladakh-trekking-010-salty-tso-kar-3891942095-23466259",
-      "caption": "High-altitude wetland landscape on Ladakh’s Changthang plateau. Editorial photograph."
+      "imageId": "ladakh-lake-tso-moriri-49572107",
+      "caption": "Tso Moriri beneath cloud-covered mountains in Ladakh. Editorial photograph. Resized for the web."
     },
     "geographicRelevance": "Directly follows the Leh–Tso Moriri corridor featured in DZÖNGA’s Ladakh guide and Changthang chapter.",
     "editorialRelevance": "Concise 2022 travel essay demonstrating pure atmosphere, composition, and pacing with minimal commercial distraction.",
@@ -251,6 +255,7 @@ export const films: readonly Film[] = [
   {
     "id": "ralakung-zanskar-journey",
     "title": "I Hiked for 4 Days to the Most Remote Village in Zanskar Himalaya",
+    "displayTitle": "On Foot to Ralakung, Zanskar",
     "description": "An unhurried four-day foot journey across mountain passes and streams to Ralakung village in the Zanskar Himalaya.",
     "creator": "India In Motion",
     "publisher": "India In Motion",
@@ -295,8 +300,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "ladakh-over-zanskar-indus-confluence-point-nimmu-valley-srinagar-leh-highway-1-110576956",
-      "caption": "Zanskar–Indus trans-Himalayan mountain terrain, Ladakh. Editorial photograph."
+      "imageId": "ladakh-zanskar-padum-padum-5207164",
+      "caption": "The Doda plain near Padum, Zanskar. A contextual landscape photograph. Resized for the web."
     },
     "geographicRelevance": "Documents the Zanskar valley trail in Ladakh; kept regional pending destination-guide specificity.",
     "editorialRelevance": "October 2026 independent release with structured expedition pacing, manual English captions, and zero sponsor flag.",
@@ -316,6 +321,7 @@ export const films: readonly Film[] = [
   {
     "id": "kashmir-great-lakes-ajay-raj",
     "title": "A 7 Days Journey to Most Beautiful Trek of India | Kashmir Great Lakes Trek",
+    "displayTitle": "Kashmir Great Lakes",
     "description": "A seven-day alpine trek starting from Sonmarg through Nichnai Valley across the high-altitude Kashmir Great Lakes.",
     "creator": "Ajay Raj",
     "publisher": "Ajay Raj",
@@ -361,7 +367,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "jammu-and-kashmir-dachigam-national-park-2-kashmir-60461887",
-      "caption": "Forested highland valley in Jammu and Kashmir. Editorial photograph."
+      "caption": "Forested highland valley in Jammu and Kashmir."
     },
     "geographicRelevance": "Focuses on Kashmir’s alpine trail corridor outside urban Srinagar; kept regional only.",
     "editorialRelevance": "Strong personal trekking arc with authored English captions and atmospheric high-altitude cinematography.",
@@ -381,6 +387,7 @@ export const films: readonly Film[] = [
   {
     "id": "manali-villages-gupta",
     "title": "Most Beautiful Villages of Manali | Himachal Pradesh | Sethan | Nathan & Rumsu | Hamta Valley",
+    "displayTitle": "Villages Above Manali",
     "description": "Explores quieter Kullu–Manali valley villages including Sethan, Naggar, Nathan, Rumsu, and Hamta Valley beyond mainstream town routes.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -426,7 +433,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "himachal-pradesh-hadimba-devi-temple-manali-28323481",
-      "caption": "Timber-and-stone mountain architecture in Himachal Pradesh. Editorial photograph."
+      "caption": "Timber-and-stone mountain architecture in Himachal Pradesh."
     },
     "geographicRelevance": "Named Kullu valley villages in Himachal Pradesh; distinct from the Spiti Valley guide.",
     "editorialRelevance": "Zero sponsor flag, authored English captions, and clear travel-first curiosity about rural Himalayan life.",
@@ -446,6 +453,7 @@ export const films: readonly Film[] = [
   {
     "id": "spiti-valley-ahoy-cinema",
     "title": "Spiti Valley | Cinematic | Sony | Ahoy Cinema",
+    "displayTitle": "Spiti Valley",
     "description": "A compact November 2026 visual road study capturing riding routes, high passes, and quiet villages across Spiti Valley.",
     "creator": "Ahoy Cinema",
     "publisher": "Ahoy Cinema",
@@ -490,8 +498,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "himachal-pradesh-spiti-valley-nh505-spiti-kaza-losar-jun18-d72-7800-94174827",
-      "caption": "Cold-desert mountain valley in Spiti, Himachal Pradesh. Editorial photograph."
+      "imageId": "himachal-pradesh-spiti-valley-horses-in-a-field-in-mudh-himachal-pradesh-india-82677912",
+      "caption": "Horses grazing near Mudh in the Pin Valley, Spiti. Contextual editorial photograph."
     },
     "geographicRelevance": "Focused exclusively on Spiti Valley in Himachal Pradesh.",
     "editorialRelevance": "Short 4:39 recent candidate without commercial sponsorship; included for owner screening specifically to test narrative depth vs montage.",
@@ -511,6 +519,7 @@ export const films: readonly Film[] = [
   {
     "id": "darma-valley-uttarakhand-gupta",
     "title": "India's Secret Heaven in Uttarakhand | Darma Valley and Villages",
+    "displayTitle": "Darma Valley, Kumaon",
     "description": "Travels into remote Darma Valley in Kumaon, tracing stone villages such as Dantu beneath the Panchachuli peaks near the Indo-Tibet border.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -550,7 +559,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "uttarakhand-nanda-devi-4548055",
-      "caption": "High Kumaon Himalayan landscape context, Uttarakhand. Editorial photograph."
+      "caption": "High Kumaon Himalayan landscape context, Uttarakhand."
     },
     "geographicRelevance": "Situates viewers inside eastern Uttarakhand’s Darma Valley; kept separate from the Rishikesh guide.",
     "editorialRelevance": "July 2026 release by primary benchmark filmmaker with authored English captions and strong remote-valley storytelling.",
@@ -570,6 +579,7 @@ export const films: readonly Film[] = [
   {
     "id": "jodhpur-blue-city-ronnie-barty",
     "title": "The Change We Needed! Jabardast Jodhpur | Blue City, Street Food, Mandore Garden",
+    "displayTitle": "Jodhpur — The Blue City",
     "description": "An energetic yet warm city portrait of Jodhpur’s Blue City lanes, street kitchens, and Mandore Garden by secondary benchmark duo Ronnie & Barty.",
     "creator": "Ronnie & Barty",
     "publisher": "Ronnie & Barty",
@@ -609,7 +619,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "rajasthan-jodhpur-mehrangarh-fort-8930666",
-      "caption": "Lit sandstone ramparts and carved palaces of Mehrangarh Fort overlooking Jodhpur, Rajasthan. Editorial photograph."
+      "caption": "Lit sandstone ramparts and carved palaces of Mehrangarh Fort overlooking Jodhpur, Rajasthan."
     },
     "geographicRelevance": "Set in Jodhpur, Rajasthan; kept regional rather than assigned to the Jaipur guide.",
     "editorialRelevance": "Represents DZÖNGA’s secondary creative benchmark with strong sound design, pacing, and personal energy.",
@@ -629,6 +639,7 @@ export const films: readonly Film[] = [
   {
     "id": "varanasi-schmelz",
     "title": "INDIA - My first Culture Shock in Varanasi (8K Cinematic Travel Doc | Shot on Sony Burano)",
+    "displayTitle": "Varanasi — Along the Ghats",
     "description": "A deeply personal 15-minute cinematic reflection on experiencing Varanasi’s ghats, sensory intensity, and human rhythm for the first time.",
     "creator": "Dennis Schmelz",
     "publisher": "Dennis Schmelz",
@@ -672,7 +683,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "uttar-pradesh-varanasi-dashashwamedh-ghat-varanasi-76575567",
-      "caption": "Historic ghats along the Ganges at Varanasi, Uttar Pradesh. Editorial photograph."
+      "caption": "Historic ghats along the Ganges at Varanasi, Uttar Pradesh."
     },
     "geographicRelevance": "Directly centred on Varanasi, Uttar Pradesh.",
     "editorialRelevance": "High-craft international cinematography (Sony Burano) with rare first-person voiceover and authored trilingual captions.",
@@ -692,6 +703,7 @@ export const films: readonly Film[] = [
   {
     "id": "rock-garden-raman-cinema",
     "title": "The Garden We Couldn’t Finish | Rock Garden Chandigarh",
+    "displayTitle": "Rock Garden, Chandigarh",
     "description": "An October 2026 visual essay wandering the waterfalls, narrow passages, and recycled-material sculptures of Nek Chand’s Rock Garden.",
     "creator": "Raman Cinema",
     "publisher": "Raman Cinema",
@@ -733,7 +745,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "chandigarh-rock-garden-a-bridge-embellished-with-broken-ceramic-tiles-44223568502-87674220",
-      "caption": "Recycled-material sculptures and walkways inside Rock Garden, Chandigarh. Editorial photograph."
+      "caption": "Recycled-material sculptures and walkways inside Rock Garden, Chandigarh."
     },
     "geographicRelevance": "Dedicated entirely to Rock Garden, Chandigarh.",
     "editorialRelevance": "Rare independent creative piece directly matching an otherwise hard-to-cover UT destination, with zero sponsor signal.",
@@ -753,6 +765,7 @@ export const films: readonly Film[] = [
   {
     "id": "rann-of-kutch-dholavira-gupta",
     "title": "White Desert of India | Rann of Kutch | Road to Heaven | Dholavira Village | Gujarat",
+    "displayTitle": "Rann of Kutch & Dholavira",
     "description": "Follows the Road to Heaven across the salt flats of the Great Rann of Kutch toward Dholavira village in western Gujarat.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -799,7 +812,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "gujarat-kutch-rann-utsav-01-146641330",
-      "caption": "Great Rann of Kutch landscape, Gujarat. Editorial photograph."
+      "caption": "Great Rann of Kutch landscape, Gujarat."
     },
     "geographicRelevance": "Covers Kutch, Road to Heaven, and Dholavira directly, matching DZÖNGA’s Kutch destination guide.",
     "editorialRelevance": "Zero sponsor flag, seven authored caption tracks, and high-craft desert landscape storytelling.",
@@ -819,6 +832,7 @@ export const films: readonly Film[] = [
   {
     "id": "sahyadri-hills-maharashtra-gupta",
     "title": "India's Hidden Mountain World in Maharashtra | Sahyadri Hills and Villages",
+    "displayTitle": "Sahyadri Hills & Villages",
     "description": "An October 2026 journey across the Sahyadri hills linking Ratanwadi, Bhandardara Lake, Sandhan Valley, Malshej Ghat, and Kalu Waterfall.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -858,7 +872,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "maharashtra-raigad-fort-rigad-28551282",
-      "caption": "Western Ghats escarpment landscape context, Maharashtra. Editorial photograph."
+      "caption": "Western Ghats escarpment landscape context, Maharashtra."
     },
     "geographicRelevance": "Explores Maharashtra’s Western Ghats corridor; kept regional rather than assigned to Ajanta–Ellora.",
     "editorialRelevance": "Recent flagship release by primary benchmark filmmaker with authored English captions and strong visual sequence.",
@@ -878,6 +892,7 @@ export const films: readonly Film[] = [
   {
     "id": "goa-monsoon-kidecha",
     "title": "GOA in MONSOON | Cinematic Travel Film | Hidden Beaches & Dudhsagar Waterfalls",
+    "displayTitle": "Goa in Monsoon",
     "description": "A compact 8-minute July 2026 travel film trading beach nightlife for Goa’s quiet monsoon coastline, backroads, and Dudhsagar waterfalls.",
     "creator": "Himanshu kidecha",
     "publisher": "Himanshu kidecha",
@@ -917,7 +932,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "goa-salim-ali-bird-sanctuary-goa-150006101",
-      "caption": "Lush inland Goan landscape context. Editorial photograph."
+      "caption": "Lush inland Goan landscape context."
     },
     "geographicRelevance": "Explores North and South Goa during monsoon; kept regional rather than assigned to Old Goa heritage.",
     "editorialRelevance": "Contemporary runtime (8:12), seasonal atmosphere, and zero sponsor flag.",
@@ -937,6 +952,7 @@ export const films: readonly Film[] = [
   {
     "id": "orchha-madhya-pradesh",
     "title": "Palaces and Temples of Orchha, Madhya Pradesh, India  [Amazing Places 4K]",
+    "displayTitle": "Orchha — Palaces & Temples",
     "description": "A crisp 8-minute 4K architectural journey through Orchha’s 16th-century Raja Mahal, riverside cenotaphs, and Betwa temples.",
     "creator": "Amazing Places on Our Planet",
     "publisher": "Amazing Places on Our Planet",
@@ -976,7 +992,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "madhya-pradesh-jahangir-mahal-orchha-4501911",
-      "caption": "Bundela-era domes and upper courtyards of Jahangir Mahal in Orchha, Madhya Pradesh. Editorial photograph."
+      "caption": "Bundela-era domes and upper courtyards of Jahangir Mahal in Orchha, Madhya Pradesh."
     },
     "geographicRelevance": "Focused exclusively on Orchha, Madhya Pradesh; kept regional rather than assigned to Khajuraho.",
     "editorialRelevance": "Clean zero-sponsor heritage filmmaking with disciplined composition and strong sense of place.",
@@ -996,6 +1012,7 @@ export const films: readonly Film[] = [
   {
     "id": "majuli-island-hopping-bug",
     "title": "Majuli Island, Assam: World's Largest River Island | Satras, Culture & Travel Guide",
+    "displayTitle": "Majuli River Island",
     "description": "Explores Majuli in the Brahmaputra, visiting historic satras, river-island landscapes, and daily community routines.",
     "creator": "Hopping Bug",
     "publisher": "Hopping Bug",
@@ -1041,7 +1058,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "assam-majuli-s-samaguri-satra-s-mask-making-culture-assam-162658295",
-      "caption": "River island cultural landscape context, Assam. Editorial photograph."
+      "caption": "River island cultural landscape context, Assam."
     },
     "geographicRelevance": "Centred on Majuli Island, Assam; kept separate from the Kaziranga destination guide.",
     "editorialRelevance": "Recognized Indian travel filmmaker with strong color profiling and cultural framing.",
@@ -1061,6 +1078,7 @@ export const films: readonly Film[] = [
   {
     "id": "bastar-deepak-aapat",
     "title": "Bastar 🌾 Chhattisgarh बस्तर छत्तीसगढ़ In India / Deepak Aapat",
+    "displayTitle": "Bastar, Chhattisgarh",
     "description": "A seven-day March 2026 travel documentary journey through Bastar’s weekly markets, landscapes, and indigenous community life.",
     "creator": "Deepak Aapat",
     "publisher": "Deepak Aapat",
@@ -1106,7 +1124,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "chhattisgarh-chitrakot-waterfall-bastar-178839167",
-      "caption": "Bastar cultural craft context, Chhattisgarh. Editorial photograph."
+      "caption": "Bastar cultural craft context, Chhattisgarh."
     },
     "geographicRelevance": "Directly filmed across Bastar, Chhattisgarh; kept regional pending confirmation of waterfall scenes.",
     "editorialRelevance": "Strong audience resonance (1.27M views) and zero sponsor flag; screened specifically to weigh vlog vs cinematic storytelling.",
@@ -1126,6 +1144,7 @@ export const films: readonly Film[] = [
   {
     "id": "solo-trip-bihar-monkey-magic",
     "title": "EP04 - Solo Trip to B..Bihar",
+    "displayTitle": "Roads Through Bihar",
     "description": "A solo travel narrative reframing Bihar through everyday encounters, roads, food, and human warmth.",
     "creator": "Monkey Magic",
     "publisher": "Monkey Magic",
@@ -1165,7 +1184,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "bihar-temple-no-3-nalanda-archaeological-site-121816476",
-      "caption": "Bihar heritage landscape context. Editorial photograph."
+      "caption": "Bihar heritage landscape context."
     },
     "geographicRelevance": "Broad Bihar regional journey; kept separate from the Bodh Gaya destination guide.",
     "editorialRelevance": "Popular independent Indian storytelling creator with authored English captions and strong emotional voice.",
@@ -1185,6 +1204,7 @@ export const films: readonly Film[] = [
   {
     "id": "netarhat-rakesh-frames",
     "title": "Welcome To Netarhat | Jharkhand's Most Beautiful Hill Station",
+    "displayTitle": "Netarhat Plateau",
     "description": "Explores the Chotanagpur Plateau around Netarhat, linking pine hills, Magnolia Point, Lodh Waterfall, Sugga Bandh, and Mirchaiya.",
     "creator": "Rakesh Frames",
     "publisher": "Rakesh Frames",
@@ -1225,8 +1245,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "jharkhand-netarhat-hundru-falls-jharkhand-india-5-153645060",
-      "caption": "Netarhat forested plateau landscape, Jharkhand. Editorial photograph."
+      "imageId": "jharkhand-netarhat-sunset-in-netarhatt-jharkhand-51928531",
+      "caption": "Sunset in Netarhat, Jharkhand. Editorial photograph."
     },
     "geographicRelevance": "Dedicated directly to Netarhat and surrounding Latehar forests in Jharkhand.",
     "editorialRelevance": "Strong regional candidate with zero sponsor flag and strong local curiosity (561K views).",
@@ -1246,6 +1266,7 @@ export const films: readonly Film[] = [
   {
     "id": "darjeeling-toy-train-barwal",
     "title": "The Most Beautiful Place in West Bengal - Darjeeling | Toy Train",
+    "displayTitle": "Darjeeling & the Toy Train",
     "description": "A November 2026 travel film tracing Darjeeling’s shifting cloudlines, tea estates, vintage Himalayan railway, and Kanchenjunga horizons.",
     "creator": "GAURAV BARWAL",
     "publisher": "GAURAV BARWAL",
@@ -1288,8 +1309,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "west-bengal-darjeeling-batasia-loop-in-the-mist-134477650",
-      "caption": "Darjeeling hill landscape and heritage rail context, West Bengal. Editorial photograph."
+      "imageId": "west-bengal-the-iconic-steam-locomotives-of-the-darjeeling-himalayan-railway-109649191",
+      "caption": "Steam locomotives of the Darjeeling Himalayan Railway at night, West Bengal. Web copy resized and recompressed."
     },
     "geographicRelevance": "Focused directly on Darjeeling, West Bengal.",
     "editorialRelevance": "Very recent zero-sponsor release with strong audience engagement (431K views in 3 weeks).",
@@ -1309,6 +1330,7 @@ export const films: readonly Film[] = [
   {
     "id": "north-sikkim-lachung-gupta",
     "title": "Most Beautiful Villages of Sikkim | Lachung and Lachen | Gurudongmar Lake | Northeast India",
+    "displayTitle": "Lachung, Lachen & North Sikkim",
     "description": "Journeys north through Lachung and Lachen to the high-altitude desert basin around Gurudongmar Lake in North Sikkim.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1347,8 +1369,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "sikkim-sikkim-yamtham-valley-136873013",
-      "caption": "High-altitude Himalayan landscape, Sikkim. Editorial photograph."
+      "imageId": "sikkim-yumthang-valley-lachung-sikkim-49352813",
+      "caption": "Yumthang Valley near Lachung, North Sikkim. Editorial photograph. Resized for the web."
     },
     "geographicRelevance": "Focuses on North Sikkim villages and alpine lakes; kept separate from the Gangtok guide.",
     "editorialRelevance": "Zero sponsor flag, authored English captions, and benchmark Himalayan landscape cinematography.",
@@ -1368,6 +1390,7 @@ export const films: readonly Film[] = [
   {
     "id": "gangtok-ronnie-barty",
     "title": "Gangtok - India’s Coolest Mountain Town?",
+    "displayTitle": "Gangtok",
     "description": "Follows Ronnie & Barty from Tsuklakhang Monastery to the historic Netuk House as they explore Gangtok’s mountain urbanism and Sikkimese warmth.",
     "creator": "Ronnie & Barty",
     "publisher": "Ronnie & Barty",
@@ -1408,8 +1431,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "sikkim-gangtok-rumtek-monastery-05-77581213",
-      "caption": "Hillside town and monastic heritage, Gangtok, Sikkim. Editorial photograph."
+      "imageId": "sikkim-m-g-marg-gangtok-01-77565375",
+      "caption": "M. G. Marg in Gangtok, Sikkim. Editorial photograph."
     },
     "geographicRelevance": "Dedicated directly to Gangtok, Sikkim.",
     "editorialRelevance": "April 2026 release from DZÖNGA’s secondary benchmark duo with zero sponsor flag and thoughtful cultural curiosity.",
@@ -1429,6 +1452,7 @@ export const films: readonly Film[] = [
   {
     "id": "dzongu-sikkim-ronnie-barty",
     "title": "Sikkim's Best kept Secret - Should we even post this?",
+    "displayTitle": "Dzongu, Sikkim",
     "description": "Travels into the protected Lepcha reserve of Dzongu in North Sikkim during the winter Chalum Damroo orange festival.",
     "creator": "Ronnie & Barty",
     "publisher": "Ronnie & Barty",
@@ -1474,7 +1498,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "sikkim-mt-kanchendzonga-as-seen-from-lingthem-village-in-dzongu-186783171",
-      "caption": "Dzongu and Kangchenjunga landscape context, Sikkim. Editorial photograph."
+      "caption": "Dzongu and Kangchenjunga landscape context, Sikkim."
     },
     "geographicRelevance": "Centred directly on Dzongu, Sikkim; matches the regional Dzongu chapter without assigning to Gangtok.",
     "editorialRelevance": "Deeply personal 2026 film from secondary benchmark creators with strong sense of place and community.",
@@ -1494,6 +1518,7 @@ export const films: readonly Film[] = [
   {
     "id": "anini-arunachal-gupta",
     "title": "India’s Hidden Paradise: ANINI Village | Northeast India | Arunachal Pradesh",
+    "displayTitle": "Anini, Dibang Valley",
     "description": "Journeys into Dibang Valley’s remote Anini region, exploring the waterfalls of Dri Valley and alpine meadows of Mathun Valley.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1539,7 +1564,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "arunachal-pradesh-dibang-valley-anini-41591892",
-      "caption": "Misty forested gorge and braided river across Dibang Valley near Anini, Arunachal Pradesh. Editorial photograph."
+      "caption": "Misty forested gorge and braided river across Dibang Valley near Anini, Arunachal Pradesh."
     },
     "geographicRelevance": "Focuses on Anini in eastern Arunachal Pradesh; kept distinct from western Tawang.",
     "editorialRelevance": "Zero sponsor flag, authored English captions, and high-craft Himalayan wilderness cinematography.",
@@ -1559,6 +1584,7 @@ export const films: readonly Film[] = [
   {
     "id": "ziro-valley-arunachal-gupta",
     "title": "Unexplored Tribal Village of India in Arunachal Pradesh | Ziro Valley | Northeast India",
+    "displayTitle": "Ziro Valley",
     "description": "Explores Apatani heritage and wet-rice valley life around Hong village in Arunachal Pradesh’s Ziro Valley.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1605,7 +1631,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "arunachal-pradesh-paddy-and-pisciculture-at-ziro-49268799",
-      "caption": "Irrigated wet-rice paddy terraces across Ziro Valley, Arunachal Pradesh. Editorial photograph."
+      "caption": "Irrigated wet-rice paddy terraces across Ziro Valley, Arunachal Pradesh."
     },
     "geographicRelevance": "Dedicated directly to Ziro Valley, Arunachal Pradesh; matches the Ziro paddy chapter cleanly.",
     "editorialRelevance": "Zero sponsor flag, bilingual authored captions, and strong human connection to landscape.",
@@ -1625,6 +1651,7 @@ export const films: readonly Film[] = [
   {
     "id": "tawang-arunachal-gupta",
     "title": "India’s Most Beautiful Buddhist Town: Tawang | Arunachal Pradesh | Northeast India",
+    "displayTitle": "Tawang",
     "description": "Follows the high-altitude route over Sela Pass into Tawang, visiting Nuranang Falls, Bum La Pass, and the historic monastery precinct.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1672,7 +1699,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "arunachal-pradesh-tawang-landscape-as-seen-sela-pass-tawang-dist-arunachal-pradesh-142884524",
-      "caption": "Tawang Monastery perched above Himalayan slopes, Arunachal Pradesh. Editorial photograph."
+      "caption": "Tawang Monastery perched above Himalayan slopes, Arunachal Pradesh."
     },
     "geographicRelevance": "Directly matches DZÖNGA’s Tawang guide and regional monastery chapter.",
     "editorialRelevance": "Flagship visual essay on western Arunachal Pradesh with authored English captions.",
@@ -1692,6 +1719,7 @@ export const films: readonly Film[] = [
   {
     "id": "dzukou-nagaland-gupta",
     "title": "Nagaland: India's Most Surprising State | Dzukou Valley | Beautiful Villages | Northeast India",
+    "displayTitle": "Dzükou Valley, Nagaland",
     "description": "Travels from the green village of Khonoma into the rolling emerald ridges of Dzukou Valley in Nagaland.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1731,7 +1759,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "nagaland-kohima-breathtaking-beauty-of-dzukou-valley-in-manipur-nagaland-border-edit-167262514",
-      "caption": "Highland ridges and village landscapes of Nagaland. Editorial photograph."
+      "caption": "Highland ridges and village landscapes of Nagaland."
     },
     "geographicRelevance": "Focuses on Khonoma and Dzukou Valley in Nagaland; kept regional rather than assigned strictly to Kohima town.",
     "editorialRelevance": "High-craft 2025 visual storytelling with authored English captions.",
@@ -1751,6 +1779,7 @@ export const films: readonly Film[] = [
   {
     "id": "loktak-lake-manipur-gupta",
     "title": "Secret Floating Village in Northeast India | Loktak Lake | Manipur",
+    "displayTitle": "Loktak Lake",
     "description": "Spends time with families living on the floating phumdi biomass islands of Loktak Lake in Manipur.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1792,7 +1821,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "manipur-loktak-lake-floating-biomasses-phumdi-or-phumthi-or-phum-in-classical-meitei-languag-150952738",
-      "caption": "Floating phumdi islands across Loktak Lake, Manipur. Editorial photograph."
+      "caption": "Floating phumdi islands across Loktak Lake, Manipur."
     },
     "geographicRelevance": "Dedicated directly to Loktak Lake, Manipur.",
     "editorialRelevance": "Compact 16-minute 2025 film with authored English captions and compelling human geography.",
@@ -1812,6 +1841,7 @@ export const films: readonly Film[] = [
   {
     "id": "mizoram-aizawl-gupta",
     "title": "India’s Most Peaceful State | Mizoram | Northeast India",
+    "displayTitle": "Aizawl & Mizoram",
     "description": "A December 2026 portrait tracing Aizawl’s quiet hillside streets, civic culture, and sunrise ridges above Reiek village.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1852,8 +1882,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "mizoram-aizawl-reiek-31019826",
-      "caption": "Ridge-top city skyline and hills of Aizawl, Mizoram. Editorial photograph."
+      "imageId": "mizoram-aizawl-city-in-2023-145639112",
+      "caption": "Buildings along the ridges of Aizawl, Mizoram. Editorial photograph."
     },
     "geographicRelevance": "Directly features Aizawl and Reiek in Mizoram.",
     "editorialRelevance": "Brand-new 2026 flagship release by primary benchmark filmmaker with authored English captions.",
@@ -1873,6 +1903,7 @@ export const films: readonly Film[] = [
   {
     "id": "munnar-kolukkumalai-gupta",
     "title": "Kerala’s Most Beautiful Place Munnar | South India | Kolukkumalai | Suryanelli Village",
+    "displayTitle": "Munnar & Kolukkumalai",
     "description": "Climbs through Munnar, Suryanelli village, and the high-elevation tea estates of Kolukkumalai in Kerala’s Western Ghats.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -1915,7 +1946,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "kerala-tea-hills-kolukkumalai-munnar-193947518",
-      "caption": "Rolling tea hills at sunrise near Kolukkumalai and Munnar, Kerala. Editorial photograph."
+      "caption": "Rolling tea hills at sunrise near Kolukkumalai and Munnar, Kerala."
     },
     "geographicRelevance": "Centred on Munnar and Kolukkumalai in Idukki district; kept separate from the Alleppey backwaters guide.",
     "editorialRelevance": "Zero sponsor-flag hit with four authored caption tracks including Malayalam and Tamil.",
@@ -1935,6 +1966,7 @@ export const films: readonly Film[] = [
   {
     "id": "alleppey-backwaters-tank-n-trails",
     "title": "ALLEPPEY  | A Cinematic Travel Film (4K)",
+    "displayTitle": "Alleppey Backwaters",
     "description": "A quiet 7-minute September 2026 portrait drifting through Alappuzha’s narrow canals alongside local boatman Babudaas.",
     "creator": "Tank N Trails",
     "publisher": "Tank N Trails",
@@ -1978,7 +2010,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "kerala-alleppey-alleppey-boat-houses-90449257",
-      "caption": "Palm-lined backwater canals of Alleppey (Alappuzha), Kerala. Editorial photograph."
+      "caption": "Palm-lined backwater canals of Alleppey (Alappuzha), Kerala."
     },
     "geographicRelevance": "Dedicated directly to Alleppey (Alappuzha) backwaters, Kerala.",
     "editorialRelevance": "Clean zero-sponsor short travel film grounded in a named local boatman and unhurried water rhythm.",
@@ -1998,6 +2030,7 @@ export const films: readonly Film[] = [
   {
     "id": "araku-valley-nomad-saikat",
     "title": "Araku Valley Is NOT What You Think! | Andhra Pradesh's Hidden Paradise",
+    "displayTitle": "Araku Valley",
     "description": "Follows the rail climb from Visakhapatnam through the Eastern Ghats to Araku Valley’s coffee hills, Borra Caves, and Katiki Waterfalls.",
     "creator": "Nomad Saikat",
     "publisher": "Nomad Saikat",
@@ -2045,7 +2078,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "andhra-pradesh-araku-valley-araku-valley-coffee-plantations-in-ananthagiri-hills-in-andhra-pradesh-0-147183739",
-      "caption": "Shade-grown coffee plantations in Araku Valley, Andhra Pradesh. Editorial photograph."
+      "caption": "Shade-grown coffee plantations in Araku Valley, Andhra Pradesh."
     },
     "geographicRelevance": "Directly covers Araku Valley, Borra Caves, and Katiki Waterfall.",
     "editorialRelevance": "Recent September 2026 zero-sponsor travel journey matching DZÖNGA’s Araku guide.",
@@ -2065,6 +2098,7 @@ export const films: readonly Film[] = [
   {
     "id": "pondicherry-siddhartha-joshi",
     "title": "I Explored Pondicherry for a Week and Discovered its Hidden History | Pondicherry Tourist Places",
+    "displayTitle": "Puducherry",
     "description": "Spends a full week tracing Puducherry’s contrasting French Quarter boulevards, Tamil neighbourhoods, markets, and layered coastal history.",
     "creator": "Siddhartha Joshi",
     "publisher": "Siddhartha Joshi",
@@ -2117,7 +2151,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "puducherry-french-quarter-in-pondicherry-1-36804239394-69739888",
-      "caption": "Franco-Tamil streetscape in Puducherry. Editorial photograph."
+      "caption": "Franco-Tamil streetscape in Puducherry."
     },
     "geographicRelevance": "Dedicated directly to Puducherry town heritage and coastal life.",
     "editorialRelevance": "Extraordinary multilingual authored caption coverage (14 tracks) and thoughtful unhurried storytelling.",
@@ -2137,6 +2171,7 @@ export const films: readonly Film[] = [
   {
     "id": "havelock-neil-nishant-parmar",
     "title": "India’s Most Beautiful Islands : Havelock & Neil | Life in Andaman and Nicobar | Nishant Parmar",
+    "displayTitle": "Havelock & Neil Islands",
     "description": "A 25-minute island travel film exploring turquoise lagoons, coastal roads, and daily island life across Havelock (Swaraj Dweep) and Neil Island.",
     "creator": "Nishant Parmar",
     "publisher": "Nishant Parmar",
@@ -2178,7 +2213,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "andaman-and-nicobar-islands-havelock-island-havelock-island-radhanagar-beach-before-sunset-andaman-islands-102119668",
-      "caption": "Rainforest headland and coral beach at Havelock Island (Swaraj Dweep). Editorial photograph."
+      "caption": "Rainforest headland and coral beach at Havelock Island (Swaraj Dweep)."
     },
     "geographicRelevance": "Directly filmed on Havelock (Swaraj Dweep) and Neil Island (Shaheed Dweep), Andaman and Nicobar Islands.",
     "editorialRelevance": "Strong visual polish and massive audience engagement (8.85M views) capturing tropical island atmosphere.",
@@ -2198,6 +2233,7 @@ export const films: readonly Film[] = [
   {
     "id": "lakshadweep-islands-gupta",
     "title": "Most Beautiful Islands of India: Lakshadweep | Agatti, Bangaram and Kavaratti Island",
+    "displayTitle": "Lakshadweep Atolls",
     "description": "A December 2025 cinematic journey across the lagoons, reefs, and island communities of Agatti, Bangaram, and Kavaratti in Lakshadweep.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -2245,7 +2281,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "lakshadweep-agatti-island-bangaram-island-lakshadweep-20160325-dsc1780-60464005",
-      "caption": "Coral sand lagoon and palms at Agatti Island, Lakshadweep. Editorial photograph."
+      "caption": "Coral sand lagoon and palms at Agatti Island, Lakshadweep."
     },
     "geographicRelevance": "Directly features Agatti Island, Bangaram, and Kavaratti in Lakshadweep.",
     "editorialRelevance": "Flagship Kanishk Gupta island film (11.7M views) with authored English captions.",
@@ -2265,6 +2301,7 @@ export const films: readonly Film[] = [
   {
     "id": "unfolding-chandni-chowk-morab",
     "title": "Unfolding Chandni Chowk | Documentary | Morab Productions | #puranidilli #chandnichowk #documentary",
+    "displayTitle": "Unfolding Chandni Chowk",
     "description": "An 11-minute journey through the lanes, stories, kitchens, and everyday rhythm of Chandni Chowk in Old Delhi.",
     "creator": "Morab Productions",
     "publisher": "Morab Productions",
@@ -2312,7 +2349,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "delhi-old-delhi-20191203-jama-masjid-delhi-0707-6468-dxo-86924108",
-      "caption": "Historic streetscape and Jama Masjid heritage of Old Delhi. Editorial photograph."
+      "caption": "Historic streetscape and Jama Masjid heritage of Old Delhi."
     },
     "geographicRelevance": "Focused directly on Chandni Chowk and Shahjahanabad in Old Delhi.",
     "editorialRelevance": "Independent production with compact runtime, zero sponsor flag, and strong human focus.",
@@ -2332,6 +2369,7 @@ export const films: readonly Film[] = [
   {
     "id": "amritsar-streets-shubham-dave",
     "title": "STREETS OF AMRITSAR | CINEMATIC TRAVEL FILM | SHOT ON CANON | 2024",
+    "displayTitle": "Streets of Amritsar",
     "description": "A spontaneous 4-minute cinematic city portrait tracing Amritsar’s bustling bazaars, kulcha stalls, and the calm around the Golden Temple.",
     "creator": "Shubham Dave",
     "publisher": "Shubham Dave",
@@ -2379,7 +2417,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "punjab-amritsar-golden-temple-amritsar-india-123532267",
-      "caption": "Golden Temple precinct reflected in the Amrit Sarovar, Amritsar, Punjab. Editorial photograph."
+      "caption": "Golden Temple precinct reflected in the Amrit Sarovar, Amritsar, Punjab."
     },
     "geographicRelevance": "Dedicated directly to Amritsar, Punjab.",
     "editorialRelevance": "Independent zero-sponsor travel short with strong street atmosphere and pacing.",
@@ -2399,6 +2437,7 @@ export const films: readonly Film[] = [
   {
     "id": "morni-hills-ishaan-babbar",
     "title": "Morni Hills : India's Hidden Paradise Hill Station",
+    "displayTitle": "Morni Hills",
     "description": "Explores Haryana’s only hill station in the Shivalik foothills, winding past ridges, villages, Tikkar Taal, and Morni Fort.",
     "creator": "Ishaan Babbar",
     "publisher": "Ishaan Babbar",
@@ -2444,7 +2483,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "haryana-morni-hills-and-tikkar-taal-haryana-india-8-44176267",
-      "caption": "Forested Shivalik slopes across Morni Hills, Haryana. Editorial photograph."
+      "caption": "Forested Shivalik slopes across Morni Hills, Haryana."
     },
     "geographicRelevance": "Matches Haryana’s Morni Hills chapter directly; kept regional rather than assigned to Kurukshetra.",
     "editorialRelevance": "Genuine zero-sponsor regional travel journey replacing sparse yatra/coaching search results.",
@@ -2464,6 +2503,7 @@ export const films: readonly Film[] = [
   {
     "id": "daman-coastal-view2wow",
     "title": "DAMAN, INDIA 🇮🇳 | Cinematic Travel Film | Beaches, Forts,Coastal Beauty #Daman #damantourism #india",
+    "displayTitle": "Coastal Daman",
     "description": "A 6-minute September 2026 coastal travel film gliding across Jampore and Devka shores, palm-lined lanes, and the Portuguese-era forts of Moti and Nani Daman.",
     "creator": "VIEW2WOW",
     "publisher": "VIEW2WOW",
@@ -2509,7 +2549,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "dadra-and-nagar-haveli-and-daman-and-diu-moti-daman-fort-wall-daman-lighthouse-and-damanganga-mouth-to-arabian-se-109974159",
-      "caption": "Fortified sandstone gateway and coastal bastions at Moti Daman. Editorial photograph."
+      "caption": "Fortified sandstone gateway and coastal bastions at Moti Daman."
     },
     "geographicRelevance": "Covers Daman coastline and forts; kept separate from the Diu guide.",
     "editorialRelevance": "Clean zero-sponsor 2026 short matching DNH & DD’s coastal heritage.",
@@ -2529,6 +2569,7 @@ export const films: readonly Film[] = [
   {
     "id": "naida-caves-diu-globet-miles",
     "title": "India’s Underground Cave City | The Hidden Mystery of Naida Caves",
+    "displayTitle": "Naida Caves, Diu",
     "description": "Explores the sunlit sandstone chambers and narrow rock passages of Naida Caves beside the historic sea walls of Diu Fort.",
     "creator": "Globet Miles",
     "publisher": "Globet Miles",
@@ -2576,7 +2617,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "dadra-and-nagar-haveli-and-daman-and-diu-diu-naida-caves-l-diu-60529821",
-      "caption": "Sculpted limestone openings inside Naida Caves near Diu Fort. Editorial photograph."
+      "caption": "Sculpted limestone openings inside Naida Caves near Diu Fort."
     },
     "geographicRelevance": "Directly filmed at Naida Caves in Diu.",
     "editorialRelevance": "Compact July 2026 zero-sponsor travel short matching DZÖNGA’s Diu destination guide.",
@@ -2596,6 +2637,7 @@ export const films: readonly Film[] = [
   {
     "id": "chilika-lake-explorers-edge",
     "title": "CHILIKA LAKE - The Largest Lake of India | Kalijai Island | Asia's Largest Coastal Lagoon | Odisha",
+    "displayTitle": "Chilika Lake",
     "description": "A 13-minute February 2026 journey crossing Asia’s largest brackish coastal lagoon toward Kalijai Island in Odisha.",
     "creator": "Explorers Edge",
     "publisher": "Explorers Edge",
@@ -2641,7 +2683,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "odisha-boating-on-chilka-lake-odisha-18114379",
-      "caption": "Open brackish lagoon waters and horizon across Chilika Lake, Odisha. Editorial photograph."
+      "caption": "Open brackish lagoon waters and horizon across Chilika Lake, Odisha."
     },
     "geographicRelevance": "Matches Odisha’s Chilika lagoon chapter directly; kept separate from the Konark destination guide.",
     "editorialRelevance": "Strong 2026 audience resonance (815K views), ideal 13-minute runtime, and zero sponsor flag.",
@@ -2661,6 +2703,7 @@ export const films: readonly Film[] = [
   {
     "id": "montang-valley-jaan-kemprai",
     "title": "Montang Valley || A Scenic Ride to Tranquil Beauty in Tripura",
+    "displayTitle": "Montang Valley, Tripura",
     "description": "A scenic 16-minute ride across Tripura’s misty forested hills into quiet Montang Valley by Northeast filmmaker Jaan Kemprai.",
     "creator": "Jaan Kemprai (Daoling Films)",
     "publisher": "JAAN KEMPRAI (DAOLING FILMS)",
@@ -2708,7 +2751,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "tripura-agartala-neer-mahal-the-water-palace-of-tripura-06-177638413",
-      "caption": "Waterside palace and lakescape context at Neermahal, Tripura. Editorial photograph."
+      "caption": "Waterside palace and lakescape context at Neermahal, Tripura."
     },
     "geographicRelevance": "Set in Tripura’s highland valley; kept regional rather than assigned to Agartala.",
     "editorialRelevance": "Independent Northeast filmmaker (Daoling Films) with zero sponsor flag and trilingual metadata tracks.",
@@ -2728,6 +2771,7 @@ export const films: readonly Film[] = [
   {
     "id": "gokarna-honnavar-aniruddha-patil",
     "title": "We Explored the Hidden Beauty of Gokarna and Honnavar",
+    "displayTitle": "Gokarna & Honnavar",
     "description": "A 23-minute coastal journey tracing Gokarna’s quiet beaches, mangroves, backwaters, and hidden viewpoints around Honnavar in Karnataka.",
     "creator": "Aniruddha Patil",
     "publisher": "Aniruddha Patil",
@@ -2773,8 +2817,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "karnataka-coffee-coorg-60447582",
-      "caption": "Western Ghats coffee highlands of Kodagu (Coorg), Karnataka context. Editorial photograph."
+      "imageId": "karnataka-om-beach-gokarna-karnataka-2023-01-07-1-127697829",
+      "caption": "Om Beach, Gokarna, coastal Karnataka. Editorial photograph. Resized for the web."
     },
     "geographicRelevance": "Explores coastal Uttara Kannada (Gokarna & Honnavar); kept separate from the Hampi destination guide.",
     "editorialRelevance": "High audience resonance (2.38M views) with authored English and Hindi captions.",
@@ -2794,6 +2838,7 @@ export const films: readonly Film[] = [
   {
     "id": "dhanushkodi-mallu-drone-traveller",
     "title": "ധനുഷ്‌കോടി എന്ന പ്രേത നഗരം | The Real Life of Dhanushkodi!!",
+    "displayTitle": "Dhanushkodi",
     "description": "A 14-minute January 2025 coastal story exploring history, cyclone memory, and everyday life on the sandbar tip of Dhanushkodi near Rameswaram.",
     "creator": "Mallu Drone Traveller",
     "publisher": "Mallu Drone Traveller",
@@ -2838,8 +2883,8 @@ export const films: readonly Film[] = [
       ]
     },
     "cover": {
-      "imageId": "tamil-nadu-pichavaram-mangrove-forest-66886720",
-      "caption": "Coastal mangrove channels at Pichavaram, Tamil Nadu context. Editorial photograph."
+      "imageId": "tamil-nadu-dhanushkodi-beach-1-162927687",
+      "caption": "The rocky seafront at Dhanushkodi, Tamil Nadu. Editorial photograph. Resized for the web."
     },
     "geographicRelevance": "Set at Dhanushkodi, Tamil Nadu; kept separate from the Madurai destination guide.",
     "editorialRelevance": "Strong 763K-view independent film with authored English captions and zero sponsor flag.",
@@ -2859,6 +2904,7 @@ export const films: readonly Film[] = [
   {
     "id": "charminar-food-walk-kunal-vijayakar",
     "title": "Charminar Food Walk | Hyderabad | Pathar Ka Gosht | Seekh Kebab | Haleem | Kunal Vijayakar",
+    "displayTitle": "Charminar Food Walk",
     "description": "A lively 19-minute Ramadan evening walk through Hyderabad’s Old City around Charminar, exploring pathar ka gosht, seekh kebab, and haleem traditions.",
     "creator": "Kunal Vijayakar (Khaane Mein Kya Hai)",
     "publisher": "Khaane Mein Kya Hai",
@@ -2906,7 +2952,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "telangana-hyderabad-charminar-at-sunset-21814592",
-      "caption": "Charminar at sunset overlooking Hyderabad’s Old City streets. Editorial photograph."
+      "caption": "Charminar at sunset overlooking Hyderabad’s Old City streets."
     },
     "geographicRelevance": "Dedicated directly to Hyderabad’s Charminar quarter, Telangana.",
     "editorialRelevance": "High-craft culinary-travel journey (2.06M views) with zero sponsor flag matching the Hyderabad street-and-table chapter.",
@@ -2926,6 +2972,7 @@ export const films: readonly Film[] = [
   {
     "id": "jaipur-pink-city-amazing-places",
     "title": "Jaipur, Rajasthan, India  [Amazing Places 4K]",
+    "displayTitle": "Jaipur",
     "description": "Surveys Jaipur’s walled Pink City, Amer Fort, Hawa Mahal, City Palace, and Jantar Mantar in 4K.",
     "creator": "Amazing Places on Our Planet",
     "publisher": "Amazing Places on Our Planet",
@@ -2965,7 +3012,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "rajasthan-jaipur-water-palace-jaipur-62587209",
-      "caption": "Jal Mahal rising above calm waters of Man Sagar Lake in Jaipur. Editorial photograph."
+      "caption": "Jal Mahal rising above calm waters of Man Sagar Lake in Jaipur."
     },
     "geographicRelevance": "Dedicated directly to Jaipur landmarks including Amer Fort, Hawa Mahal, City Palace, and Jantar Mantar.",
     "editorialRelevance": "High-craft 4K architectural showcase with 2.7M+ views and zero sponsor signal.",
@@ -2984,6 +3031,7 @@ export const films: readonly Film[] = [
   {
     "id": "hampi-forgotten-kingdom-alemari",
     "title": "Hampi: The Forgotten Kingdom of Karnataka",
+    "displayTitle": "Hampi — The Forgotten Kingdom",
     "description": "Explores the boulder-strewn Vijayanagara capital, temples, megalithic dolmens, and rural valley around Hampi.",
     "creator": "Alemari Ganesha",
     "publisher": "Alemari Ganesha",
@@ -3025,7 +3073,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "karnataka-hampi-hampi-hemakuta-hill-virupaksha-temple-130632953",
-      "caption": "Carved pavilion on Hemakuta Hill framing Virupaksha Temple in Hampi. Editorial photograph."
+      "caption": "Carved pavilion on Hemakuta Hill framing Virupaksha Temple in Hampi."
     },
     "geographicRelevance": "Dedicated directly to Hampi and the surrounding Vijayanagara heritage landscape.",
     "editorialRelevance": "Recent 2025 feature-length exploration (30:25, 925K views) with authored Kannada captions and zero sponsor signal.",
@@ -3044,6 +3092,7 @@ export const films: readonly Film[] = [
   {
     "id": "kaziranga-golden-tiger-wildline",
     "title": "Kaziranga National Park – The Land of Rarest Golden Tiger 4K",
+    "displayTitle": "Kaziranga National Park",
     "description": "Follows wildlife cinema across Kaziranga National Park’s floodplain grasslands and rare golden tiger habitat.",
     "creator": "WILDLINE FILMS",
     "publisher": "WILDLINE FILMS",
@@ -3085,7 +3134,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "assam-kaziranga-indian-one-horned-rhinoceros-in-kaziranga-national-park-180312561",
-      "caption": "Greater Indian one-horned rhinoceros in Kaziranga National Park wetlands. Editorial photograph."
+      "caption": "Greater Indian one-horned rhinoceros in Kaziranga National Park wetlands."
     },
     "geographicRelevance": "Filmed inside Kaziranga National Park, Assam.",
     "editorialRelevance": "Focused 2025 4K wildlife cinematography (9:36) with English auto captions.",
@@ -3105,6 +3154,7 @@ export const films: readonly Film[] = [
   {
     "id": "bodh-gaya-mahabodhi-amazing-places",
     "title": "Mahabodhi Temple at Bodh Gaya, India: The Site of Buddha's Enlightenment  [Amazing Places 4K]",
+    "displayTitle": "Mahabodhi at Bodh Gaya",
     "description": "Quiet 4K visual portrait of the UNESCO-listed Mahabodhi Temple complex and Bodhi Tree grounds in Bodh Gaya.",
     "creator": "Amazing Places on Our Planet",
     "publisher": "Amazing Places on Our Planet",
@@ -3144,7 +3194,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "bihar-bodh-gaya-mahabodhi-temple-complex-bodhgaya-23-138059160",
-      "caption": "Mahabodhi Temple spire rising above tranquil lawns in Bodh Gaya. Editorial photograph."
+      "caption": "Mahabodhi Temple spire rising above tranquil lawns in Bodh Gaya."
     },
     "geographicRelevance": "Dedicated directly to Mahabodhi Temple at Bodh Gaya, Bihar.",
     "editorialRelevance": "2024 4K release (6:51, 108K views) with serene visual pacing and zero sponsor signal.",
@@ -3163,6 +3213,7 @@ export const films: readonly Film[] = [
   {
     "id": "chitrakote-falls-bastar-go-uttam",
     "title": "Chitrakote Waterfall - Niagara Fall Of India 🇮🇳 | Chhattisgarh |",
+    "displayTitle": "Chitrakote Falls",
     "description": "Captures the Indravati River plunging across the wide horseshoe rim of Chitrakote Falls near Jagdalpur.",
     "creator": "Go Uttam",
     "publisher": "Go Uttam",
@@ -3204,7 +3255,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "chhattisgarh-chitrakote-falls-citrakoot-chitar-kot-water-falls-at-bastar-chhattisgarh-98199675",
-      "caption": "Horseshoe cliff rim and cascades of Chitrakote Falls in Bastar. Editorial photograph."
+      "caption": "Horseshoe cliff rim and cascades of Chitrakote Falls in Bastar."
     },
     "geographicRelevance": "Dedicated directly to Chitrakote Falls in Bastar district, Chhattisgarh.",
     "editorialRelevance": "Compact 2023 travel showcase (11:32, 202K views) with zero sponsor signal.",
@@ -3223,6 +3274,7 @@ export const films: readonly Film[] = [
   {
     "id": "old-goa-bom-jesus-chiku",
     "title": "Basilica of Bom Jesus Goa | OId Goa Church | UNESCO World Heritage | 4K",
+    "displayTitle": "Old Goa — Bom Jesus",
     "description": "Walks through the red laterite Basilica of Bom Jesus and Old Goa’s UNESCO-listed colonial church complex.",
     "creator": "Chiku The Explorer",
     "publisher": "Chiku The Explorer",
@@ -3264,7 +3316,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "goa-old-goa-front-elevation-of-basilica-of-bom-jesus-152249538",
-      "caption": "Front laterite facade of the Basilica of Bom Jesus in Old Goa. Editorial photograph."
+      "caption": "Front laterite facade of the Basilica of Bom Jesus in Old Goa."
     },
     "geographicRelevance": "Dedicated directly to the Basilica of Bom Jesus in Old Goa.",
     "editorialRelevance": "2023 4K heritage walk (5:08, 18K views) with authored en-IN captions and zero sponsor signal.",
@@ -3283,6 +3335,7 @@ export const films: readonly Film[] = [
   {
     "id": "kurukshetra-heritage-ota-expert",
     "title": "Kurukshetra - Best Tourist Places || यहीं हुआ था पितामाह भीष्म का वध- बाण गँगा || ब्रह्म सरोवर",
+    "displayTitle": "Kurukshetra & Brahma Sarovar",
     "description": "Traces Kurukshetra’s historic tanks and shrines including Brahma Sarovar and Jyotisar across Haryana.",
     "creator": "Travel With OTA EXPERT",
     "publisher": "Travel With OTA EXPERT",
@@ -3324,7 +3377,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "haryana-kurukshetra-brahma-sarovar-kurukshetra-2-66384330",
-      "caption": "Sacred tank and red-sandstone colonnade of Brahma Sarovar in Kurukshetra. Editorial photograph."
+      "caption": "Sacred tank and red-sandstone colonnade of Brahma Sarovar in Kurukshetra."
     },
     "geographicRelevance": "Dedicated directly to Kurukshetra and Brahma Sarovar, Haryana.",
     "editorialRelevance": "Structured destination overview (22:45, 367K views) with authored English (India) captions and zero sponsor signal.",
@@ -3343,6 +3396,7 @@ export const films: readonly Film[] = [
   {
     "id": "khajuraho-whispering-walls-six-sigma",
     "title": "Award Winning Documentary On Khajuraho Temples | The Whispering Walls of Khajuraho | Six Sigma Films",
+    "displayTitle": "Khajuraho Temples",
     "description": "Explores the Chandela-era sandstone sculpture and temple heritage of Khajuraho through a cultural documentary lens.",
     "creator": "Six Sigma Films",
     "publisher": "Six Sigma Films",
@@ -3384,7 +3438,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "madhya-pradesh-khajuraho-kandariya-mahadeva-temple-khajuraho-madhya-pradesh-india-002-186361431",
-      "caption": "Sandstone shikharas of Kandariya Mahadeva Temple in Khajuraho. Editorial photograph."
+      "caption": "Sandstone shikharas of Kandariya Mahadeva Temple in Khajuraho."
     },
     "geographicRelevance": "Dedicated directly to the Khajuraho temple complex in Madhya Pradesh.",
     "editorialRelevance": "Independent cultural documentary (17:50, 258K views) by Six Sigma Films; zero sponsor signal. Distinct from the retired 1956 historical upload.",
@@ -3403,6 +3457,7 @@ export const films: readonly Film[] = [
   {
     "id": "ajanta-ellora-infinity-stream",
     "title": "Ajanta and Ellora Caves – A marvel of Indian Architecture – [Hindi] – Infinity Stream",
+    "displayTitle": "Ajanta & Ellora Caves",
     "description": "Examines the rock-cut Buddhist murals of Ajanta and monolithic basalt architecture of Ellora across Maharashtra.",
     "creator": "Infinity Stream",
     "publisher": "Infinity Stream",
@@ -3446,7 +3501,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "maharashtra-ajanta-ellora-courtyard-and-mahabharata-reliefs-at-the-kailasa-temple-ellora-01-175855418",
-      "caption": "Monolithic basalt courtyard and carved reliefs of Kailasa Temple at Ellora. Editorial photograph."
+      "caption": "Monolithic basalt courtyard and carved reliefs of Kailasa Temple at Ellora."
     },
     "geographicRelevance": "Dedicated directly to both Ajanta and Ellora caves in Maharashtra.",
     "editorialRelevance": "Major 2024 architectural documentary (33:26, 2.23M views) with zero sponsor signal.",
@@ -3466,9 +3521,10 @@ export const films: readonly Film[] = [
   {
     "id": "kohima-hornbill-beyond-frames",
     "title": "Nagaland, India | exploring the beauty of Kohima, Dzükou Valley, & Hornbill Festival |",
+    "displayTitle": "Kohima & the Hornbill Festival",
     "description": "Journeys through Kohima, Dzükou Valley, Longwa village, and the Hornbill Festival in Nagaland.",
-    "creator": "\"Beyond Frames Travel\"",
-    "publisher": "\"Beyond Frames Travel\"",
+    "creator": "Beyond Frames Travel",
+    "publisher": "Beyond Frames Travel",
     "publishedOn": "2026-08-13",
     "durationSeconds": 551,
     "language": "English / Hindi / Bengali (auto-generated metadata tracks; audio unreviewed)",
@@ -3495,7 +3551,7 @@ export const films: readonly Film[] = [
     "rights": {
       "basis": "provider-embed",
       "embedding": "allowed",
-      "attribution": "Film by \"Beyond Frames Travel\". Published on YouTube by \"Beyond Frames Travel\".",
+      "attribution": "Film by Beyond Frames Travel. Published on YouTube by Beyond Frames Travel.",
       "evidence": [
         {
           "label": "Official YouTube upload (\"Beyond Frames Travel\")",
@@ -3509,7 +3565,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "nagaland-kohima-kohima-city-30017139",
-      "caption": "Hillside neighbourhoods of Kohima rising across the Naga hills. Editorial photograph."
+      "caption": "Hillside neighbourhoods of Kohima rising across the Naga hills."
     },
     "geographicRelevance": "Explicitly covers Kohima alongside Dzükou Valley and Nagaland’s Hornbill Festival.",
     "editorialRelevance": "2026 cinematic travel film (9:11) with zero sponsor signal and dedicated Kohima coverage.",
@@ -3528,6 +3584,7 @@ export const films: readonly Film[] = [
   {
     "id": "konark-sun-temple-daily-decoding",
     "title": "Konark Sun Temple - 800 साल पुराने रथ मंदिर की वास्तुकला | Architectural Marvel",
+    "displayTitle": "Konark Sun Temple",
     "description": "Unpacks the carved stone chariot wheels, astronomical symbolism, and Kalinga architecture of Konark Sun Temple.",
     "creator": "Daily Decoding",
     "publisher": "Daily Decoding",
@@ -3569,7 +3626,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "odisha-konark-konark-sun-temple-puri-district-odisha-india-178873944",
-      "caption": "Stepped Jagamohana and guardian lions at Konark Sun Temple, Odisha. Editorial photograph."
+      "caption": "Stepped Jagamohana and guardian lions at Konark Sun Temple, Odisha."
     },
     "geographicRelevance": "Dedicated directly to Konark Sun Temple in Puri district, Odisha.",
     "editorialRelevance": "2024 long-form architectural documentary (27:38, 4.01M views) with zero sponsor signal.",
@@ -3588,6 +3645,7 @@ export const films: readonly Film[] = [
   {
     "id": "madurai-temple-city-gabriel-vasanth",
     "title": "Cinematic 4K Drone Video - Madurai (Temple City) | Tamil Nadu",
+    "displayTitle": "Madurai",
     "description": "Aerial 4K portrait sweeping above Madurai’s Meenakshi Amman Temple gopurams and concentric street grid.",
     "creator": "Gabriel Vasanth YT",
     "publisher": "Gabriel Vasanth YT",
@@ -3627,7 +3685,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "tamil-nadu-madurai-meenakshi-temple-gopuram-madurai-india-194228255",
-      "caption": "Polychrome gopuram of Meenakshi Amman Temple rising over Madurai. Editorial photograph."
+      "caption": "Polychrome gopuram of Meenakshi Amman Temple rising over Madurai."
     },
     "geographicRelevance": "Dedicated directly to Madurai and Meenakshi Amman Temple, Tamil Nadu.",
     "editorialRelevance": "Recent 2025 4K aerial film (4:17, 9.7K views) with zero sponsor signal.",
@@ -3646,6 +3704,7 @@ export const films: readonly Film[] = [
   {
     "id": "agartala-tripura-rustic-traveller",
     "title": "🔥 Agartala: India’s Most Isolated City 🇮🇳 ? | 0 km from Bangladesh | Tripura Travel",
+    "displayTitle": "Agartala, Tripura",
     "description": "Walks through Agartala’s streets, border geography, heritage landmarks, and everyday urban life in Tripura.",
     "creator": "Rustic Indian Traveller",
     "publisher": "Rustic Indian Traveller",
@@ -3687,7 +3746,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "tripura-agartala-right-facade-of-ujjayanta-palace-agartala-tripura-06-169021971",
-      "caption": "Indo-Saracenic domes and colonnades of Ujjayanta Palace in Agartala. Editorial photograph."
+      "caption": "Indo-Saracenic domes and colonnades of Ujjayanta Palace in Agartala."
     },
     "geographicRelevance": "Dedicated directly to Agartala, capital of Tripura.",
     "editorialRelevance": "2026 travel documentary (18:12, 83K views) with zero sponsor signal.",
@@ -3706,6 +3765,7 @@ export const films: readonly Film[] = [
   {
     "id": "rishikesh-ganga-tushar-chauhan",
     "title": "Most Beautiful Side of Rishikesh | Ganga Aarti | Lord Shiva | Uttarakhand",
+    "displayTitle": "Rishikesh by the Ganga",
     "description": "Atmospheric portrait of Rishikesh’s Himalayan riverfront, evening Ganga Aarti, and mountain stillness.",
     "creator": "Tushar Chauhan",
     "publisher": "Tushar Chauhan",
@@ -3747,7 +3807,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "uttarakhand-rishikesh-ganges-and-the-shivalik-ranges-near-rishikesh-7317362",
-      "caption": "Emerald Ganges winding past Shivalik slopes near Rishikesh. Editorial photograph."
+      "caption": "Emerald Ganges winding past Shivalik slopes near Rishikesh."
     },
     "geographicRelevance": "Dedicated directly to Rishikesh, Uttarakhand.",
     "editorialRelevance": "2024 cinematic travel film (12:31, 1.4M views) with zero sponsor signal.",
@@ -3767,6 +3827,7 @@ export const films: readonly Film[] = [
   {
     "id": "srinagar-dal-lake-gupta",
     "title": "Kashmir: Village life of Dal Lake | Srinagar | Floating Village and Market",
+    "displayTitle": "Dal Lake, Srinagar",
     "description": "Spends time with families, shikara oarsmen, and floating vegetable markets across Dal Lake in Srinagar.",
     "creator": "Kanishk Gupta",
     "publisher": "Kanishk Gupta",
@@ -3808,7 +3869,7 @@ export const films: readonly Film[] = [
     },
     "cover": {
       "imageId": "jammu-and-kashmir-srinagar-empty-shikara-on-dal-lake-srinagar-india-2013-08-23-flickr-9967093983-40012517",
-      "caption": "Wooden shikara resting among lotus pads on Dal Lake in Srinagar. Editorial photograph."
+      "caption": "Wooden shikara resting among lotus pads on Dal Lake in Srinagar."
     },
     "geographicRelevance": "Dedicated directly to Dal Lake and Srinagar, Jammu and Kashmir.",
     "editorialRelevance": "Kanishk Gupta benchmark film (2023, 18:09, 4.66M views) with authored en-US captions and zero sponsor signal.",

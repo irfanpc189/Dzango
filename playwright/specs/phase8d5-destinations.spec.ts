@@ -101,7 +101,10 @@ test('Living Atlas and States preserve exact scroll and history across destinati
 
   // 2. Soft-selected Living Atlas marker -> scroll -> Cherrapunji -> Back
   await page.goto('/living-atlas');
+  const placesDisclosure = page.locator('details').filter({ has: page.locator('.atlas-place-index') }).locator('summary').first();
+  await placesDisclosure.click();
   await page.locator('.atlas-place-index a[href="#record-cherrapunji-places"]').click();
+  await placesDisclosure.click();
   await atlasLink.scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
   const softBefore = await page.evaluate(() => Math.round(window.scrollY));

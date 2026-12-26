@@ -17,6 +17,7 @@ export default function SiteFooter({ editorial = false }: { editorial?: boolean 
         <nav className="footer-links" aria-label="Footer navigation">
           <Link href="/explore" prefetch={false}>Explore</Link>
           <Link href="/states" prefetch={false}>States</Link>
+          <Link href="/living-atlas" prefetch={false}>Living Atlas</Link>
           <Link href="/films" prefetch={false}>Films</Link>
           <Link href="/credits" prefetch={false}>Credits</Link>
           <ChapterLink href="/" prefetch={false}>Home</ChapterLink>

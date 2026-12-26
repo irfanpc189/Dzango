@@ -177,7 +177,7 @@ export default function HomeClient({
               Three places.<br /><em>Three ways in.</em>
             </h2></FieldTitle>
             <p className="explore-lead-note">
-              Read the high desert from a valley floor, Kerala from its backwaters and Meghalaya from its rain-fed plateaus.
+              Read the high desert from a valley floor, Hampi through its granite ruins and Varanasi along its river ghats.
             </p>
           </div>
 
@@ -257,8 +257,8 @@ export default function HomeClient({
                   {group.items.map((item) => (
                     <ChapterLink href={`/states/${item.slug}`} key={item.slug}>
                       {item.name}
-                      {item.visibleCount > 0 && (
-                        <small aria-label={`${item.visibleCount} published destination`}>
+                      {item.visibleCount > 1 && (
+                        <small aria-label={`${item.visibleCount} published destinations`}>
                           ({item.visibleCount})
                         </small>
                       )}

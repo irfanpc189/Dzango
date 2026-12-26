@@ -14,9 +14,9 @@ import HomeClient, {
 } from '../components/features/home/HomeClient';
 import type { TreasureShowcaseItem } from '../components/features/home/FiveTreasuresSection';
 import HomeFilmsBand from '../components/features/home/HomeFilmsBand';
-import { getPublishedFilmViews, pickFeaturedFilm } from '../lib/films-view';
+import { getPublishedFilmViews, pickHomeFilmStrip } from '../lib/films-view';
 
-const FEATURED_ORDER = ['ladakh', 'alleppey', 'cherrapunji'] as const;
+const FEATURED_ORDER = ['ladakh', 'hampi', 'varanasi'] as const;
 
 const TREASURE_DESCRIPTORS: Record<Treasure, string> = {
   places: 'Passes, stepwells, plateaus and living towns anchored in landscape.',
@@ -29,14 +29,14 @@ const TREASURE_DESCRIPTORS: Record<Treasure, string> = {
 const TREASURE_DISPATCHES: Record<Treasure, string> = {
   places: 'Terrain shapes settlements across extremes: high cold deserts in Ladakh, tidal rice canals in Kerala, and sandstone escarpments in Meghalaya.',
   culture: 'Twelve-storey monastic walls at Thiksey overlook Indus poplars—whitewashed courtyards, prayer flags and gilded chapels alive with daily ritual.',
-  food: 'Meals follow water and climate—aboard timber kettuvallam houseboats and canal kitchens, fresh pearl spot meets coconut, kokum and mountain barley broth.',
-  nature: 'Wait long enough at Sohra and clouds part over Nohkalikai’s 340-metre plunge pool and forested plateau cliffs.',
+  food: 'In Kerala, an Onam sadya brings rice, pappadam and a succession of sides together on a banana leaf.',
+  nature: 'In Bastar, the Indravati River spills over the horseshoe rim of Chitrakote Falls, opening into a broad curtain of water in the monsoon.',
   stories: 'In Nongriat’s wet valleys, Khasi communities train living Ficus roots across streams over decades into bridges that carry generations.',
 };
 
 const TREASURE_PLATE_TARGETS: Record<
   Treasure,
-  { preferredImageId: string; ownerId: string; objectPosition: string }
+  { preferredImageId: string; ownerId: string; objectPosition: string; regionalCaption?: string }
 > = {
   places: { preferredImageId: 'ladakh-pangong-tso-ladakh', ownerId: 'ladakh', objectPosition: '50% 45%' },
   culture: {
@@ -45,13 +45,14 @@ const TREASURE_PLATE_TARGETS: Record<
     objectPosition: '50% 42%',
   },
   food: {
-    preferredImageId: 'kerala-alleppey-alleppey-boat-houses-90449257',
+    preferredImageId: 'kerala-onam-sadhya-calicut-152672279',
     ownerId: 'alleppey',
-    objectPosition: '50% 62%',
+    objectPosition: '50% 56%',
+    regionalCaption: 'Onam sadya, Kozhikode, Kerala',
   },
   nature: {
-    preferredImageId: 'meghalaya-cherrapunji-nohkalikai-falls-v2-wiki-103764866',
-    ownerId: 'cherrapunji',
+    preferredImageId: 'chhattisgarh-chitrakote-falls-chitrakot6-8482948',
+    ownerId: 'chitrakote-falls',
     objectPosition: '50% 50%',
   },
   stories: {
@@ -97,10 +98,7 @@ function getFeaturedDestinations(visible: Destination[]): FeaturedHomeCard[] {
       : [...ordered, ...visible.filter((d) => !ordered.some((o) => o.id === d.id))].slice(0, 3);
 
   return selected.map((d) => {
-    const featureId = d.gallery?.find((id) =>
-      (d.id === 'cherrapunji' && id.includes('nohkalikai')) ||
-      (d.id === 'ladakh' && id.includes('nubra-valley')),
-    ) ?? d.images?.[0];
+    const featureId = (d.id === 'ladakh' ? d.gallery?.find(id => id.includes('nubra-valley')) : undefined) ?? d.images?.[0];
     const img = featureId ? getImage(featureId) : null;
     return {
       id: d.id,
@@ -122,7 +120,8 @@ function getTreasureShowcase(visible: Destination[]): TreasureShowcaseItem[] {
 
   return TREASURE_LINKS.map((item) => {
     const target = TREASURE_PLATE_TARGETS[item.slug];
-    const hasPreferred = visibleImageSet.has(target.preferredImageId);
+    const preferred = getImage(target.preferredImageId);
+    const hasPreferred = preferred.status === 'cleared' && (visibleImageSet.has(target.preferredImageId) || Boolean(target.regionalCaption));
     const owner = hasPreferred
       ? byId.get(target.ownerId)
       : visible.find((d) => (d.treasureTags ?? []).includes(item.slug) && d.images?.[0]) ?? visible[0];
@@ -145,7 +144,7 @@ function getTreasureShowcase(visible: Destination[]): TreasureShowcaseItem[] {
         ? {
             file: img.file,
             alt: img.alt,
-            caption: `${owner?.title ?? 'India'}, ${stateName} (${img.creator || 'Verified Commons'})`,
+            caption: `${target.regionalCaption ?? `${owner?.title ?? 'India'}, ${stateName}`} (${img.creator || 'Verified Commons'})`,
             objectPosition: hasPreferred ? target.objectPosition : '50% 50%',
           }
         : null,
@@ -177,7 +176,7 @@ export default function Home() {
   const treasureShowcase = getTreasureShowcase(visible);
   const atlasRegions = getAtlasRegions(visible);
   const publishedFilms = getPublishedFilmViews();
-  const featuredFilm = pickFeaturedFilm(publishedFilms);
+  const filmStrip = pickHomeFilmStrip(publishedFilms);
   const filmRegionCount = new Set(publishedFilms.flatMap((f) => f.regions.map((r) => r.slug))).size;
 
   const siteJsonLd = {
@@ -202,9 +201,9 @@ export default function Home() {
         featured={featured}
         treasureShowcase={treasureShowcase}
         atlasRegions={atlasRegions}
-        filmsBand={featuredFilm ? (
+        filmsBand={filmStrip.length > 0 ? (
           <HomeFilmsBand
-            featured={featuredFilm}
+            strip={filmStrip}
             totalFilms={publishedFilms.length}
             regionCount={filmRegionCount}
           />

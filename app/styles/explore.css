@@ -99,12 +99,8 @@
 }
 .explore-layout > section { min-width: 0; }
 .explore-layout aside {
-  position: sticky;
-  top: 32px;
+  min-width: 0;
   align-self: start;
-  max-height: calc(100vh - 64px);
-  overflow-y: auto;
-  padding-right: 12px;
   scroll-margin-top: 18px;
 }
 .explore-layout fieldset {
@@ -466,10 +462,6 @@
   .explore-layout { display: block; }
   .explore-layout aside {
     display: none;
-    position: static;
-    max-height: none;
-    overflow: visible;
-    padding-right: 0;
     margin-bottom: 36px;
   }
   .explore-layout aside.filters-open { display: block; }

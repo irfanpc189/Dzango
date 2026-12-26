@@ -26,6 +26,9 @@ type AltitudeFactValue = {
   advice: string;
 };
 
+const chapterId = (d: Destination, chapter: 'essay' | 'plates' | 'field-notes') =>
+  `${d.id === 'ladakh' ? 'ladakh' : 'destination'}-${chapter}`;
+
 export function getAltitudeMetrics(value: AltitudeFactValue): AltitudeMetric[] {
   const metrics: AltitudeMetric[] = [];
   if (value.base?.elevation) {
@@ -101,7 +104,7 @@ function Hero({ d }: { d: Destination }) {
       <nav className="dest-breadcrumb" aria-label="Breadcrumb">
         <ChapterLink href="/" prefetch={false}>Home</ChapterLink>
         <span aria-hidden="true">/</span>
-        <ChapterLink href={`/states/${d.state}`} prefetch={false}>{stateName}</ChapterLink>
+        <ChapterLink href={`/states/${d.state}`} prefetch={false}>{stateName}{stateName === d.title ? ' region' : ''}</ChapterLink>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{d.title}</span>
       </nav>
@@ -109,7 +112,7 @@ function Hero({ d }: { d: Destination }) {
         <div className="dest-hero-title">
           {d.region ? (
             <p className="eyebrow">
-              {d.region === 'Islands' ? 'Islands' : `${d.region} India`} · {d.tier}{d.altName ? ` · ${d.altName}` : ''}
+              {d.region === 'Islands' ? 'Islands' : `${d.region} India`}{d.altName ? ` · ${d.altName}` : ''}
             </p>
           ) : null}
           <FieldTitle><h1>
@@ -225,7 +228,7 @@ function WhyVisit({ d }: { d: Destination }) {
   const stateName = getState(d.state)?.name ?? d.state;
 
   return (
-    <Reveal className="why" id={d.id === 'ladakh' ? 'ladakh-essay' : undefined}>
+    <Reveal className="why" id={chapterId(d, 'essay')}>
       <div className="why-spread">
         <div className="why-aside" data-film-cue={d.id === 'ladakh' ? 'essay' : undefined}>
           <p className="eyebrow">Chapter I — The essence</p>
@@ -245,9 +248,14 @@ function WhyVisit({ d }: { d: Destination }) {
   );
 }
 
+function destinationInterludeImageId(d: Destination) {
+  if (d.id === 'cherrapunji' && d.gallery?.[1]) return d.gallery[1];
+  if (d.gallery?.length && d.gallery.length > 1) return d.gallery[0];
+  return d.images?.find(id => !d.gallery?.includes(id) && getImage(id).status === 'cleared');
+}
+
 function DestinationInterlude({ d }: { d: Destination }) {
-  const preferredId =
-    d.gallery?.[d.id === 'cherrapunji' && d.gallery.length > 1 ? 1 : 0] ?? d.images?.[0];
+  const preferredId = destinationInterludeImageId(d);
   const image = preferredId ? getImage(preferredId) : null;
   if (!image) return null;
   const quote = d.tagline || `${d.title}, ${getState(d.state)?.name ?? d.state}`;
@@ -269,7 +277,7 @@ function DestinationInterlude({ d }: { d: Destination }) {
       <div className="dest-interlude-caption">
         <blockquote>“{quote}”</blockquote>
         <small className="image-credit">
-          <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} />
+          <ImageCreditLine image={image} licenseText={formatLicense(image.license, image.licenseUrl)} modification="Display crop." />
         </small>
       </div>
     </Reveal>
@@ -324,7 +332,7 @@ function Gallery({ d }: { d: Destination }) {
     .filter((entry): entry is GalleryItem => Boolean(entry));
 
   if (!items.length) return null;
-  return <DestinationGallery id={d.id === 'ladakh' ? 'ladakh-plates' : undefined} items={items} />;
+  return <DestinationGallery id={chapterId(d, 'plates')} items={items} />;
 }
 
 export function StayAndEat({ d }: { d: Destination }) {
@@ -432,11 +440,11 @@ function VerifiedFacts({ d }: { d: Destination }) {
   if (!facts || Object.keys(facts).length === 0) return null;
 
   return (
-    <Reveal className="facts verified-facts" id={d.id === 'ladakh' ? 'ladakh-field-notes' : undefined}>
+    <Reveal className="facts verified-facts" id={chapterId(d, 'field-notes')}>
       <div className="chapter-bar">
         <div>
           <p className="eyebrow">Chapter IV — Field manual &amp; verified logistics</p>
-          <h2>Plan with verified certainty</h2>
+          <h2>Practical planning notes</h2>
         </div>
       </div>
       <div className="facts-grid">
@@ -649,18 +657,21 @@ function DestinationContinue({ d }: { d: Destination }) {
 
 export default function DestinationPage({ destination }: { destination: Destination }) {
   const films = getPublishedFilms().filter(film => film.destinations.includes(destination.id));
+  const hasEssay = Boolean(destination.whyVisit?.length);
+  const hasGallery = destination.gallery?.some(id => getImage(id).status === 'cleared');
+  const hasFacts = Boolean(destination.facts && Object.keys(destination.facts).length);
   return (
     <>
       <SiteHeader variant="light" />
       <main id="main-content" tabIndex={-1} data-field-journey={destination.id === 'ladakh' || undefined}
         className={destination.id === 'ladakh' ? 'destination-page culture-destination editorial-ladakh' : 'destination-page culture-destination'}>
         <Hero d={destination} />
-        {destination.id === 'ladakh' && (
+        {(hasEssay || hasGallery || hasFacts) && (
           <div className="ladakh-index">
             <EditorialIndex>
-              <a href="#ladakh-essay">Sense of place <span aria-hidden="true">↓</span></a>
-              <a href="#ladakh-plates">Photographic plates <span aria-hidden="true">↓</span></a>
-              <a href="#ladakh-field-notes">Verified logistics <span aria-hidden="true">↓</span></a>
+              {hasEssay && <a href={`#${chapterId(destination, 'essay')}`}>Sense of place <span aria-hidden="true">↓</span></a>}
+              {hasGallery && <a href={`#${chapterId(destination, 'plates')}`}>Photographic plates <span aria-hidden="true">↓</span></a>}
+              {hasFacts && <a href={`#${chapterId(destination, 'field-notes')}`}>Verified logistics <span aria-hidden="true">↓</span></a>}
             </EditorialIndex>
           </div>
         )}
@@ -670,7 +681,11 @@ export default function DestinationPage({ destination }: { destination: Destinat
         <ThingsToDo d={destination} />
         {films.length > 0 && (
           <div className="destination-screening">
-            {films.map(film => <FilmChapter key={film.id} film={film} placement="destination" context={FILM_CATEGORY_LABELS[film.category]} />)}
+            {films.map(film => (
+              <FilmChapter key={film.id} film={film} placement="destination" context={FILM_CATEGORY_LABELS[film.category]}
+                showCover={film.cover.imageId !== destination.gallery?.at(-1) && film.cover.imageId !== destinationInterludeImageId(destination)}
+              />
+            ))}
           </div>
         )}
         <DestinationInterlude d={destination} />

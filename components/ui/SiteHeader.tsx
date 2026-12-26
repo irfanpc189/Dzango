@@ -134,6 +134,12 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
             States
           </ChapterLink>
           <ChapterLink
+            href="/living-atlas"
+            prefetch={false}
+          >
+            Atlas
+          </ChapterLink>
+          <ChapterLink
             href="/films"
             prefetch={false}
             onPointerEnter={() => warmRoute('/films')}
@@ -185,6 +191,7 @@ export default function SiteHeader({ variant = 'overlay', homeCinema = false }: 
                 <ChapterLink href="/" onClick={() => setMenu(false)}>Home</ChapterLink>
                 <ChapterLink href="/explore" onClick={() => setMenu(false)}>Explore</ChapterLink>
                 <ChapterLink href="/states" onClick={() => setMenu(false)}>States</ChapterLink>
+                <ChapterLink href="/living-atlas" onClick={() => setMenu(false)}>Living Atlas</ChapterLink>
                 <ChapterLink href="/films" onClick={() => setMenu(false)}>Films</ChapterLink>
                 <ChapterLink href="/credits" onClick={() => setMenu(false)}>Credits</ChapterLink>
               </div>

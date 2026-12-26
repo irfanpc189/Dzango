@@ -87,12 +87,12 @@ const stateIntros: Record<string, string> = {
 // Cleared encyclopedia plates and the three existing public regional heroes.
 const regionalHeroes: Record<string, ImageId> = {
   "andaman-and-nicobar-islands": "andaman-and-nicobar-islands-barren-island-active-volcano-87318387",
-  "andhra-pradesh": "andhra-pradesh-panorama-of-kolleru-lake-59247204",
+  "andhra-pradesh": "andhra-pradesh-araku-valley-araku-agricultural-fields-49752177",
   "arunachal-pradesh": "arunachal-pradesh-the-tawang-monastery-60530195",
   "assam": "assam-dipor-bil-also-spelled-deepor-beel-203511563",
   "bihar": "bihar-temple-no-3-nalanda-archaeological-site-121816476",
   "chandigarh": "chandigarh-assembly-building-chandigarh-50720275",
-  "chhattisgarh": "chhattisgarh-chitrakot-waterfall-bastar-178839167",
+  "chhattisgarh": "chhattisgarh-chitrakote-falls-citrakoot-chitar-kot-water-falls-at-bastar-chhattisgarh-98199675",
   "dadra-and-nagar-haveli-and-daman-and-diu": "dadra-and-nagar-haveli-and-daman-and-diu-diu-fortress-and-lighthouse-aug-2012-21195580",
   "delhi": "delhi-a-look-of-lodi-garden-delhi-51097187",
   "goa": "goa-basilica-of-bom-jesus-from-the-main-road-old-goa-152249535",

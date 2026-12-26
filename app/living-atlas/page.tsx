@@ -70,7 +70,7 @@ export default function LivingAtlas() {
             <div className="atlas-intro">
               <p className="atlas-kicker">The Living Atlas <span> / </span> India</p>
               <ChapterTitle><h1 id="living-atlas-title">India,<br />in place.</h1></ChapterTitle>
-              <p className="atlas-intro-copy">From a Himalayan ridge to Kerala’s backwaters. Follow the geography into three field records.</p>
+              <p className="atlas-intro-copy">From Himalayan ridges to Kerala’s backwaters, explore {sites.length} field records through Places and Nature.</p>
               <a className="atlas-entry" href="#field-index">Find a place <span aria-hidden="true">↓</span></a>
             </div>
             <div className="atlas-arrival-locator">
@@ -96,13 +96,16 @@ export default function LivingAtlas() {
                 <div className={`atlas-field-lens atlas-field-${lens}`} key={lens}>
                   <div className="atlas-map-label"><span>South Asia</span><span>Regional locators</span></div>
                   <MapField lens={lens} />
-                  <nav className="atlas-place-index" data-atlas-list aria-label={`${lensLabels[lens]} place index`}>
+                  <details className="atlas-place-disclosure" open>
+                    <summary>Browse all places <span>{sites.length}</span></summary>
+                    <nav className="atlas-place-index" data-atlas-list aria-label={`${lensLabels[lens]} place index`}>
                     {sites.map((site, index) => (
                       <a key={site.id} href={`#${recordId(site.id, lens)}`} data-atlas-choice="place" data-atlas-select={site.id}>
                         <span aria-hidden="true">{number(index)}</span><strong>{site.title}</strong><span aria-hidden="true">↗</span>
                       </a>
                     ))}
-                  </nav>
+                    </nav>
+                  </details>
                 </div>
               ))}
               <p className="atlas-map-credit">Points mark regional anchors; the photographs may be from nearby areas. Land geometry by <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>.</p>

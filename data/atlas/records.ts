@@ -75,8 +75,8 @@ const definitions: SiteDefinition[] = [
   {
     id: 'madurai', locator: 'Vaigai basin · Tamil Nadu', coordinates: [78.12, 9.92],
     observations: {
-      places: { title: 'A Nayak palace courtyard', note: 'Tall arcade columns frame the palace courtyard.', image: 'tamil-nadu-madurai-nayakkar-mahal-madurai-79962764' },
-      nature: { title: 'Water at Teppakulam', note: 'The temple tank opens up the view across the surrounding neighbourhood.', image: 'tamil-nadu-madurai-a-panoramic-view-of-vandiyur-mariamman-teppakulam-48107972' },
+      places: { title: 'The Nayak court hall', note: 'Scalloped arches frame the throne beneath the palace dome.', image: 'tamil-nadu-madurai-the-court-hall-thirumalai-nayakkar-mahal-madurai-82058720' },
+      nature: { title: 'Water at Teppakulam', note: 'The temple tank opens up the view across the surrounding neighbourhood.', image: 'tamil-nadu-madurai-pxl-20250706-055635019-portrait-original-169342262' },
     },
   },
   {

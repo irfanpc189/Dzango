@@ -175,7 +175,7 @@ function DiscoveryStage({ places, selected, select, handoff, onNavigate, motion 
             ? plate.id === 'ladakh' ? ['explore-passage', 'field-plate'] : ['explore-passage']
             : undefined}
           prefetch={false}
-          aria-label={'Read the ' + plate.title + ' chapter'}
+          aria-label={'Read chapter: ' + plate.title}
           onPointerEnter={() => warmDestinationRoute(router, plate.id, warmed.current)}
           onFocus={() => warmDestinationRoute(router, plate.id, warmed.current)}
           onNavigate={() => {

@@ -139,9 +139,12 @@ for (const viewport of viewports) {
         }
       }
       if (route === '/credits') {
+        const search = page.getByRole('searchbox', { name: /Search by place/ });
         for (const label of ['Nubra Valley mountains', 'Thiksey Monastery', 'Alleppey backwaters', 'Kuttanad backwater', 'living root bridge', 'Nohkalikai Falls']) {
-          await expect(page.getByText(new RegExp(label, 'i')).first()).toBeVisible();
+          await search.fill(label);
+          await expect(page.locator('.credit-card[id]').getByText(new RegExp(label, 'i')).first()).toBeVisible();
         }
+        await search.clear();
       }
       if ((viewport.width === 1440 || viewport.width === 390) && route === '/') {
         await page.goto('/?motion=off');
@@ -174,7 +177,7 @@ for (const viewport of viewports) {
 
 test('gallery dialog supports navigation, Escape, and focus restoration', async ({ page }) => {
   await page.goto('/destinations/ladakh');
-  const opener = page.getByRole('button', { name: /^Open Nubra Valley/ });
+  const opener = page.getByRole('button', { name: /^View photo: Nubra Valley/ });
   await opener.focus();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Image viewer' });

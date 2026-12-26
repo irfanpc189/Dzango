@@ -11,7 +11,7 @@ type Region = {
   name: string;
   kind: 'state' | 'union-territory';
   intro?: string;
-  photo?: { image: ImageRecord; license: string };
+  photo?: { image: ImageRecord; license: string; focus?: string };
 };
 
 export default function RegionReader({ regions }: { regions: Region[] }) {
@@ -40,14 +40,11 @@ export default function RegionReader({ regions }: { regions: Region[] }) {
             </select></label>
           </div>
           <p className="region-count" role="status">{matches.length} {matches.length === 1 ? 'region' : 'regions'}</p>
-          <ul className="region-names" aria-label="Matching regions" data-lenis-prevent>
-            {matches.map(region => (
-              <li key={region.slug}>
-                <button type="button" aria-pressed={active?.slug === region.slug} aria-controls="region-preview"
-                  onClick={() => setSelected(region.slug)}>{region.name}</button>
-              </li>
-            ))}
-          </ul>
+          {active && <label className="region-choice">Preview a region
+            <select value={active.slug} aria-controls="region-preview" onChange={event => setSelected(event.target.value)}>
+              {matches.map(region => <option key={region.slug} value={region.slug}>{region.name}</option>)}
+            </select>
+          </label>}
           {!matches.length && <button type="button" onClick={() => { setQuery(''); setKind('all'); }}>Clear search and filters</button>}
         </div>
         <div id="region-preview" className="region-preview" aria-live="polite">
@@ -58,7 +55,7 @@ export default function RegionReader({ regions }: { regions: Region[] }) {
               {active.photo && (
                 <figure>
                   <div className="region-portrait"><RegistryImage src={active.photo.image.file} alt={active.photo.image.alt}
-                    fill sizes="(max-width: 760px) 88vw, 46vw" /></div>
+                    fill sizes="(max-width: 760px) 88vw, 46vw" style={{ objectPosition: active.photo.focus }} /></div>
                   <figcaption><ImageCreditLine image={active.photo.image} licenseText={active.photo.license} /></figcaption>
                 </figure>
               )}

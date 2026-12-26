@@ -11,7 +11,7 @@ test('Explore has a photographed static arrival, source credit and ordinary dest
     const scene = page.getByRole('region', { name: 'Destination previews' });
     await expect(scene.locator('img')).toHaveAttribute('alt', /Pangong/i);
     await expect(scene.locator('.discovery-credit a[href*="commons.wikimedia.org"]')).toHaveCount(1);
-    await expect(scene.getByRole('link', { name: 'Read the Ladakh chapter' })).toHaveAttribute('href', '/destinations/ladakh');
+    await expect(scene.getByRole('link', { name: 'Read chapter: Ladakh' })).toHaveAttribute('href', '/destinations/ladakh');
     // Production exposes the 13 published records; a development preview
     // intentionally exposes the draft-inclusive catalogue. Detect the active
     // visibility mode from the status control rather than changing policy.
@@ -40,12 +40,12 @@ test('the latest preview wins, including keyboard selection and a live preferenc
   try {
     await alleppey.click();
     await expect(frame.locator('[data-incoming-plate]')).toHaveCount(1);
-    await expect(page.getByRole('link', { name: 'Read the Ladakh chapter' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Read chapter: Ladakh' })).toBeVisible();
     await cherrapunji.press('Enter');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(frame).toHaveAttribute('data-discovery-current', 'cherrapunji');
     await expect(frame.locator('img')).toHaveCount(1);
-    await expect(page.getByRole('link', { name: /Read the Cherrapunji/ })).toHaveAttribute('href', '/destinations/cherrapunji');
+    await expect(page.getByRole('link', { name: 'Read chapter: Cherrapunji' })).toHaveAttribute('href', '/destinations/cherrapunji');
     await expect(page.locator('.discovery-credit a[href*="creativecommons.org"]')).toHaveCount(1);
   } finally {
     unblock();
@@ -135,7 +135,7 @@ test('touch selects a preview with WebGL disabled and returns to the originating
     const alleppey = page.getByRole('group', { name: 'Preview a destination' }).getByRole('button', { name: 'Alleppey' });
     await alleppey.tap();
     await expect(alleppey).toHaveAttribute('aria-pressed', 'true');
-    const enter = page.getByRole('link', { name: 'Read the Alleppey chapter' });
+    const enter = page.getByRole('link', { name: 'Read chapter: Alleppey' });
     await enter.tap();
     await expect(page).toHaveURL(/\/destinations\/alleppey$/);
     await page.goBack();

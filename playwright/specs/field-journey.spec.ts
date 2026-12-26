@@ -21,7 +21,7 @@ test('the field title connects dispatches to Explore and the Ladakh regional con
   await page.locator('#explore .section-top a').click();
   await expect(page).toHaveURL('/explore');
   await expect(root).toHaveAttribute('data-field-cut', /field-title/);
-  await page.getByRole('link', { name: 'Read the Ladakh chapter' }).click();
+  await page.getByRole('link', { name: 'Read chapter: Ladakh' }).click();
   await expect(page).toHaveURL('/destinations/ladakh');
   const onward = page.locator('nav.dest-continue a[href="/states/ladakh"]');
   await onward.scrollIntoViewIfNeeded();
@@ -96,7 +96,7 @@ for (const mobile of [false, true]) {
         const bounds = await frame.boundingBox();
         expect(bounds?.width).toBe(originalBounds?.width);
         expect(bounds?.height).toBe(originalBounds?.height);
-        await expect(page.getByRole('link', { name: `Read the ${title} chapter` })).toHaveAttribute('href', `/destinations/${id}`);
+        await expect(page.getByRole('link', { name: `Read chapter: ${title}` })).toHaveAttribute('href', `/destinations/${id}`);
       }
     });
   });

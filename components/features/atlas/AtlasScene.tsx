@@ -82,10 +82,25 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
   useEffect(() => {
     const scene = root.current;
     if (!scene) return;
+    const chooser = scene.querySelector<HTMLDialogElement>('[data-atlas-chooser]');
+    const choices = chooser?.querySelector('ul');
+    let origin: HTMLAnchorElement | undefined;
+    if (chooser && choices) scene.dataset.atlasPointer = '';
+    if (!window.location.hash.startsWith('#map-')) {
+      scene.querySelectorAll<HTMLDetailsElement>('.atlas-place-disclosure').forEach(index => { index.open = false; });
+    }
 
     let frame = 0;
     let cut: Animation | undefined;
     let cutRevision = 0;
+    let touchPoint: { x: number; y: number; at: number; map: Element } | undefined;
+
+    function rememberTouch(event: PointerEvent) {
+      const map = event.target instanceof Element ? event.target.closest('.atlas-map') : null;
+      touchPoint = event.pointerType === 'touch' && map
+        ? { x: event.clientX, y: event.clientY, at: event.timeStamp, map }
+        : undefined;
+    }
 
     function syncSelection() {
       const fragment = window.location.hash.slice(1);
@@ -134,7 +149,51 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
 
     function handleChoice(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-atlas-choice]') : null;
+      const element = event.target instanceof Element ? event.target : null;
+      const link = element?.closest<HTMLAnchorElement>('a[data-atlas-choice]');
+      const map = event.detail > 0 && element?.closest('.atlas-map');
+      if (map && chooser && choices && !chooser.open) {
+        // Mobile Chromium may retarget a tap and move click coordinates onto the nearest anchor.
+        const touch = touchPoint?.map === map && event.timeStamp - touchPoint.at < 700 ? touchPoint : undefined;
+        touchPoint = undefined;
+        const x = touch?.x ?? event.clientX;
+        const y = touch?.y ?? event.clientY;
+        const nearby = Array.from(map.querySelectorAll<HTMLAnchorElement>('.atlas-marker')).flatMap(marker => {
+          const dot = marker.querySelector('i')?.getBoundingClientRect();
+          if (!dot) return [];
+          const dx = x - dot.left - dot.width / 2;
+          const dy = y - dot.top - dot.height / 2;
+          return Math.abs(dx) <= 22 && Math.abs(dy) <= 22 ? [{ marker, distance: Math.hypot(dx, dy) }] : [];
+        }).sort((a, b) => a.distance - b.distance);
+        const first = nearby[0];
+        if (first && (nearby.length === 1 || (link === first.marker && first.distance <= 1) || (first.distance <= 4 && nearby[1].distance - first.distance > 5))) {
+          if (first.marker !== link) {
+            event.preventDefault();
+            first.marker.click();
+            return;
+          }
+        } else if (first) {
+          event.preventDefault();
+          origin = link ?? first.marker;
+          choices.replaceChildren(...nearby.map(({ marker }) => {
+            const item = document.createElement('li');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = marker.textContent?.trim() ?? '';
+            button.addEventListener('click', () => {
+              origin = undefined;
+              chooser.close();
+              marker.click();
+            });
+            item.append(button);
+            return item;
+          }));
+          chooser.showModal();
+          choices.querySelector('button')?.focus();
+          return;
+        }
+      }
+
       const target = link && document.getElementById(link.hash.slice(1));
       if (!link || !target || !scene?.contains(target)) return;
 
@@ -145,6 +204,8 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
         syncSelection();
         if (link.dataset.atlasChoice === 'return') {
           const index = target.parentElement?.querySelector<HTMLElement>(`.atlas-field-${target.dataset.atlasLens} [data-atlas-list] [aria-current="location"]`);
+          const disclosure = index?.closest('details');
+          if (disclosure) disclosure.open = true;
           index?.focus({ preventScroll: true });
           return;
         }
@@ -182,7 +243,15 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
       });
     }
 
+    function closeChooser() {
+      origin?.focus({ preventScroll: true });
+      origin = undefined;
+      choices?.replaceChildren();
+    }
+
     syncSelection();
+    chooser?.addEventListener('close', closeChooser);
+    scene.addEventListener('pointerdown', rememberTouch, { passive: true });
     scene.addEventListener('click', handleChoice);
     document.addEventListener('click', saveScrollBeforeRouteLeave, true);
     document.addEventListener('focusin', cancelCut);
@@ -191,6 +260,10 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
     return () => {
       cancelAnimationFrame(frame);
       cancelCut();
+      chooser?.removeEventListener('close', closeChooser);
+      if (chooser?.open) chooser.close();
+      delete scene.dataset.atlasPointer;
+      scene.removeEventListener('pointerdown', rememberTouch);
       scene.removeEventListener('click', handleChoice);
       document.removeEventListener('click', saveScrollBeforeRouteLeave, true);
       document.removeEventListener('focusin', cancelCut);
@@ -199,5 +272,12 @@ export default function AtlasScene({ children, defaultSite }: { children: ReactN
     };
   }, [motion]);
 
-  return <main id="main-content" className="living-atlas" data-default-site={defaultSite} ref={root} tabIndex={-1}>{children}</main>;
+  return <main id="main-content" className="living-atlas" data-default-site={defaultSite} ref={root} tabIndex={-1}>
+    {children}
+    <dialog className="atlas-chooser" data-atlas-chooser aria-labelledby="atlas-chooser-title">
+      <h2 id="atlas-chooser-title">Choose a nearby place</h2>
+      <ul />
+      <form method="dialog"><button type="submit">Cancel</button></form>
+    </dialog>
+  </main>;
 }

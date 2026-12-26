@@ -121,9 +121,9 @@ export default {
     },
     images: ['tamil-nadu-madurai-meenakshi-temple-gopuram-madurai-india-194228255'],
     gallery: [
-      'tamil-nadu-madurai-nayakkar-mahal-madurai-79962764',
+      'tamil-nadu-madurai-the-court-hall-thirumalai-nayakkar-mahal-madurai-82058720',
       'tamil-nadu-madurai-meenakshi-temple-pillars-madurai-india-194228263',
-      'tamil-nadu-madurai-a-panoramic-view-of-vandiyur-mariamman-teppakulam-48107972',
+      'tamil-nadu-madurai-pxl-20250706-055635019-portrait-original-169342262',
       'tamil-nadu-madurai-s-tn-34-meenakshi-amman-temple-south-gopuram-enriched-with-delicate-stuc-51779947',
     ],
     whyVisit: [

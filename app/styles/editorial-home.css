@@ -292,12 +292,14 @@
 .editorial-home .treasures-stage { min-width: 0; }
 
 .editorial-home .atlas-region-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 var(--editorial-gap);
+  display: block;
+  columns: 3;
+  column-gap: var(--editorial-gap);
   padding-top: 0;
 }
 .editorial-home .atlas-region-group {
   display: block;
+  break-inside: avoid;
   padding-block: clamp(20px, 2.4vw, 32px);
 }
 .editorial-home .atlas-region-heading {
@@ -321,7 +323,7 @@
 .editorial-home .atlas-region-links a { padding-block: 4px; }
 
 @media (max-width: 1023px) {
-  .editorial-home .atlas-region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editorial-home .atlas-region-grid { columns: 2; }
 }
 
 @media (max-width: 900px) {
@@ -329,8 +331,8 @@
 }
 
 @media (max-width: 767px) {
-  .editorial-home .cards,
-  .editorial-home .atlas-region-grid { grid-template-columns: minmax(0, 1fr); }
+  .editorial-home .cards { grid-template-columns: minmax(0, 1fr); }
+  .editorial-home .atlas-region-grid { columns: 1; }
   .editorial-home .place-card-lead { grid-row: auto; }
   .editorial-home .place-card-lead .place-image { aspect-ratio: 4 / 3; }
   .editorial-home .atlas-region-heading { font-size: 18px; }

@@ -1,15 +1,41 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Link from 'next/link';
 
-export default function FilmScreening({
-  title, embedUrl, provider, sourceUrl,
-}: {
+export type FilmScreeningProps = {
   title: string;
+  originalTitle?: string;
   embedUrl: string;
   provider: string;
   sourceUrl: string;
-}) {
+  creator?: string;
+  durationLabel?: string | null;
+  language?: string;
+  captionSummary?: string;
+  attribution?: string;
+  regionLink?: { href: string; label: string };
+  buttonLabel?: string;
+  buttonClassName?: string;
+  ariaLabel?: string;
+};
+
+export default function FilmScreening({
+  title,
+  originalTitle,
+  embedUrl,
+  provider,
+  sourceUrl,
+  creator,
+  durationLabel,
+  language,
+  captionSummary,
+  attribution,
+  regionLink,
+  buttonLabel,
+  buttonClassName,
+  ariaLabel,
+}: FilmScreeningProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -33,26 +59,55 @@ export default function FilmScreening({
     return () => window.clearTimeout(timer);
   }, [state]);
 
+  const showOriginal = Boolean(originalTitle && originalTitle.trim() && originalTitle.trim() !== title.trim());
+  const metaParts = [creator ? `Film by ${creator}` : null, durationLabel, language].filter(Boolean);
+
   return (
     <>
-      <button ref={trigger} type="button" aria-haspopup="dialog" onClick={() => {
-        dialog.current?.showModal();
-        setState('loading');
-      }}>Play film on {provider}</button>
-      <dialog ref={dialog} className="film-screening" aria-labelledby={heading} onClose={() => {
-        setState('closed');
-        trigger.current?.focus({ preventScroll: true });
-      }}>
+      <button
+        ref={trigger}
+        type="button"
+        className={buttonClassName}
+        aria-haspopup="dialog"
+        aria-label={ariaLabel ?? `${buttonLabel ?? `Play on ${provider}`}: ${title}`}
+        onClick={() => {
+          dialog.current?.showModal();
+          setState('loading');
+        }}
+      >
+        {buttonLabel ?? `Play on ${provider}`}
+      </button>
+      <dialog
+        ref={dialog}
+        className="film-screening"
+        aria-labelledby={heading}
+        onClose={() => {
+          frame.current?.removeAttribute('src');
+          setState('closed');
+          trigger.current?.focus({ preventScroll: true });
+        }}
+      >
         <header>
-          <h3 id={heading}>{title}</h3>
-          <form method="dialog"><button type="submit" autoFocus>Close film</button></form>
+          <div className="film-screening__heading-group">
+            <h3 id={heading}>{title}</h3>
+            {metaParts.length > 0 && <p className="film-screening__meta">{metaParts.join(' · ')}</p>}
+          </div>
+          <form method="dialog">
+            <button type="submit" autoFocus>Close film</button>
+          </form>
         </header>
         <div className="film-screening__frame">
           {(state === 'loading' || state === 'loaded') && (
-            <iframe ref={frame} title={title + ' on ' + provider} src={embedUrl}
-              allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+            <iframe
+              ref={frame}
+              title={title + ' on ' + provider}
+              src={embedUrl}
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
-              onLoad={() => setState('loaded')} onError={() => setState('failed')} />
+              onLoad={() => setState('loaded')}
+              onError={() => setState('failed')}
+            />
           )}
           {state === 'failed' && (
             <div className="film-screening__notice">
@@ -61,9 +116,33 @@ export default function FilmScreening({
             </div>
           )}
         </div>
-        <footer>
-          {state === 'loading' && <p role="status">Opening {provider} player…</p>}
-          <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Watch at the original source ↗</a>
+        <footer className="film-screening__footer">
+          <div className="film-screening__links">
+            {state === 'loading' && <p role="status" className="film-screening__status">Opening {provider} player…</p>}
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
+              Watch at the original source ↗
+            </a>
+            {regionLink && (
+              <Link href={regionLink.href} prefetch={false}>
+                {regionLink.label} ↗
+              </Link>
+            )}
+          </div>
+          {(showOriginal || captionSummary || attribution) && (
+            <div className="film-screening__credits">
+              {showOriginal && (
+                <p>
+                  <span>Original title:</span> {originalTitle}
+                </p>
+              )}
+              {captionSummary && (
+                <p>
+                  <span>Captions:</span> {captionSummary}
+                </p>
+              )}
+              {attribution && <p>{attribution}</p>}
+            </div>
+          )}
         </footer>
       </dialog>
     </>

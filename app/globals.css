@@ -1277,28 +1277,37 @@ select:focus-visible {
     padding-bottom: clamp(64px, 6vw, 96px);
   }
 }
-.credits-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--grid-gap);
-}
-.credit-card {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-}
-.credit-image {
-  position: relative;
-  aspect-ratio: 4/5;
-  background-color: var(--sand);
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-.credit-image img { object-fit: cover; }
-.credit-card h2 {
-  font: var(--type-chapter) 24px/1.2 var(--font-sans);
-  margin: 0 0 8px;
+.credits-directory { max-width: 900px; margin-inline: auto; }
+.credits-directory h2 { margin: 24px 0 8px; }
+.credits-search input {
+  display: block;
+  width: min(100%, 460px);
+  min-height: 44px;
+  margin: 8px 0 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
   color: var(--ink);
+  font: inherit;
 }
+.credit-group { border-top: 1px solid var(--line); }
+.credit-group summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.credit-group summary::-webkit-details-marker { display: none; }
+.credit-group summary::before { content: '▸'; flex-shrink: 0; font-size: 0.78em; color: var(--muted); }
+.credit-group[open] > summary::before { content: '▾'; }
+.credit-group summary span { margin-left: auto; flex-shrink: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.credit-group ul { margin: 0; padding: 0; list-style: none; }
+.credit-card { border-top: 1px solid var(--line); padding: 10px 4px; overflow-wrap: anywhere; }
+.credit-card img { display: block; width: min(100%, 460px); height: auto; }
+.credit-preview-toggle { min-height: 44px; text-decoration: underline; text-underline-offset: 2px; }
 .credit-card p {
   font: 400 14px/1.55 var(--font-sans);
   color: var(--ink);
@@ -1308,6 +1317,45 @@ select:focus-visible {
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.photo-modification-wrap {
+  white-space: normal;
+}
+.photo-modification-details {
+  display: inline;
+}
+.photo-modification-details summary {
+  display: inline;
+  cursor: pointer;
+  list-style: none;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  color: inherit;
+  opacity: 0.92;
+}
+.photo-modification-details summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.photo-modification-details summary::-webkit-details-marker { display: none; }
+.photo-modification-details[open] .photo-modification-note {
+  display: inline-block;
+  margin-left: 0.45em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(24, 27, 26, 0.08);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.94em;
+}
+.dark .photo-modification-details[open] .photo-modification-note,
+.dest-interlude .photo-modification-details[open] .photo-modification-note {
+  background: rgba(245, 239, 228, 0.14);
+  color: var(--ivory);
 }
 
 /* Status & Error Boundaries */
@@ -1514,9 +1562,6 @@ select:focus-visible {
   .atlas-region-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .credits-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1577,10 +1622,7 @@ select:focus-visible {
   .card-meta-sub { flex-direction: column; align-items: flex-start; gap: 4px; }
   .card-meta-sub > span { text-align: left; }
   .treasure-row-trigger { padding: 18px 0; }
-  .atlas-region-grid,
-  .credits-grid {
-    grid-template-columns: 1fr;
-  }
+  .atlas-region-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

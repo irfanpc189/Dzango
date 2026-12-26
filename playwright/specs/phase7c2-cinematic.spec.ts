@@ -84,7 +84,7 @@ test('the five archive chapters are readable and linked without JavaScript', asy
     const archive = page.getByRole('navigation', { name: 'Treasure archives' });
     await expect(archive.locator('summary')).toHaveCount(5);
     await archive.getByText('Food', { exact: true }).click();
-    await expect(archive.getByText(/coconut, kokum/i)).toBeVisible();
+    await expect(archive.locator('p').filter({ hasText: /brings rice, pappadam/i })).toBeVisible();
     await expect(archive.getByRole('link', { name: /Photograph/ }).filter({ visible: true })).toHaveAttribute('href', /\.jpg$/);
     await expect(archive.getByRole('link', { name: /Enter Food archive/ })).toHaveAttribute('href', '/explore?treasure=food');
   } finally {

@@ -1,6 +1,27 @@
 import { expect, test } from '@playwright/test';
 import { getPublishedFilms } from '../../data/films';
 
+test('Ladakh screens photograph Tso Moriri and Zanskar separately from the chapter plates', async ({ page }) => {
+  await page.goto('/states/ladakh');
+  for (const [id, filename, editorialFilename] of [
+    ['road-to-silence-tso-moriri', 'lake-tso-moriri-49572107.jpg', 'salty-tso-kar'],
+    ['ralakung-zanskar-journey', 'zanskar-padum-padum-5207164.jpg', 'confluence-point-nimmu'],
+  ]) {
+    const film = page.locator(`[data-documentary="${id}"]`);
+    await expect(film.locator('img')).toHaveAttribute('src', new RegExp(filename.replace('.', '\\.')));
+    await expect(film.locator('figcaption')).toContainText('CC BY-SA');
+    await expect(page.locator(`.regional-figure img[src*="${editorialFilename}"]`)).toHaveCount(1);
+  }
+});
+
+test('an adjacent regional duplicate keeps the film action without repeating the plate', async ({ page }) => {
+  await page.goto('/states/haryana');
+  const film = page.locator('[data-documentary="morni-hills-ishaan-babbar"]');
+  await expect(film.locator('figure')).toHaveCount(0);
+  await expect(film.getByRole('button', { name: 'Play on YouTube: Morni Hills' })).toBeVisible();
+  await expect(film.locator('iframe')).toHaveCount(0);
+});
+
 const placements = [
   { route: '/states/lakshadweep', scope: '#ld-tuna-fishery-livelihoods', id: 'choora-ncf', title: 'Choora', video: '9zp16uMcqfU', runtime: '16:42', creator: 'Anand Rama Krishnan', captions: 'Captions: English', eyebrow: 'India in Motion · Livelihoods' },
   { route: '/destinations/agatti-island', scope: '.destination-screening', id: 'choora-ncf', title: 'Choora', video: '9zp16uMcqfU', runtime: '16:42', creator: 'Anand Rama Krishnan', captions: 'Captions: English', eyebrow: 'India in Motion · Island livelihoods' },
@@ -102,7 +123,7 @@ test('trusted activation defers the exact mock embed and restores focus and hist
   await page.goto('/explore');
   await page.goto('/destinations/agatti-island');
   const film = page.locator('[data-documentary]');
-  const trigger = film.getByRole('button', { name: 'Play film on YouTube' });
+  const trigger = film.getByRole('button', { name: /Play on YouTube:/ });
   await trigger.focus();
   expect(providerRequests).toEqual([]);
   const start = Date.now();

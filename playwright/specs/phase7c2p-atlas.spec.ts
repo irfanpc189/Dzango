@@ -34,7 +34,7 @@ test('atlas geometry, photograph loading, and marker targets at all nine viewpor
         const point = item.querySelector('i')!.getBoundingClientRect();
         const midpoint = document.elementFromPoint(point.x + point.width / 2, point.y + point.height / 2);
         return { width: rect.width, height: rect.height, withinMap: rect.left >= map.left - 1 && rect.right <= map.right + 1,
-          hittable: point.top < 0 || point.bottom > innerHeight || Boolean(midpoint?.closest('.atlas-marker') === item) };
+          hittable: point.top < 0 || point.bottom > innerHeight || midpoint?.closest('.atlas-marker')?.parentElement === item.parentElement };
       }),
     }));
     expect(layout.overflow, `${width} × ${height}`).toBe(0);
@@ -54,6 +54,33 @@ test('atlas geometry, photograph loading, and marker targets at all nine viewpor
     expect(right, `Long field heading at ${width} × ${height}`).toBeLessThanOrEqual(width);
   }
   expect(errors).toEqual([]);
+});
+
+test('dense map markers offer individually selectable nearby places with touch and keyboard', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, baseURL, reducedMotion: 'reduce' });
+  try {
+    const page = await context.newPage();
+    await page.goto(atlas);
+    await expect(page.locator('.living-atlas')).toHaveAttribute('data-atlas-pointer', '');
+    const map = page.getByRole('navigation', { name: 'Arrival map' });
+    const gangtok = map.getByRole('link', { name: 'Gangtok' });
+    const darjeeling = map.getByRole('link', { name: 'Darjeeling' });
+    await gangtok.scrollIntoViewIfNeeded();
+    const [a, b] = await Promise.all([gangtok.locator('i').boundingBox(), darjeeling.locator('i').boundingBox()]);
+    expect(a && b).toBeTruthy();
+    if (!a || !b) return;
+    const x = (a.x + a.width / 2 + b.x + b.width / 2) / 2;
+    const y = (a.y + a.height / 2 + b.y + b.height / 2) / 2;
+    await page.touchscreen.tap(x, y);
+    const dialog = page.getByRole('dialog', { name: 'Choose a nearby place' });
+    await expect(dialog.getByRole('button', { name: 'Darjeeling' })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Gangtok' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await page.touchscreen.tap(x, y);
+    await dialog.getByRole('button', { name: 'Darjeeling' }).tap();
+    await expect(page.locator('#record-darjeeling-places')).toBeFocused();
+  } finally { await context.close(); }
 });
 
 test('keyboard map, lens, and return share selection and restore visible focus', async ({ page }) => {
@@ -170,6 +197,7 @@ test('scroll moves the arrival planes, and focus and route exit release the prot
   const initial = await cover.evaluate((item) => getComputedStyle(item).transform);
   await page.evaluate(() => scrollTo({ top: 380, behavior: 'instant' }));
   await expect.poll(() => cover.evaluate((item) => getComputedStyle(item).transform)).not.toBe(initial);
+  await page.locator('.atlas-field-places').getByText('Browse all places').click();
   await page.getByRole('navigation', { name: 'Places place index' }).getByRole('link', { name: 'Alleppey' }).click();
   const plate = page.locator('#record-alleppey-places [data-atlas-plate]');
   await expect.poll(() => plate.evaluate((item) => item.getAnimations().length), { intervals: [20, 35, 50] }).toBe(1);

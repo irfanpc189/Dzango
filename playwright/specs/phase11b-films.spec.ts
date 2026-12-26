@@ -29,11 +29,11 @@ test.describe('film screening on the loopback review build', () => {
     expect(films).toHaveLength(60);
     for (const draft of films) {
       await page.goto(path + '?film=' + draft.id);
-      await expect(page.getByRole('button', { name: 'Play film on YouTube' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /Play on YouTube:/ })).toBeVisible();
       await expect(page.locator('iframe')).toHaveCount(0);
       await page.locator('.film-chapter img').evaluate((img: HTMLImageElement) => img.decode());
       if ('videoId' in draft.media) {
-        await page.getByRole('button', { name: 'Play film on YouTube' }).click();
+        await page.getByRole('button', { name: /Play on YouTube:/ }).click();
         await expect(page.getByRole('dialog').locator('iframe')).toHaveAttribute(
           'src',
           `https://www.youtube-nocookie.com/embed/${draft.media.videoId}`,
@@ -53,7 +53,7 @@ test.describe('film screening on the loopback review build', () => {
       });
       await page.setViewportSize(viewport);
       await page.goto(path);
-      const trigger = page.getByRole('button', { name: 'Play film on YouTube' });
+      const trigger = page.getByRole('button', { name: /Play on YouTube:/ });
       await expect(trigger).toBeVisible();
       const cover = page.getByRole('img', { name: 'Pangong Tso lake in Ladakh' });
       await cover.evaluate((img: HTMLImageElement) => img.decode());
@@ -84,7 +84,7 @@ test.describe('film screening on the loopback review build', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.route(provider, () => {});
     await page.goto(path);
-    const trigger = page.getByRole('button', { name: 'Play film on YouTube' });
+    const trigger = page.getByRole('button', { name: /Play on YouTube:/ });
     await trigger.click();
     await expect(page.getByRole('status')).toHaveText('The player did not load.', { timeout: 15000 });
     await expect(page.locator('iframe')).toHaveCount(0);
